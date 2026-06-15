@@ -1,0 +1,24 @@
+.cursor/rules/common-lib-unit-tests.mdc
+  s_549ca9a26cac15::t_3f97cf26debc90 3
+.cursor/rules/web-server-tests.mdc
+  s_549ca9a26cac15::t_6b8df7b3a35aa6 3
+  s_549ca9a26cac15::t_0b5d5007b15311 13
+.cursor/rules/jest-test-rules.mdc
+  s_549ca9a26cac15::t_3cf53bf4a5db14 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "2522ffeafb0f57ea6a1051d43fcc7f5af75b8c9f",
+  "prompts": {},
+  "sessions": {
+    "s_549ca9a26cac15": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a1c2579-9627-404e-9a54-87311ae30ef7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
