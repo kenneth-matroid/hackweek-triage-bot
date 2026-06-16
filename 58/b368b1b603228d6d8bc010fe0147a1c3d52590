@@ -1,0 +1,68 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/share_reports/ShareInsightsForm.jsx.js
+  s_edf36497199182::t_1ba763e6828302 189
+matroid-web/src/legacy-components/templates/react/components/feeds/UploadVideoInput.tsx
+  s_edf36497199182::t_768f913d695856 3,16-19,33
+matroid-web/src/legacy-components/templates/react/components/feeds/FeedRegistrationForm.tsx
+  s_edf36497199182::t_768f913d695856 2017,2084
+test/integration/serving/test_serving_inference.py
+  s_edf36497199182::t_04a032130fb0a4 1518-1522,3750-3761
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamSettingsModal.jsx.js
+  s_edf36497199182::t_1ba763e6828302 11-15,100,194,336,438,457-458,466-467,710,745,828,850,860,929
+test/system/pom/stream.py
+  s_edf36497199182::t_04a032130fb0a4 97,103,107,110
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/detector_settings/DetectorInfoSettingsTab.tsx
+  s_edf36497199182::t_04a032130fb0a4 58-67,201
+matroid-web/src/legacy-components/templates/react/components/feeds/StreamFPSSelector.tsx
+  s_edf36497199182::t_768f913d695856 62
+test/integration/serving/composite_v2_schema.py
+  s_edf36497199182::t_04a032130fb0a4 135-141
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/DefaultImagePullField.tsx
+  s_edf36497199182::t_1ba763e6828302 79-83,87,91-95,100,104-108,113
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/SettingsField.tsx
+  s_edf36497199182::t_1ba763e6828302 7,16,20-22
+test/integration/test_fault_tolerance.py
+  s_edf36497199182::t_04a032130fb0a4 87-91,706-710
+src/python/serving/serving_model.py
+  s_edf36497199182::t_04a032130fb0a4 829-830,856-857,982-1011,1061-1062
+  s_edf36497199182::t_768f913d695856 1012
+src/python/serving/processors/composite.py
+  s_edf36497199182::t_04a032130fb0a4 79,205-217,407-415,425,468-469,473-480,484-500
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/__snapshots__/StreamSettingsModal.test.js.snap
+  s_edf36497199182::t_768f913d695856 137-138,194-195,298-299,498-499,555-556,659-660
+public/styles/site/_streams.scss
+  s_edf36497199182::t_1ba763e6828302 398-401,1026
+src/python/serving/nodes/post_ensemble.py
+  s_edf36497199182::t_04a032130fb0a4 1-120
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/detector_settings/__tests__/DetectorInfoSettingsTab.test.tsx
+  s_edf36497199182::t_04a032130fb0a4 209,212-214,223-226
+routes/src/utils/initializeAdminView.js
+  s_edf36497199182::t_04a032130fb0a4 5-9,41-48,169-196,343,353,355-357
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_labels_view/__tests__/DetectorInfoLabels.test.tsx
+  s_edf36497199182::t_04a032130fb0a4 312,321,332-343
+routes/src/utils/adminViewHeavyFields.ts
+  s_edf36497199182::t_04a032130fb0a4 1-168
+test/controller/utils/admin_view_heavy_fields_test.ts
+  s_edf36497199182::t_04a032130fb0a4 1-230
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/ViewerTimePicker.test.js
+  s_edf36497199182::t_1ba763e6828302 33-46
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/ViewerDatePicker.test.js
+  s_edf36497199182::t_1ba763e6828302 24-34
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_labels_view/DetectorInfoLabels.tsx
+  s_edf36497199182::t_04a032130fb0a4 144-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "58b368b1b603228d6d8bc010fe0147a1c3d52590",
+  "prompts": {},
+  "sessions": {
+    "s_edf36497199182": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed2e960b-906f-4ace-b7af-90e088271bac",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
