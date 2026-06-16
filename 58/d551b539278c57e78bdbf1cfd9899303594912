@@ -1,0 +1,25 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_grid/StreamCard.tsx
+  s_edf36497199182::t_90aa8c7ca7e861 139
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/StreamSelectionGrid.tsx
+  s_edf36497199182::t_93898a9b5e9a17 50
+  s_edf36497199182::t_d5c38d5d0960b7 26-29,31-39
+  s_edf36497199182::t_f740ef33366056 1
+  s_edf36497199182::t_cc327a12fb8e63 8-9
+  s_edf36497199182::t_c54d96902d1dfd 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "58d551b539278c57e78bdbf1cfd9899303594912",
+  "prompts": {},
+  "sessions": {
+    "s_edf36497199182": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed2e960b-906f-4ace-b7af-90e088271bac",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
