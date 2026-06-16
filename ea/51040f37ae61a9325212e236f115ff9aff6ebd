@@ -1,0 +1,25 @@
+test/controller/api/admin/set_proxy_user_test.ts
+  s_81d04a8e8720a0::t_32dc77f2619888 9
+  s_81d04a8e8720a0::t_1f910971b63806 1,3-8
+routes/src/api/admin/set_proxy_user.ts
+  s_81d04a8e8720a0::t_e21ba66a43bdff 19
+  s_81d04a8e8720a0::t_d9d8c5a83bbab3 15-17
+  s_81d04a8e8720a0::t_786fa2e8f88e6b 20-22
+  s_81d04a8e8720a0::t_2512f8ca88eb0c 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "ea51040f37ae61a9325212e236f115ff9aff6ebd",
+  "prompts": {},
+  "sessions": {
+    "s_81d04a8e8720a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16507f12-7f6b-4d22-8d56-435b288529c8",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
