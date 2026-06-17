@@ -1,0 +1,27 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_grid/__tests__/StreamCard.test.tsx
+  s_edf36497199182::t_00b25d07fe2645 89-93,97-104
+  s_edf36497199182::t_dfe83115e6a2aa 94-96
+  s_edf36497199182::t_be100658793a8b 3,7-9
+  s_edf36497199182::t_aa716c72b287ef 36
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_grid/StreamCard.tsx
+  s_edf36497199182::t_67e6180501b0aa 107-117
+public/styles/site/streams_page/_streams_list.scss
+  s_edf36497199182::t_a137aebf0138ac 4-7
+  s_edf36497199182::t_80e1397d887448 146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "5a34a92199f34b8bf1a5fdcbfbaf932b9d003689",
+  "prompts": {},
+  "sessions": {
+    "s_edf36497199182": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed2e960b-906f-4ace-b7af-90e088271bac",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
