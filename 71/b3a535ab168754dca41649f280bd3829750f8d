@@ -1,0 +1,24 @@
+test/system/pom/streams_dashboard.py
+  s_edf36497199182::t_810a418241752d 96
+  s_edf36497199182::t_c72cf53738842a 131
+  s_edf36497199182::t_e51a7e7c2164a2 165
+  s_edf36497199182::t_5243bf4388e154 139
+test/system/utils/console_error_selenium.py
+  s_edf36497199182::t_ec90760e7ae1a8 213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "71b3a535ab168754dca41649f280bd3829750f8d",
+  "prompts": {},
+  "sessions": {
+    "s_edf36497199182": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed2e960b-906f-4ace-b7af-90e088271bac",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
