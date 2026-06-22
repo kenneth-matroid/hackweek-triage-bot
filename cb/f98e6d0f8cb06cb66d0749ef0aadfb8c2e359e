@@ -1,0 +1,21 @@
+.eslintrc.json
+  s_ecdfe1c5e1059f::t_eea7c2dba1e5c5 283-330,332-347
+templates/layouts/default.pug
+  s_ecdfe1c5e1059f::t_1a898e49f0f35c 201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "cbf98e6d0f8cb06cb66d0749ef0aadfb8c2e359e",
+  "prompts": {},
+  "sessions": {
+    "s_ecdfe1c5e1059f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1644683c-fb83-46d6-9751-3f9b37aa89e1",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
