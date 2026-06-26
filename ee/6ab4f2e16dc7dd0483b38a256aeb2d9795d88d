@@ -1,0 +1,28 @@
+routes/src/web/index.js
+  s_df3aca089c19d9::t_b384c0d3df7714 93-94,96,98-99
+test/controller/index_test.js
+  s_df3aca089c19d9::t_9a8640ba87eedc 554
+models/src/SiteConstant.ts
+  s_df3aca089c19d9::t_f5c71195caa40e 811
+matroid-web/src/legacy-components/frontend/views/navbar/NavBarMenu.jsx.js
+  s_df3aca089c19d9::t_ab4162362c983a 219
+routes/src/public_api/training/upload_images.js
+  s_df3aca089c19d9::t_313ad269c3b848 190-299
+  s_df3aca089c19d9::t_0256ae27267cb3 189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.1",
+  "base_commit_sha": "ee6ab4f2e16dc7dd0483b38a256aeb2d9795d88d",
+  "prompts": {},
+  "sessions": {
+    "s_df3aca089c19d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dcc0c847-2b00-43c0-bec3-571f10923c1f",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
