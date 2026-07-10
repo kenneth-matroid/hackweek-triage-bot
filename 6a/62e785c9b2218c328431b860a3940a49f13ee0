@@ -1,0 +1,22 @@
+test/python/matroid_utils/test_utils.py
+  s_aeafa0b7767749::t_5be3738e64c206 645,650
+  s_aeafa0b7767749::t_e4dc9a011577ee 638-644,646-649,651-655
+  s_aeafa0b7767749::t_5c42728ca2dcc3 14
+  s_aeafa0b7767749::t_f8364f61141fb5 656-658
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "6a62e785c9b2218c328431b860a3940a49f13ee0",
+  "prompts": {},
+  "sessions": {
+    "s_aeafa0b7767749": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5be702b7-a4e8-4abb-854e-d41f9c7d669e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
