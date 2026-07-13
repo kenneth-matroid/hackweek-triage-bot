@@ -1,0 +1,32 @@
+common/src/shared_utils.ts
+  s_2ecb6de59ee478::t_19434a50c39267 403
+  s_2ecb6de59ee478::t_563ca8a2c55ddc 404
+lib/src/detector/network_validations.test.ts
+  s_d9f89efce0592a::t_81ea4227287b83 187-222
+  s_d9f89efce0592a::t_94c3062f534efd 8
+  s_d9f89efce0592a::t_21266078ad58eb 343-369
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "b7209bbac3082ade93c572af237eb4e75e3ce757",
+  "prompts": {},
+  "sessions": {
+    "s_2ecb6de59ee478": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3d2083be-35b3-4729-86e0-cb65d4d454b3",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    },
+    "s_d9f89efce0592a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65bf6542-5cf7-4047-b229-6e14fbf05827",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
