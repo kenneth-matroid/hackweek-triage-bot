@@ -1,0 +1,26 @@
+src/python/serving/python_backend_models/qwen3_vl.py
+  s_b9876e45b05c93::t_b646b0437acc26 64-70,78-80
+  s_b9876e45b05c93::t_756b169909960a 38-40
+  s_b9876e45b05c93::t_5e1cb53bec02e1 9-13
+src/python/serving/python_backend_models/vlm_chat.py
+  s_b9876e45b05c93::t_fa19e1933da31c 1-67
+test/python/serving/test_vlm_chat.py
+  s_b9876e45b05c93::t_219a0e291250bf 1-143
+  s_b9876e45b05c93::t_33d14174d4350b 144-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "8be374753273a8460bc36fd7fe1f30fc0859f5f7",
+  "prompts": {},
+  "sessions": {
+    "s_b9876e45b05c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60e626b0-3b79-4def-9230-68b189b3a4a1",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
