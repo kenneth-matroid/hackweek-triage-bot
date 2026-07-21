@@ -1,0 +1,42 @@
+routes/src/api/assistant/chat.ts
+  s_b9876e45b05c93::t_a2e830f2bf28be 75-91
+  s_b9876e45b05c93::t_66af2bbe216e70 72-74
+  s_b9876e45b05c93::t_5817dfc090001c 92-94
+  s_b9876e45b05c93::t_44bb52a180fac8 1-71,95-124
+docker-compose.yaml
+  s_b9876e45b05c93::t_1101cbb3e4e0d1 22-27,49,120,122,134,141,164,205,207,210-213,216,240,243,246,248-249,445-446,450-454
+matroid-web/src/legacy-components/frontend/views/assistant_chat/__tests__/AssistantChat.test.tsx
+  s_b9876e45b05c93::t_21022ae9519100 1-77
+matroid-web/src/legacy-components/frontend/views/assistant_chat/index.js
+  s_b9876e45b05c93::t_4e7c16f0a6d47f 1-10
+public/styles/site.scss
+  s_b9876e45b05c93::t_61960170069dec 50
+public/styles/site/_assistant_chat.scss
+  s_b9876e45b05c93::t_70f0a111b0ffcb 1-137
+routes/src/web/index.js
+  s_b9876e45b05c93::t_8498b8289eb928 748-755
+src/python/serving/python_backend_models/qwen3_vl.py
+  s_b9876e45b05c93::t_2752aff9d3f76d 79
+src/python/serving/python_backend_models/vlm_chat.py
+  s_b9876e45b05c93::t_2eb1a7c1e63bfc 23
+templates/layouts/default.pug
+  s_b9876e45b05c93::t_01fc20c2dd175a 171-173,213-214
+webpack.config.base.js
+  s_b9876e45b05c93::t_464e6f2fcd638e 39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "955c0ef3abc8e8869cd01728f95f959549a79bee",
+  "prompts": {},
+  "sessions": {
+    "s_b9876e45b05c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60e626b0-3b79-4def-9230-68b189b3a4a1",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
