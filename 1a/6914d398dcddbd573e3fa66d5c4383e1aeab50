@@ -1,0 +1,48 @@
+src/python/scheduler/evaluation_master.py
+  s_795f2899a3533d::t_2a1e1d07fa8e66 10,12,17
+  s_795f2899a3533d::t_b967d5944d92fc 338-348,351
+  s_795f2899a3533d::t_3ad059c818123d 270-288
+src/python/collection_detector/eval_results.py
+  s_795f2899a3533d::t_2a1e1d07fa8e66 9-10
+  s_795f2899a3533d::t_1dd8693797e636 161-165,178
+pyproject.toml
+  s_795f2899a3533d::t_e349bca7b2c59e 7-9
+test/controller/api/evaluation/list_evaluations_test.ts
+  s_795f2899a3533d::t_26b8b82221cf23 46
+  s_795f2899a3533d::t_a7fc34e03d89d7 193,205-209,214-216
+  s_795f2899a3533d::t_cd3bb1736b9398 217-219
+models/src/EvaluationTask.ts
+  s_795f2899a3533d::t_5927c8c7dfc894 10-16
+  s_795f2899a3533d::t_ab6126c59c2709 65-69
+src/python/collection_detector/proc_evaluation.py
+  s_795f2899a3533d::t_e267919aefd36a 98
+  s_795f2899a3533d::t_2a1e1d07fa8e66 11,13-14,17-18
+  s_795f2899a3533d::t_3d052174ecc939 95-96
+  s_795f2899a3533d::t_5d893a9b382f06 76
+  s_795f2899a3533d::t_aa438b6611a90f 45-46,48,59-60
+routes/src/api/evaluation/list_evaluations.ts
+  s_795f2899a3533d::t_5f5924132ffe8b 62
+test/python/collection_detector/test_evaluation_payload.py
+  s_795f2899a3533d::t_66d7c68699f564 364-410
+  s_795f2899a3533d::t_2a1e1d07fa8e66 9
+test/python/scheduler/test_evaluation_master.py
+  s_795f2899a3533d::t_447fbdaf2a5493 105-192
+  s_795f2899a3533d::t_2a1e1d07fa8e66 1,4,96-100,102-104
+  s_795f2899a3533d::t_b06f7b3832d8b5 193-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "1a6914d398dcddbd573e3fa66d5c4383e1aeab50",
+  "prompts": {},
+  "sessions": {
+    "s_795f2899a3533d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70f42781-eff1-43ca-b77b-9068d41df874",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Product Engineering <product-engineering@matroid.com>"
+    }
+  }
+}
