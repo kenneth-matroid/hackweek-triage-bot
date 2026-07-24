@@ -1,0 +1,43 @@
+data-migration-service/src/migrations/20260724003042-network-protonetwork-index.ts
+  s_795f2899a3533d::t_992e7dc317721a 8,10-12,14
+  s_795f2899a3533d::t_6eea8311a75ec1 1-7,9,13
+test/controller/index_test.js
+  s_795f2899a3533d::t_34716c0ef8ef87 686-687
+  s_795f2899a3533d::t_cc5241d62288e7 23
+test/controller/api/detector/get_detector_family_test.ts
+  s_795f2899a3533d::t_947f18264be595 1-209
+  s_795f2899a3533d::t_2994cdd13f18bb 210-212
+routes/src/api/detector/get_detector_family.ts
+  s_795f2899a3533d::t_0a2b7aea42991d 1-140
+  s_795f2899a3533d::t_267ff0aa64b003 141-142
+routes/src/web/index.js
+  s_795f2899a3533d::t_c99a89fac88aa1 785-802
+test/controller/api/detector/get_dataset_diff_test.ts
+  s_795f2899a3533d::t_4b56fccfb8eb7b 199-204
+  s_795f2899a3533d::t_581da534400e7e 1-198,205-250
+  s_795f2899a3533d::t_c00d3abcab8d28 251-253
+models/src/Network.ts
+  s_795f2899a3533d::t_24acc29b3824df 653
+data-migration-service/test/migrations/network-protonetwork-index.test.ts
+  s_795f2899a3533d::t_992e7dc317721a 1,6,8,12,29,31,33-37,50,57,60,63-73
+  s_795f2899a3533d::t_3e351bcdda33ff 2-5,7,9-11,13-28,30,32,38-49,51-56,58-59,61-62,74-76
+routes/src/api/detector/get_dataset_diff.ts
+  s_795f2899a3533d::t_0873ad7934ee0c 58-60,62,69,75,84,87-98,104,113,115-116,118-161,171
+  s_795f2899a3533d::t_1ece9b92b0a34a 1-57,61,63-68,70-74,76-83,85-86,99-103,105-112,114,117,162-170,172-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "c556607efeb9fbca1792696fbf2087d2c9bbccf8",
+  "prompts": {},
+  "sessions": {
+    "s_795f2899a3533d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70f42781-eff1-43ca-b77b-9068d41df874",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Product Engineering <product-engineering@matroid.com>"
+    }
+  }
+}
