@@ -1,0 +1,63 @@
+matroid-web/src/legacy-components/frontend/queries/detectors/queries.ts
+  s_795f2899a3533d::t_ebf9d5a57ad606 14-15
+  s_795f2899a3533d::t_09c9bfd7dc4fe9 44-51
+public/styles/site/_detector.scss
+  s_795f2899a3533d::t_372c50ca5fee1b 388-481
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/DetectorInfoLineageTab.tsx
+  s_795f2899a3533d::t_6413255782fbfc 92
+  s_795f2899a3533d::t_16ee7a1907455a 1-91,93-136
+matroid-web/src/legacy-components/frontend/queries/detectors/api.ts
+  s_795f2899a3533d::t_5f511de65ae425 771-830
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/DetectorInfoTabs.tsx
+  s_795f2899a3533d::t_fa2410d67321c6 8
+  s_795f2899a3533d::t_ceca479dae9ee0 101-104
+  s_795f2899a3533d::t_091bf4848f713a 132-142
+  s_795f2899a3533d::t_823a86ce65001a 50
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/__tests__/DetectorInfoLineageTab.test.tsx
+  s_795f2899a3533d::t_94381bfe9e2098 1-209,211-212,215-236
+  s_795f2899a3533d::t_3c2aa309737aeb 210,213-214
+data-migration-service/src/migrations/20260724172010-detector-lineage-feature.ts
+  s_795f2899a3533d::t_614c65920f9496 1-31,33,36-61,69,72-79
+  s_795f2899a3533d::t_f1617be0103b69 32,34-35,62-68,70-71,80-84
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/FamilyTreeView.tsx
+  s_795f2899a3533d::t_5b08ce4ed35c4c 32
+  s_795f2899a3533d::t_4f6b3a5fb0248c 1-31,33-90
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/layout.ts
+  s_795f2899a3533d::t_68550334e7aa5a 1-82
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/DatasetDiffPanel.tsx
+  s_795f2899a3533d::t_4bf51195dac864 56
+  s_795f2899a3533d::t_08f021937f0050 1-55,57-60,62-64,66-104
+  s_795f2899a3533d::t_4fee721dee87f6 61
+  s_795f2899a3533d::t_2ba7477da12e9c 65
+matroid-web/src/legacy-components/frontend/queries/evaluations/api.ts
+  s_795f2899a3533d::t_01f275441c71b8 25-26
+data-migration-service/test/migrations/detector-lineage-feature.test.ts
+  s_795f2899a3533d::t_c5cd68c6bde4c7 2-8,10-11,13,15,21-42,44-76,78-82,94-96
+  s_795f2899a3533d::t_f1617be0103b69 1,9,12,14,16-20,43,77,83-93
+types/permissions/AbilityDefinition.ts
+  s_795f2899a3533d::t_f6c119a5eba4fa 168
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/__tests__/layout.test.ts
+  s_795f2899a3533d::t_b28f2087d7383f 1-14,16-18,21-24,26-55,64-99
+  s_795f2899a3533d::t_2194c1383c3e38 56-63
+  s_795f2899a3533d::t_79c0ce492a4da8 15,19-20,25
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/lineage/FamilyNodeCard.tsx
+  s_795f2899a3533d::t_4ea039741439e7 1-85
+matroid-web/src/legacy-components/frontend/queries/evaluations/queries.ts
+  s_795f2899a3533d::t_863b8033bd23f2 5-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "ba7bdcef97577efc5ef0e845c50b9e303e192ed2",
+  "prompts": {},
+  "sessions": {
+    "s_795f2899a3533d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70f42781-eff1-43ca-b77b-9068d41df874",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Product Engineering <product-engineering@matroid.com>"
+    }
+  }
+}
