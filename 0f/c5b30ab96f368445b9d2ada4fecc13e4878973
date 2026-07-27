@@ -1,0 +1,30 @@
+routes/src/api/feed/detection/render_detection_image.ts
+  s_09bc846ebbac9f::t_3711945c00966a 352
+  s_09bc846ebbac9f::t_54a1b45f20bf11 318-319,326-328,332
+lib/src/render/image_overlay_renderer.ts
+  s_09bc846ebbac9f::t_1c486d404b3134 235-240
+  s_09bc846ebbac9f::t_9140729d501df2 118
+  s_09bc846ebbac9f::t_3f57a33ff60c45 154-159,161-163,167-174
+  s_09bc846ebbac9f::t_90aac18aa4d052 135
+  s_09bc846ebbac9f::t_50788881597480 136
+  s_09bc846ebbac9f::t_d4bd185e2af98f 175
+  s_09bc846ebbac9f::t_ce00ae1f04179a 241
+lib/src/render/image_overlay_renderer.test.ts
+  s_09bc846ebbac9f::t_b5dd3764efae62 319-355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "0fc5b30ab96f368445b9d2ada4fecc13e4878973",
+  "prompts": {},
+  "sessions": {
+    "s_09bc846ebbac9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b32c219-a87f-4969-a776-62aca680ea7c",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Product Engineering <product-engineering@matroid.com>"
+    }
+  }
+}
