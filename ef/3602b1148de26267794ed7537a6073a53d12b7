@@ -1,0 +1,20 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/DetectorInfoTrainingExamplesTab.tsx
+  s_d8abc2335ab2be::t_0f8e1fe77d45f5 9
+  s_d8abc2335ab2be::t_72ae017b67ae6b 22,33-35,38-39,41-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "ef3602b1148de26267794ed7537a6073a53d12b7",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
