@@ -1,0 +1,35 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/DetectorInfoTrainingExamplesTab.tsx
+  s_d8abc2335ab2be::t_0a5f147bddc8d7 24-25
+  s_d8abc2335ab2be::t_284c9dc893e9bb 26
+matroid-web/src/legacy-components/frontend/views/streams/components/streams_calendar/calendar_events.tsx
+  s_d8abc2335ab2be::t_c6142d55651ac6 10
+matroid-web/src/legacy-components/frontend/queries/detectors/queries.ts
+  s_d8abc2335ab2be::t_4992ae24dd5cc5 14,41-43
+  s_d8abc2335ab2be::t_c1ae8beb06f0aa 44
+matroid-web/src/legacy-components/frontend/views/streams/components/streams_calendar/__tests__/calendar_events.test.tsx
+  s_d8abc2335ab2be::t_3b2e748c35f7ba 6
+matroid-web/src/legacy-components/frontend/queries/detectors/api.ts
+  s_d8abc2335ab2be::t_4992ae24dd5cc5 116-128
+  s_d8abc2335ab2be::t_e87245c1c8266e 129-131
+matroid-web/src/legacy-components/frontend/helpers/detector_metrics.ts
+  s_d8abc2335ab2be::t_99fadacbbb0f22 1-41
+matroid-web/src/legacy-components/frontend/helpers/contrast_color.ts
+  s_d8abc2335ab2be::t_27ae8035f11153 1-2,38-45,80,82-83,117
+  s_d8abc2335ab2be::t_d5e1ce6b7cc794 3-37,46-79,81,84-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "72387f58391b8218195cb76e2a5d821b33200fb5",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
