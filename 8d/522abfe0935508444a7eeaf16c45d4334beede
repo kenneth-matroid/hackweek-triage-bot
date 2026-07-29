@@ -1,0 +1,29 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskVideoUploadAndPlayer.tsx
+  s_d8abc2335ab2be::t_0f118cd79fd5fd 75-80
+  s_d8abc2335ab2be::t_2d37175d7a1eab 14
+  s_d8abc2335ab2be::t_b76ac2354fdee9 119
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskWebcamTab.tsx
+  s_d8abc2335ab2be::t_d2c0ac62c1827c 16
+  s_d8abc2335ab2be::t_0ef562e6a431dc 72,74-75
+  s_d8abc2335ab2be::t_36e48359cb5232 85
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskStreamInputAndPlayer.tsx
+  s_d8abc2335ab2be::t_1eddbad3bae15d 30
+  s_d8abc2335ab2be::t_199ef85f952ec7 495,497-498
+  s_d8abc2335ab2be::t_2508cfbb46abd7 550
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "8d522abfe0935508444a7eeaf16c45d4334beede",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
