@@ -1,0 +1,23 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/LabelSettings.tsx
+  s_d8abc2335ab2be::t_4303ea7b2abde0 44-45,112,128
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/LabelSettings.test.tsx
+  s_d8abc2335ab2be::t_cffc575e1ccd71 99-100
+  s_d8abc2335ab2be::t_c6a9e6a2873ce0 85-98,101,106-107
+  s_d8abc2335ab2be::t_f34f01f69830ab 102-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "1bb866043bd0d0f037e1ee6b6b82dc57ac8ca439",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
