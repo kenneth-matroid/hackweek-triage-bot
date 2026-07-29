@@ -1,0 +1,29 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/DetectorIdentityCard.tsx
+  s_d8abc2335ab2be::t_80ff71286ede74 4,48
+matroid-web/src/legacy-components/frontend/components/detector_selector/PrivateDetectorsTable.jsx.js
+  s_d8abc2335ab2be::t_80ff71286ede74 55-59,781
+  s_d8abc2335ab2be::t_5f42b15183bf69 2
+  s_d8abc2335ab2be::t_536e887e58f79d 782-783
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/__tests__/DetectorIdentityCard.test.tsx
+  s_d8abc2335ab2be::t_d03e75eb54a115 40-54
+matroid-web/src/legacy-components/frontend/helpers/detector_state.ts
+  s_d8abc2335ab2be::t_aec5fd4199b0a2 1-15
+matroid-web/src/legacy-components/frontend/components/detector_selector/__tests__/__snapshots__/PrivateDetectorsTable.test.js.snap
+  s_d8abc2335ab2be::t_b5268c44a4fb91 59,63,67,71,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "4f4f6ded38ff788a365fc4b6d6f376bdaa9f037d",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
