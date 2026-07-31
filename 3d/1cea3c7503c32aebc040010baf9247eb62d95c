@@ -1,0 +1,19 @@
+routes/src/api/feed/get_feeds.js
+  s_c3a0329f0f5f06::t_3e4bb3da5a2352 347
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "3d1cea3c7503c32aebc040010baf9247eb62d95c",
+  "prompts": {},
+  "sessions": {
+    "s_c3a0329f0f5f06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2bed800a-66ba-4f56-801d-9975669e459f",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
