@@ -1,0 +1,34 @@
+lib/src/streams/create_stream.js
+  s_c3a0329f0f5f06::t_3fc9304725c5eb 260,270-272,275-277,280,282-283
+routes/src/public_api/streams/batch/batch_create_streams.ts
+  s_c3a0329f0f5f06::t_241a2adbb8ecb1 333
+data-migration-service/test/migrations/remove-onvif.test.ts
+  s_c3a0329f0f5f06::t_5dd4d1d5a9da90 2-107
+  s_c3a0329f0f5f06::t_dda2b256c0c146 1
+test/controller/index_test.js
+  s_c3a0329f0f5f06::t_efdd90939d2283 23-24
+test/controller/lib/streams/create_streams_test.js
+  s_c3a0329f0f5f06::t_24486f73d157e6 70,74,79
+data-migration-service/src/migrations/20260731235424-remove-onvif.ts
+  s_c3a0329f0f5f06::t_7135406f6bdd21 12-13
+  s_c3a0329f0f5f06::t_dda2b256c0c146 61-63,68
+  s_c3a0329f0f5f06::t_e0cf7c34724e01 1-11,14-60,64-67
+yarn.lock
+  s_c3a0329f0f5f06::t_a4ee3827f5c48c 46999
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "f015e23049b518433ab3850db17c73eaec88b9ac",
+  "prompts": {},
+  "sessions": {
+    "s_c3a0329f0f5f06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2bed800a-66ba-4f56-801d-9975669e459f",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
