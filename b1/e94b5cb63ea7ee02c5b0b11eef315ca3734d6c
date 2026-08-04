@@ -1,0 +1,33 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.js
+  s_d855e45de98112::t_5ffd026191a138 453,472
+  s_d855e45de98112::t_6231377669710a 561-563
+  s_d855e45de98112::t_99e7fef248c096 11,356,370,395,414,418,443,463,488,594,600,624,640
+public/styles/site/streams_page/_stream_viewer.scss
+  s_d855e45de98112::t_5ffd026191a138 805
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/RecordingPlayerPair.test.tsx
+  s_d855e45de98112::t_99e7fef248c096 4,27,49,70,77,84,99,109,120,128,140,151,169,184,198,211,226,244
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayerPair.tsx
+  s_d855e45de98112::t_dddbd74e56b1d8 6,54
+  s_d855e45de98112::t_99e7fef248c096 4,33,105,114,134
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_d855e45de98112::t_99e7fef248c096 13,1597
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayer.tsx
+  s_d855e45de98112::t_5ffd026191a138 37,83,90,115
+  s_d855e45de98112::t_ee18d833729179 16,52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "b1e94b5cb63ea7ee02c5b0b11eef315ca3734d6c",
+  "prompts": {},
+  "sessions": {
+    "s_d855e45de98112": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4b8ab83-2fc1-4450-84fb-3bfca2590ee2",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
