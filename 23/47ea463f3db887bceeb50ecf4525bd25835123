@@ -1,0 +1,45 @@
+matroid-web/src/legacy-components/frontend/components/video_viewer/VideoViewer.tsx
+  s_d855e45de98112::t_97968397e303c0 5,67
+  s_d855e45de98112::t_6eff3491ed5189 89,150,164,301
+matroid-web/src/legacy-components/frontend/views/streams/components/LivePlayer.tsx
+  s_d855e45de98112::t_c31ba0422e6a00 167,169,171-174
+  s_d855e45de98112::t_f51e0e2a483e12 24-25
+  s_d855e45de98112::t_6be876c834f296 49,53,65
+matroid-web/src/legacy-components/frontend/components/__tests__/VideoPlayer.test.tsx
+  s_d855e45de98112::t_21bbfbcc5968fc 1-110
+matroid-web/src/legacy-components/frontend/components/video_viewer/VideoContainer.tsx
+  s_d855e45de98112::t_0c1c1764d81e89 216,218-231,233-234
+  s_d855e45de98112::t_6eff3491ed5189 35,132,136,138,140
+  s_d855e45de98112::t_162f508b3f5ac6 6-8
+  s_d855e45de98112::t_589b1ef12abd7f 20
+matroid-web/src/legacy-components/frontend/components/VideoPlayer.tsx
+  s_d855e45de98112::t_061f2999561161 107
+  s_d855e45de98112::t_9cf69fc9e5e2ff 1-30,33-106,108-141
+  s_d855e45de98112::t_e3d5c406504856 31-32
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskStreamInputAndPlayer.tsx
+  s_d855e45de98112::t_6eff3491ed5189 297
+  s_d855e45de98112::t_97968397e303c0 11,93
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskVideoUploadAndPlayer.tsx
+  s_d855e45de98112::t_97968397e303c0 7,44
+  s_d855e45de98112::t_6eff3491ed5189 142
+matroid-web/src/legacy-components/frontend/hooks/useHlsPlayer.ts
+  s_d855e45de98112::t_f94fd4dc49eec2 232-234
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayer.tsx
+  s_d855e45de98112::t_5ffd026191a138 3-5,54,89-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "2347ea463f3db887bceeb50ecf4525bd25835123",
+  "prompts": {},
+  "sessions": {
+    "s_d855e45de98112": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4b8ab83-2fc1-4450-84fb-3bfca2590ee2",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
