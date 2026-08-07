@@ -1,0 +1,44 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamOverview.jsx.js
+  s_766d277841df4e::t_c24eed228ce50c 795,829,831-834,1099-1110,1278,1663,1767
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewerContainer.tsx
+  s_766d277841df4e::t_436d511420775e 57-58,62-67
+matroid-web/src/legacy-components/frontend/hooks/useHlsPlayer.ts
+  s_766d277841df4e::t_c24eed228ce50c 44-45,91,99-101,107-109,111-112
+  s_766d277841df4e::t_1601b04f9d0b69 267,269-273
+  s_766d277841df4e::t_014004a1d7a7f6 268
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/RecordingPlayerPair.test.tsx
+  s_766d277841df4e::t_c24eed228ce50c 37
+  s_766d277841df4e::t_1601b04f9d0b69 260-309
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayer.tsx
+  s_766d277841df4e::t_c24eed228ce50c 23,45,119
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.js
+  s_766d277841df4e::t_c24eed228ce50c 417,423-440,1326-1375
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamsPage.jsx.js
+  s_766d277841df4e::t_c24eed228ce50c 31-33,37-43,175,247,290-291
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayerPair.tsx
+  s_766d277841df4e::t_c24eed228ce50c 23,53,101
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_766d277841df4e::t_c24eed228ce50c 76,106-108,199,205,213-223,349,736-747,750,759-763,978,1488-1494,1582,1585,1635
+public/styles/site/streams_page/_stream_viewer.scss
+  s_766d277841df4e::t_c24eed228ce50c 314-318
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_766d277841df4e::t_c24eed228ce50c 2424-2437,2455-2472
+matroid-web/src/legacy-components/frontend/components/VideoPlayer.tsx
+  s_766d277841df4e::t_c24eed228ce50c 55-56,91,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "74eeb97ae5b699e14e8933d7ab84a9f77d934987",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
