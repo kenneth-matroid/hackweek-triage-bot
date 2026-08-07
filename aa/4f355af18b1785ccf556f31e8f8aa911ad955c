@@ -1,0 +1,28 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_766d277841df4e::t_571a96ab74ede6 757-773,782-783
+  s_766d277841df4e::t_d8a7c6b5bac552 77-78
+  s_766d277841df4e::t_df08e355472876 111
+  s_766d277841df4e::t_e8d547c48756fc 189-195,197-199,201-206,211-212
+  s_766d277841df4e::t_2c30b76f9f45fe 784,1271-1275
+  s_766d277841df4e::t_fd5ab5b7d1a282 785
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.js
+  s_766d277841df4e::t_c3c89342ff26fd 438-439
+  s_766d277841df4e::t_c9eb8718853353 451
+  s_766d277841df4e::t_515b33665d0caf 424-437,440-450,452-463
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "aa4f355af18b1785ccf556f31e8f8aa911ad955c",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
