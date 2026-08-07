@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/RecordingPlayerPair.test.tsx
+  s_766d277841df4e::t_dfc83b774d2775 260-276
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "faf8b405f478d50954096a4f2ddc5d45d34bd589",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
