@@ -2,6 +2,7 @@ matroid-web/src/legacy-components/frontend/views/streams/components/StreamOvervi
   s_766d277841df4e::t_c24eed228ce50c 795,829,831-834,1099-1110,1278,1663,1767
 matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewerContainer.tsx
   s_766d277841df4e::t_436d511420775e 57-58,62-67
+  s_766d277841df4e::t_74e1402743d089 57-58,62-67
 matroid-web/src/legacy-components/frontend/hooks/useHlsPlayer.ts
   s_766d277841df4e::t_c24eed228ce50c 44-45,91,99-101,107-109,111-112
   s_766d277841df4e::t_1601b04f9d0b69 267,269-273
