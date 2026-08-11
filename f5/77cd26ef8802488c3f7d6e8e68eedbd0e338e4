@@ -1,0 +1,50 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_435e72eb0c05b8::t_1e0edc513bd674 781-783
+  s_435e72eb0c05b8::t_f5e7d3560346b3 345-348,785-791
+  s_435e72eb0c05b8::t_3156b73e04b805 119-120
+  s_435e72eb0c05b8::t_f5e62ab41fe399 343-344
+  s_c6630dfdd66d81::t_4baa64dc0067c0 82-89,770-777
+matroid-web/src/legacy-components/frontend/views/streams/hooks/useLiveStreamAvailability.ts
+  s_435e72eb0c05b8::t_128fb679fdeabd 47-49
+  s_435e72eb0c05b8::t_aba8bc87d781ae 74
+  s_435e72eb0c05b8::t_282ae7c363647e 109
+  s_435e72eb0c05b8::t_2127f5e024fa60 88
+  s_435e72eb0c05b8::t_328fa45063ae76 3-4
+  s_435e72eb0c05b8::t_84899d0ea07618 19-21
+matroid-web/src/legacy-components/frontend/views/streams/components/LivePlayer.tsx
+  s_435e72eb0c05b8::t_fe384950cd56b0 66
+  s_435e72eb0c05b8::t_6b57cd3039dbb5 133
+  s_435e72eb0c05b8::t_95ec2873763b6e 46
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.js
+  s_435e72eb0c05b8::t_263f92e7fbf85d 703-731
+  s_435e72eb0c05b8::t_09242711a89549 378-409
+  s_c6630dfdd66d81::t_728eb3ebb4f36f 410-431
+public/styles/site/streams_page/_stream_viewer.scss
+  s_c6630dfdd66d81::t_3a5363af24261d 33-36
+matroid-web/src/legacy-components/frontend/hooks/useHlsPlayer.ts
+  s_435e72eb0c05b8::t_d37bb8359846e4 208-209,217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "f577cd26ef8802488c3f7d6e8e68eedbd0e338e4",
+  "prompts": {},
+  "sessions": {
+    "s_435e72eb0c05b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a39d7339-3e20-49c7-a7e8-603dfa4304ad",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    },
+    "s_c6630dfdd66d81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "541c3a22-eb6a-4e27-b12a-d5301f79c326",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}
