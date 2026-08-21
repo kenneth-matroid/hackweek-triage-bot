@@ -1,0 +1,29 @@
+routes/src/api/classes/add_to_class.js
+  s_6bd4099703b30e::t_a438b5d658cb2a 335-336
+  s_6bd4099703b30e::t_0fad9d1999e0f4 366-367
+  s_6bd4099703b30e::t_a3f1542054c120 389-390
+  s_6bd4099703b30e::t_d61eb1090841a8 410-411
+models/src/ImageClass.js
+  s_6bd4099703b30e::t_8e206ade65c91b 383-384,386-387,391,395-396,400-408
+models/src/ImageClass.test.ts
+  s_6bd4099703b30e::t_276026fe4b7537 680-706
+test/controller/api/classes/add_to_class_test.js
+  s_6bd4099703b30e::t_06585a902e2fdb 888-962
+  s_6bd4099703b30e::t_f1a9aeed8795a2 140-152,163-164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "ae76b845da37e20d99de0df48aae4f7401eb7969",
+  "prompts": {},
+  "sessions": {
+    "s_6bd4099703b30e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5839373-b077-421c-ad28-890c0191b02c",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}
