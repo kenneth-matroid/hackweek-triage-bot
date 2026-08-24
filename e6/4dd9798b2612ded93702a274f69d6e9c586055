@@ -1,0 +1,14 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/hooks/useFullSizePrefetchQueue.ts
+  h_1155c4d52f4430 43,56,79,87,107-110,116,136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e64dd9798b2612ded93702a274f69d6e9c586055",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
