@@ -4,13 +4,22 @@ matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_ta
   s_a2498b06dfda0f::t_5a42fb3ab61f3b 61-62
   s_a2498b06dfda0f::t_7e3b4df915c10b 63-79,81-84,93-103,106,116-119,121-125,127-133,167-169,181-211
   s_a2498b06dfda0f::t_33d028eb908551 212
+  s_a2498b06dfda0f::t_3e1560bc358441 167-169,175,181-211
+  s_a2498b06dfda0f::t_f51c9e4974cd8d 93-103,106,116
+  s_a2498b06dfda0f::t_b0a4243c2a47ec 63,65-84,117-119,121-125,127-133
+  s_a2498b06dfda0f::t_0cb2a295c0da0e 212
 matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioProvider.tsx
   s_a2498b06dfda0f::t_7e3b4df915c10b 315-318,325
+  s_a2498b06dfda0f::t_75b26e5f9b037d 315-318,325
 matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/NewStudioItem.tsx
   s_a2498b06dfda0f::t_7e3b4df915c10b 53-58,98-108,306,308-311
   s_a2498b06dfda0f::t_cb35381388e2fb 76-79
+  s_a2498b06dfda0f::t_3561df5d2c9a32 306,308-312
+  s_a2498b06dfda0f::t_4b3090abc24b05 53-58
+  s_a2498b06dfda0f::t_a90633a4fcc68a 98-108
 matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/__snapshots__/NewStudioItem.test.tsx.snap
   s_a2498b06dfda0f::t_7a83462aca1842 15
+  s_a2498b06dfda0f::t_24beea5be64095 15
 ---
 {
   "schema_version": "authorship/3.0.0",
