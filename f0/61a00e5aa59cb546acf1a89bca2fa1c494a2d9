@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/hooks/useFullSizePrefetchQueue.ts
+  s_e0e6856b6a78a2::t_c5a4db047fef55 3,18,23,113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f061a00e5aa59cb546acf1a89bca2fa1c494a2d9",
+  "prompts": {},
+  "sessions": {
+    "s_e0e6856b6a78a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4924d66d-b4f8-4c17-8a55-b81e3e5c6b7c",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
