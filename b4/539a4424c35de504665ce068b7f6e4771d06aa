@@ -1,0 +1,14 @@
+lib/src/utils.ts
+  h_1155c4d52f4430 321
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b4539a4424c35de504665ce068b7f6e4771d06aa",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
