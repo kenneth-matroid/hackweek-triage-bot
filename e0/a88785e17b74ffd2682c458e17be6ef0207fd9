@@ -1,0 +1,18 @@
+matroid-web/src/legacy-components/frontend/queries/spatial-inspections/api.ts
+  h_1155c4d52f4430 2
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  h_1155c4d52f4430 11-14,133,136-138
+types/api_types.ts
+  h_1155c4d52f4430 43-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e0a88785e17b74ffd2682c458e17be6ef0207fd9",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
