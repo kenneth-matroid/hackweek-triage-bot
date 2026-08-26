@@ -1,0 +1,45 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateMatchingDetectorCreateModal.tsx
+  s_f087b00358196e::t_eee83960186a20 370-372,375
+  s_f087b00358196e::t_9edf1c738f0314 298
+  s_f087b00358196e::t_dff5722ef59b59 125-127
+  s_f087b00358196e::t_5c19c9ab763893 391
+  s_f087b00358196e::t_d9689711f6d71c 252-254
+  s_f087b00358196e::t_e91852ec93ba08 34,42-44,46-47,51-52,55,62-63,65-66
+  s_f087b00358196e::t_4b081efd29c0c6 405
+  s_f087b00358196e::t_d98ce9e5977634 136-138
+  s_f087b00358196e::t_aadb3bf635a6cf 23-27
+  s_f087b00358196e::t_4e4ebda081e735 245
+  s_f087b00358196e::t_f632d15e57b37a 149-150
+  s_f087b00358196e::t_a3dc8f4828d605 169-171
+  s_f087b00358196e::t_fe544cac4f39dc 230
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateMatchingDetectorCreateModal.test.tsx
+  s_f087b00358196e::t_e6608e27863b47 611-612
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateDatasetImageGrid.test.tsx
+  s_f087b00358196e::t_a91d996b8c858a 7,129,199,213-215,225-226
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  s_f087b00358196e::t_1fd4cb2a6c8579 14-15
+  s_f087b00358196e::t_e68c78d1bca058 37-39,44-45,56-57,62-63
+  s_f087b00358196e::t_3569bf067056c0 86,89-90
+routes/src/api/spatial_inspection/utils.ts
+  s_f087b00358196e::t_79739f0fe01e57 21
+  s_f087b00358196e::t_b671dd93c88ab6 11-14
+common/src/shared_constants.ts
+  s_f087b00358196e::t_6955984325bf28 657-658
+  s_f087b00358196e::t_2310843c9f235e 332-336
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "095f1acf5fad450b132787236784c123480f2278",
+  "prompts": {},
+  "sessions": {
+    "s_f087b00358196e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f106be24-ad62-476c-9b88-dbada89641d6",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}
