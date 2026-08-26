@@ -1,0 +1,14 @@
+public/styles/site/streams_page/_create_monitoring_form.scss
+  h_1155c4d52f4430 1049
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "23d272707b25a195a6d1273520126749303f0780",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
