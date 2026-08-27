@@ -1,0 +1,16 @@
+routes/src/api/spatial_inspection/utils.ts
+  h_1155c4d52f4430 17
+src/python/serving/python_backend_models/spatial_common.py
+  h_1155c4d52f4430 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "e703f1a86c0cee6567a1e92ddfc472e93e8a88c5",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
