@@ -1,0 +1,21 @@
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_bb1aa0b1804237::t_b256ab3a10366c 460-462
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_bb1aa0b1804237::t_9c2f64ecfc5539 1146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "6719d01521da1a4ee2f0c44d84c8f56abc54ac3e",
+  "prompts": {},
+  "sessions": {
+    "s_bb1aa0b1804237": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8466747-770f-467d-b5a9-472fe148cc24",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
