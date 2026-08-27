@@ -1,0 +1,25 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateTestingTab.test.tsx
+  s_7a5b61ea1d8eb3::t_7e58e012b8eef8 169-179,491-570
+  s_7a5b61ea1d8eb3::t_637c4f07ff6686 571
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/useSpatialTest.ts
+  s_7a5b61ea1d8eb3::t_5e28d37195a279 47,53,59,200,206,230,259,271-275
+  s_7a5b61ea1d8eb3::t_c493e1985afe0b 313-319
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  s_7a5b61ea1d8eb3::t_ab77d677b59279 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "c092ae1e706318b51110824b87a6021b46ee69e1",
+  "prompts": {},
+  "sessions": {
+    "s_7a5b61ea1d8eb3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8459a964-7283-42ca-945d-4058de29ef0c",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
