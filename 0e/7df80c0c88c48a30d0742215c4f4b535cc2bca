@@ -1,0 +1,18 @@
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  h_1155c4d52f4430 41
+routes/src/api/spatial_inspection/query.ts
+  h_1155c4d52f4430 7,84
+routes/src/api/spatial_inspection/spatial_engine.ts
+  h_1155c4d52f4430 34,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "0e7df80c0c88c48a30d0742215c4f4b535cc2bca",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
