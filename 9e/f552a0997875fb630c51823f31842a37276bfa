@@ -1,0 +1,19 @@
+public/styles/site/_create_detector_form.scss
+  s_b68d22d88aa9b7::t_fbc5a03a3ed2a9 1035-1036,1039,1042
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "9ef552a0997875fb630c51823f31842a37276bfa",
+  "prompts": {},
+  "sessions": {
+    "s_b68d22d88aa9b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8de3b874-fed7-4a4c-8096-f443fc849283",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
