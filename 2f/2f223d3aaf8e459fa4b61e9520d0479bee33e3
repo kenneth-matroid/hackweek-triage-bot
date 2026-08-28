@@ -1,0 +1,36 @@
+models/src/SpatialReconstruction.ts
+  s_7aa3cca39587a7::t_5eb4156cb08380 1-34
+routes/src/api/spatial_inspection/get_point_cloud.ts
+  s_7aa3cca39587a7::t_2a68b3b9d80151 2,8-10
+  s_7aa3cca39587a7::t_cd59f4d91590ff 25
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  s_7aa3cca39587a7::t_ed01e6e67d71aa 3,29,31-34,41-43
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_7aa3cca39587a7::t_63bdb6f9bca40b 401-402,406-408
+  s_7aa3cca39587a7::t_63cd4d2228a583 119
+  s_7aa3cca39587a7::t_30d4658a133904 344-346
+  s_7aa3cca39587a7::t_ae98b59a04709a 13-14
+  s_7aa3cca39587a7::t_2bed3da9bccde3 137-147
+  s_7aa3cca39587a7::t_bc5d26c7716b99 205,212-214
+  s_7aa3cca39587a7::t_cd59f4d91590ff 133-136
+  s_7aa3cca39587a7::t_7aea6ab5ebe106 353
+  s_7aa3cca39587a7::t_1b898c8e1d1b45 371-372,378
+  s_7aa3cca39587a7::t_bc5533c1812852 323-325
+  s_7aa3cca39587a7::t_7a70b241eae229 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "2f2f223d3aaf8e459fa4b61e9520d0479bee33e3",
+  "prompts": {},
+  "sessions": {
+    "s_7aa3cca39587a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a97fd98-0c4b-4a84-be3f-0ce6d7cabf00",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
