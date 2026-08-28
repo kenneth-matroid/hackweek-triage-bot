@@ -1,0 +1,14 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateMatchingDetectorCreateModal.tsx
+  h_1155c4d52f4430 529
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "7579de6006e0ce6eb309aa5f3b44182b1aab297b",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
