@@ -1,0 +1,93 @@
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_10b3efcc8c8cec::t_3f4e8545d722de 460
+  s_bb1aa0b1804237::t_b256ab3a10366c 461-463
+  s_7aa3cca39587a7::t_cf7d56673a481d 17,470-471
+scripts/serving_scripts/custom_models/.gitignore
+  s_05eb9d9f192330::t_b343d4f0c66f8e 6-9
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_bb1aa0b1804237::t_9c2f64ecfc5539 1146
+routes/src/api/spatial_inspection/utils.ts
+  h_1155c4d52f4430 14
+src/python/serving/python_backend_models/spatial_common.py
+  h_1155c4d52f4430 21
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  s_7aa3cca39587a7::t_1714ced8fcdfbf 5-6,21-24,27-28,37
+  s_7aa3cca39587a7::t_ed01e6e67d71aa 3,29,31-34,42-43
+  h_1155c4d52f4430 41
+routes/src/api/spatial_inspection/generate_label_projections.ts
+  s_7aa3cca39587a7::t_3182c555f1b92d 4-5,23,25
+routes/src/api/spatial_inspection/query.ts
+  s_7aa3cca39587a7::t_921c2aecbd0845 103
+  s_7aa3cca39587a7::t_590f85ed5f575c 3-4
+  s_7aa3cca39587a7::t_c4ffec2019be33 58-60,62-66,71-75
+  s_7aa3cca39587a7::t_032dd32ea10801 68
+  s_7aa3cca39587a7::t_ef117ce15d6b88 76
+routes/src/api/spatial_inspection/spatial_engine.ts
+  s_7aa3cca39587a7::t_eb9942175946e5 1-33,35-41,42-60,62-191,196-199,200-206,207-269,271-278,282-284
+  h_1155c4d52f4430 34,61
+models/src/SpatialReconstruction.ts
+  s_7aa3cca39587a7::t_5eb4156cb08380 1-34
+routes/src/api/spatial_inspection/get_point_cloud.ts
+  s_7aa3cca39587a7::t_2a68b3b9d80151 2,8-10
+  s_7aa3cca39587a7::t_cd59f4d91590ff 25
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_7aa3cca39587a7::t_63bdb6f9bca40b 406-407,411-413
+  s_7aa3cca39587a7::t_63cd4d2228a583 124
+  s_7aa3cca39587a7::t_30d4658a133904 349-351
+  s_7aa3cca39587a7::t_ae98b59a04709a 13-14
+  s_7aa3cca39587a7::t_2bed3da9bccde3 142-152
+  s_7aa3cca39587a7::t_bc5d26c7716b99 210,217-219
+  s_7aa3cca39587a7::t_cd59f4d91590ff 138-141
+  s_7aa3cca39587a7::t_7aea6ab5ebe106 358
+  s_7aa3cca39587a7::t_1b898c8e1d1b45 376-377,383
+  s_7aa3cca39587a7::t_bc5533c1812852 328-330
+  s_7aa3cca39587a7::t_7a70b241eae229 12
+  s_7aa3cca39587a7::t_732b416846b3d8 739-769
+  s_7aa3cca39587a7::t_26de24ee9a424c 19
+  s_7aa3cca39587a7::t_0645a82443d03e 551,584,625,681
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "75a0bbf89df8b955cd2bbd8b2cc3efe0b094ec65",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  },
+  "sessions": {
+    "s_05eb9d9f192330": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6d471b2-f89c-4444-8c27-88d955ba94ec",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    },
+    "s_10b3efcc8c8cec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39637c0b-bb6e-484a-865f-f50107c4f781",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    },
+    "s_7aa3cca39587a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a97fd98-0c4b-4a84-be3f-0ce6d7cabf00",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_bb1aa0b1804237": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8466747-770f-467d-b5a9-472fe148cc24",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
