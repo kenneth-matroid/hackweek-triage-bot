@@ -1,0 +1,18 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDatasetProvider.tsx
+  h_1155c4d52f4430 35
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDetectorProvider.tsx
+  h_1155c4d52f4430 12
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioProvider.tsx
+  h_1155c4d52f4430 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "173401dc7abb165108697ef48fbb2b6ca6f8a27a",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
