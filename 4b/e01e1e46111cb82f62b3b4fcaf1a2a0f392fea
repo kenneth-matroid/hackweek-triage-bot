@@ -1,0 +1,14 @@
+routes/src/api/feed/handlers/feed_detection_event.js
+  h_1155c4d52f4430 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "4be01e1e46111cb82f62b3b4fcaf1a2a0f392fea",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateLabelsSidebar.tsx
+  s_c055492a26692f::t_d489cb17a70282 49,55,73-74
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/NewLabelInput.test.tsx
+  s_c055492a26692f::t_ca75db05450703 9,36-50,54
+  s_c055492a26692f::t_296f20ab224f1b 51-53
+  s_c055492a26692f::t_fa63283f5004f3 55
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateLabelsSidebar.test.tsx
+  s_c055492a26692f::t_d62e489a5a17d8 194-197
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/NewLabelInput.tsx
+  s_c055492a26692f::t_d489cb17a70282 9-10,53-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "383abda2f291c49b04a739f31ba8c43baf09c11c",
+  "prompts": {},
+  "sessions": {
+    "s_c055492a26692f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fe2abf5-e33d-4e4b-9515-64e8a71c33fc",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
