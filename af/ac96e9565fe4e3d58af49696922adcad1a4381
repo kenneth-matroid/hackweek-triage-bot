@@ -1,0 +1,18 @@
+matroid-web/src/legacy-components/frontend/components/create_detector/__tests__/Preview.test.tsx
+  h_1155c4d52f4430 142-143,152-154
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateTestingTab.tsx
+  h_1155c4d52f4430 48-49
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateTestingTab.test.tsx
+  h_1155c4d52f4430 375
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "afac96e9565fe4e3d58af49696922adcad1a4381",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
