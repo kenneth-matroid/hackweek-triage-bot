@@ -2,6 +2,8 @@ routes/src/api/feed/handlers/feed_detection_event.js
   s_bb1aa0b1804237::t_b256ab3a10366c 460-462
 test/controller/api/feed/handlers/feed_detection_event_test.js
   s_bb1aa0b1804237::t_9c2f64ecfc5539 1146
+public/styles/site/_create_detector_form.scss
+  s_c055492a26692f::t_3f7d629b9dfb55 194
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -14,6 +16,14 @@ test/controller/api/feed/handlers/feed_detection_event_test.js
         "tool": "cursor",
         "id": "e8466747-770f-467d-b5a9-472fe148cc24",
         "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_c055492a26692f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fe2abf5-e33d-4e4b-9515-64e8a71c33fc",
+        "model": "claude-opus-5"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
     }

@@ -7,6 +7,14 @@ routes/src/api/feed/handlers/feed_detection_event.js
   "base_commit_sha": "9451a8cd69e86b064cbfebb155ac2d401a9f1935",
   "prompts": {},
   "sessions": {
+    "s_7a5b61ea1d8eb3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8459a964-7283-42ca-945d-4058de29ef0c",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_7aa3cca39587a7": {
       "agent_id": {
         "tool": "claude",

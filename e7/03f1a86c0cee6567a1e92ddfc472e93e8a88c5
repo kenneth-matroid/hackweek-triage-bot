@@ -2,6 +2,8 @@ routes/src/api/spatial_inspection/utils.ts
   h_1155c4d52f4430 17
 src/python/serving/python_backend_models/spatial_common.py
   h_1155c4d52f4430 17
+lib/src/utils.ts
+  s_240be1652cffb2::t_aed9c467e6e7c0 313
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +13,16 @@ src/python/serving/python_backend_models/spatial_common.py
   "humans": {
     "h_1155c4d52f4430": {
       "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  },
+  "sessions": {
+    "s_240be1652cffb2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6c03864a-1bf5-4c9b-8306-b57804987e97",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
     }
   }
 }

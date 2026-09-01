@@ -1,0 +1,46 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "8c8ed987ad2bdbfab2e541f382e49f92cfefd801",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  },
+  "sessions": {
+    "s_05eb9d9f192330": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6d471b2-f89c-4444-8c27-88d955ba94ec",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    },
+    "s_10b3efcc8c8cec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39637c0b-bb6e-484a-865f-f50107c4f781",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    },
+    "s_7aa3cca39587a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a97fd98-0c4b-4a84-be3f-0ce6d7cabf00",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_bb1aa0b1804237": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8466747-770f-467d-b5a9-472fe148cc24",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

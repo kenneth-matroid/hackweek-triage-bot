@@ -13,6 +13,14 @@ routes/src/api/spatial_inspection/query.ts
   "base_commit_sha": "ec8202b5d92b9b378eade3d1865f82895e87f508",
   "prompts": {},
   "sessions": {
+    "s_7a5b61ea1d8eb3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8459a964-7283-42ca-945d-4058de29ef0c",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_7aa3cca39587a7": {
       "agent_id": {
         "tool": "claude",
