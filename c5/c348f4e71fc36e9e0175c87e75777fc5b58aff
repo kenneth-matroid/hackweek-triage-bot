@@ -1,0 +1,17 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "c5c348f4e71fc36e9e0175c87e75777fc5b58aff",
+  "prompts": {},
+  "sessions": {
+    "s_6a20743e71d90d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ea00fed-1621-426a-a73e-6f9f50aa2060",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
