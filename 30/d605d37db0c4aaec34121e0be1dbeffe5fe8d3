@@ -1,0 +1,14 @@
+test/controller/index_test.js
+  h_1155c4d52f4430 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "30d605d37db0c4aaec34121e0be1dbeffe5fe8d3",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
