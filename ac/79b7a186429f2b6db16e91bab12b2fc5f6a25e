@@ -1,0 +1,36 @@
+models/src/shared/permissions/utils.ts
+  s_106b0900305a94::t_cf565b52823499 35-37,40,42
+data-migration-service/test/migrations/network-dataset-draft-ownership.test.ts
+  s_106b0900305a94::t_f82f44913de639 121-129,133-135
+routes/src/api/spatial_inspection/finalize.ts
+  s_106b0900305a94::t_c58e6a092e3888 243-246
+test/controller/api/detector/new_studio/create_network_dataset_test.ts
+  s_106b0900305a94::t_123e954833939f 9-17,30-38,45-46,202-238
+test/controller/lib/permissions/utils.test.ts
+  s_106b0900305a94::t_123e954833939f 142-143,201,229,256
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_106b0900305a94::t_9a4831fe0b456a 882-902
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioDatasetProvider.test.tsx
+  s_106b0900305a94::t_04227a4ea450f7 359-362
+data-migration-service/src/migrations/20260902220000-network-dataset-draft-ownership.ts
+  s_106b0900305a94::t_8cad1cb036551e 11-12
+  s_106b0900305a94::t_6ffe53ab25a39d 99,104-110
+  s_106b0900305a94::t_f43047ca298db8 128-130,135-147,149
+  s_106b0900305a94::t_a48f69cf8bbc44 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "ac79b7a186429f2b6db16e91bab12b2fc5f6a25e",
+  "prompts": {},
+  "sessions": {
+    "s_106b0900305a94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f7a5ec1-7eb2-4ab8-9f27-a266fd64e5f5",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
