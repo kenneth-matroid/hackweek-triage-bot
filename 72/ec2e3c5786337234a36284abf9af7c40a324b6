@@ -1,0 +1,71 @@
+models/src/shared/permissions/utils.ts
+  s_106b0900305a94::t_f9b4e68f425c77 35-38,40-45
+  s_106b0900305a94::t_7d7a587f3c845d 162,184
+routes/src/api/detector/new_studio/create_network_dataset.ts
+  s_106b0900305a94::t_aeb2c250b52e25 5,14
+test/controller/api/detector/new_studio/delete_network_dataset_test.ts
+  s_106b0900305a94::t_10ab3613a5a839 47-66,69-74,84-89,91,203-204,213,228,242-247
+  s_106b0900305a94::t_745aa2a1d170b6 248-256
+test/controller/api/spatial_inspection/draft_dataset_authz_test.ts
+  s_106b0900305a94::t_c80f171f152cdc 1-161
+models/AGENTS.md
+  s_106b0900305a94::t_f41a557eae4cc4 52
+matroid-web/src/legacy-components/frontend/helpers/jest_data.ts
+  s_106b0900305a94::t_fe88778bd1b235 177
+test/controller/lib/permissions/utils.test.ts
+  s_106b0900305a94::t_10ab3613a5a839 82-91,110,156-176
+  s_106b0900305a94::t_a19e251365b919 177-178
+matroid-web/src/legacy-components/frontend/queries/datasets/api.ts
+  s_106b0900305a94::t_0455b6df420c30 130-132
+routes/src/api/detector/new_studio/utils.ts
+  s_106b0900305a94::t_1f84665a25754e 182
+  s_106b0900305a94::t_ccba7e99372144 148,154
+data-migration-service/src/migrations/20260902220000-network-dataset-draft-ownership.ts
+  s_106b0900305a94::t_026cce84408ae7 176-178
+  s_106b0900305a94::t_7d381888233c5b 1-175,179-193
+types/schemas.ts
+  s_106b0900305a94::t_fe88778bd1b235 1266
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioDatasetProvider.test.tsx
+  s_106b0900305a94::t_b036b15ad39ebd 7,10
+  s_106b0900305a94::t_cc4088bdc8a648 344-411
+test/controller/api/detector/new_studio/create_network_dataset_test.ts
+  s_106b0900305a94::t_10ab3613a5a839 133-135
+models/src/NetworkDataset.ts
+  s_106b0900305a94::t_d4cfb5eb28e319 101-106
+  s_106b0900305a94::t_c3eb33e7a107ae 31
+data-migration-service/test/migrations/network-dataset-draft-ownership.test.ts
+  s_106b0900305a94::t_53ec59edbe9acd 65
+  s_106b0900305a94::t_4be301a82e9484 159-161
+  s_106b0900305a94::t_de8a592dc05660 210-219,221-225
+  s_106b0900305a94::t_26c0e72355a1fe 123-125,207-209
+  s_106b0900305a94::t_ba905e53390b0b 1-64,66-122,126-158,162-206,220,226-254
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_106b0900305a94::t_10ab3613a5a839 795,855-879,883-884,931
+models/src/NetworkDataset.test.ts
+  s_106b0900305a94::t_aef67bb1fd1766 274-275,277,281
+routes/src/web/studio.js
+  s_106b0900305a94::t_8e475b5c462ca1 259
+routes/src/api/spatial_inspection/finalize.ts
+  s_106b0900305a94::t_8ff59ab51b3018 240-248
+  s_106b0900305a94::t_b4bbdbd76a1133 315-318
+test/controller/index_test.js
+  s_106b0900305a94::t_601f531ae31111 193
+scripts/mongoose_types/json_schemas/NetworkDataset.json
+  s_106b0900305a94::t_0c45d759e976c6 42-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "72ec2e3c5786337234a36284abf9af7c40a324b6",
+  "prompts": {},
+  "sessions": {
+    "s_106b0900305a94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f7a5ec1-7eb2-4ab8-9f27-a266fd64e5f5",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
