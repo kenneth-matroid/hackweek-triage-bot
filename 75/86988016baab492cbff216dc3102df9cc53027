@@ -1,0 +1,27 @@
+test/controller/api/classes/add_to_class_test.js
+  s_a2d34757d7d6de::t_032b980641615d 141,147
+lib/src/detector/create_detector.js
+  s_a2d34757d7d6de::t_032b980641615d 408-409
+models/src/ImageClass.test.ts
+  s_a2d34757d7d6de::t_88d8086063909f 699-701
+  s_a2d34757d7d6de::t_da710b702c2688 711-733
+models/src/ImageClass.js
+  s_a2d34757d7d6de::t_88d8086063909f 354,367
+  s_a2d34757d7d6de::t_23fa68a14ff95e 345-347,349-351,355-362,364,368-371,373,378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "7586988016baab492cbff216dc3102df9cc53027",
+  "prompts": {},
+  "sessions": {
+    "s_a2d34757d7d6de": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d5e9a64-23bd-45de-9f79-408823d55fa0",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": null
+    }
+  }
+}
