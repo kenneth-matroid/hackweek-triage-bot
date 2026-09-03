@@ -1,0 +1,20 @@
+package.json
+  s_e943a1e4c3bb87::t_0619d710e98e6d 450-452
+  s_e943a1e4c3bb87::t_fab72f41997134 449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "af846fdc35d88470604ddcef440b2950a2b94197",
+  "prompts": {},
+  "sessions": {
+    "s_e943a1e4c3bb87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "11436297-8cd2-4ada-9092-85f7031c60ec",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
