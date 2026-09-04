@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/NewStudioBulkActionsMenu.test.tsx
+  s_cec4dcaafef5db::t_75fcd5fab02391 87-89,103-105,176-178,192-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "a9508b89bcbab8df5e29e0cf17e5c3237a8c911b",
+  "prompts": {},
+  "sessions": {
+    "s_cec4dcaafef5db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec2e13be-8634-44f0-99f4-83049768cb43",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
