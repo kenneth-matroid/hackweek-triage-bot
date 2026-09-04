@@ -1,0 +1,23 @@
+data-migration-service/src/migrations/20260904171425-assign-create-custom-spatial-to-admin-team.ts
+  s_c1f349c11b41f8::t_381fc3a3494599 24,26-27,43-49,51-52,54-58
+  s_c1f349c11b41f8::t_c195decc84b66e 28-41
+  s_c1f349c11b41f8::t_0a423efba24e6c 1-23,25,42,50,53
+data-migration-service/test/migrations/assign-create-custom-spatial-to-admin-team.test.ts
+  s_c1f349c11b41f8::t_22d0eb0573b98f 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "aa7aa2713b3cf78e839a6ac062b6c051adf51a47",
+  "prompts": {},
+  "sessions": {
+    "s_c1f349c11b41f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfe5ae1b-cc87-4186-87f3-90285b693309",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
