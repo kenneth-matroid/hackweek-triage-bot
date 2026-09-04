@@ -1,0 +1,22 @@
+matroid-web/src/legacy-components/frontend/hooks/__tests__/useClipExport.test.tsx
+  s_e1a694fc18fe83::t_a722aeb60c7af3 388-410
+matroid-web/src/legacy-components/frontend/hooks/useClipExport.ts
+  s_e1a694fc18fe83::t_a722aeb60c7af3 37-38
+  s_e1a694fc18fe83::t_b7b453c34be61a 130-143,229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "128d132069f75bbb851b55cedbe1342f5bafe549",
+  "prompts": {},
+  "sessions": {
+    "s_e1a694fc18fe83": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "433da3cb-2b25-4f79-a975-d772e6f33f6d",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
