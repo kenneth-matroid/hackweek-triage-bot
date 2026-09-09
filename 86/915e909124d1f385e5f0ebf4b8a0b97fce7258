@@ -1,0 +1,21 @@
+.github/workflows/unit-test.yaml
+  s_d8dcdb73162797::t_c46f6b5e60440a 78-80
+models/src/RoleInstance.ts
+  s_d8dcdb73162797::t_c46f6b5e60440a 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "86915e909124d1f385e5f0ebf4b8a0b97fce7258",
+  "prompts": {},
+  "sessions": {
+    "s_d8dcdb73162797": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1ea3088-75a9-4856-be61-6ccf35ae95f3",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
