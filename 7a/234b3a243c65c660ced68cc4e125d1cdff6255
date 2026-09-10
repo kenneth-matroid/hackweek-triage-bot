@@ -1,0 +1,19 @@
+src/python/serving/python_backend_models/spatial_detector.py
+  s_c1f349c11b41f8::t_15daa8456dc395 7,30,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "7a234b3a243c65c660ced68cc4e125d1cdff6255",
+  "prompts": {},
+  "sessions": {
+    "s_c1f349c11b41f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfe5ae1b-cc87-4186-87f3-90285b693309",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

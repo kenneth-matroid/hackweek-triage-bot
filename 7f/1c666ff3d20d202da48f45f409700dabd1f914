@@ -1,0 +1,21 @@
+routes/src/api/detector/notify.js
+  s_92b102fc271936::t_3bad1a3a32ac8a 157
+test/controller/api/detector/notify_test.js
+  s_92b102fc271936::t_7ef971664388f2 10,297-311
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "7f1c666ff3d20d202da48f45f409700dabd1f914",
+  "prompts": {},
+  "sessions": {
+    "s_92b102fc271936": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f79a98c9-920e-4f32-8ac5-7f870b45b3a6",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
