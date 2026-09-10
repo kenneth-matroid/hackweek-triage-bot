@@ -1,0 +1,22 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/DetectorRetrainButton.test.tsx
+  s_bde39df9c37b0a::t_90e5d9831ef330 2-4,24,52-58,60-66,74-77,135-161
+  s_bde39df9c37b0a::t_997964da961cde 59
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorRetrainButton.tsx
+  s_bde39df9c37b0a::t_bf5886241ddfd5 5,18,26-34,72-76,105,108,112-113,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "08d762a3748fef0271d29254daa80d517f7515cd",
+  "prompts": {},
+  "sessions": {
+    "s_bde39df9c37b0a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "255ef501-ae45-4796-8676-b29f0713d08b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
