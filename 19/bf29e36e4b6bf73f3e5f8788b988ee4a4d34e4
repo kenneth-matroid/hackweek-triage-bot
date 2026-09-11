@@ -1,0 +1,19 @@
+test/controller/api/detector/finalize_test.js
+  s_03b7e6ee08c408::t_1eedf1fc6f0d8b 1043,1046-1058
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "19bf29e36e4b6bf73f3e5f8788b988ee4a4d34e4",
+  "prompts": {},
+  "sessions": {
+    "s_03b7e6ee08c408": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea68400e-9f16-44e5-ae15-845c98a00a82",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
