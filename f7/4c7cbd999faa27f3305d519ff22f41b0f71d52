@@ -1,0 +1,19 @@
+matroid-web/src/templates/components/show_page/ExportOptionsModal.jsx.js
+  s_76b924923d233c::t_960d02dfa1f90a 20-22,25,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f74c7cbd999faa27f3305d519ff22f41b0f71d52",
+  "prompts": {},
+  "sessions": {
+    "s_76b924923d233c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "044b72ac-2e56-4a28-9348-913f6047b36d",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
