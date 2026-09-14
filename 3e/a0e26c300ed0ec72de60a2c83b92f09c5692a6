@@ -1,0 +1,19 @@
+data-migration-service/test/migrations/remove-public-detector-retrain.test.ts
+  s_76ad60f0db1c26::t_138563ef7dc83a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3ea0e26c300ed0ec72de60a2c83b92f09c5692a6",
+  "prompts": {},
+  "sessions": {
+    "s_76ad60f0db1c26": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "477a46da-87bd-4434-8cbc-bb7713f75cf9",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
