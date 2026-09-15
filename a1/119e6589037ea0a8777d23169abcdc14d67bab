@@ -1,0 +1,21 @@
+routes/src/api/detector/new_studio/update_labels.ts
+  s_f17be8d20c89c9::t_1a249c14f40bbc 185-188
+  s_f17be8d20c89c9::t_29c87e8c5b5dec 175-176,201,215,238
+  s_f17be8d20c89c9::t_219888483ede81 157,189,203,205,210,225,240,244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a1119e6589037ea0a8777d23169abcdc14d67bab",
+  "prompts": {},
+  "sessions": {
+    "s_f17be8d20c89c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7393f087-9372-4049-b02d-b74fe49ec86f",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
