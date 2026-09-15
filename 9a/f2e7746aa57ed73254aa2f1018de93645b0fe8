@@ -1,0 +1,28 @@
+common/src/detector/network_labels.ts
+  s_74bcf76a90e9cc::t_7ff6d1e7512449 67-68,77
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskDetectorPicker.tsx
+  s_74bcf76a90e9cc::t_a069349ef9af8f 120
+matroid-web/src/legacy-components/frontend/views/public_detectors/components/DetectorCard.tsx
+  s_74bcf76a90e9cc::t_a069349ef9af8f 22
+common/src/detector/network_labels.test.ts
+  s_74bcf76a90e9cc::t_3296809d33f820 544
+  s_74bcf76a90e9cc::t_fd472bd59a399c 541-543
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskHeader.tsx
+  s_74bcf76a90e9cc::t_a069349ef9af8f 6,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9af2e7746aa57ed73254aa2f1018de93645b0fe8",
+  "prompts": {},
+  "sessions": {
+    "s_74bcf76a90e9cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0bcef0a1-0973-4a9c-a1eb-82476a251f7b",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
