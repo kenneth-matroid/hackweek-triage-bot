@@ -1,0 +1,24 @@
+common/src/detector/network_labels.test.ts
+  s_74bcf76a90e9cc::t_9d6e6e82c19498 2,475-492,496-499,505-513,515-547
+  s_74bcf76a90e9cc::t_c5143affdd2c17 493-495,514
+  s_74bcf76a90e9cc::t_c472371adbdba9 500-504
+  s_74bcf76a90e9cc::t_5142bfa347ba07 548
+common/src/detector/network_labels.ts
+  s_74bcf76a90e9cc::t_c00e3adfff1b1d 66-89,136-142,324
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "43ef019e4407bce3fce5a2d47083f640ef211766",
+  "prompts": {},
+  "sessions": {
+    "s_74bcf76a90e9cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0bcef0a1-0973-4a9c-a1eb-82476a251f7b",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
