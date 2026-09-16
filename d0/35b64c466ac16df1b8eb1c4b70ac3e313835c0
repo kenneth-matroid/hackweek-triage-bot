@@ -1,0 +1,23 @@
+src/python/matroid_utils/network_doc.py
+  s_911a9c4928ad8c::t_a8bfadfea4f368 62-63
+common/src/detector/network_labels.test.ts
+  s_911a9c4928ad8c::t_56a58215834f7e 2,513,522-526
+common/src/detector/network_labels.ts
+  s_911a9c4928ad8c::t_75e0d32b40cd4a 43,66-72,90,103-120,138-141,159-161,171,323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "d035b64c466ac16df1b8eb1c4b70ac3e313835c0",
+  "prompts": {},
+  "sessions": {
+    "s_911a9c4928ad8c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e9ffff9-9562-4853-bcea-deb6fcaf1b31",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
