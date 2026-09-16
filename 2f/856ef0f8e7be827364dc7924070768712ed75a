@@ -1,0 +1,14 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/OpenSetDetectorCreateModal.tsx
+  h_1155c4d52f4430 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2f856ef0f8e7be827364dc7924070768712ed75a",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
