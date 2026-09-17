@@ -1,0 +1,21 @@
+test/python/scheduler/test_training_master.py
+  s_1188026b967788::t_ddf6efeeea5487 722-756
+src/python/scheduler/training_master.py
+  s_1188026b967788::t_1dc89827c6ef1b 336
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c7cb8cbfc8d8c55cd4a12de324356a83afa5d3f6",
+  "prompts": {},
+  "sessions": {
+    "s_1188026b967788": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d6fcce4-f5ce-43f8-ac47-9155472fdc5e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
