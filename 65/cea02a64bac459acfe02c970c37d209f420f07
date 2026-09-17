@@ -1,0 +1,27 @@
+src/python/scheduler/training_master.py
+  s_1188026b967788::t_46fb9e09712125 336
+test/python/scheduler/test_training_master.py
+  s_1188026b967788::t_46fb9e09712125 756
+test/controller/api/detector/dataset_finalization_test.ts
+  s_1188026b967788::t_7aa13ecdfa9040 95
+routes/src/api/detector/dataset_finalization.ts
+  s_1188026b967788::t_1ddc0dacc89bf6 21
+routes/src/utils/datasetSplitUtils.ts
+  s_1188026b967788::t_9b7ac3eb9e7ff0 66-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "65cea02a64bac459acfe02c970c37d209f420f07",
+  "prompts": {},
+  "sessions": {
+    "s_1188026b967788": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d6fcce4-f5ce-43f8-ac47-9155472fdc5e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
