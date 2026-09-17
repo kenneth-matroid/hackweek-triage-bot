@@ -1,0 +1,22 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateMatchingDetectorCreateModal.tsx
+  s_2fa947c9c241ec::t_6a92d88ea904bc 95,103-104
+  s_2fa947c9c241ec::t_16852a3d3333fd 105-106,504
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateMatchingDetectorCreateModal.test.tsx
+  s_2fa947c9c241ec::t_a56819da8a6509 896-906,1053-1055,1136,1149-1151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "3fca520b9d8f07d4c466b2d6f17ee92a4b170f32",
+  "prompts": {},
+  "sessions": {
+    "s_2fa947c9c241ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd877f69-78eb-475d-ac5d-e138c0e9cc78",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
