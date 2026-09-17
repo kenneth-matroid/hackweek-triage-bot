@@ -1,0 +1,91 @@
+test/controller/api/spatial_inspection/draft_dataset_authz_test.ts
+  s_4856ccbf648f00::t_0fe70324f56120 27,33
+data-migration-service/src/migrations/20260902220000-network-dataset-draft-ownership.ts
+  s_4856ccbf648f00::t_d7ebd885919216 17
+  s_4856ccbf648f00::t_44ce88db772798 35-37
+  s_4856ccbf648f00::t_761d7b4833a2e7 67-68
+  s_4856ccbf648f00::t_2f99e25b5db3c3 129-130,133-134
+  s_4856ccbf648f00::t_aead6bb68693ea 131-132
+  s_4856ccbf648f00::t_ca7925be84ec3b 16,18
+routes/src/api/detector/new_studio/delete_network_dataset.ts
+  s_4856ccbf648f00::t_d677ceee586fbc 33
+  s_4856ccbf648f00::t_e7a61b6e4b3a1a 8-10
+  s_4856ccbf648f00::t_168212dfcaca54 30-32,34-37
+node-task-scheduler/AGENTS.md
+  s_4856ccbf648f00::t_c09d5c20c85cca 24
+test/controller/api/detector/new_studio/delete_network_dataset_test.ts
+  s_4856ccbf648f00::t_07c40327fd5331 47
+  s_4856ccbf648f00::t_c6e679422be16f 95-96,99
+  s_4856ccbf648f00::t_47314af90002c8 67
+  s_4856ccbf648f00::t_f67efc5c916121 168-181
+  s_4856ccbf648f00::t_84a6843d17ef16 32,39-46
+  s_4856ccbf648f00::t_0fe70324f56120 48-50,63
+  s_4856ccbf648f00::t_d2a8f44177db97 167
+routes/src/api/spatial_inspection/finalize.ts
+  s_4856ccbf648f00::t_344d8cf05369ce 203
+  s_4856ccbf648f00::t_15e3e446582f90 191
+test/controller/api/detector/update_detector_test.js
+  s_4856ccbf648f00::t_d04b9f4caedb3a 367-370
+  s_4856ccbf648f00::t_07c40327fd5331 63,371
+  s_4856ccbf648f00::t_6f320518ab590d 14
+  s_4856ccbf648f00::t_dbac38268a3be8 60
+  s_4856ccbf648f00::t_0fe70324f56120 64
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  s_4856ccbf648f00::t_c54235acaaa6b2 42-44
+routes/src/api/detector/update_detector.js
+  s_4856ccbf648f00::t_dbb910af5d6ba0 411
+  s_4856ccbf648f00::t_662dd1a98fcb1f 408
+  s_4856ccbf648f00::t_0fff0584a3b7d9 405-407,409-410,412-414
+test/controller/api/detector/new_studio/get_dataset_test.ts
+  s_4856ccbf648f00::t_0fe70324f56120 228
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_4856ccbf648f00::t_e9778bb5825804 795-798,800-801,916-919,921-922,941-944,946-947
+  s_4856ccbf648f00::t_0fe70324f56120 799,920,945
+routes/src/api/detector/new_studio/utils.ts
+  s_4856ccbf648f00::t_919b8d87fdc79d 40,42
+  s_4856ccbf648f00::t_c3b81f9dc2261d 186,188
+  s_4856ccbf648f00::t_0289a1bb29fcf6 187
+  s_4856ccbf648f00::t_d7ebd885919216 41
+test/controller/api/detector/new_studio/create_network_dataset_test.ts
+  s_4856ccbf648f00::t_07c40327fd5331 158,160
+  s_4856ccbf648f00::t_0fe70324f56120 29-30,162
+  s_4856ccbf648f00::t_1a16af62ebeeae 155-156,159,161
+node-task-scheduler/test/cleanup-draft-datasets/cleanup_draft_datasets.test.ts
+  s_4856ccbf648f00::t_a9a2cbf5201431 98-100,103-104,108,111-112,115-116,122,126-129,134-135,141,162-163,175
+  s_4856ccbf648f00::t_fc6174b0124b9f 31,35,53,120-121
+  s_4856ccbf648f00::t_680c091c5ae0b0 24-25,101,105,113,117,144,160,164
+  s_4856ccbf648f00::t_d7ebd885919216 52
+models/src/NetworkDataset.ts
+  s_4856ccbf648f00::t_12716bcd9c4878 22
+  s_4856ccbf648f00::t_a0e78e68acc458 34
+  s_4856ccbf648f00::t_9284a5f9326029 235-260
+  s_4856ccbf648f00::t_ce7dedfd719e90 104-107,112-114
+  s_4856ccbf648f00::t_88b0297884ccf2 14
+  s_4856ccbf648f00::t_abffda088c8e95 115
+node-task-scheduler/src/scheduler/jobs/cleanup_draft_datasets/cleanup_draft_datasets.ts
+  s_4856ccbf648f00::t_f60d097d4a0ca8 7-9,13
+  s_4856ccbf648f00::t_34ca50a951e845 11,14,16,18,32-33,42-43
+  s_4856ccbf648f00::t_ab029d70504d6b 20-21
+models/src/NetworkDataset.test.ts
+  s_4856ccbf648f00::t_22c39bca22df11 274-275
+  s_4856ccbf648f00::t_dde0f9956398dc 282,285-286,290-291,296-297
+  s_4856ccbf648f00::t_fa74fa52e734ec 283-284,287-289,292-295
+scripts/mongoose_types/json_schemas/NetworkDataset.json
+  s_4856ccbf648f00::t_1457d4e2ac64de 46-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "1bc8c8b2b4824e964c50753fd36f6bcf40f4befd",
+  "prompts": {},
+  "sessions": {
+    "s_4856ccbf648f00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "240bdfbc-b9c1-480b-93ad-8201f15a708e",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
