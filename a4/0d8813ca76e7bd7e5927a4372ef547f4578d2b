@@ -1,0 +1,23 @@
+matroid-web/src/legacy-components/frontend/hooks/__tests__/useMeasuredRef.test.tsx
+  s_ad5b1abe4833bf::t_92107802532425 3,8-9,26-32,34-36,38-55,57-59,80-81,125-158
+  s_ad5b1abe4833bf::t_6b8dfb494b1954 33,37
+  s_ad5b1abe4833bf::t_8557f9de4ee97a 56
+matroid-web/src/legacy-components/frontend/hooks/useMeasuredRef.ts
+  s_ad5b1abe4833bf::t_b5db8491f852b0 1,8-10,12,23,26-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a40d8813ca76e7bd7e5927a4372ef547f4578d2b",
+  "prompts": {},
+  "sessions": {
+    "s_ad5b1abe4833bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9883ec57-58bb-4ea5-81a7-4ad080cc4ed1",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
