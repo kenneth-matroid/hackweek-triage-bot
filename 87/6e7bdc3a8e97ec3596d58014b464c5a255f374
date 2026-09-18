@@ -1,0 +1,19 @@
+test/controller/api/detector/dataset_finalization_test.ts
+  s_f3e870533cc70c::t_5fd6d40405084f 89,93,181-187,253,381,396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "876e7bdc3a8e97ec3596d58014b464c5a255f374",
+  "prompts": {},
+  "sessions": {
+    "s_f3e870533cc70c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "865571bf-dae9-46e6-978f-17e418f5006e",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
