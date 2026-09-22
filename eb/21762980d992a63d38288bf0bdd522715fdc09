@@ -1,0 +1,27 @@
+routes/src/api/detector/new_studio/utils.ts
+  s_5ca40887d3aeec::t_0f36dba73e9bfe 18
+data-migration-service/src/migrations/20260902220000-network-dataset-draft-ownership.ts
+  s_5ca40887d3aeec::t_1156798a7910ee 16
+common/src/shared_constants.ts
+  s_5ca40887d3aeec::t_1156798a7910ee 645-647,699
+models/src/NetworkDataset.ts
+  s_5ca40887d3aeec::t_1156798a7910ee 105-107
+test/controller/api/detector/new_studio/create_network_dataset_test.ts
+  s_5ca40887d3aeec::t_1156798a7910ee 18-20,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "eb21762980d992a63d38288bf0bdd522715fdc09",
+  "prompts": {},
+  "sessions": {
+    "s_5ca40887d3aeec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c48de95-da56-4338-bdf0-ad31428a2273",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
