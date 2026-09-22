@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/FewShotDetectorCreateModal.test.tsx
+  s_5c29be3f21aafb::t_d115d9e8d74050 17,604,614-633,918,954-978,980
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3b5fd502fe41bf4c015de4044207a337e1889c06",
+  "prompts": {},
+  "sessions": {
+    "s_5c29be3f21aafb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6400d18d-2db8-4ffc-af25-01681f21322a",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
