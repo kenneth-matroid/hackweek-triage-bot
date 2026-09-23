@@ -1,0 +1,22 @@
+data-migration-service/src/migrations/20260922232008-siteconstant-del-unused-group-fields.ts
+  s_223bb000491acb::t_a0608946379e1a 1-31,35-36
+  s_223bb000491acb::t_fcd5a8250485cc 32-34
+data-migration-service/test/migrations/siteconstant-del-unused-group-fields.test.ts
+  s_223bb000491acb::t_a0608946379e1a 1-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "4275905497151c737d3061979110f770d2210be2",
+  "prompts": {},
+  "sessions": {
+    "s_223bb000491acb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e2d6763-0f8c-4dee-9b09-2560d32e516e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

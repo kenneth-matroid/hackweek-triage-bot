@@ -1,0 +1,19 @@
+templates/views/streams/streams.pug
+  s_223bb000491acb::t_25a3533d2eba85 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "63596f00d8ea30355b973401bf20a13b11eaea62",
+  "prompts": {},
+  "sessions": {
+    "s_223bb000491acb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e2d6763-0f8c-4dee-9b09-2560d32e516e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
