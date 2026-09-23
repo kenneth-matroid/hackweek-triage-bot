@@ -4,6 +4,8 @@ matroid-web/src/legacy-components/frontend/components/feedback/__tests__/Feedbac
   s_80962bf954abbf::t_d842b5977b2971 940-941
 matroid-web/src/legacy-components/frontend/components/feedback/FeedbackEditor.tsx
   s_80962bf954abbf::t_5ee6ceabd9c968 66,223,1188
+  s_6fe488cd7bb972::t_06a2b18a5621fc 963
+  s_6fe488cd7bb972::t_c0cb1454026a18 974-975,986
 matroid-web/src/legacy-components/frontend/hooks/useMeasuredRef.ts
   s_80962bf954abbf::t_67d02380e32324 3-6,12-15,17,20-24,39-41
   s_80962bf954abbf::t_2f6ffb01811994 19
@@ -20,6 +22,14 @@ matroid-web/src/legacy-components/frontend/views/detector/components/custom_dete
   "base_commit_sha": "dc24890548959878f10c7a0200e8744fb1ea3d29",
   "prompts": {},
   "sessions": {
+    "s_6fe488cd7bb972": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d0b61ce9-b044-40ce-a2a3-9e4d82833d2b",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_80962bf954abbf": {
       "agent_id": {
         "tool": "claude",
