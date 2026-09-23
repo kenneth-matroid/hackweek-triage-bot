@@ -1,0 +1,22 @@
+matroid-web/src/templates/components/account/permissions-management/__tests__/FeatureFlagForm.test.tsx
+  s_68e56d0265d399::t_0565bec63d39ef 411
+  s_68e56d0265d399::t_52db82ab0745b2 448
+  s_68e56d0265d399::t_a9f33c4a13b3c1 392
+  s_68e56d0265d399::t_bd4bfc5ee40b4e 258-265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "be3ad82de5c4ed68419b33c13636256c60d5d670",
+  "prompts": {},
+  "sessions": {
+    "s_68e56d0265d399": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "81112525-d6a1-4e71-b873-47058be460ac",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
