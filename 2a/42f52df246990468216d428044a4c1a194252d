@@ -1,0 +1,45 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/DetectorRetrainButton.test.tsx
+  s_d7bfb91841faa6::t_ac94a02d2806c4 53-56
+  s_d7bfb91841faa6::t_32d16166467ae5 7,31-37,41-44,57,89-93,99-117
+  s_d7bfb91841faa6::t_81b282771dd174 118-119
+matroid-web/src/legacy-components/frontend/components/detector_selector/__tests__/PrivateDetectorsTable.test.js
+  s_d7bfb91841faa6::t_63d53f83c0ba14 29,604-606,608-616,619-633,637-652
+  s_d7bfb91841faa6::t_ac94a02d2806c4 634-636
+  s_d7bfb91841faa6::t_f5094f06d00586 653
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/retrainAccess.ts
+  s_d7bfb91841faa6::t_b80526e52cf404 1-20
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioTrainButton.test.tsx
+  s_d7bfb91841faa6::t_902fa2cac42555 11,103-123,125-152,158-160,176-180
+  s_d7bfb91841faa6::t_ac94a02d2806c4 124
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioTrainButton.tsx
+  s_d7bfb91841faa6::t_f14e96b3cdf1f0 13
+  s_d7bfb91841faa6::t_36c1d78396104b 25,366
+matroid-web/src/legacy-components/frontend/components/detector_selector/PrivateDetectorsTable.jsx.js
+  s_d7bfb91841faa6::t_51b4a908c4d906 409,411
+  s_d7bfb91841faa6::t_193fc9a5b9d88e 359
+  s_d7bfb91841faa6::t_4edec1d6ad2529 44
+  s_d7bfb91841faa6::t_705dac773612ce 45,386,395
+common/src/shared_utils.ts
+  s_d7bfb91841faa6::t_1ccf443fb2f5d0 417-421,778
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorRetrainButton.tsx
+  s_d7bfb91841faa6::t_b80526e52cf404 18,21,34
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_redo_modal/__tests__/DetectorRedoModal.test.tsx
+  s_d7bfb91841faa6::t_e8f75012f44abb 93,100,104,217-237
+  s_d7bfb91841faa6::t_e7868e4c17c7bd 238-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2a42f52df246990468216d428044a4c1a194252d",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
