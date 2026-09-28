@@ -1,0 +1,41 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDatasetProvider.tsx
+  s_9543d39ac9e149::t_8ce15fffc11aa2 648
+matroid-web/src/legacy-components/frontend/queries/detectors/api.ts
+  s_9543d39ac9e149::t_a93ffbe64d3700 773-777
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioTrainButton.tsx
+  s_9543d39ac9e149::t_a93ffbe64d3700 10-13
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/NewStudioSidebar.tsx
+  s_9543d39ac9e149::t_8ce15fffc11aa2 89,400
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDetectorProvider.tsx
+  s_9543d39ac9e149::t_8ce15fffc11aa2 29,32,35,39,42,45,49-51,55,92-94,104,143
+  s_9543d39ac9e149::t_6e05d21ba8ec6d 40-41
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/UnderlyingDetectorPanel.test.tsx
+  s_9543d39ac9e149::t_9bff8af845fcf7 41-43,125,178,196,260-277
+  s_9543d39ac9e149::t_46f350113874d8 278
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioTrainButton.test.tsx
+  s_9543d39ac9e149::t_6e05d21ba8ec6d 788-815
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/NewStudioSidebar.test.tsx
+  s_9543d39ac9e149::t_9bff8af845fcf7 12-13,268-283,285-289,291-301
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/UnderlyingDetectorPanel.tsx
+  s_9543d39ac9e149::t_8ce15fffc11aa2 43
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioContext.ts
+  s_9543d39ac9e149::t_8ce15fffc11aa2 45
+matroid-web/src/legacy-components/frontend/queries/detectors/mutations.ts
+  s_9543d39ac9e149::t_a93ffbe64d3700 32,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "5808b1046cec17cb764dbd7144a7e91074b6b79e",
+  "prompts": {},
+  "sessions": {
+    "s_9543d39ac9e149": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42f2d151-9e57-42fa-a2d5-0fe3344ca802",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
