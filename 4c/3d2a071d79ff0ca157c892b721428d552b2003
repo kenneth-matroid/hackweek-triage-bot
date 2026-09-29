@@ -1,0 +1,24 @@
+common/src/shared_utils.ts
+  s_9543d39ac9e149::t_6e3c50c6f24b17 505-512,518-519,799
+  s_9543d39ac9e149::t_e9709bc6a4ecfe 513-517
+test/controller/lib/shared_utils_test.js
+  s_9543d39ac9e149::t_6e3c50c6f24b17 144-156,160-162
+  s_9543d39ac9e149::t_c2f98d320e44f7 157-158
+  s_9543d39ac9e149::t_e9709bc6a4ecfe 159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "4c3d2a071d79ff0ca157c892b721428d552b2003",
+  "prompts": {},
+  "sessions": {
+    "s_9543d39ac9e149": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42f2d151-9e57-42fa-a2d5-0fe3344ca802",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
