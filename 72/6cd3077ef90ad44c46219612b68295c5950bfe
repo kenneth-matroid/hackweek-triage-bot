@@ -1,0 +1,59 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateMatchingDetectorCreateModal.tsx
+  s_480b23b198434f::t_0306b13eaf530f 26,62
+  s_480b23b198434f::t_9693cb31565568 50-51
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorRetrainButton.tsx
+  s_480b23b198434f::t_2e885870196040 26-28,38,42-43
+src/python/serving/python_backend_models/spatial_reconstruction_engine.py
+  s_480b23b198434f::t_0306b13eaf530f 28,71
+  s_480b23b198434f::t_486bf862f6dcd9 72-73
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_480b23b198434f::t_0306b13eaf530f 18,1195
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_480b23b198434f::t_9693cb31565568 34-36
+  s_480b23b198434f::t_0306b13eaf530f 120,971
+matroid-web/src/legacy-components/frontend/components/detector_selector/PrivateDetectorsTable.jsx.js
+  s_480b23b198434f::t_9456095e050688 409-410
+common/src/shared_constants.ts
+  s_480b23b198434f::t_0306b13eaf530f 364-365,368,710
+test/python/serving/test_spatial_reconstruction_engine.py
+  s_480b23b198434f::t_0306b13eaf530f 135
+  s_480b23b198434f::t_bb729937269c3f 136-138
+routes/src/api/detector/new_studio/copy_detector.ts
+  s_480b23b198434f::t_0306b13eaf530f 79
+test/python/serving/test_spatial_common.py
+  s_480b23b198434f::t_0306b13eaf530f 9,161
+  s_480b23b198434f::t_47e5fd44e81a27 162-163
+  s_480b23b198434f::t_43b2c70881c5f7 167,171-176,178-180
+routes/src/api/spatial_inspection/finalize.ts
+  s_480b23b198434f::t_0306b13eaf530f 26,138
+routes/src/api/spatial_inspection/train_support.ts
+  s_480b23b198434f::t_0306b13eaf530f 13,100
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateDatasetImageGrid.test.tsx
+  s_480b23b198434f::t_0306b13eaf530f 7,14,146,234
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateMatchingDetectorCreateModal.test.tsx
+  s_480b23b198434f::t_0306b13eaf530f 608
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  s_480b23b198434f::t_9693cb31565568 112-115
+  s_480b23b198434f::t_0306b13eaf530f 18,49,102-103,117
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  s_480b23b198434f::t_9693cb31565568 15-17
+  s_480b23b198434f::t_0306b13eaf530f 8
+src/python/serving/python_backend_models/spatial_common.py
+  s_480b23b198434f::t_0306b13eaf530f 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "726cd3077ef90ad44c46219612b68295c5950bfe",
+  "prompts": {},
+  "sessions": {
+    "s_480b23b198434f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b574d4d6-a8fd-43a1-9492-33f9dd42c542",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
