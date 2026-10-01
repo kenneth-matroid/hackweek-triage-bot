@@ -1,0 +1,19 @@
+.claude/settings.json
+  s_e9f1202c342324::t_e722d9d5bc8d74 36-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "50a2bc5a02b76bb256e8b97e0e78fa1afe8fd2c4",
+  "prompts": {},
+  "sessions": {
+    "s_e9f1202c342324": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "958d336b-2258-4ba1-8bb0-16ffff0eda8d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
