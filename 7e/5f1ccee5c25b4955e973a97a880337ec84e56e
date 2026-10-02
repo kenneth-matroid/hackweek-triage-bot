@@ -1,0 +1,34 @@
+matroid-web/src/templates/components/feeds/__tests__/FeedRegistrationForm.test.js
+  s_942ad4133af3e1::t_9b46b872f5e1cc 4-7
+  s_942ad4133af3e1::t_9c5eebad0fa423 787
+  s_942ad4133af3e1::t_b891809983ea05 778
+  s_942ad4133af3e1::t_022ddf0f630daa 729-731
+  s_942ad4133af3e1::t_f2ddbf884eda5c 126
+  s_942ad4133af3e1::t_1a059d10fc11e6 715-716,718-719,732
+  s_942ad4133af3e1::t_622d3ef182eb59 714,717
+  s_942ad4133af3e1::t_3588c0a93c0256 2,21,35-37,69,85-97,147,154,162,178,190,200,217,235,253,271,289,321,367,413,447,482,561-615,617,619-713,720-728,733-777,779-786,788-803
+  s_942ad4133af3e1::t_cc943193ec649f 616,618
+  s_942ad4133af3e1::t_75d48eeb21d341 804
+matroid-web/src/templates/components/feeds/FeedRegistrationForm.tsx
+  s_942ad4133af3e1::t_cd4bf3855610b6 7-15,66-75,156,213,238,258,260,343-344,352-365,368-371,373-379,382,400-408,495-498,508-509,514-571,860,866,869,873-874,880,889,892-894,900-1010,1012-1013,1642-1652,1755,1762,1772,1859-1887,1933-1935,1999-2002,2005,2143-2149,2294-2299
+  s_942ad4133af3e1::t_7e7a6ebc3e70b9 259,1382
+  s_942ad4133af3e1::t_4f8f4e98b8135f 468
+  s_942ad4133af3e1::t_f0300ab09bc31a 870-872
+  s_942ad4133af3e1::t_ad7dc9cf4dce57 261,1011,1014,2300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "7e5f1ccee5c25b4955e973a97a880337ec84e56e",
+  "prompts": {},
+  "sessions": {
+    "s_942ad4133af3e1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3fdcd38a-c5ea-45ce-89a9-74b8ac1c204e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
