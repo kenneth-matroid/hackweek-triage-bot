@@ -1,0 +1,23 @@
+data-migration-service/src/migrations/20260922210200-network-retype-spatial-detectors.ts
+  s_d7bfb91841faa6::t_ecbfe00a89d478 9,11-12,24-29,32,34-35,41-45
+  s_d7bfb91841faa6::t_bf41bf67ad2555 1-8,10,13-23,30-31,33,36-40
+data-migration-service/test/migrations/network-retype-spatial-detectors.test.ts
+  s_d7bfb91841faa6::t_ecbfe00a89d478 1,7,12,17,78
+  s_d7bfb91841faa6::t_bf41bf67ad2555 2-6,8-11,13-16,18-77,79-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "4027db20132e1691d760d88ee47b75259354dc27",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
