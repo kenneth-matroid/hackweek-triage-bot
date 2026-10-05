@@ -1,0 +1,22 @@
+routes/src/api/detector/get_related_detectors.ts
+  s_2789ceb530410b::t_a7708370846e28 7,21-22,28,36-41,48
+test/controller/api/detector/get_related_detectors_test.ts
+  s_2789ceb530410b::t_d9ae4c452d777d 269-275,277-278
+  s_2789ceb530410b::t_a7708370846e28 12,43,48,55,62,70,77,210-241,251,260-268,276,279-280
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a0f70e9fe5c9dad42143ad6d1b6862eb7106c0f1",
+  "prompts": {},
+  "sessions": {
+    "s_2789ceb530410b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ad45008-0a53-4e85-9f64-5b7785b0fbf6",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/FinalizeSpatialModal.tsx
+  s_2789ceb530410b::t_56d0c3f1516fbb 429
+  s_2789ceb530410b::t_5db0ced88e1b09 435-437
+  s_2789ceb530410b::t_df4c3006f3b0f9 74
+  s_2789ceb530410b::t_adcce48e1a84c6 71-73,149-155,158-161,263-266,271-274,425-428,468-471,534,538
+  s_2789ceb530410b::t_4abd2a1f666c52 123-125
+  s_2789ceb530410b::t_935967b3a675df 58-59,61-64
+  s_2789ceb530410b::t_7260cc28c097b8 66-68
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/FinalizeSpatialModal.test.tsx
+  s_2789ceb530410b::t_adcce48e1a84c6 172,174,181,185-244,293,295-299,340-345
+  s_2789ceb530410b::t_23e9f5f1afcfb9 294
+  s_2789ceb530410b::t_2b7793113b6d8d 312-327
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioTrainButton.test.tsx
+  s_2789ceb530410b::t_3b61c6d2fe9499 737-739
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/utils.tsx
+  s_2789ceb530410b::t_adcce48e1a84c6 270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "36f883f5a450e22cbc821e1e4fb028c81e274003",
+  "prompts": {},
+  "sessions": {
+    "s_2789ceb530410b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ad45008-0a53-4e85-9f64-5b7785b0fbf6",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": null
+    }
+  }
+}
