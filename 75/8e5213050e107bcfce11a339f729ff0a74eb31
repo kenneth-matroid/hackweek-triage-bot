@@ -1,0 +1,27 @@
+test/controller/public_api/redo_detector_test.ts
+  s_d7bfb91841faa6::t_103c7e89201abc 93-97,126,142-145
+  s_d7bfb91841faa6::t_c6306f09948f01 146-147
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_d7bfb91841faa6::t_5b5e069b925c1d 16-19,337-348,353-356,359-365,389-395,419-442,477,481,504,515-523,535,537,1072-1081,1100,1111-1194
+  s_d7bfb91841faa6::t_75ae0efb02bb21 1195
+routes/src/api/detector/new_studio/copy_detector.ts
+  s_d7bfb91841faa6::t_bf3ce963d6d1b3 40-42,180,183
+routes/src/api/spatial_inspection/train_support.ts
+  s_d7bfb91841faa6::t_bf3ce963d6d1b3 68-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "758e5213050e107bcfce11a339f729ff0a74eb31",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
