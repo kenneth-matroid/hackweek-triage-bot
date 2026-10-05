@@ -1,0 +1,28 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/NewStudioSidebar.test.tsx
+  s_480b23b198434f::t_5f8c4b5cce38a6 51-65
+  s_480b23b198434f::t_7f33d8a8b4bc94 8
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/NewStudioSidebar.tsx
+  s_480b23b198434f::t_b1594b04eedf34 399,401
+  s_480b23b198434f::t_ecc6579fa675e6 400
+  s_480b23b198434f::t_f5a6ce178c5f7c 24
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/studio_utils.ts
+  s_480b23b198434f::t_06f0bca7fa734a 4,7
+  s_480b23b198434f::t_c92b4e3db8b4ee 291-294
+  s_480b23b198434f::t_897a8e6e861248 334
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b208bc7440f7ce705b3f37f83c4702d809874780",
+  "prompts": {},
+  "sessions": {
+    "s_480b23b198434f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b574d4d6-a8fd-43a1-9492-33f9dd42c542",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": null
+    }
+  }
+}
