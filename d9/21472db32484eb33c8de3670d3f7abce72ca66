@@ -1,0 +1,22 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/detector_settings/DatasetFinalizationCard.tsx
+  s_d7bfb91841faa6::t_2d9e1039b14f05 46-60,68-70
+  s_d7bfb91841faa6::t_6c12881ad1969a 25,29-34,71,150-155,187-189
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/detector_settings/__tests__/DatasetFinalizationCard.test.tsx
+  s_d7bfb91841faa6::t_167ec3e615328c 160-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "d921472db32484eb33c8de3670d3f7abce72ca66",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
