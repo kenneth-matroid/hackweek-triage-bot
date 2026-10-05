@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioTrainButton.tsx
+  s_d7bfb91841faa6::t_0cb97559b995b8 14-17,23,379,382-384
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioTrainButton.test.tsx
+  s_d7bfb91841faa6::t_0cb97559b995b8 599,602
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "fd4fa6239f581063ea08dbb7fce911b2e6e704a2",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
