@@ -1,0 +1,19 @@
+models/src/NetworkDataset.ts
+  s_ff92c8a183b828::t_8291df6c164a1a 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e64b7f29054561d37ac35072d79201834b191251",
+  "prompts": {},
+  "sessions": {
+    "s_ff92c8a183b828": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65088d29-cfda-497e-ba16-59b8307742ab",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
