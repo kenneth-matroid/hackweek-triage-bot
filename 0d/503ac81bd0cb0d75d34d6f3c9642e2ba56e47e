@@ -1,0 +1,62 @@
+src/python/collection_detector/workers/base_bottleneck_worker.py
+  s_9295aa7ad05eae::t_e632bbf167542b 6,78
+src/python/video_detector/video_utils.py
+  s_9295aa7ad05eae::t_e632bbf167542b 7,188
+test/controller/lib/shared_utils_test.js
+  s_9295aa7ad05eae::t_e632bbf167542b 144-153,155-157
+  s_9295aa7ad05eae::t_e435fd7f77c177 154
+src/python/video_detector/proc_video.py
+  s_9295aa7ad05eae::t_e632bbf167542b 12,191
+test/python/serving/test_detector_types.py
+  s_9295aa7ad05eae::t_e632bbf167542b 3,26-30
+  s_9295aa7ad05eae::t_06a4e4ba970e33 31-32
+routes/src/api/localizers/get_localizing_detectors.js
+  s_9295aa7ad05eae::t_e632bbf167542b 26-28,37
+lib/src/payment/calculate_cost.ts
+  s_9295aa7ad05eae::t_e632bbf167542b 10,81
+lib/src/collections/default_index_params.js
+  s_9295aa7ad05eae::t_e632bbf167542b 6,66
+common/src/shared_utils.ts
+  s_9295aa7ad05eae::t_e632bbf167542b 9,418-420,777
+matroid-web/src/legacy-components/frontend/views/collections/components/IndexInformationPanel.jsx.js
+  s_9295aa7ad05eae::t_e632bbf167542b 24,426
+lib/src/detector/helpers/FeedbackGroup.js
+  s_9295aa7ad05eae::t_e632bbf167542b 7,42
+models/src/Network.ts
+  s_9295aa7ad05eae::t_e632bbf167542b 20,1336,1427-1430
+src/python/messages/video_summary_messages.py
+  s_9295aa7ad05eae::t_e632bbf167542b 4,70
+matroid-web/src/legacy-components/frontend/components/studio_annotator/EditImage.tsx
+  s_9295aa7ad05eae::t_e632bbf167542b 25,603
+src/python/messages/collection_manager_messages.py
+  s_9295aa7ad05eae::t_e632bbf167542b 1,23
+src/python/video_detector/worker_classify.py
+  s_9295aa7ad05eae::t_5f37cd227bce2e 308
+  s_9295aa7ad05eae::t_e632bbf167542b 14
+matroid-web/src/legacy-components/frontend/helpers/detector.js
+  s_9295aa7ad05eae::t_e632bbf167542b 1-2,14
+routes/src/detector/publish.js
+  s_9295aa7ad05eae::t_e632bbf167542b 14,304
+common/src/shared_constants.ts
+  s_9295aa7ad05eae::t_e632bbf167542b 110-116,701
+src/python/serving/processors/detect.py
+  s_9295aa7ad05eae::t_e632bbf167542b 33,50-53
+src/python/matroid_utils/constants.py
+  s_9295aa7ad05eae::t_e632bbf167542b 50-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "0d503ac81bd0cb0d75d34d6f3c9642e2ba56e47e",
+  "prompts": {},
+  "sessions": {
+    "s_9295aa7ad05eae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f796272-72fc-408e-9983-61dcd7254df0",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
