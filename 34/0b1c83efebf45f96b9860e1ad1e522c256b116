@@ -1,0 +1,22 @@
+routes/src/api/spatial_inspection/finalize.ts
+  s_a83a8ae3dd67da::t_fc12c2ffcd9c32 21,194
+routes/src/api/spatial_inspection/train_support.ts
+  s_a83a8ae3dd67da::t_fc12c2ffcd9c32 237,239-248,299-301
+  s_a83a8ae3dd67da::t_235f4b8d9f03c8 302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "340b1c83efebf45f96b9860e1ad1e522c256b116",
+  "prompts": {},
+  "sessions": {
+    "s_a83a8ae3dd67da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ca7c4c6-fdca-495e-b805-9036cd85b1cb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
