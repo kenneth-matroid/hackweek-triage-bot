@@ -1,0 +1,21 @@
+data-migration-service/src/migrations/20260922210200-network-retype-spatial-detectors.ts
+  s_2afea9510d05ef::t_1de91a5581f44f 19-24
+data-migration-service/test/migrations/network-retype-spatial-detectors.test.ts
+  s_2afea9510d05ef::t_21216d9fd545f7 17-25,44-59,80,85-86,102-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ddb68bb6070015f982a6448bd5744c2056320ee8",
+  "prompts": {},
+  "sessions": {
+    "s_2afea9510d05ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebf1f496-18d9-43cd-8a42-24bb564a8b49",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
