@@ -1,0 +1,22 @@
+matroid-web/src/templates/components/feeds/FeedRegistrationForm.tsx
+  s_538e15617c63ba::t_deb13b4aa80564 1944,1966-1970
+  s_538e15617c63ba::t_dc86e90bee4ea3 1971-1972
+matroid-web/src/templates/components/feeds/__tests__/FeedRegistrationForm.test.js
+  s_538e15617c63ba::t_166c63c3de9847 848-874
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ee1ab7f5f4951d551e9b21f2cdbed56b8a8fce5",
+  "prompts": {},
+  "sessions": {
+    "s_538e15617c63ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1bc8a13-e455-497d-9a45-4f1749cef1b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
