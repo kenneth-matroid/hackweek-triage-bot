@@ -1,0 +1,22 @@
+routes/src/api/detector/get_descendant_detectors.ts
+  s_3b7166d641b285::t_8260d75ee92870 18-34,72-74
+  s_3b7166d641b285::t_5630e3c5798681 75
+test/controller/api/detector/get_descendant_detectors_test.ts
+  s_3b7166d641b285::t_7005cabd20f5af 293-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7455473e9be621a2e7ec024a75f8a11d2cb42374",
+  "prompts": {},
+  "sessions": {
+    "s_3b7166d641b285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71308850-8977-4fbb-890a-d5330a63f329",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
