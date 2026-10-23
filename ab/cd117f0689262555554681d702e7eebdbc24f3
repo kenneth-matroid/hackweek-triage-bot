@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/FinalizeSpatialModal.test.tsx
+  s_79b87f1500f859::t_dc84bd8a7d5678 206-213
+matroid-web/src/legacy-components/frontend/views/new_studio/FinalizeSpatialModal.tsx
+  s_79b87f1500f859::t_5b4f00fb3b1faf 94,231,458-460
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "abcd117f0689262555554681d702e7eebdbc24f3",
+  "prompts": {},
+  "sessions": {
+    "s_79b87f1500f859": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61b19e8f-94eb-4a5d-9fd2-21d3896956be",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
