@@ -1,0 +1,20 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamSettingsModal.tsx
+  s_cbf2d9f381cde2::t_8c11c03e839796 131,134,140
+  s_cbf2d9f381cde2::t_78c89888d9f91d 132-133,135-139,141-153,167-168,187-192,205-207,213,219-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c6e3111058b9fa3d31b27c3b86101bf63bb28f8",
+  "prompts": {},
+  "sessions": {
+    "s_cbf2d9f381cde2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c9536e1-5629-4cf4-bc7e-1ed698e70f1f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
