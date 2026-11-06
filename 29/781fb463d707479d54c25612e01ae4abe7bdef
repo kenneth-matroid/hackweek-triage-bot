@@ -20,6 +20,10 @@ test/controller/api/detector/export_import/import_detector_test.ts
   s_2cf1bfcb344207::t_f683b70aaeb938 714,726
 models/src/Network.ts
   s_961a1fb343212d::t_542e297ab77395 95,137,139
+routes/src/public_api/temporal_task/sample_stream.ts
+  s_f34ce341b18037::t_9fd55d52a9f918 126
+  s_f34ce341b18037::t_520dc2f168fb51 151
+  s_f34ce341b18037::t_a749e9d06fda41 285-288
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -40,6 +44,14 @@ models/src/Network.ts
         "tool": "claude",
         "id": "1f91e4fa-47ee-443f-95b2-4611136649fe",
         "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_f34ce341b18037": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a8f116f5-e367-42b1-95f2-69570a6d2a97",
+        "model": "grok-4.7"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
     }
