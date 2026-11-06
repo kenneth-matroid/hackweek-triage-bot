@@ -1,0 +1,20 @@
+test/controller/detector/review_publication_test.js
+  s_b086d5ac9cc6c9::t_73822c38e1ade6 347
+  s_b086d5ac9cc6c9::t_2f43198b5ed66e 31-36,58,114,287,340-346,348-353
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f807125ee055199579116fd7b3b94d5d508c98bf",
+  "prompts": {},
+  "sessions": {
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/helpers.test.js
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 75
+matroid-web/src/legacy-components/frontend/components/detector_selector/__tests__/PrivateDetectorsTable.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 62-65,85-88,108-111
+matroid-web/src/legacy-components/frontend/views/streams/components/upload_clip/__tests__/UploadClipModal.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 22-25,33-36
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_redo_modal/__tests__/DetectorRedoModal.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 78
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/insights/__tests__/MonitoringInsights.test.jsx
+  s_b086d5ac9cc6c9::t_a90797de08675a 76-79,153-156
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 127
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/__tests__/DetectorLabelChips.test.tsx
+  s_b086d5ac9cc6c9::t_a99393f88e7859 11,17-20
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/detectors/__tests__/DetectorFeedItem.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 23-26,47-50,62-65
+matroid-web/src/legacy-components/frontend/components/replace_detector_modal/__tests__/ReplaceDetectorModal.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 34-37,44-47
+matroid-web/src/legacy-components/frontend/components/video_summary/__tests__/VideoSummaryForm.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 32-35,41-44
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 96-99,356-359,396-399,708-711,958-961
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 155-158,537-540,723-726
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 695
+  s_b086d5ac9cc6c9::t_9ef2115b6c82c4 641-650,671-674
+matroid-web/src/legacy-components/frontend/views/collections/components/collection_tasks/__tests__/CollectionScoresSelector.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 22
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/DetectionScheduleTable.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 9-12
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionFeedbackPanel.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 240
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 33-36
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/__tests__/useDetectorTabs.test.tsx
+  s_b086d5ac9cc6c9::t_3d7255365cef8c 166,269
+  s_b086d5ac9cc6c9::t_a99393f88e7859 32-36,168,189,202,218,231,236,256
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/__tests__/DetectorCapabilityStrip.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 81-84
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/DashboardStreamFilters.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 44-48,53-57
+matroid-web/src/helpers/__tests__/detectionQueryBuilder.test.ts
+  s_b086d5ac9cc6c9::t_a99393f88e7859 90-96
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 133-136,1297-1300,1326-1329
+matroid-web/src/legacy-components/frontend/views/cycles/components/cycle_definitions/__tests__/CycleDefinitionForm.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 70-73
+  s_b086d5ac9cc6c9::t_e6d4cc4ff24d85 242-244
+  s_b086d5ac9cc6c9::t_4a9696b24794b1 245
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/pending_monitorings/__tests__/PendingMonitoringsPage.test.tsx
+  s_b086d5ac9cc6c9::t_dc05e543944a72 291-295
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 168-171
+  s_b086d5ac9cc6c9::t_e2de1b2c29a1e1 274-277
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/MonitoringForm.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 52-55,62-65
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/detectors/__tests__/DetectorInfo.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 25-28,47-50
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/__tests__/AutoMaskDemo.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 589-592
+matroid-web/src/templates/components/show_page/try_images/__tests__/ClassifiedImageFeedbackPanel.test.js
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 154
+  s_b086d5ac9cc6c9::t_4d5b267bcd3730 19-22,114-117
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/useDetectorActions.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 27-30
+  s_b086d5ac9cc6c9::t_e6d4cc4ff24d85 22,198-201
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/CompositeDetectorCreateModal.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 81-84,98-101
+matroid-web/src/templates/components/studio/__tests__/LocalizeImages.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 293
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 283-287,299-303
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/__tests__/helpers.test.js
+  s_b086d5ac9cc6c9::t_5e53caafdb2a2f 24-27,33
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/monitoring_label_filter/__tests__/LabelCheckList.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 63
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 53-56
+matroid-web/src/templates/components/setup_page/__tests__/CreateSubsetModal.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 11-14,31-35
+matroid-web/src/legacy-components/frontend/views/streams/helpers/test_data.js
+  s_b086d5ac9cc6c9::t_fb4b13e1076202 13-32,38-42
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/monitoring_label_filter/__tests__/MonitoringLabelFilter.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 20-23
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/monitoring_label_filter/__tests__/buildLabelGroups.test.ts
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 14-18,26-30,163-167,204-209
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 243
+matroid-web/src/legacy-components/frontend/components/detector_selector/__tests__/__snapshots__/PrivateDetectorsTable.test.js.snap
+  s_b086d5ac9cc6c9::t_d001cf10b08530 141-150,195-204,247-256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "038c50c566e9b7c014898a972e9330178912481e",
+  "prompts": {},
+  "sessions": {
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
