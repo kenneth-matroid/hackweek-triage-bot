@@ -1,0 +1,14 @@
+docker-compose.cloud.yaml
+  h_1155c4d52f4430 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "893ce011e023c16527edd1207778a1ed15cd42d9",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
