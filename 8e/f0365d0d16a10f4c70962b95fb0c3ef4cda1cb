@@ -1,0 +1,54 @@
+test/controller/api/cycles/get_cycle_analysis_by_id_labels_test.ts
+  s_cd3fd71e45ea05::t_a89f863d3a1ed0 12-13,17-18,80,91,93,101-103
+routes/src/api/feed/detection/get_detections.ts
+  s_cd3fd71e45ea05::t_ec26d8b6f1ae20 253
+test/controller/public_api/collections/collection-tasks/update_task_test.js
+  s_cd3fd71e45ea05::t_b10c5b08adf079 118,134,310-311,314,316-330,332-333
+  s_cd3fd71e45ea05::t_adfed26b2c659c 312-313
+routes/src/metrics/index.ts
+  s_cd3fd71e45ea05::t_48f5859f87d219 2-4,7-11
+test/controller/public_api/collections/collection-tasks/create_task_test.js
+  s_cd3fd71e45ea05::t_b10c5b08adf079 397-403,405,407-413,415,417-420
+routes/src/public_api/collections/collection_tasks/hydrate_network_labels.js
+  s_d53809c891c111::t_1e34febf414ba1 7-8
+  s_cd3fd71e45ea05::t_3a8a21e2715ee0 6
+test/controller/public_api/collections/collection-tasks/kill_task_test.js
+  s_cd3fd71e45ea05::t_adfed26b2c659c 102,279-281
+  s_cd3fd71e45ea05::t_b10c5b08adf079 64,73,277-278,282,284-291,293-298,300-301
+common/src/detector/network_labels.ts
+  s_cd3fd71e45ea05::t_8bfe826e550b26 61,63,70,78,90-91,102,104,107-109,112,120-121,123-124,127,132,134,139
+  s_cd3fd71e45ea05::t_3692ec2d74a46d 117-119,129,136
+  s_cd3fd71e45ea05::t_b67c3820ea8d56 62,64-65,67,74,86,99,143
+  s_cd3fd71e45ea05::t_240f343b70641a 1-3
+lib/src/detector/delete_detector.js
+  s_cd3fd71e45ea05::t_ec26d8b6f1ae20 330-331,336
+common/src/detector/network_labels.test.ts
+  s_cd3fd71e45ea05::t_adfed26b2c659c 74-77
+  s_cd3fd71e45ea05::t_7ccb0fd47b5b82 1-11,13-15,17-20,24,30,33,37-42,47,49-55,60-66,68-73,81-85,88,96-100,103-105,109,113-114,119,125,129-131
+test/controller/api/feed/detection/get_detections_test.ts
+  s_cd3fd71e45ea05::t_9916ae7ab57813 361-364,376-377,382-383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ef0365d0d16a10f4c70962b95fb0c3ef4cda1cb",
+  "prompts": {},
+  "sessions": {
+    "s_cd3fd71e45ea05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8de30a4f-fd2e-4819-82ec-581951072c22",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
