@@ -1,7 +1,12 @@
 data-migration-service/src/migrations/20261109192449-network-del-legacy-label-fields.ts
   s_d53809c891c111::t_33dc0090e98d38 1-65
+  s_d53809c891c111::t_2c12a82b036081 26,56,59-61,65
+  s_d53809c891c111::t_8eabc1f12d5014 1-25,27-55,57-58,62-64
 data-migration-service/test/migrations/network-del-legacy-label-fields.test.ts
   s_d53809c891c111::t_33dc0090e98d38 1-125
+  s_d53809c891c111::t_0b819e8d860ae1 1-25,28-67,69-125
+  s_d53809c891c111::t_155e785daed8f3 26-27
+  s_d53809c891c111::t_2c12a82b036081 68
 ---
 {
   "schema_version": "authorship/3.0.0",
