@@ -1,0 +1,21 @@
+data-migration-service/src/migrations/20261109192449-network-del-legacy-label-fields.ts
+  s_d53809c891c111::t_33dc0090e98d38 1-65
+data-migration-service/test/migrations/network-del-legacy-label-fields.test.ts
+  s_d53809c891c111::t_33dc0090e98d38 1-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d25422f9a42d4a99e33da9c105e167965d68cb0e",
+  "prompts": {},
+  "sessions": {
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
