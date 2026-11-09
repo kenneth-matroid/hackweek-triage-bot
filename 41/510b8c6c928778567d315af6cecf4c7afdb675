@@ -1,0 +1,27 @@
+test/controller/public_api/collections/collection-tasks/update_task_test.js
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 319-321
+test/controller/public_api/collections/collection-tasks/kill_task_test.js
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 287-289
+.eslintrc.json
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 269
+src/python/matroid_utils/model_handler.py
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 185
+src/python/serving/custom_model/utils.py
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41510b8c6c928778567d315af6cecf4c7afdb675",
+  "prompts": {},
+  "sessions": {
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
