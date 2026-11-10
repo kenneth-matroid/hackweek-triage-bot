@@ -15,6 +15,8 @@ matroid-web/src/legacy-components/frontend/views/streams/redux/streams.js
   s_cbf2d9f381cde2::t_81f2bf188d63ee 104-114,116-135,140-161
   s_cbf2d9f381cde2::t_7051dc1082fb53 255
   s_cbf2d9f381cde2::t_fc665c0ff7a8d0 99-103
+  s_c7f5aa979dfc51::t_cb91036a4e8529 136-139
+  s_c7f5aa979dfc51::t_d6e5e92241f706 115
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -22,6 +24,14 @@ matroid-web/src/legacy-components/frontend/views/streams/redux/streams.js
   "base_commit_sha": "fdae7a2e118227e3ce2ed61990f53cdc9282c97d",
   "prompts": {},
   "sessions": {
+    "s_c7f5aa979dfc51": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "87c7c15d-c93c-463c-8610-0b48917ea69e",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_cbf2d9f381cde2": {
       "agent_id": {
         "tool": "claude",
