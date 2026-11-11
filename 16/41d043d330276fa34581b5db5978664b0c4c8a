@@ -1,0 +1,21 @@
+test/controller/api/feed/detection/create_detection_test.ts
+  s_b086d5ac9cc6c9::t_6126cf4f49df95 30
+test/controller/api/detector/create_redo_share_test.ts
+  s_b086d5ac9cc6c9::t_6126cf4f49df95 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1641d043d330276fa34581b5db5978664b0c4c8a",
+  "prompts": {},
+  "sessions": {
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
