@@ -20,6 +20,9 @@ routes/src/public_api/training/get_annotations.js
   s_cd3fd71e45ea05::t_4335094695e822 200-201
 matroid-web/src/templates/components/show_page/try_images/__tests__/BaseClassifiedImageDisplay.test.tsx
   s_cd3fd71e45ea05::t_f8b81e521fe32e 66-67,70,76,79,83
+  s_523a2177ae5010::t_2aa141b319d9b8 75
+matroid-web/src/templates/components/show_page/try_images/BaseClassifiedImageDisplay.jsx.js
+  s_523a2177ae5010::t_3356144b462a7f 96
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -27,6 +30,14 @@ matroid-web/src/templates/components/show_page/try_images/__tests__/BaseClassifi
   "base_commit_sha": "bbec940684243cb94a0d201785d26a757acb5baa",
   "prompts": {},
   "sessions": {
+    "s_523a2177ae5010": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "147c61ee-c880-490a-8d67-7d65e90f863e",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_cd3fd71e45ea05": {
       "agent_id": {
         "tool": "claude",
