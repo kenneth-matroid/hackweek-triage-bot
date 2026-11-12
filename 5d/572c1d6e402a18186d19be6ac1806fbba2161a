@@ -1,0 +1,14 @@
+.yarnrc.yml
+  h_1155c4d52f4430 14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5d572c1d6e402a18186d19be6ac1806fbba2161a",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
