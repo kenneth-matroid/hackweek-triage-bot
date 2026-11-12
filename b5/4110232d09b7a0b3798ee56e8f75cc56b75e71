@@ -1,0 +1,23 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/ImageSourceBadge.tsx
+  s_90dc928a031ed5::t_2e7417dbd8f4b3 1-2
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/NewStudioItemWithCustomActions.tsx
+  s_90dc928a031ed5::t_2e7417dbd8f4b3 19
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/NewStudioItemWithCustomActions.test.tsx
+  s_90dc928a031ed5::t_2e7417dbd8f4b3 398-401,419-422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b54110232d09b7a0b3798ee56e8f75cc56b75e71",
+  "prompts": {},
+  "sessions": {
+    "s_90dc928a031ed5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8f0ac2b-9b01-40ad-88e5-b2bad3c80d99",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
