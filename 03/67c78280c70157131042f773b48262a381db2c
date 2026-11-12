@@ -1,0 +1,21 @@
+models/src/FocusArea.test.ts
+  s_47b587f9ca2e38::t_ef382fb16a3952 1-27
+models/src/FocusArea.js
+  s_47b587f9ca2e38::t_1fb76f19f95adc 30-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0367c78280c70157131042f773b48262a381db2c",
+  "prompts": {},
+  "sessions": {
+    "s_47b587f9ca2e38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3b0dfe4-25fc-48be-8dbd-611129ff0b55",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
