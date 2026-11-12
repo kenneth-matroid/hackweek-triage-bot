@@ -1,0 +1,35 @@
+public/styles/site/streams_page/_stream_viewer.scss
+  s_f3dff73d6f7808::t_7ef108f217ef99 757-868
+matroid-web/src/legacy-components/frontend/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.snap
+  s_f3dff73d6f7808::t_8b2854251c067f 78,92-93,95-104,106-107,109-114,116-123,125-138
+matroid-web/src/legacy-components/frontend/components/PolygonSelectorTool.tsx
+  s_f3dff73d6f7808::t_15e46cca7a0fd9 1210
+  s_f3dff73d6f7808::t_7ef108f217ef99 4,14-16,272,275,1103,1121-1143,1147,1226-1228,1230-1232,1234-1235,1239-1243
+  s_f3dff73d6f7808::t_2dd74701120207 169-173,265,269-271,276,1258
+  s_f3dff73d6f7808::t_fec3de35c174bd 273
+matroid-web/src/legacy-components/frontend/components/RegionTypeLabelPicker.tsx
+  s_f3dff73d6f7808::t_2dd74701120207 64
+  s_f3dff73d6f7808::t_7ef108f217ef99 42,111,116
+  s_f3dff73d6f7808::t_3c7a13addbf1fa 1-41,43-63,65-110,112-115,117-131
+matroid-web/src/legacy-components/frontend/components/__tests__/PolygonSelectorTool.test.tsx
+  s_f3dff73d6f7808::t_be811df0647ba5 197-227,458-459,463-473,476-483,486,586,592-594,904,909,911-912,916,922-923,925-944,948,953-955,974,987-988,1022,1027,1031,1093-1152
+  s_f3dff73d6f7808::t_a94f921d1902cd 487,1153-1154,1156-1180
+  s_f3dff73d6f7808::t_88d3c166440ed4 489-497
+  s_f3dff73d6f7808::t_4aac94ff6e2dde 488,1155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f4bc98f645c0c01bbb9601653201c2664979cbd",
+  "prompts": {},
+  "sessions": {
+    "s_f3dff73d6f7808": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df0d358f-d01c-472e-863a-8ce89b6d76d8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
