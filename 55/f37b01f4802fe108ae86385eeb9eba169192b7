@@ -1,0 +1,25 @@
+routes/src/public_api/update_monitoring.js
+  s_47b587f9ca2e38::t_7fbca8abcd9184 87
+test/controller/public_api/update_monitoring_test.ts
+  s_47b587f9ca2e38::t_d8da6d9e736cd3 206-216
+lib/src/streams/update_monitoring_helper.js
+  s_47b587f9ca2e38::t_7fbca8abcd9184 908-909
+test/controller/api/feed/feedtask/update_monitoring_test.js
+  s_47b587f9ca2e38::t_d8da6d9e736cd3 743,764,768
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "55f37b01f4802fe108ae86385eeb9eba169192b7",
+  "prompts": {},
+  "sessions": {
+    "s_47b587f9ca2e38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3b0dfe4-25fc-48be-8dbd-611129ff0b55",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

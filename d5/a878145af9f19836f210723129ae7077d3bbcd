@@ -1,0 +1,26 @@
+src/python/detector/detector.py
+  s_47b587f9ca2e38::t_1fb76f19f95adc 23-58,142,195,197,271,370-383,385-388,391-413
+src/python/messages/feed_messages.py
+  s_47b587f9ca2e38::t_1fb76f19f95adc 42-49,158-161
+test/python/detector/test_detector.py
+  s_47b587f9ca2e38::t_1fb76f19f95adc 906-1098
+test/python/messages/test_feed_messages.py
+  s_47b587f9ca2e38::t_1fb76f19f95adc 3,276-315
+  s_47b587f9ca2e38::t_8ae929e376f237 316-317
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d5a878145af9f19836f210723129ae7077d3bbcd",
+  "prompts": {},
+  "sessions": {
+    "s_47b587f9ca2e38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3b0dfe4-25fc-48be-8dbd-611129ff0b55",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

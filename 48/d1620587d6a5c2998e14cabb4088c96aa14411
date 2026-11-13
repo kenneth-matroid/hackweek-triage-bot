@@ -1,0 +1,51 @@
+routes/src/public_api/streams/batch/batch_create_streams.ts
+  s_47b587f9ca2e38::t_b94b5229a5c308 173-180
+routes/src/public_api/monitor_feed.js
+  s_47b587f9ca2e38::t_b94b5229a5c308 141-164
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_47b587f9ca2e38::t_aa9e19b62a7518 30-32,239-240,242-246,289-292,349
+  s_47b587f9ca2e38::t_af46d0a229d2a8 29
+routes/src/api/feed/detection/get_detections_in_range.ts
+  s_47b587f9ca2e38::t_1639a1808d47a5 147
+test/controller/public_api/search_monitorings_test.js
+  s_47b587f9ca2e38::t_0213129be3f776 94-100,505
+test/controller/public_api/update_monitoring_test.ts
+  s_47b587f9ca2e38::t_77cf435b5a9c01 189-224
+test/controller/api/feed/feedtask/replace_detector_test.js
+  s_47b587f9ca2e38::t_f3d36c131235d4 3,185-219,295,297,311,615-635,639-643
+  s_47b587f9ca2e38::t_702615047c8cb7 636-638
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_47b587f9ca2e38::t_e060997cf0a6be 16,106
+  s_47b587f9ca2e38::t_702615047c8cb7 152-154,405-406,425-426
+  s_47b587f9ca2e38::t_ad9cdd16b6315c 14,104-105,107-116,118-124,131-133,135-151,155-158,180-181,187,404,407-414,416-424,427-447
+  s_47b587f9ca2e38::t_1fbc993a0d91e7 117,125-130,134,172-178,415
+routes/src/public_api/search_monitorings.js
+  s_47b587f9ca2e38::t_702615047c8cb7 268
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_47b587f9ca2e38::t_5ff2d495bcd881 27-28
+  s_47b587f9ca2e38::t_1639a1808d47a5 162,202
+  s_47b587f9ca2e38::t_11b08379b20fa8 26
+routes/src/api/feed/feedtask/create_feed_detecting.js
+  s_47b587f9ca2e38::t_b94b5229a5c308 109,272
+routes/src/api/feed/feedtask/replace_detector.js
+  s_47b587f9ca2e38::t_1b24df762b24ac 22,47-49,240-243,279-280,282-290,292-300,302-307
+  s_47b587f9ca2e38::t_508f3c68561bbc 281,291,301
+routes/src/public_api/update_monitoring.js
+  s_47b587f9ca2e38::t_a57f0811f44b16 85-108,238-263,471,529-531
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "48d1620587d6a5c2998e14cabb4088c96aa14411",
+  "prompts": {},
+  "sessions": {
+    "s_47b587f9ca2e38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3b0dfe4-25fc-48be-8dbd-611129ff0b55",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
