@@ -1,0 +1,41 @@
+test/controller/public_api/finalize_test.js
+  s_d53809c891c111::t_596a16634a8432 240-243,247-249
+test/controller/api/detector/export_import/import_detector_test.ts
+  s_d53809c891c111::t_77a03eebf018d3 588-589
+  s_d53809c891c111::t_b56c1356b50af0 519-522,618,662-666
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_d53809c891c111::t_dcf8b767e3a93a 862,1112-1113
+routes/src/api/detector/restrict_labels.js
+  s_d53809c891c111::t_805f4597e82e7d 80,83,86,97,115-119,121,133
+test/controller/api/detector/finalize_test.js
+  s_d53809c891c111::t_336ead69c3aace 1071,1073,1121,1125-1126
+  s_d53809c891c111::t_7f161c9f2d45fe 1116-1117,1134
+lib/src/detector/create_detector.js
+  s_d53809c891c111::t_181b85f7740466 366,372
+routes/src/api/detector/notify.js
+  s_d53809c891c111::t_ba045c2e1c5dde 144-149,151-153
+routes/src/api/detector/finalize.js
+  s_d53809c891c111::t_4ec6c3cc549515 36
+routes/src/api/detector/update_detector.js
+  s_d53809c891c111::t_258293614902dc 515
+test/controller/api/detector/restrict_labels_test.ts
+  s_d53809c891c111::t_0f16ed2e521594 226-227,269-271
+routes/src/api/detector/new_studio/copy_detector.ts
+  s_d53809c891c111::t_a0bc00b039c611 259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c7d978a76e89153b07d7ba5e34e115260d4ad3f3",
+  "prompts": {},
+  "sessions": {
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

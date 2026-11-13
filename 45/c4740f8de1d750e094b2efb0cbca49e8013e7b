@@ -1,0 +1,24 @@
+data-migration-service/src/migrations/20240823215524-label-names-to-detect.ts
+  s_d53809c891c111::t_5f42748aa0fcf0 21-22
+  s_d53809c891c111::t_5512cacc110d70 14-15
+data-migration-service/test/migrations/label-names-to-detect.test.ts
+  s_d53809c891c111::t_9541e41182db85 44-60,62-88
+  s_d53809c891c111::t_b8fc740da2a898 4
+  s_d53809c891c111::t_3bf7230b408198 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "45c4740f8de1d750e094b2efb0cbca49e8013e7b",
+  "prompts": {},
+  "sessions": {
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
