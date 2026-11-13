@@ -1,0 +1,19 @@
+models/src/Network.ts
+  s_b086d5ac9cc6c9::t_fe3a2217a8866c 95,137,139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "95ab3c45112da738d89472326e02368243967b9d",
+  "prompts": {},
+  "sessions": {
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
