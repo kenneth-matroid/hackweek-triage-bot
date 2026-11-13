@@ -1,0 +1,573 @@
+routes/src/api/detector/new_studio/start_training.ts
+  s_2cf1bfcb344207::t_2d0b92ec5de159 110
+  s_2cf1bfcb344207::t_6991e9070cd7f2 3
+routes/src/api/detector/import_detector.ts
+  s_2cf1bfcb344207::t_9315888a3adc27 620-621,623,629,635
+  s_2cf1bfcb344207::t_952f5d09f1a89b 34
+  s_2cf1bfcb344207::t_dbb99ddeb2f3a8 604-605
+  s_b086d5ac9cc6c9::t_f7e379df04a55d 14,263-265,267,269,271,273-275,300-301
+  s_b086d5ac9cc6c9::t_e3897a0881c602 340
+  s_b086d5ac9cc6c9::t_014b2aede26705 261-262,266,268,270,272,670-674
+lib/src/detector/network_validations.ts
+  s_2cf1bfcb344207::t_e247d877f5d1f7 15,72
+lib/src/detector/network_validations.test.ts
+  s_2cf1bfcb344207::t_9f15a85ab56ee4 3,36-37,87-88,131-134,137-139,142-144,147-150,152-155,157-160,162-164,166,168-172,174-177,179-182,184-187,189-191
+routes/src/api/detector/notify.js
+  s_2cf1bfcb344207::t_c8c9c293eabfd0 21
+  s_2cf1bfcb344207::t_6e74cd0528fb6f 249
+  s_d53809c891c111::t_ba045c2e1c5dde 144-149,151-153
+test/controller/api/detector/new_studio/start_training_test.ts
+  s_2cf1bfcb344207::t_a605df10ebfa16 524
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 12-15,316
+test/controller/api/detector/export_import/import_detector_test.ts
+  s_2cf1bfcb344207::t_94cf957799e154 21
+  s_2cf1bfcb344207::t_f683b70aaeb938 730,742
+  s_b086d5ac9cc6c9::t_ee042b2cebe82e 33-35,1269-1309
+  s_b086d5ac9cc6c9::t_a0f347eea0acb2 1310
+  s_b086d5ac9cc6c9::t_4713067198f1bf 529-530,534,536-537,542,547-584
+  s_d53809c891c111::t_77a03eebf018d3 588-589
+  s_d53809c891c111::t_b56c1356b50af0 519-522,618,662-666
+routes/src/public_api/temporal_task/sample_stream.ts
+  s_f34ce341b18037::t_9fd55d52a9f918 126
+  s_f34ce341b18037::t_520dc2f168fb51 151
+  s_f34ce341b18037::t_a749e9d06fda41 285-288
+test/controller/api/feed/feedtask/replace_detector_test.js
+  s_b086d5ac9cc6c9::t_b3097055154558 58,68,96
+test/controller/api/detector/get_feedback_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 80-84,122-124,131-133,140-142
+  s_b086d5ac9cc6c9::t_6d1b22de2b7349 91
+test/controller/public_api/localize_test.js
+  s_b086d5ac9cc6c9::t_8343aec34f5e13 17
+  s_b086d5ac9cc6c9::t_9c1b22cab26dd8 6-9
+test/controller/lib/detector/helpers/FeedbackGroup_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 452-455
+test/controller/api/video/upload_video_clip_test.ts
+  s_b086d5ac9cc6c9::t_1b60a774190b6d 47
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 35-38
+test/controller/api/detector/get_related_detectors_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 43-48,54-59,66-68,76-81,88-90
+  s_b086d5ac9cc6c9::t_a8e72bf2004dc7 101-106
+test/controller/public_api/networks_test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 10-12
+  s_b086d5ac9cc6c9::t_d40fe5e0da69bb 41,53,65,83
+models/src/shared/test/fixtures.ts
+  s_b086d5ac9cc6c9::t_2efefdf05bb18f 746,752-754
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 748-751
+  s_b086d5ac9cc6c9::t_97c3b8babd1ceb 4,747
+test/controller/public_api/dummy_data.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 6-8
+  s_b086d5ac9cc6c9::t_d40fe5e0da69bb 41,53,65,77,90,101
+test/controller/api/detector/new_studio/train_from_feedback_test.ts
+  s_b086d5ac9cc6c9::t_d0050ffe579bc6 99,109,118
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 75-78
+test/controller/api/user/delete_user_test_data.js
+  s_b086d5ac9cc6c9::t_0733695dbdc2e6 279-287
+test/controller/matroid-live/detector_stats_test.js
+  s_b086d5ac9cc6c9::t_abc1f6635255a7 58,70,80,92,104,114,124
+models/src/Video.test.ts
+  s_b086d5ac9cc6c9::t_26cf6bef32629a 53-57,59
+  s_b086d5ac9cc6c9::t_62e7feb2a372b3 92
+  s_d53809c891c111::t_93d0ec73feabbd 373
+test/controller/api/classes/dummy_data.js
+  s_b086d5ac9cc6c9::t_5209d5564c4084 316-319,328,337-340
+test/controller/public_api/search_detectors_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 380-384,400-403,419-422,453-456,571-575,590-594,613,617,638,643,659-662
+  s_b086d5ac9cc6c9::t_d55706370a80e5 807-809,1233-1235,1261-1263,1289-1291,1329-1331,1369-1371,1410-1412,1478-1480,1516-1518,1566-1568,1580-1582,1619-1621
+  s_b086d5ac9cc6c9::t_c213717a9319e2 438,614-616,639-642
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 11-14,89,104,119,178,221,238,258,276,293
+test/controller/public_api/detectors/get_feedback_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 188-191,199-202,215-218,230-233,246-249,262-271,598-600,630-633
+test/controller/public_api/delete_detector_test.js
+  s_b086d5ac9cc6c9::t_62e457787482f2 75
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 9-12,56,66
+test/controller/api/detector/detector_information_test.js
+  s_b086d5ac9cc6c9::t_6d1b22de2b7349 25
+test/controller/lib/client/frontend_utils_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 114-117
+test/controller/public_api/detectors/add_feedback_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 68-71,77-79
+  s_cd3fd71e45ea05::t_53e0c98a3e5953 101-102
+test/controller/detector/create_detector_test.js
+  s_b086d5ac9cc6c9::t_67da807c900b7d 1284-1288,1294
+test/controller/api/detector/colors/update_label_colors_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 24-27
+test/controller/api/detector/colors/get_label_colors_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 29-32,43-46
+models/src/DefaultFeedIndex.test.ts
+  s_b086d5ac9cc6c9::t_f849b51a93be62 1,13,19
+test/controller/api/feed/feedtask/reports/helpers.js
+  s_b086d5ac9cc6c9::t_299827e6553654 26,34
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 11-13
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_b086d5ac9cc6c9::t_d0050ffe579bc6 116,181,241
+  s_d53809c891c111::t_dcf8b767e3a93a 862,1112-1113
+test/controller/api/localizers/create_localizer_test.ts
+  s_b086d5ac9cc6c9::t_d0050ffe579bc6 58,68,77,87
+test/controller/api/feedback/save_detection_feedback_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 90-93
+test/controller/api/feed/feedtask/batch/batch_create_streams_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 77-80,89-92
+test/controller/api/feedback/save_classification_feedback_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 53-56
+test/controller/matroid-live/recent_detectors_test.js
+  s_b086d5ac9cc6c9::t_8a762d94e871c7 86
+test/controller/lib/streams/default_monitorings_test.js
+  s_b086d5ac9cc6c9::t_eee8227b97c10d 4-7
+  s_b086d5ac9cc6c9::t_4c3f82b62ec600 32
+test/controller/detector/publish_detector_test.js
+  s_b086d5ac9cc6c9::t_f22254bd3aeecd 44-49,111,139,155,171,192
+  s_d53809c891c111::t_e0875e752aa6ef 535,669,785
+test/controller/public_api/detectors/add_feedback_image_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 52-55,68-71,84-86
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 193,196,210,213,265,268
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 13-16,362
+  s_b086d5ac9cc6c9::t_18166cca8c527c 188,191,194-195,200,203,211-212,261,264,266-267
+test/controller/api/detector/delete_detector_test.js
+  s_b086d5ac9cc6c9::t_29cfd717a7ef29 118,200,211
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 129-132,166-169,187-190
+test/controller/api/feed/download_monitorings_test.js
+  s_b086d5ac9cc6c9::t_0733695dbdc2e6 12-15,82-85,89-90
+test/controller/api/feed/dummy_data.js
+  s_b086d5ac9cc6c9::t_8f610484d0ce6d 945-948,955
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_b086d5ac9cc6c9::t_1b60a774190b6d 29,39,46,57,74
+test/controller/lib/controller_utils_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 145-147
+  s_b086d5ac9cc6c9::t_ef76e4c88d8025 30-31,102,1955-1959
+  s_b086d5ac9cc6c9::t_919f3f7b47ad22 29
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/helpers.test.js
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 75
+matroid-web/src/legacy-components/frontend/views/streams/components/upload_clip/__tests__/UploadClipModal.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 22-25,33-36
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_redo_modal/__tests__/DetectorRedoModal.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 78
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/insights/__tests__/MonitoringInsights.test.jsx
+  s_b086d5ac9cc6c9::t_a90797de08675a 76-79,153-156
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 127
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/__tests__/DetectorLabelChips.test.tsx
+  s_b086d5ac9cc6c9::t_a99393f88e7859 16-19
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/detectors/__tests__/DetectorFeedItem.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 23-26,47-50,62-65
+matroid-web/src/legacy-components/frontend/components/replace_detector_modal/__tests__/ReplaceDetectorModal.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 34-37,44-47
+matroid-web/src/legacy-components/frontend/components/video_summary/__tests__/VideoSummaryForm.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 32-35,41-44
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 96-99,356-359,396-399,708-711,958-961
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 155-158,537-540,723-726
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 695
+  s_b086d5ac9cc6c9::t_9ef2115b6c82c4 641-650,671-674
+matroid-web/src/legacy-components/frontend/views/collections/components/collection_tasks/__tests__/CollectionScoresSelector.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 22
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/DetectionScheduleTable.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 9-12
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionFeedbackPanel.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 240
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 33-36
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/__tests__/useDetectorTabs.test.tsx
+  s_b086d5ac9cc6c9::t_a99393f88e7859 45
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/__tests__/DetectorCapabilityStrip.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 81-84
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/DashboardStreamFilters.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 44-48,53-57
+matroid-web/src/helpers/__tests__/detectionQueryBuilder.test.ts
+  s_b086d5ac9cc6c9::t_a99393f88e7859 90-96
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 133-136,1362-1365,1391-1394
+matroid-web/src/legacy-components/frontend/views/cycles/components/cycle_definitions/__tests__/CycleDefinitionForm.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 70-73
+  s_b086d5ac9cc6c9::t_e6d4cc4ff24d85 242-244
+  s_b086d5ac9cc6c9::t_4a9696b24794b1 245
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/pending_monitorings/__tests__/PendingMonitoringsPage.test.tsx
+  s_b086d5ac9cc6c9::t_dc05e543944a72 291-295
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 168-171
+  s_b086d5ac9cc6c9::t_e2de1b2c29a1e1 274-277
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/MonitoringForm.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 52-55,62-65
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/detectors/__tests__/DetectorInfo.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 25-28,47-50
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/__tests__/AutoMaskDemo.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 589-592
+matroid-web/src/templates/components/show_page/try_images/__tests__/ClassifiedImageFeedbackPanel.test.js
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 154
+  s_b086d5ac9cc6c9::t_4d5b267bcd3730 19-22,114-117
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/useDetectorActions.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 27-30
+  s_b086d5ac9cc6c9::t_e6d4cc4ff24d85 22,198-201
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/CompositeDetectorCreateModal.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 81-84,98-101
+matroid-web/src/templates/components/studio/__tests__/LocalizeImages.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 293
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 283-287,299-303
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/__tests__/helpers.test.js
+  s_b086d5ac9cc6c9::t_5e53caafdb2a2f 24-27,33
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/monitoring_label_filter/__tests__/LabelCheckList.test.tsx
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 63
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 53-56
+matroid-web/src/templates/components/setup_page/__tests__/CreateSubsetModal.test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 11-14,31-35
+matroid-web/src/legacy-components/frontend/views/streams/helpers/test_data.js
+  s_b086d5ac9cc6c9::t_fb4b13e1076202 13-32,38-42
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/monitoring_label_filter/__tests__/MonitoringLabelFilter.test.tsx
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 20-23
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/monitoring_label_filter/__tests__/buildLabelGroups.test.ts
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 14-18,26-30,163-167,204-209
+  s_b086d5ac9cc6c9::t_2cd65af0c7a403 243
+matroid-web/src/templates/components/show_page/try_images/__tests__/FullScreenClassifiedImage.test.tsx
+  s_f34ce341b18037::t_a22f95087d18f2 40-43
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.tsx
+  s_f34ce341b18037::t_e3b351fd4c6adb 175-177
+  s_cd3fd71e45ea05::t_cd25004a29e31b 1508
+matroid-web/src/templates/components/show_page/__tests__/LocalizationInfo.test.tsx
+  s_f34ce341b18037::t_1496350d6d0c7d 21-24
+matroid-web/src/templates/components/show_page/try_images/__tests__/TryImages.test.tsx
+  s_f34ce341b18037::t_8443b03e91d1c5 73-76
+matroid-web/src/templates/components/show_page/try_images/__tests__/ClassifiedImageItem.test.tsx
+  s_f34ce341b18037::t_c4171645c8c7f8 143,146
+matroid-web/src/templates/components/show_page/try_images/__tests__/BaseClassifiedImageDisplay.test.tsx
+  s_f34ce341b18037::t_3188d20cce6512 69,71-72
+  s_f34ce341b18037::t_a5158cbc75ba43 11-14
+  s_cd3fd71e45ea05::t_f8b81e521fe32e 66-67,70,76,79,83
+matroid-web/src/templates/components/show_page/try_images/__tests__/TryImagesSlider.test.tsx
+  s_f34ce341b18037::t_e67f743c13d0d2 168-171,195-198
+test/python/serving/test_spatial_detector.py
+  s_b086d5ac9cc6c9::t_6aed71636d58bf 89-92,95-102
+test/python/messages/test_evaluation_messages.py
+  s_b086d5ac9cc6c9::t_6aed71636d58bf 11-16
+test/controller/public_api/classify_test.js
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 9-12,49
+test/controller/lib/streams/create_monitoring_helper_test.js
+  s_b086d5ac9cc6c9::t_58daff2505bd48 19
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 98,104,115,122
+test/controller/api/feed/detection/helpers_test.js
+  s_b086d5ac9cc6c9::t_4a8cea3b96c62c 17-20
+  s_b086d5ac9cc6c9::t_e2edc450a0054d 288
+test/controller/api/feed/feedtask/update_monitoring_test.js
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 9-12,81
+test/controller/public_api/update_monitoring_test.ts
+  s_b086d5ac9cc6c9::t_c3a3810c22c46f 7-10
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 51
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 9-12,100,180
+test/controller/api/detector/public_detectors_test.js
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 9-12,114,126
+test/controller/public_api/classify_video_test.js
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 87,99,111
+  s_b086d5ac9cc6c9::t_c3a3810c22c46f 13-15
+test/controller/lib/streams/re_request_monitoring_test.js
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 10-13,55
+test/controller/gallery/save_results_test.js
+  s_b086d5ac9cc6c9::t_c3a3810c22c46f 11-13
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 33
+test/controller/api/evaluation/create_evaluation_test.ts
+  s_b086d5ac9cc6c9::t_c3a3810c22c46f 8-11
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 73,79,85,99,111,129
+test/controller/video/video_classify_test.js
+  s_b086d5ac9cc6c9::t_bf21dfeeed7b74 71,85
+  s_b086d5ac9cc6c9::t_c3a3810c22c46f 8-10
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/ToggleFeedbackButton.test.tsx
+  s_b086d5ac9cc6c9::t_bd90b303b6c0d8 109-112
+matroid-web/src/legacy-components/frontend/components/video_summary/video_summary_player/__test__/VideoSummaryPlayer.test.js
+  s_b086d5ac9cc6c9::t_816b2fa580eac1 109
+matroid-web/src/legacy-components/frontend/views/new_studio/auto_annotate/__tests__/AutoAnnotateModal.test.tsx
+  s_b086d5ac9cc6c9::t_f0ae6f8ec37f88 1180-1183,1352
+test/controller/api/feed/detection/create_detection_test.ts
+  s_b086d5ac9cc6c9::t_6126cf4f49df95 30
+test/controller/api/detector/create_redo_share_test.ts
+  s_b086d5ac9cc6c9::t_6126cf4f49df95 32
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/prediction_sidebar_helpers.test.ts
+  s_b086d5ac9cc6c9::t_3e811dbb21c006 42-43,787-788
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/prediction_sidebar_helpers.ts
+  s_b086d5ac9cc6c9::t_3e811dbb21c006 20
+test/controller/detector/review_publication_test.js
+  s_b086d5ac9cc6c9::t_73822c38e1ade6 347
+  s_b086d5ac9cc6c9::t_2f43198b5ed66e 31-36,58,114,287,340-346,348-353
+  s_d53809c891c111::t_e0875e752aa6ef 324
+test/controller/api/collections/add_results_to_class_test.js
+  s_75468af5a4567e::t_2e7134678af109 461-462,527-529
+test/controller/api/cycles/get_cycle_analysis_by_id_labels_test.ts
+  s_cd3fd71e45ea05::t_a89f863d3a1ed0 12-13,17-18,80,91,93,101-103
+routes/src/api/feed/detection/get_detections.ts
+  s_cd3fd71e45ea05::t_ec26d8b6f1ae20 297
+test/controller/public_api/collections/collection-tasks/update_task_test.js
+  s_cd3fd71e45ea05::t_b10c5b08adf079 118,134,310-311,314,316-318,322-329,331-332
+  s_cd3fd71e45ea05::t_adfed26b2c659c 312-313
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 319-321
+  s_d53809c891c111::t_155e785daed8f3 319-321
+routes/src/metrics/index.ts
+  s_cd3fd71e45ea05::t_48f5859f87d219 2-4
+  s_d53809c891c111::t_d9250407c1f1d8 7-8
+test/controller/public_api/collections/collection-tasks/create_task_test.js
+  s_cd3fd71e45ea05::t_b10c5b08adf079 397-403,405,407-413,415,417-419
+test/controller/public_api/collections/collection-tasks/kill_task_test.js
+  s_cd3fd71e45ea05::t_adfed26b2c659c 102,279-281
+  s_cd3fd71e45ea05::t_b10c5b08adf079 64,73,277-278,282,284-286,290,292-297,299-300
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 287-289
+  s_d53809c891c111::t_155e785daed8f3 287-289
+common/src/detector/network_labels.ts
+  s_cd3fd71e45ea05::t_8bfe826e550b26 57,59,66,74,86-87,98,100,103-105,108,116-117,119-120,123,128,130,135
+  s_cd3fd71e45ea05::t_3692ec2d74a46d 113-115,125,132
+  s_cd3fd71e45ea05::t_b67c3820ea8d56 58,60-61,63,70,82,95,139
+  s_cd3fd71e45ea05::t_240f343b70641a 1-3
+  s_d53809c891c111::t_d565d84d61cb9f 21-22
+lib/src/detector/delete_detector.js
+  s_cd3fd71e45ea05::t_ec26d8b6f1ae20 336
+  s_d53809c891c111::t_3f2150e83d9b5c 330-331
+common/src/detector/network_labels.test.ts
+  s_cd3fd71e45ea05::t_adfed26b2c659c 74-77
+  s_cd3fd71e45ea05::t_7ccb0fd47b5b82 1-11,13-15,17-20,24,30,33,37-42,47,49-55,60-66,68-73,81-85,88,96-100,103-105,109,113-114,119,125,129-131
+test/controller/api/feed/detection/get_detections_test.ts
+  s_cd3fd71e45ea05::t_9916ae7ab57813 430-433,445-446,451-452
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringForm.tsx
+  s_cd3fd71e45ea05::t_4687283dcb8e69 210-211
+  s_cd3fd71e45ea05::t_adfed26b2c659c 18
+models/src/Video.ts
+  s_cd3fd71e45ea05::t_3e8764e26e8cc6 6,13
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_cd3fd71e45ea05::t_3e109c65b56808 1655
+matroid-web/src/legacy-components/frontend/views/detector/components/compare_detectors/__tests__/CompareDetectorsHelpers.test.ts
+  s_cd3fd71e45ea05::t_b0312bf1e780b9 107,112-113,210-212
+matroid-web/src/templates/components/show_page/try_images/__tests__/ClassifiedImagesGrid.test.tsx
+  s_cd3fd71e45ea05::t_d454a397a892dc 109-112
+matroid-web/src/legacy-components/frontend/views/detector/components/compare_detectors/CompareDetectorsHelpers.ts
+  s_cd3fd71e45ea05::t_7c2e77c584c756 114-117
+routes/src/public_api/training/get_annotations.js
+  s_cd3fd71e45ea05::t_adfed26b2c659c 126
+  s_cd3fd71e45ea05::t_4335094695e822 200-201
+test/controller/api/feed/feedtask/shared_report_test.js
+  s_cd3fd71e45ea05::t_9e51235c8e4e78 34-37,291-294
+test/python/serving/custom_utils/test_custom_model_helper.py
+  s_cd3fd71e45ea05::t_bea32bad88aa1e 370,372,374-375,378,380-381,384,386-387,392,400,402-405,408-411,422-423,426,428-429,439,441-443
+  s_d53809c891c111::t_9c24710335bbea 406-407
+src/python/serving/custom_model/utils.py
+  s_d53809c891c111::t_385ca878a2fbe9 68-69
+  s_cd3fd71e45ea05::t_3bd4ef5e98abf0 61,67,71-72,76
+  s_d53809c891c111::t_d9250407c1f1d8 70,75
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 73-74
+  s_d53809c891c111::t_afd16f8036607f 73-74
+test/python/matroid_utils/test_network_doc.py
+  s_cd3fd71e45ea05::t_806c17d1d3ae2a 5,7,12-13,16,18-20,23,25-26,28-30,32-33,36-39,42-45,48-51,56-58,60-62,65-66,69-70
+test/python/scheduler/test_training_master.py
+  s_cd3fd71e45ea05::t_145e047b41e6c1 257,259
+  s_d53809c891c111::t_9773c6bb23d822 568-569
+src/python/matroid_utils/network_doc.py
+  s_cd3fd71e45ea05::t_6c42371d3ca9bc 2-3,7-8,12-13,17,19,21
+src/python/scheduler/feed_master.py
+  s_cd3fd71e45ea05::t_fad0f2fd31ae02 24,786
+lib/src/detector/create_detector.js
+  s_d53809c891c111::t_d9250407c1f1d8 998
+  s_d53809c891c111::t_181b85f7740466 366,372
+lib/src/controller_utils.js
+  s_d53809c891c111::t_d9250407c1f1d8 522-524
+  s_d53809c891c111::t_c209fe33cd71df 26
+routes/src/public_api/collections/collection_tasks/hydrate_network_labels.js
+  s_d53809c891c111::t_d9250407c1f1d8 5-6
+src/python/scheduler/training_master.py
+  s_d53809c891c111::t_d9250407c1f1d8 932
+test/controller/public_api/finalize_test.js
+  s_d53809c891c111::t_596a16634a8432 240-243,247-249
+routes/src/api/detector/restrict_labels.js
+  s_d53809c891c111::t_805f4597e82e7d 123-127,129,141
+  s_d53809c891c111::t_755fada47739e1 14,25-27,81-87,90-91,93-94,96-98,107-111
+  s_d53809c891c111::t_0f1ec4e94d88d8 88-89,92
+test/controller/api/detector/finalize_test.js
+  s_d53809c891c111::t_336ead69c3aace 1071,1073,1121,1125-1126
+  s_d53809c891c111::t_7f161c9f2d45fe 1116-1117,1134
+  s_d53809c891c111::t_dc43efa842f7f7 1015,1034,1037
+routes/src/api/detector/finalize.js
+  s_d53809c891c111::t_4ec6c3cc549515 36
+routes/src/api/detector/update_detector.js
+  s_d53809c891c111::t_258293614902dc 515
+test/controller/api/detector/restrict_labels_test.ts
+  s_d53809c891c111::t_0f16ed2e521594 227,280-282
+  s_d53809c891c111::t_9d4cb12129ee17 14,246,253,256-258,260-262,348-371
+  s_d53809c891c111::t_a7f47d8a3c05c8 259
+  s_d53809c891c111::t_330bdf6de322c5 228-235
+routes/src/api/detector/new_studio/copy_detector.ts
+  s_d53809c891c111::t_a0bc00b039c611 259
+test/python/matroid_utils/test_model_handler.py
+  s_d53809c891c111::t_9773c6bb23d822 48-50
+batch/copy_network.py
+  s_d53809c891c111::t_3ffc4e83c9a309 40-44,439-455,460-461,478-479,584
+  s_d53809c891c111::t_a030b269c7afe3 51,53-66,361
+  s_d53809c891c111::t_51e4c045ddf252 52,459
+test/controller/api/detector/create_custom_detector_test.ts
+  s_d53809c891c111::t_64aa197d15646f 30,32-35,247
+  s_d53809c891c111::t_bba225c4dc9404 254
+  s_d53809c891c111::t_330bdf6de322c5 17,248-253
+data-migration-service/src/migrations/20261109192449-network-del-legacy-label-fields.ts
+  s_d53809c891c111::t_33dc0090e98d38 2,4-5,7-12,19-22,66-68,71-79,81,90-99,102-115,118-119,124-125
+  s_d53809c891c111::t_2c12a82b036081 71,111,114-115,118,125
+  s_d53809c891c111::t_8eabc1f12d5014 2,4-5,7-12,19-22,66-68,72-79,81,90-99,102-110,112-113,119,124
+  s_d53809c891c111::t_a94d5df730e369 1
+  s_d53809c891c111::t_4df8fa8d5aa156 3,6,13-18,23-31,35-43,45-65,69-70,82,89,100-101
+  s_d53809c891c111::t_100a95a3e318bc 83-87
+  s_d53809c891c111::t_2c0df0b0c122b6 32
+  s_d53809c891c111::t_64e9c7ffe9176f 80,88
+  s_d53809c891c111::t_2ac44862bfd6c6 44
+  s_d53809c891c111::t_f737e3360bbb78 116-117,119-124
+  s_d53809c891c111::t_bc6bab5be92707 33-34
+data-migration-service/test/migrations/network-del-legacy-label-fields.test.ts
+  s_d53809c891c111::t_33dc0090e98d38 1,3,5-8,11-27,33-38,40-41,53,55-62,71-76,78-89,98-119,139-144,167-169,171-173,175-176,179-182,184-187,225,237-238
+  s_d53809c891c111::t_0b819e8d860ae1 1,3,5-8,11-27,33,36-38,40-41,53,55-62,71-76,78-89,98-99,101-119,139-144,167-169,171-173,175-176,179-182,184-187,225,237-238
+  s_d53809c891c111::t_155e785daed8f3 34-35
+  s_d53809c891c111::t_2c12a82b036081 100
+  s_d53809c891c111::t_a9849a44f0de51 2,4,9-10,28-32,39,42-49,52,54,63-70,77,90-97,120-138,145-166,170,174,177-178,183,189,199-200
+  s_d53809c891c111::t_9177ea5980b7f5 50
+  s_d53809c891c111::t_4d3bc5c1747754 51
+  s_d53809c891c111::t_807fe7ff6fd9ca 209,214-216,222,224,225
+  s_d53809c891c111::t_26fec540d98e3a 211-213,217-221,223,233-236
+  s_d53809c891c111::t_ba34c6d5513155 237
+  s_d53809c891c111::t_49ef5dce93c535 228-230
+  s_d53809c891c111::t_c3ff5159dc99b4 188,190-198,201-207,210,226-227,232
+  s_d53809c891c111::t_0b225ddffc76f2 231
+lib/src/utils.test.ts
+  s_d53809c891c111::t_a04e30b4371111 54-57,87,98
+  s_d53809c891c111::t_b3e4d1d725bb98 34-41
+matroid-web/src/templates/components/show_page/try_images/filtering_helpers.ts
+  s_d53809c891c111::t_49383cb1a0f8a9 10
+types/frontend_schemas.ts
+  s_d53809c891c111::t_155e785daed8f3 174
+models/src/Network.ts
+  s_d53809c891c111::t_13f127b5e8ee53 684,863
+test/controller/middleware/detector_test.js
+  s_d53809c891c111::t_e0875e752aa6ef 136,155,208,227
+matroid-web/src/legacy-components/frontend/queries/detections/api.ts
+  s_d53809c891c111::t_155e785daed8f3 51
+test/controller/public_api/redo_detector_test.ts
+  s_d53809c891c111::t_e5c8f27602eaaa 225
+  s_d53809c891c111::t_d76bda1baf35c9 218,224
+.eslintrc.json
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 269
+  s_d53809c891c111::t_99ca9c8ffe3850 269
+src/python/matroid_utils/model_handler.py
+  s_d53809c891c111::t_2e5eb5f2f8e5ec 185
+  s_d53809c891c111::t_afd16f8036607f 185
+data-migration-service/src/migrations/20250224194834-new-studio-image-class-fix.ts
+  s_d53809c891c111::t_fb97ec830870b5 27
+  s_d53809c891c111::t_03f3902d31f043 17-19
+data-migration-service/src/migrations/20251110224706-fix-desynced-labels-and-classes-for-detectors.ts
+  s_d53809c891c111::t_cdf8780581db5c 297-298,303-305,308,311,314-329
+data-migration-service/test/migrations/fix-desynced-labels-and-classes-for-detectors.test.ts
+  s_d53809c891c111::t_a26f712b02cff6 5-7,721-784
+  s_d53809c891c111::t_29c1671ca8310b 14-33,108-110,137,239-241,268,373-375,402,504-506,533,626-628,655
+data-migration-service/src/migrations/20260512213226-sync-network-output-classes-and-labels.ts
+  s_d53809c891c111::t_87056f163dab08 321
+data-migration-service/src/migrations/20260714211320-network-backfill-labels-from-existing-fields-for-failed.ts
+  s_d53809c891c111::t_645a7eb7a39743 323
+data-migration-service/src/migrations/20260612230501-network-backfill-labels-from-classes.ts
+  s_d53809c891c111::t_645a7eb7a39743 303
+data-migration-service/src/migrations/20260714211817-network-backfill-labels-from-classes-for-failed.ts
+  s_d53809c891c111::t_645a7eb7a39743 294
+data-migration-service/src/migrations/20260708230550-labels-field-for-custom-detectors-v2.ts
+  s_d53809c891c111::t_645a7eb7a39743 202
+data-migration-service/src/migrations/20260521230627-network-backfill-labels-from-existing-fields.ts
+  s_d53809c891c111::t_645a7eb7a39743 286,344
+  s_8ef9e8f793bd82::t_198d46ee9d3791 81-86
+  s_8ef9e8f793bd82::t_e3fb17d23b5a2f 359-361
+data-migration-service/test/migrations/sync-network-output-classes-and-labels.test.ts
+  s_d53809c891c111::t_48d3ad196b4e55 684,687-708
+  s_d53809c891c111::t_fa398c1a987dfd 7,38
+  s_d53809c891c111::t_5f6d9017f01bff 685-686
+data-migration-service/test/migrations/network-backfill-labels-from-classes-for-failed.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,53
+data-migration-service/test/migrations/labels-field-for-custom-detectors-v2.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,52
+data-migration-service/test/helpers/legacy_network.ts
+  s_d53809c891c111::t_f108c8f426924c 1-36
+data-migration-service/test/migrations/network-backfill-labels-from-existing-fields-for-failed.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,69,79,90,101,110,120,253,260,311,362,478
+data-migration-service/test/migrations/network-backfill-labels-from-existing-fields.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,52,61,71,81,89,99,221,227,277,321,435
+data-migration-service/test/migrations/network-backfill-labels-from-classes.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,52
+data-migration-service/test/migrations/rfdetr-seg-network-doc-obfuscation.test.ts
+  s_d53809c891c111::t_8aa5893f6654de 58-68
+data-migration-service/src/migrations/20260506000003-rfdetr-seg-network-doc-obfuscation.ts
+  s_d53809c891c111::t_b80a6dce1582b8 237-239
+  s_d53809c891c111::t_e4393d20c824b6 350
+data-migration-service/src/migrations/20240823215524-label-names-to-detect.ts
+  s_d53809c891c111::t_5f42748aa0fcf0 21-22
+  s_d53809c891c111::t_5512cacc110d70 14-15
+data-migration-service/test/migrations/label-names-to-detect.test.ts
+  s_d53809c891c111::t_9541e41182db85 44-60,62-88
+  s_d53809c891c111::t_b8fc740da2a898 4
+  s_d53809c891c111::t_3bf7230b408198 61
+data-migration-service/test/migrations/seed-detectors-dual-write-labels.test.ts
+  s_8ef9e8f793bd82::t_9c7033925b4f18 13-18
+  s_8ef9e8f793bd82::t_35defa30b1dfb1 96,98,102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe1567ab8267a0f3761b2080bb0ef87dac0c4f19",
+  "prompts": {},
+  "sessions": {
+    "s_2cf1bfcb344207": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7bf98a79-eba0-401e-858c-c2801d2a562d",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_75468af5a4567e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f32d612e-15f1-43ec-98ac-506bcf960235",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_8ef9e8f793bd82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4374629-615c-4886-bab5-b3ec92d53b38",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_961a1fb343212d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f91e4fa-47ee-443f-95b2-4611136649fe",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_cd3fd71e45ea05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8de30a4f-fd2e-4819-82ec-581951072c22",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_f34ce341b18037": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a8f116f5-e367-42b1-95f2-69570a6d2a97",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
