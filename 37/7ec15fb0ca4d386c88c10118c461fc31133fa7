@@ -1,0 +1,71 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringDetectorSelection.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 12,87-96,98-101
+matroid-web/src/legacy-components/frontend/components/RegionTypeLabelPicker.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 1-169
+matroid-web/src/legacy-components/frontend/components/__tests__/PolygonSelectorTool.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 14,17-20,101-122,125,138,142-143,163,199-229,267,293-302,356,406-408,424,439-441,470-471,475-485,488-495,498-570,645-650,659,665-667,669,686,710,728-738,754-764,872-882,891,925,942,968-1173,1187,1198-1287
+  s_d508cc8c0a118b::t_eef63c1fcd4b03 1288
+common/src/client/frontend_utils.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 39,627,636,1655-1656
+types/type_utils.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 107-118,126-127,131-132
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/MonitoringAdditionalSettings.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 16-25
+matroid-web/src/helpers/__tests__/geometry.test.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-51
+matroid-web/src/legacy-components/frontend/queries/monitorings/api.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 2,7,13-14,17-20,60,64,205-206
+common/src/client/region_areas.test.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-174
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 1-4,6,18,21-32,35-37,45-48,62-86,97-98,105-107,109,111,116,143,148-150,157,165,180,195-207,214,220-221,239-251,262
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/MonitoringForm.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 19,82-84,924-1003,1359-1437
+  s_d508cc8c0a118b::t_3a66abdc9ee38a 1438-1439
+matroid-web/src/legacy-components/frontend/queries/monitorings/__tests__/api.test.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-90
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 94-210
+public/styles/site/streams_page/_stream_viewer.scss
+  s_d508cc8c0a118b::t_9b34a29260c945 701,731-861
+  s_d508cc8c0a118b::t_23074ff95a10b1 862
+common/src/client/region_areas.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-209
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionView.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 834-835
+matroid-web/src/helpers/geometry.js
+  s_d508cc8c0a118b::t_9b34a29260c945 14-49
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/StreamPreviewsList.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 5,39-52
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 2110
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringAdditionalSettings.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 27-28,67-72,186-190
+matroid-web/src/legacy-components/frontend/components/PolygonSelectorTool.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 4,6,8-16,24-34,45-49,72,75,77-80,88-97,103,105-110,120-124,149-179,204-207,272,276-280,282-283,494-499,518,526,538,543-579,596-600,628-632,657,669-670,672-673,675-688,692,695-697,713-722,764,777,782,788-791,859-860,872-875,881,933,940-941,964-965,974-975,977,1028,1033-1056,1059-1068,1073-1122,1130-1160,1162,1164,1227,1243-1245,1247-1252,1254,1256-1264,1279
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/MonitoringRegionOfInterest.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 1-92
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringRegionOfInterest.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 4,13-17,22-25,50-51,66-73,76-82,85,142-145,149,154-156,164,169-170,174,176
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringForm.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 15-18,48-51,61-68,252-255,341-348,412-413,416-418
+  s_d508cc8c0a118b::t_cb2d23e3208873 14,419
+matroid-web/src/legacy-components/frontend/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.snap
+  s_d508cc8c0a118b::t_0417431bcba2a0 78,92-102,104-105,107-113,115-122,124-137,192,199-200,209-210,216-217,219-220,223-240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "377ec15fb0ca4d386c88c10118c461fc31133fa7",
+  "prompts": {},
+  "sessions": {
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
