@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/components/PolygonSelectorTool.tsx
+  s_d508cc8c0a118b::t_fb45fb4176d3ad 1143-1144
+matroid-web/src/legacy-components/frontend/components/RegionTypeLabelPicker.tsx
+  s_d508cc8c0a118b::t_fe7b4c08a9358a 9-11,64-65,69,117-118,126-127,130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4a1d2aae058e58d7316d7d555feaf87b24b007d9",
+  "prompts": {},
+  "sessions": {
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+matroid-web/src/legacy-components/frontend/components/RegionTypeLabelPicker.tsx
+  s_d508cc8c0a118b::t_ae2fad286f3d48 3,90-100
+public/styles/site/streams_page/_stream_viewer.scss
+  s_d508cc8c0a118b::t_ae2fad286f3d48 731-736,815-816,821-823,851-861
+  s_d508cc8c0a118b::t_8edccde6e9aed6 862-863
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc64a2b2cd236a8b031dac1d05476dabfb5cea4e",
+  "prompts": {},
+  "sessions": {
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
