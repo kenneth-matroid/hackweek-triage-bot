@@ -1,0 +1,33 @@
+routes/src/public_api/new_studio/update_labels.ts
+  s_7b28da686953bd::t_d1de5632625d7f 89
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/ManageLabelsModal.tsx
+  s_7b28da686953bd::t_8615eb83a5e6a3 627-634,637,639-645
+  s_7b28da686953bd::t_3574fb20726551 495-506,513,521
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/ManageLabelsModal.test.tsx
+  s_7b28da686953bd::t_fc99a1c3d982b2 673-722,726-745,749-853
+  s_7b28da686953bd::t_042b47a59718fc 723-725,746-748
+test/controller/api/detector/new_studio/update_labels_test.ts
+  s_7b28da686953bd::t_6647eb37ba9d15 162-190
+  s_7b28da686953bd::t_8146d149a1ade9 784-877
+test/controller/public_api/new_studio/update_labels_test.ts
+  s_7b28da686953bd::t_75a88ccc06d83a 451-475
+routes/src/api/detector/new_studio/update_labels.ts
+  s_7b28da686953bd::t_d5ff03037a453b 122-127
+  s_7b28da686953bd::t_148721a5beddfe 236-258
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b28063b0629d47dbc264fd4d9e865892ada0ba4",
+  "prompts": {},
+  "sessions": {
+    "s_7b28da686953bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6a131e8-93cf-435d-8c68-6219ae026a0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
