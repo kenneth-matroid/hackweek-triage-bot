@@ -1,0 +1,38 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioDatasetProvider.test.tsx
+  s_66f554940cf368::t_767364c6f3e6ac 251-329
+routes/src/api/detector/new_studio/dataset_utils.ts
+  s_66f554940cf368::t_f20ee02d090724 615-616
+  s_66f554940cf368::t_b730da78a70f7a 1067
+  s_66f554940cf368::t_e06d157b894745 798-800
+  s_66f554940cf368::t_8dc1a75a3a9386 552,558
+  s_66f554940cf368::t_44b157df2c3b14 762
+routes/src/public_api/dataset/update_dataset_images.ts
+  s_66f554940cf368::t_38d49b77936e0b 135
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/__tests__/NewStudioAnnotator.test.tsx
+  s_66f554940cf368::t_2fdbac6f5ff3d7 936-938
+  s_66f554940cf368::t_628255da357926 904-935,939-988
+test/controller/public_api/dataset/update_dataset_images_test.ts
+  s_66f554940cf368::t_0a6fdb7a94c10e 1-101
+test/controller/api/detector/new_studio/update_dataset_image_test.ts
+  s_66f554940cf368::t_474fe6d721da21 154-167
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDatasetProvider.tsx
+  s_66f554940cf368::t_98ec8cfd59c6e8 387,393
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/NewStudioAnnotator.tsx
+  s_66f554940cf368::t_a0be1ca03a5138 236-242,250,256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e0e6bd7c3ca75995bdd7c4f50c57579783bd9a51",
+  "prompts": {},
+  "sessions": {
+    "s_66f554940cf368": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc0ca390-0d92-44e8-a941-c5c94f7d5d1a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
