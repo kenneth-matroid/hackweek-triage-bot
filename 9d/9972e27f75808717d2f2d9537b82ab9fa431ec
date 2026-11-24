@@ -1,0 +1,22 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/NewStudioItemWithCustomActions.test.tsx
+  s_b7f5ee3bf554bc::t_0c3391ab1d89b3 13-16,330-359,361-383
+  s_b7f5ee3bf554bc::t_13bc4dc84cfa94 360,385
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/NewStudioItemWithCustomActions.tsx
+  s_b7f5ee3bf554bc::t_f0f8a8ad15ee2f 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9d9972e27f75808717d2f2d9537b82ab9fa431ec",
+  "prompts": {},
+  "sessions": {
+    "s_b7f5ee3bf554bc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f2cd960-e657-4385-8b8f-763cc56805bf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
