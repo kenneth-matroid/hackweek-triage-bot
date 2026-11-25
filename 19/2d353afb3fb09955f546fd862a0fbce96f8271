@@ -105,6 +105,7 @@ common/src/client/frontend_utils.ts
   s_d508cc8c0a118b::t_9b34a29260c945 39,627,636,1655-1656
 matroid-web/src/views/streams/components/task_form/__tests__/MonitoringAdditionalSettings.test.tsx
   s_d508cc8c0a118b::t_9b34a29260c945 20
+  s_7f8e7ab448c52a::t_d6dda4ebb485e3 14-19,21-23
 matroid-web/src/helpers/__tests__/geometry.test.ts
   s_d508cc8c0a118b::t_9b34a29260c945 1-51
 matroid-web/src/queries/monitorings/api.ts
@@ -158,6 +159,14 @@ matroid-web/src/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.
     }
   },
   "sessions": {
+    "s_7f8e7ab448c52a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a85c2a63-1122-4ed4-bdb1-4d34f51dd9e6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_d508cc8c0a118b": {
       "agent_id": {
         "tool": "claude",
