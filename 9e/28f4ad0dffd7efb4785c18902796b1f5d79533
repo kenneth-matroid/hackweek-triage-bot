@@ -1,0 +1,19 @@
+routes/src/public_api/search_monitorings.js
+  s_d508cc8c0a118b::t_33040b267ec7ef 50-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9e28f4ad0dffd7efb4785c18902796b1f5d79533",
+  "prompts": {},
+  "sessions": {
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
