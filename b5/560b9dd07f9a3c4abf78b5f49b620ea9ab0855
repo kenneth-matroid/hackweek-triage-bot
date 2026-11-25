@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/components/__tests__/RegionShapesLayer.test.tsx
+  s_91034c9660716b::t_c0a4efa8de1833 60,68,98,101,104-110
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_91034c9660716b::t_c0a4efa8de1833 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b5560b9dd07f9a3c4abf78b5f49b620ea9ab0855",
+  "prompts": {},
+  "sessions": {
+    "s_91034c9660716b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f913d670-03a0-46d0-be1c-f4cbefcf22fb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
