@@ -1,0 +1,22 @@
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_d834f807981865::t_c4cfeeded76335 1840-1847,1906-1910
+  s_d834f807981865::t_a0b2de20901042 1911
+matroid-web/src/views/streams/components/task_form/rules/RuleEditor.tsx
+  s_d834f807981865::t_c4cfeeded76335 64,76-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1bfb5c61ce8d069160c2191ea6dc1d5cb0e88504",
+  "prompts": {},
+  "sessions": {
+    "s_d834f807981865": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "defc5ea1-c9ef-46c3-89c8-666a513303e2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
