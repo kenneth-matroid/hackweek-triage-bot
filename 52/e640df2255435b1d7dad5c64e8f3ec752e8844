@@ -1,0 +1,19 @@
+public/styles/site/new_studio/_new_studio.scss
+  s_605a217c46d0d9::t_76939ce64b034d 231-232,236-239,242-243,271-272
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "52e640df2255435b1d7dad5c64e8f3ec752e8844",
+  "prompts": {},
+  "sessions": {
+    "s_605a217c46d0d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "673fdfb5-b2dc-4f0e-90d8-6388322c0326",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
