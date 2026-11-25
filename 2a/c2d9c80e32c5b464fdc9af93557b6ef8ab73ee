@@ -12,6 +12,7 @@ matroid-web/src/components/PolygonSelectorTool.tsx
   s_d508cc8c0a118b::t_7e8abbd339248f 13,1044
   s_d508cc8c0a118b::t_ca95a1ecebf1ce 12,14,106,916-922,939,1011-1017,1019-1025,1028,1067
   s_d508cc8c0a118b::t_7bc7219855fd30 1006,1008-1009
+  s_7f8e7ab448c52a::t_c7835f56f2a08a 15
 matroid-web/src/components/__tests__/PolygonSelectorTool.test.tsx
   s_d508cc8c0a118b::t_2337609c3fba91 969-978,1082,1085,1093-1096,1100,1111-1115,1123-1128
   s_d508cc8c0a118b::t_45c33c1d6ae503 1117-1122
@@ -21,6 +22,7 @@ matroid-web/src/helpers/__tests__/geometry.test.ts
 matroid-web/src/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
   s_d508cc8c0a118b::t_6e5f458420d6ee 1,3-7,10-11,16,26,49-50,54-55,68-78,96-99,117-121,124-135,137-146,148-152,155-156,166-169
   s_d508cc8c0a118b::t_106b8da9897039 170
+  s_7f8e7ab448c52a::t_c7835f56f2a08a 12
 matroid-web/src/components/__tests__/RegionShapesLayer.test.tsx
   s_d508cc8c0a118b::t_6a6067b26d0f94 1-5,7-54,58-71,75-77,81-105,109-179,183-224,228-253,257-260,264-265
   s_d508cc8c0a118b::t_f5ad42f9a81306 6,55-57,72-74,78-80,106-108,180-182,225-227,254-256,261-263
@@ -35,6 +37,14 @@ matroid-web/src/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.
   "base_commit_sha": "2ac2d9c80e32c5b464fdc9af93557b6ef8ab73ee",
   "prompts": {},
   "sessions": {
+    "s_7f8e7ab448c52a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a85c2a63-1122-4ed4-bdb1-4d34f51dd9e6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
     "s_d508cc8c0a118b": {
       "agent_id": {
         "tool": "claude",
