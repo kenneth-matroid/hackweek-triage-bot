@@ -1,0 +1,170 @@
+types/type_utils.ts
+  s_d508cc8c0a118b::t_1154365415312f 10,119-120
+  s_d508cc8c0a118b::t_3151982fa73c18 121
+  s_d508cc8c0a118b::t_9b34a29260c945 107-118,126-127,131-132
+types/schemas.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 527-536,543
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 27-28,162,202
+  s_d508cc8c0a118b::t_73ed99b83c9961 26
+lib/src/streams/create_monitoring_helper.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 47-50,142,214-218,225
+  s_d508cc8c0a118b::t_8df4cb6da6042d 46
+routes/src/public_api/monitor_feed.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 141-164
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 14,16,104-158,172-178,180-181,187,404-447
+test/controller/api/feed/feedtask/get_monitorings_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 1-94
+routes/src/public_api/update_monitoring.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 85-86,88-108,238-263,473,531-533
+  s_d508cc8c0a118b::t_b3a8e74ddcfdf6 71,79
+  s_d508cc8c0a118b::t_dd6988ba7b7286 425-427
+  s_d508cc8c0a118b::t_13389eff614ab9 87
+test/controller/api/feed/feedtask/update_monitoring_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 86-101,133-138,343,351,365-369,680,695-746,748-767,772-773,782-860,1288
+  s_d508cc8c0a118b::t_6631902579a785 747,768-771,774-781
+lib/src/streams/focus_area_labels.test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 1-195
+routes/src/api/feed/feedtask/replace_detector.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 22,47-49,240-247,283-324
+routes/src/api/feed/feedtask/create_feed_detecting.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 109,272
+lib/src/streams/focus_area_labels.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 1-85,86-109,113,116-118,120-121,126-139,140-157,162,172-174
+  s_d508cc8c0a118b::t_3bd00b5af6ae1d 110-112,114-115,119,122-125,158-161,163-171
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 30-32,239-240,242-246,289-293,350
+  s_d508cc8c0a118b::t_7da4b4a4b2bd4d 29
+test/controller/api/feed/detection/get_detections_in_range_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 57-70,78,308,653-667
+  s_d508cc8c0a118b::t_d508bba61467eb 668
+test/controller/public_api/update_monitoring_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 191-198,201-206,210,211-212,227,245,258,259,368,402-422
+  s_d508cc8c0a118b::t_50d272a3da6823 241-244,285-289
+  s_d508cc8c0a118b::t_18098d816b5892 200,207,209
+  s_d508cc8c0a118b::t_f24fb0f26e3d7d 9
+  s_d508cc8c0a118b::t_4f6e0f4eb5097a 237-240,246-257,260-284,290-313,334-345
+  s_d508cc8c0a118b::t_4273ae8789f950 346,348-353,355-365,401
+  s_d508cc8c0a118b::t_57e33fbfff0bef 10
+  s_d508cc8c0a118b::t_f632f0a2a9742a 199,208,213-236,314-332
+  s_d508cc8c0a118b::t_25a084a8c284d3 333
+  s_d508cc8c0a118b::t_75396829219587 366
+  s_d508cc8c0a118b::t_224f2c4a7698d5 347,354,367-400
+routes/src/public_api/streams/batch/batch_create_streams.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 173-180
+lib/src/streams/update_monitoring_helper.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 39-43,403-404,433,434,440,729,894,902,909-914
+  s_d508cc8c0a118b::t_32125b284de66b 918-919
+  s_d508cc8c0a118b::t_488410a147375e 952,963
+  s_d508cc8c0a118b::t_c7f1ab2bb32edd 732
+  s_d508cc8c0a118b::t_ffa85e4ca84d41 421-432,435-439,448-450
+  s_d508cc8c0a118b::t_9f7bed66dcfa26 126
+  s_d508cc8c0a118b::t_a3577e558e0b63 915,917-919,950-951,953-962,964-973
+  s_d508cc8c0a118b::t_b8acb8ab4a4d48 723
+  s_d508cc8c0a118b::t_f206743265e67c 983,986-988
+  s_d508cc8c0a118b::t_54200f25028393 724-728,976-982,989
+  s_d508cc8c0a118b::t_75396829219587 468-473,916,920-947
+  s_d508cc8c0a118b::t_a2e26b0a007269 948-949
+  h_1155c4d52f4430 418-420
+test/controller/lib/streams/create_monitoring_helper_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 569-605
+test/controller/api/feed/feedtask/batch/batch_create_streams_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 17,253-273,495-520
+  s_d508cc8c0a118b::t_8008b1cdb242f1 521
+test/controller/public_api/search_monitorings_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 94-100,505
+routes/src/public_api/search_monitorings.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 273
+  s_d508cc8c0a118b::t_33040b267ec7ef 50-54
+routes/src/api/feed/detection/get_detections_in_range.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 147
+test/controller/api/feed/feedtask/replace_detector_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 3,185-253,322,330-331,333,347-349,653-708
+models/src/FocusArea.js
+  s_d508cc8c0a118b::t_3050ea6cf93be5 30-46
+test/python/detector/test_detector.py
+  s_d508cc8c0a118b::t_3050ea6cf93be5 906-1098
+src/python/messages/feed_messages.py
+  s_d508cc8c0a118b::t_3050ea6cf93be5 42-49,158-161
+src/python/detector/detector.py
+  s_d508cc8c0a118b::t_3050ea6cf93be5 23-58,142,195,197,271,370-383,385-388,391-413
+test/python/messages/test_feed_messages.py
+  s_d508cc8c0a118b::t_3050ea6cf93be5 3,276-315
+  s_d508cc8c0a118b::t_d3dd1dd853c340 316-317
+models/src/FocusArea.test.ts
+  s_d508cc8c0a118b::t_3050ea6cf93be5 1-27
+matroid-web/src/views/streams/components/task_form/MonitoringDetectorSelection.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 12,87-96,98-101
+matroid-web/src/components/RegionTypeLabelPicker.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 1-5,7-169
+matroid-web/src/components/__tests__/PolygonSelectorTool.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 14,17-20,101-122,125,138,142-143,163,199-229,267,293-302,356,406-408,424,439-441,470-471,475-485,488-495,498-570,645-650,659,665-667,669,686,710,728-738,754-764,872-882,891,925,942,968-1173,1187,1198-1287
+  s_d508cc8c0a118b::t_eef63c1fcd4b03 1288
+common/src/client/frontend_utils.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 39,627,636,1655-1656
+matroid-web/src/views/streams/components/task_form/__tests__/MonitoringAdditionalSettings.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 20
+matroid-web/src/helpers/__tests__/geometry.test.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-51
+matroid-web/src/queries/monitorings/api.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 2,7,13-14,17-20,60,64,205-206
+common/src/client/region_areas.test.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-174
+matroid-web/src/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 1-3,6,18,21-32,35-37,45-48,62-86,97-98,105-107,109,111,116,143,148-150,157,165,180,195-207,214,220-221,239-251,262
+matroid-web/src/views/streams/components/task_form/__tests__/MonitoringForm.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 19,82-84,924-1003,1359-1437
+  s_d508cc8c0a118b::t_3a66abdc9ee38a 1438-1439
+matroid-web/src/queries/monitorings/__tests__/api.test.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-90
+matroid-web/src/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 94-210
+public/styles/site/streams_page/_stream_viewer.scss
+  s_d508cc8c0a118b::t_9b34a29260c945 701,731-861
+  s_d508cc8c0a118b::t_23074ff95a10b1 862
+common/src/client/region_areas.ts
+  s_d508cc8c0a118b::t_9b34a29260c945 1-209
+matroid-web/src/views/streams/components/feed_tasks/DetectionView.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 840-841
+matroid-web/src/helpers/geometry.js
+  s_d508cc8c0a118b::t_9b34a29260c945 14-49
+matroid-web/src/views/streams/components/task_form/StreamPreviewsList.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 5,39-52
+matroid-web/src/views/dashboard/components/RecentDetections.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 2116
+matroid-web/src/views/streams/components/task_form/MonitoringAdditionalSettings.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 27-28,67-72,186-190
+matroid-web/src/components/PolygonSelectorTool.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 4,6,8-15,24-34,45-49,72,75,77-80,88-97,103,105-110,120-124,149-179,204-207,272,276-280,282-283,494-499,518,526,538,543-579,596-600,628-632,657,669-670,672-673,675-688,692,695-697,713-722,764,777,782,788-791,859-860,872-875,881,933,940-941,964-965,974-975,977,1028,1033-1056,1059-1068,1073-1122,1130-1160,1162,1164,1227,1243-1245,1247-1252,1254,1256-1264,1279
+matroid-web/src/views/streams/components/task_form/__tests__/MonitoringRegionOfInterest.test.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 1-92
+matroid-web/src/views/streams/components/task_form/MonitoringRegionOfInterest.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 4,13-17,22-25,50-51,66-73,76-82,85,142-145,149,154-156,164,169-170,174,176
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_d508cc8c0a118b::t_9b34a29260c945 15-18,48-51,61-68,252-255,341-348,412-413,416-418
+  s_d508cc8c0a118b::t_cb2d23e3208873 14,419
+matroid-web/src/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.snap
+  s_d508cc8c0a118b::t_0417431bcba2a0 78,92-102,104-105,107-113,115-122,124-137,192,199-200,209-210,216-217,219-220,223-240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "192d353afb3fb09955f546fd862a0fbce96f8271",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  },
+  "sessions": {
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
