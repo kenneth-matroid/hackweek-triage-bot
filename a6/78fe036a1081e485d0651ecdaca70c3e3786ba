@@ -1,0 +1,44 @@
+matroid-web/src/helpers/geometry.js
+  s_fbe633805f2d43::t_7d230064574d83 36-37
+  s_fbe633805f2d43::t_c56fb59656c8cf 35,38-60,63,65
+  s_fbe633805f2d43::t_d1d240eb320e79 61-62,64
+matroid-web/src/helpers/__tests__/geometry.test.ts
+  s_fbe633805f2d43::t_160572175317fc 39-70
+  s_fbe633805f2d43::t_546ef0326180de 2
+matroid-web/src/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_fbe633805f2d43::t_cfc3ad797f3113 96
+  s_fbe633805f2d43::t_6b2100ed2bc263 145,152,166-168,170
+  s_fbe633805f2d43::t_17ee4928e40751 123-125
+matroid-web/src/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_fbe633805f2d43::t_823ec7767c68b4 2,4
+matroid-web/src/components/RegionShapesLayer.tsx
+  s_fbe633805f2d43::t_18cf3fc2fa29e6 4,32,50-51,58-62,74-75,91-95,97,130-131,133,140-141,146-157,161,163,167,174,177-181,184,193,196,207,212-214,218,225,233,254,256
+matroid-web/src/components/__tests__/RegionShapesLayer.test.tsx
+  s_fbe633805f2d43::t_ca064f5a5b9457 14,21-22,24-27,30,34-35,38,40-41,46-53,63-64,73-75,78,81,86-90,92-103,105-130,172,189,200,203,209-210,214-217,220,223-227,230-234,240,251-253,256,265,270-280,282-292,295-297,301,306-307,310-324,327
+  s_fbe633805f2d43::t_888b65d8db6a91 104
+public/styles/site/streams_page/_stream_viewer.scss
+  s_fbe633805f2d43::t_888b3a4d071f20 725,727-728,734-741,751
+matroid-web/src/components/__tests__/PolygonSelectorTool.test.tsx
+  s_fbe633805f2d43::t_7da3b72b74c7a9 973-974,977-978
+  s_fbe633805f2d43::t_3ae6a980a09715 1084
+  s_fbe633805f2d43::t_d2fd0c750a0d4c 1096-1098
+  s_fbe633805f2d43::t_45c5e7a3d4e01a 1102,1112,1114-1116,1120-1122
+matroid-web/src/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.snap
+  s_fbe633805f2d43::t_0382ebb9dfa405 194-195,206,209,213,216,221,223,230,232,239,241,248,250,257,263,266-267,271,274-275,281-282,288,294,297-298,302,305-306,312-313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a678fe036a1081e485d0651ecdaca70c3e3786ba",
+  "prompts": {},
+  "sessions": {
+    "s_fbe633805f2d43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7c680ac9-f9e6-488d-b51c-d40076b0206d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
