@@ -1,0 +1,28 @@
+types/schemas.ts
+  s_52ccd2124a141b::t_ec3cdf32f9d7f4 527-528,530-531
+lib/src/streams/focus_area_labels.ts
+  s_52ccd2124a141b::t_2e201d2decdbe7 67-68
+  s_52ccd2124a141b::t_cb3b50e08872f4 2
+  s_52ccd2124a141b::t_c5dfcde857c46d 149,154,157-158
+types/type_utils.ts
+  s_52ccd2124a141b::t_9a6fa62f91ddc2 107-111
+routes/src/api/feed/feedtask/replace_detector.js
+  s_52ccd2124a141b::t_e14c64f670bb8b 319-325
+  s_52ccd2124a141b::t_059ca2d3cef39c 48,50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "48d63ff47aaa71ed07e11715b41cc9b04ab6bc17",
+  "prompts": {},
+  "sessions": {
+    "s_52ccd2124a141b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8b5c43c-59b3-4daa-83c1-069710ac8684",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
