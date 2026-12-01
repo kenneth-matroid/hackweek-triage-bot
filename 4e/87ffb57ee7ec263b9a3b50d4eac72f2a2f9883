@@ -1,0 +1,23 @@
+test/controller/api/user/update_user_test.js
+  s_212ef9e0b175a8::t_d1b4d98df33204 589-620,622
+  s_212ef9e0b175a8::t_c7d06d46c83291 621
+routes/src/api/user/update_user.js
+  s_212ef9e0b175a8::t_e1625f86f15135 351-355
+  s_212ef9e0b175a8::t_03be7a9056a182 334-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e87ffb57ee7ec263b9a3b50d4eac72f2a2f9883",
+  "prompts": {},
+  "sessions": {
+    "s_212ef9e0b175a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3caf0c18-72df-4fc4-acdc-34c2e69bf57b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
