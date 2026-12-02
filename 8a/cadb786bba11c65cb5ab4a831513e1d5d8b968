@@ -1,0 +1,19 @@
+test/controller/api/feed/feedtask/update_monitoring_rules_test.ts
+  s_79bd1623dbec88::t_3fa5a7203a0821 358
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8acadb786bba11c65cb5ab4a831513e1d5d8b968",
+  "prompts": {},
+  "sessions": {
+    "s_79bd1623dbec88": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "faf29969-968a-413a-9113-b75f97094bc7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
