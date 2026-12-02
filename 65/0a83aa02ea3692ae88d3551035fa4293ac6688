@@ -1,0 +1,20 @@
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_504a9fcb447eef::t_768f27da9c9477 1440
+  s_504a9fcb447eef::t_f09a83cf2edb1f 1398-1402
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "650a83aa02ea3692ae88d3551035fa4293ac6688",
+  "prompts": {},
+  "sessions": {
+    "s_504a9fcb447eef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3e414f9-531e-4079-aa48-7d524b4700e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
