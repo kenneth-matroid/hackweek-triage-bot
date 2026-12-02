@@ -1,0 +1,35 @@
+types/permissions/AbilityDefinition.ts
+  s_1ff6c72c4724a2::t_4cfbad68e6f3c8 174
+data-migration-service/src/migrations/20261119005416-assembly-verification-feature.ts
+  s_1ff6c72c4724a2::t_744b197c484370 1-2,4,5-24,36-37,49-50,61-68
+  s_1ff6c72c4724a2::t_e44e853a32a33d 38-39,43-48,51-52,69-73
+data-migration-service/test/migrations/assembly-verification-feature.test.ts
+  s_1ff6c72c4724a2::t_744b197c484370 2-8,16-17,19,21,23-24,27-41,45,47-63,70,72-77,88-90
+  s_1ff6c72c4724a2::t_e44e853a32a33d 1,9,18,20,22,25-26,71,78-87
+common/src/rules/validate_rule_tree.test.ts
+  s_1ff6c72c4724a2::t_d424b18c847301 1-49,53-178,184-201
+  s_1ff6c72c4724a2::t_c67b2377ee3129 50-52,179-183
+common/src/rules/validate_rule_tree.ts
+  s_1ff6c72c4724a2::t_447dcfa66e15f8 69,75,82
+  s_1ff6c72c4724a2::t_3570e21746e7ff 1-68,70-74,76-81,83-164
+common/src/rules/limits.ts
+  s_1ff6c72c4724a2::t_b2e36ad4145216 1-8
+types/rules.ts
+  s_1ff6c72c4724a2::t_1db8ea4860e226 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5778f84d12b2c4657fa1307bb6ed8f22e5bb3845",
+  "prompts": {},
+  "sessions": {
+    "s_1ff6c72c4724a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
