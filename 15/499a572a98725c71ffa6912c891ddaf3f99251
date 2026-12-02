@@ -1,0 +1,21 @@
+matroid-web/src/views/streams/components/feed_tasks/__tests__/DecisionPanel.test.tsx
+  s_21954bd00a9f74::t_c849261f6008ed 6-7
+matroid-web/src/views/streams/components/feed_tasks/grid_items.ts
+  s_21954bd00a9f74::t_ed89ef0a8b8182 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "15499a572a98725c71ffa6912c891ddaf3f99251",
+  "prompts": {},
+  "sessions": {
+    "s_21954bd00a9f74": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7abb5e62-0af7-49dc-ae0d-3b93b0246fb1",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
