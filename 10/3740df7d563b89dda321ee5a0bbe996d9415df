@@ -1,0 +1,40 @@
+common/src/client/region_areas.ts
+  s_e3ff3060717791::t_42010288881e3b 141
+  s_e3ff3060717791::t_859793497b0d7e 13,20,24,30,45,61,106,121,191
+matroid-web/src/views/streams/components/task_form/MonitoringDetectorSelection.tsx
+  s_e3ff3060717791::t_859793497b0d7e 98
+matroid-web/src/components/RegionShapesLayer.tsx
+  s_e3ff3060717791::t_a7fdd2388e31f1 37
+  s_e3ff3060717791::t_859793497b0d7e 12,15,18,24,32,89
+matroid-web/src/views/streams/components/task_form/MonitoringRegionOfInterest.tsx
+  s_e3ff3060717791::t_859793497b0d7e 23,64,66
+matroid-web/src/queries/monitorings/__tests__/api.test.ts
+  s_e3ff3060717791::t_859793497b0d7e 26
+matroid-web/src/components/PolygonSelectorTool.tsx
+  s_e3ff3060717791::t_9b4452bc0702bc 794
+  s_e3ff3060717791::t_859793497b0d7e 78,500,741,744,752,921,1058
+types/type_utils.ts
+  s_e3ff3060717791::t_859793497b0d7e 106,115,205
+matroid-web/src/components/__tests__/PolygonSelectorTool.test.tsx
+  s_e3ff3060717791::t_859793497b0d7e 100,520
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_e3ff3060717791::t_859793497b0d7e 71,348
+matroid-web/src/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_e3ff3060717791::t_859793497b0d7e 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "103740df7d563b89dda321ee5a0bbe996d9415df",
+  "prompts": {},
+  "sessions": {
+    "s_e3ff3060717791": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "238f0ed5-f3e2-49a8-9da0-eacbb252e4bc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
