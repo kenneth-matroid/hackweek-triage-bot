@@ -1,0 +1,23 @@
+types/frontend_schemas.ts
+  s_6161b963756e08::t_ab3f4f92fb0e22 232-237,239-241
+matroid-web/src/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_6161b963756e08::t_c16bb301e8d7ae 1177
+matroid-web/src/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_6161b963756e08::t_ab3f4f92fb0e22 48,50-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f5a9bf5d497dfa4dc5dafe23e094a3747f3b8979",
+  "prompts": {},
+  "sessions": {
+    "s_6161b963756e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8f1682-c73f-48ac-a70d-c77d82ab68a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
