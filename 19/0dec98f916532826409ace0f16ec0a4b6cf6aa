@@ -1,0 +1,29 @@
+matroid-web/src/components/__tests__/RegionShapesLayer.test.tsx
+  s_6161b963756e08::t_13d9f5dfc3a287 140-144
+public/styles/site/streams_page/_stream_viewer.scss
+  s_6161b963756e08::t_ab3f4f92fb0e22 724-728,741-753,756,762,767
+matroid-web/src/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx
+  s_6161b963756e08::t_22d4a3a0da9201 262,271-276
+matroid-web/src/components/RegionShapesLayer.tsx
+  s_6161b963756e08::t_ab3f4f92fb0e22 24,32,75-79,187-190
+matroid-web/src/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_6161b963756e08::t_13d9f5dfc3a287 23-24,26,35,49,54,62,66-68,80,104,109,137
+matroid-web/src/components/__tests__/__snapshots__/PolygonSelectorTool.test.tsx.snap
+  s_6161b963756e08::t_f70e57c66b4b33 237,240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "190dec98f916532826409ace0f16ec0a4b6cf6aa",
+  "prompts": {},
+  "sessions": {
+    "s_6161b963756e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8f1682-c73f-48ac-a70d-c77d82ab68a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
