@@ -1,0 +1,27 @@
+lib/src/streams/focus_area_labels.ts
+  s_6161b963756e08::t_7f85848498adf9 115-125,128
+  s_6161b963756e08::t_c1c7a7f4ba0558 139-145
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_6161b963756e08::t_33b020110d0fb0 27,197
+lib/src/streams/focus_area_labels.test.ts
+  s_6161b963756e08::t_9628a2330ef4e2 5
+  s_6161b963756e08::t_f62a2dd8d38049 69-107
+lib/src/streams/update_monitoring_helper.js
+  s_6161b963756e08::t_33b020110d0fb0 43,899
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e37d1eca21a04cec791d084f1d3e668842a81c10",
+  "prompts": {},
+  "sessions": {
+    "s_6161b963756e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8f1682-c73f-48ac-a70d-c77d82ab68a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

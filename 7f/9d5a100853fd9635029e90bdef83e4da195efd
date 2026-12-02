@@ -1,0 +1,35 @@
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_6161b963756e08::t_0f9f0418db8249 197-200
+  s_6161b963756e08::t_52a2e1f4fe7774 27
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_6161b963756e08::t_873a1154b7dd24 30
+  s_6161b963756e08::t_29f5e1ff1d4d0d 322
+  s_6161b963756e08::t_c0264c593c533c 343-345
+lib/src/streams/focus_area_labels.ts
+  s_6161b963756e08::t_ff3a159443cf08 109-130
+  s_6161b963756e08::t_9f9079181720a7 2
+lib/src/streams/focus_area_labels.test.ts
+  s_6161b963756e08::t_3ccdcb202ce59b 2
+  s_6161b963756e08::t_e4c950c8333cf2 68-100,102-114
+  s_6161b963756e08::t_7317b2601fdfa7 101
+lib/src/streams/update_monitoring_helper.js
+  s_6161b963756e08::t_5607932c6af192 940
+  s_6161b963756e08::t_b173b901b6ebf0 898-901
+  s_6161b963756e08::t_839905c8466a11 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f9d5a100853fd9635029e90bdef83e4da195efd",
+  "prompts": {},
+  "sessions": {
+    "s_6161b963756e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8f1682-c73f-48ac-a70d-c77d82ab68a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
