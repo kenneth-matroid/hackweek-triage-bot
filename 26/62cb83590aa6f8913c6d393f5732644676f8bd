@@ -1,0 +1,22 @@
+data-migration-service/src/migrations/20261119005416-assembly-verification-feature.ts
+  s_560aa3b595544e::t_3765352e562916 3,25-35,40-42,53-60
+data-migration-service/test/migrations/assembly-verification-feature.test.ts
+  s_560aa3b595544e::t_546f38137a8e81 42-44,46,64-67
+  s_560aa3b595544e::t_0de455120ac769 10-15,68-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2662cb83590aa6f8913c6d393f5732644676f8bd",
+  "prompts": {},
+  "sessions": {
+    "s_560aa3b595544e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65df0db0-d7f1-4be1-b301-d581fa4bbade",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
