@@ -1,0 +1,22 @@
+test/controller/api/feed/feedtask/create_monitoring_rules_test.ts
+  s_79bd1623dbec88::t_5749e4ed1c93a6 115
+  s_79bd1623dbec88::t_20e70bc9845619 65
+matroid-web/src/views/streams/components/task_form/rules/__tests__/MonitoringRulesStep.test.tsx
+  s_79bd1623dbec88::t_20e70bc9845619 145-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a615ef1f4d7e3e3459d7c898e0e2af4a1b4af738",
+  "prompts": {},
+  "sessions": {
+    "s_79bd1623dbec88": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "faf29969-968a-413a-9113-b75f97094bc7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
