@@ -1,0 +1,21 @@
+common/src/client/frontend_utils.ts
+  s_6161b963756e08::t_0f00b25f0e849c 49-52,677-678,687-689,694
+matroid-web/src/components/RegionShapesLayer.tsx
+  s_6161b963756e08::t_0f00b25f0e849c 37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70956da455ec9dd2e2934ea91d7b079a587e41bd",
+  "prompts": {},
+  "sessions": {
+    "s_6161b963756e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8f1682-c73f-48ac-a70d-c77d82ab68a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
