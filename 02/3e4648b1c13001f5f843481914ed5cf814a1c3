@@ -1,0 +1,19 @@
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_47aee6be799b1b::t_10b2584aaa83a2 1413-1426,1486-1488,1522,1533,1537
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "023e4648b1c13001f5f843481914ed5cf814a1c3",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
