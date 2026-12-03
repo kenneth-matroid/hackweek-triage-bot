@@ -1,0 +1,52 @@
+types/permissions/AbilityDefinition.ts
+  s_1ff6c72c4724a2::t_4cfbad68e6f3c8 174
+data-migration-service/src/migrations/20261119005416-assembly-verification-feature.ts
+  s_1ff6c72c4724a2::t_744b197c484370 1-2,4,5-24,36-37,49-50,61-68
+  s_1ff6c72c4724a2::t_e44e853a32a33d 38-39,43-48,51-52,69-73
+data-migration-service/test/migrations/assembly-verification-feature.test.ts
+  s_1ff6c72c4724a2::t_744b197c484370 2-8,16-17,19,21,23-24,27-41,45,47-63,70,72-77,88-90
+  s_1ff6c72c4724a2::t_e44e853a32a33d 1,9,18,20,22,25-26,71,78-87
+common/src/rules/validate_rule_tree.test.ts
+  s_1ff6c72c4724a2::t_d424b18c847301 1-2,4-25,33-35,45-64,68-74,77-80,92,99-196,227-230,269-271,277-294
+  s_1ff6c72c4724a2::t_c67b2377ee3129 65-67,272-276
+  s_1ff6c72c4724a2::t_99c73a64c031e5 231-232,234,238-240
+  s_1ff6c72c4724a2::t_658d4679a7a73f 235-237
+  s_1ff6c72c4724a2::t_dee0cd3060ca45 207-226
+  s_1ff6c72c4724a2::t_2c1ac3e8561f43 233
+  s_1ff6c72c4724a2::t_433bc7de613eab 3,26-32,36-44,75-76,81-91,93-98
+common/src/rules/validate_rule_tree.ts
+  s_1ff6c72c4724a2::t_447dcfa66e15f8 81,87,94
+  s_1ff6c72c4724a2::t_3570e21746e7ff 10-11,13-15,24-26,27-28,38-42,44-46,48-65,67,69-80,82-86,88-93,95-96,114-131,133-138,140-154,162-164,172-178,179-191
+  s_1ff6c72c4724a2::t_a0d4c3d8fc179d 1-2,16-17,29-37,66,68,111,113,132,139,165
+  s_1ff6c72c4724a2::t_c4dc70b52fa534 18-23,97-110,112,155-158
+common/src/rules/limits.ts
+  s_1ff6c72c4724a2::t_b2e36ad4145216 1-4,7-8
+  s_1ff6c72c4724a2::t_c4dc70b52fa534 5-6
+types/rules.ts
+  s_1ff6c72c4724a2::t_1db8ea4860e226 1-2,4,11-29
+common/src/rules/evaluate_rule.test.ts
+  s_1ff6c72c4724a2::t_00690d0d11d72e 1-29,35-62,69-75,81-97,102-114,115-118,120-133,139-156
+  s_1ff6c72c4724a2::t_c67b2377ee3129 76-80,98-101,134-138
+  s_1ff6c72c4724a2::t_9a88c75fe73bb1 63-68
+common/src/rules/evaluate_rule.ts
+  s_1ff6c72c4724a2::t_8b6faa4c430122 24-32,34-37
+  s_1ff6c72c4724a2::t_0636c65c76fb78 50-51,53
+  s_1ff6c72c4724a2::t_d7ebe47254a4f2 1,3-9,11,13,20,22,42-43,46,48-49,54-58,60-67,69-70,75-97,99-102,104-117
+  s_1ff6c72c4724a2::t_c28fe2d7109850 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "725dbfe010a5445fad0bf2d7871f04e85e6ec97b",
+  "prompts": {},
+  "sessions": {
+    "s_1ff6c72c4724a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+models/src/Decision.ts
+  s_3c5e10758ca082::t_bce6f53d994ae2 45,47-48
+models/src/Decision.test.ts
+  s_3c5e10758ca082::t_447c72efd6a4e2 4,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3514ee06cfc7dba04d2e9697b138a436c454592c",
+  "prompts": {},
+  "sessions": {
+    "s_3c5e10758ca082": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83b80b0-aa9a-4885-8b90-482edb958236",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
