@@ -1,0 +1,31 @@
+matroid-web/src/views/streams/components/task_form/rules/__tests__/MonitoringFormRules.test.tsx
+  s_fae5405fa41688::t_7ebe5367eb2f3a 571-588
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_fae5405fa41688::t_ec34c7b9d95172 1765-1769
+matroid-web/src/views/streams/components/task_form/rules/MonitoringRulesStep.tsx
+  s_fae5405fa41688::t_ec34c7b9d95172 33-34,80,289
+matroid-web/src/views/streams/components/task_form/MonitoringThresholds.tsx
+  s_fae5405fa41688::t_ec34c7b9d95172 16
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_fae5405fa41688::t_ec34c7b9d95172 57,122-129,455
+matroid-web/src/views/streams/components/task_form/rules/RuleCondition.tsx
+  s_fae5405fa41688::t_ec34c7b9d95172 33-38
+matroid-web/src/views/streams/components/task_form/rules/__tests__/MonitoringRulesStep.test.tsx
+  s_fae5405fa41688::t_b69514eea208c3 74,94,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bb0859fe74d799b0157c439410baeb1a0a1f5c5",
+  "prompts": {},
+  "sessions": {
+    "s_fae5405fa41688": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "33f77f4b-9f10-4928-b69f-c1623406e224",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
