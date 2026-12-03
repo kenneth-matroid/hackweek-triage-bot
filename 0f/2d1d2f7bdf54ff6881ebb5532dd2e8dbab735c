@@ -1,0 +1,20 @@
+matroid-web/src/views/streams/components/task_form/rules/RuleCondition.tsx
+  s_3c5e10758ca082::t_c6e7d46c974da2 5
+  s_3c5e10758ca082::t_880f784a07c3e5 10-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f2d1d2f7bdf54ff6881ebb5532dd2e8dbab735c",
+  "prompts": {},
+  "sessions": {
+    "s_3c5e10758ca082": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83b80b0-aa9a-4885-8b90-482edb958236",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
