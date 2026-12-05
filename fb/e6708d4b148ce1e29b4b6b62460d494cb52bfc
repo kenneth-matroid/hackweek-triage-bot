@@ -1,0 +1,38 @@
+test/controller/api/detector/detector_information_test.js
+  s_e074ef91f5ed75::t_65396a36aee84b 8-9,13-22,115,132,153,170,201,218-267,274
+routes/src/web/index.js
+  s_e074ef91f5ed75::t_b223690944a6b1 771
+routes/src/public_api/index.js
+  s_e074ef91f5ed75::t_b223690944a6b1 513
+test/controller/index_test.js
+  s_e074ef91f5ed75::t_07a2ab6802f971 3210-3258
+routes/src/public_api/detectors/export_detector.ts
+  s_e074ef91f5ed75::t_5c4b7d8c4487bb 46-47
+test/controller/public_api/detectors/transfer_status_test.ts
+  s_e074ef91f5ed75::t_9f93b3cb5044d5 75-79,84,89,92-94,157-168,172,269-273
+routes/src/public_api/detectors/transfer_status.ts
+  s_e074ef91f5ed75::t_b223690944a6b1 93-98
+  s_e074ef91f5ed75::t_5c4b7d8c4487bb 68
+routes/src/api/detector/detector_information.js
+  s_e074ef91f5ed75::t_53dd981cd2a94b 46
+  s_e074ef91f5ed75::t_c402dfacfb45b2 29-30,36-45,47-50,111-112,229-232,234-235
+  s_e074ef91f5ed75::t_504ecf0c9d9034 28
+test/routes/test/test-detector-transfers.js
+  s_e074ef91f5ed75::t_7792477e4f4869 356-368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fbe6708d4b148ce1e29b4b6b62460d494cb52bfc",
+  "prompts": {},
+  "sessions": {
+    "s_e074ef91f5ed75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3c4261e-8142-42fe-a0fa-beb00e2586fb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
