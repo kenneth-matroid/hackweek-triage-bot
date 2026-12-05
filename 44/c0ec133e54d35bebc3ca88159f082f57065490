@@ -1,0 +1,24 @@
+test/controller/api/detector/detector_information_test.js
+  s_e074ef91f5ed75::t_9a6a1fb44fec24 276
+  s_e074ef91f5ed75::t_4452f05e123761 277
+routes/src/api/detector/detector_information.js
+  s_e074ef91f5ed75::t_111d3df4145b44 229-230,232-233
+routes/src/public_api/index.js
+  s_e074ef91f5ed75::t_111d3df4145b44 533-534
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "44c0ec133e54d35bebc3ca88159f082f57065490",
+  "prompts": {},
+  "sessions": {
+    "s_e074ef91f5ed75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3c4261e-8142-42fe-a0fa-beb00e2586fb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
