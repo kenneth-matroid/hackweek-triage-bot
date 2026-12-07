@@ -1,0 +1,56 @@
+routes/src/web/index.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 12-14,774
+routes/src/api/detector/detector_information.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 28-33,39-53,114-118
+  s_bc4a203bd5a8e7::t_dc60debb4cb76a 119
+routes/src/public_api/detectors/export_detector.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 46-47
+test/controller/api/detector/detector_information_test.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 8-9,13-22,115,132,153,170,201,218-301,308
+routes/src/api/detector/export_detector.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 15-17,21-22,43-51
+  s_bc4a203bd5a8e7::t_c6818c9ec09c8e 52
+routes/src/web/studio.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 251
+test/controller/index_test.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 3210-3287
+test/routes/test/test-detector-transfers.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 356-368
+test/controller/api/detector/export_import/export_detector_test.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 13,24-29,245-291
+routes/src/api/detector/new_studio/get_dataset.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 5,80-88,115-119
+test/controller/public_api/detectors/transfer_status_test.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 75-79,84,89,92-94,157-168,172,269-273
+test/routes/test/test-dataset.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 61-64
+test/controller/helpers/detector_transfer/export_access_test.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 4-7,58-75
+  s_bc4a203bd5a8e7::t_2476928eac5276 76
+routes/src/public_api/detectors/transfer_status.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 68,93-98
+routes/src/helpers/detector_transfer/export_access.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 1-2,9,19-35
+  s_bc4a203bd5a8e7::t_92552ae94ee28a 36
+routes/src/public_api/index.js
+  s_bc4a203bd5a8e7::t_a28954ba94d774 513,533-534,1179
+test/controller/api/detector/new_studio/get_dataset_test.ts
+  s_bc4a203bd5a8e7::t_a28954ba94d774 22,469-480,821,1770,1788-1827
+  s_bc4a203bd5a8e7::t_d4b58e2b432995 1828-1829
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "be3182f7fda35b568b6c8ac38f2d2f6237acaa19",
+  "prompts": {},
+  "sessions": {
+    "s_bc4a203bd5a8e7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ceeaf49-f5fe-429d-a526-ea4f7b3e1c63",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
