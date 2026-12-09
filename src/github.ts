@@ -64,7 +64,7 @@ export async function handleIssue(
           body: issue.body ?? '',
           url: issue.html_url,
           comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
-        }, sha, logger))) ?? {};
+        }, sha, logger), (r) => r?.usage)) ?? {};
       const next = getNextState(TRIAGING, verdict, body);
       logger.info('triage result', { verdict, next });
       if (body && next !== ERROR) {

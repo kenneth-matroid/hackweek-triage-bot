@@ -21,13 +21,15 @@ export function issueLogger(issueNumber: number, dir = LOG_DIR) {
   });
 }
 
-// Logs the start and end of one step, with how long it took. A failure is logged and rethrown.
-export async function step<T>(logger: Logger, name: string, fn: () => Promise<T>): Promise<T> {
+// Logs the start and end of one step, with how long it took. tag appends to the end message, such as a
+// model step's tokens and model. A failure is logged and rethrown.
+export async function step<T>(logger: Logger, name: string, fn: () => Promise<T>, tag?: (out: T) => string | undefined): Promise<T> {
   const started = Date.now();
   logger.info(`start ${name}`);
   try {
     const out = await fn();
-    logger.info(`end ${name}`, { ms: Date.now() - started });
+    const suffix = tag?.(out);
+    logger.info(suffix ? `end ${name} ${suffix}` : `end ${name}`, { ms: Date.now() - started });
     return out;
   } catch (err) {
     logger.error(`failed ${name}`, { ms: Date.now() - started, error: message(err) });
