@@ -107,8 +107,11 @@ test('verifyRepro only counts a test that failed in a test', () => {
     [jest('Test suite failed to run\nCannot find module x'), 'matroid-web/src/a.test.ts', /setup/],
     [jest('0 passing (15s)\n1 failing\n1) "before all" hook in "{root}":\nError: Timeout of 15000ms exceeded.'), 'matroid-web/src/a.test.ts', /setup/],
     [jest('bwrap: execvp /usr/bin/zsh: No such file or directory'), 'matroid-web/src/a.test.ts', /no failing test/],
-    [jest('Tests: 1 failed'), 'matroid-web/src/b.test.ts', /no run/],
-    [[{ command: 'echo matroid-web/src/a.test.ts', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no run/],
+    [jest('Tests: 1 failed'), 'matroid-web/src/b.test.ts', /no bare test command run/],
+    [[{ command: 'echo matroid-web/src/a.test.ts', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no bare test command run/],
+    // A pipe hides jest's exit status, so a wrapped run never counts.
+    [[{ command: 'timeout 300 yarn jest matroid-web/src/a.test.ts 2>&1 | tail -40', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no bare test command run/],
+    [[{ command: 'cd matroid-web && yarn jest matroid-web/src/a.test.ts', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no bare test command run/],
     [jest('Tests: 1 failed'), 'matroid-python/a_test.py', /no reproduction test/],
     [jest('Tests: 1 failed'), undefined, /no reproduction test/],
   ];

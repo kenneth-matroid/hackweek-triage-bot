@@ -62,8 +62,9 @@ export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
   if (!reproTest || !isReproPath(reproTest)) return { verified: false, reason: 'no reproduction test in the frontend source or controller tests' };
   // Workspace commands take the path relative to the workspace, such as src/a.test.ts for common/src/a.test.ts.
   const names = [reproTest.replace(/^\.\//, ''), reproTest.replace(/^\.\//, '').split('/').slice(1).join('/')];
-  const run = runs.findLast((r) => TEST_COMMANDS.some((c) => r.command.startsWith(`${c} `)) && names.some((n) => r.command.includes(n)));
-  if (!run) return { verified: false, reason: `the bot found no run of ${reproTest}` };
+  // Only the bare command counts: a wrapper or a pipe (timeout, | tail) changes the exit status the bot reads.
+  const run = runs.findLast((r) => TEST_COMMANDS.some((c) => names.some((n) => r.command.trim() === `${c} ${n}`)));
+  if (!run) return { verified: false, reason: `the bot found no bare test command run of ${reproTest}` };
   const failure = run.output.slice(-1500);
   if (!run.isError) return { verified: false, reason: `${reproTest} passed`, failure };
   if (SETUP_FAILURE.test(run.output)) return { verified: false, reason: `${reproTest} failed in test setup, not in a test`, failure };
@@ -205,6 +206,8 @@ test/controller/), and run only that file with one of these commands, passing th
 - matroid-web/src: yarn jest <path from the repository root>
 - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
 - routes/src: yarn test-controller-one-ts <path from the repository root>
+Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
+redirect. The bot reads the exit status of that exact command and ignores any other run.
 Do not change existing files and do not fix the bug.
 
 <issue number="${issue.number}" url="${issue.url}">
@@ -284,7 +287,7 @@ ${comments}
       // The worktree is removed after triage, so the test text goes into the result and the issue log.
       const testPath = verdict.repro_test && join(root, verdict.repro_test);
       if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
-      logger.info('repro check', { ...repro, repro_test: verdict.repro_test, tree: problem, runs: runs.length });
+      logger.info('repro check', { ...repro, repro_test: verdict.repro_test, tree: problem, runs: runs.map((r) => ({ command: r.command, isError: r.isError })) });
       return { ...verdict, ...repro };
     }
     throw new Error('agent returned no result');
