@@ -13,7 +13,8 @@ import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRe
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
 import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
-import type { Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
+import { findMedia, interleave, mergeText, signPlaylist } from './media.ts';
+import type { Media, Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
 const quiet = () => createLogger({ silent: true });
@@ -285,6 +286,47 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
   assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
+});
+
+const IMG = 'https://github.com/user-attachments/assets/5e24a65d-f935-421c-a689-70d279256dd3';
+const VID = 'https://github.com/user-attachments/assets/77e45a8b-f428-41e5-a67a-d0ea3fc3df7c';
+const OLD = 'https://github.com/matroid/matroid/assets/1234/0a1b2c3d-0000-4000-8000-000000000000';
+const LOOM_URL = 'https://www.loom.com/share/017808a484e04f65ac34924c86bfb9bb';
+
+test('findMedia lists attachments once, in order, and the video links it cannot fetch', () => {
+  const body = `<img width="304" alt="image" src="${IMG}" />\nsee ${VID}\n![shot](${OLD})\nhttps://github.com/matroid/matroid/pull/21513`;
+  const comment = `again ${IMG} and ${LOOM_URL}?sid=1, also https://youtu.be/abc and https://drive.google.com/file/d/x/view`;
+  assert.deepEqual(findMedia([body, comment]), {
+    media: [IMG, VID, OLD, LOOM_URL],
+    skipped: ['https://youtu.be/abc', 'https://drive.google.com/file/d/x/view'],
+  });
+});
+
+test('signPlaylist makes every segment an absolute URL with the signed query string', () => {
+  const playlist = '#EXTM3U\n#EXTINF:4,\nvideo-0.ts\n#EXTINF:4,\nsub/video-1.ts\n';
+  assert.equal(signPlaylist(playlist, 'https://luna.loom.com/id/x/hls/mediaplaylist.m3u8', 'Policy=p&Signature=s'),
+    '#EXTM3U\n#EXTINF:4,\nhttps://luna.loom.com/id/x/hls/video-0.ts?Policy=p&Signature=s\n#EXTINF:4,\nhttps://luna.loom.com/id/x/hls/sub/video-1.ts?Policy=p&Signature=s\n');
+});
+
+test('interleave puts each attachment where its link was, numbered across body and comments', () => {
+  const img = (data: string) => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } });
+  const media: Media = new Map<string, { caption: string; images: { mediaType: 'image/jpeg'; data: string }[] } | { note: string }>([
+    [IMG, { caption: 'image', images: [{ mediaType: 'image/jpeg', data: 'A' }] }],
+    [VID, { caption: 'video, 2 frames in order, one every 1.0 s', images: [{ mediaType: 'image/jpeg', data: 'V1' }, { mediaType: 'image/jpeg', data: 'V2' }] }],
+    [LOOM_URL, { note: 'not loaded: no video in the share page, the Loom may be private' }],
+  ]);
+  const numbers = new Map<string, number>();
+  const body = interleave(`before <img alt="x" src="${IMG}" /> middle ![v](${VID}) after`, media, numbers);
+  assert.deepEqual(mergeText(body), [
+    { type: 'text', text: `before [attachment 1: ${IMG}, image]` }, img('A'),
+    { type: 'text', text: ` middle [attachment 2: ${VID}, video, 2 frames in order, one every 1.0 s]` }, img('V1'), img('V2'),
+    { type: 'text', text: ' after' },
+  ]);
+  assert.deepEqual(mergeText(interleave(`same ${IMG}, then ${LOOM_URL}`, media, numbers)), [
+    { type: 'text', text: `same [attachment 1 again: ${IMG}, shown above], then [attachment 3: ${LOOM_URL}, not loaded: no video in the share page, the Loom may be private]` },
+  ]);
+  assert.deepEqual(mergeText(interleave('no links here', media, numbers)), [{ type: 'text', text: 'no links here' }]);
+  assert.deepEqual(mergeText([{ type: 'text', text: 'a' }, ...interleave('', new Map(), new Map()), { type: 'text', text: 'b' }]), [{ type: 'text', text: 'ab' }]);
 });
 
 // Maps a recorded octokit call to the line NO_WRITES logs in its place.

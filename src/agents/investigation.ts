@@ -4,11 +4,13 @@ import { readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
+import type { HookCallback, PreToolUseHookInput, SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
-import { logModelBlocks, runUsage } from '../log.ts';
+import { logModelBlocks, runUsage, step } from '../log.ts';
+import { collectMedia, interleave, mergeText } from '../media.ts';
+import type { Block } from '../media.ts';
 import { Agent } from '../types.ts';
-import type { Issue, Repro, Run, TriageResult, Verdict } from '../types.ts';
+import type { Issue, Media, Repro, Run, TriageResult, Verdict } from '../types.ts';
 
 const TIMEOUT_MS = 20 * 60_000;
 
@@ -123,13 +125,18 @@ export function confineTo(root: string): HookCallback {
 }
 
 // Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction
-// from the test runs it made. The agent never talks to GitHub.
+// from the test runs it made. The agent never talks to GitHub. The issue's images, videos and Looms are fetched by bot
+// code with GITHUB_TOKEN and go into the prompt where their links were.
 export class InvestigationAgent extends Agent {
   async askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
     const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
-    const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
+    // collectMedia notes a failed attachment itself, so the catch is only for an unexpected error, and the issue is
+    // then triaged on its text. Without a token, as in some experiment runs, there is no media.
+    const media: Media = GITHUB_TOKEN
+      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_TOKEN, logger)).catch(() => new Map())
+      : new Map();
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
@@ -137,7 +144,9 @@ export class InvestigationAgent extends Agent {
   lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
 
   Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
-  the error message or where it happens. Put what the reporter should add in missing, as a short list.
+  the error message or where it happens. Put what the reporter should add in missing, as a short list. Do not ask for
+  a screenshot or recording the issue already has. An attachment marked "not loaded" was given by the reporter; do not
+  ask for it again only because you cannot see it.
   Return verdict "escalate" only if you cannot find any plausible cause.
   Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
   confidence:
@@ -156,16 +165,30 @@ export class InvestigationAgent extends Agent {
   Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
   redirect. The bot reads the exit status of that exact command and ignores any other run.
   Do not change existing files and do not fix the bug.
-
+${media.size ? `
+  Images and video frames attached to the issue appear in place of their link, after a marker such as
+  [attachment 1: ...]. Use them for the steps to reproduce and for what the reporter saw on screen.
+` : ''}
   <issue number="${issue.number}" url="${issue.url}">
   <title>${issue.title}</title>
   <body>
-  ${issue.body}
-  </body>
-  <comments>
-  ${comments}
-  </comments>
-  </issue>`;
+  `;
+    // The issue text with each attachment's images where its link was. With no images this is one text block, sent
+    // as a plain string as before.
+    const numbers = new Map<string, number>();
+    const text = (t: string): Block => ({ type: 'text', text: t });
+    const content = mergeText([
+      text(prompt),
+      ...interleave(issue.body, media, numbers),
+      text('\n  </body>\n  <comments>\n  '),
+      ...issue.comments.flatMap((c, i) => [text(`${i ? '\n' : ''}<comment author="${c.author}">\n`), ...interleave(c.body, media, numbers), text('\n</comment>')]),
+      text('\n  </comments>\n  </issue>'),
+    ]);
+    logger.info('prompt', { images: content.filter((b) => b.type === 'image').length, attachments: numbers.size });
+    async function* oneMessage(): AsyncIterable<SDKUserMessage> {
+      yield { type: 'user', message: { role: 'user', content: content as SDKUserMessage['message']['content'] }, parent_tool_use_id: null };
+    }
+    const input = content.length === 1 && content[0].type === 'text' ? content[0].text : oneMessage();
 
     // The bot reads the tree with this git dir afterwards, never with the worktree's .git file, which the agent could replace.
     const gitDir = (await run('git', ['-C', root, 'rev-parse', '--absolute-git-dir'])).stdout.trim();
@@ -177,7 +200,7 @@ export class InvestigationAgent extends Agent {
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
     try {
       for await (const msg of query({
-        prompt,
+        prompt: input,
         options: {
           cwd: root,
           env: { ...env, TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
