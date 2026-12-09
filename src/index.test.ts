@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { once } from 'node:events';
-import { mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Writable } from 'node:stream';
 import { createLogger, format, transports } from 'winston';
-import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, confineTo, getNextState, logModelBlocks, runUsage, toMessage } from './agent.ts';
+import {
+  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED,
+  confineTo, getNextState, isFrontendPath, isReproPath, logModelBlocks, repoPath, runUsage, toComment, treeProblem, verifyRepro,
+} from './agent.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
 import { issueLogger, log, step } from './log.ts';
-import type { TriageFn, UpdateFn } from './types.ts';
+import type { Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
 const quiet = () => createLogger({ silent: true });
@@ -32,18 +35,28 @@ function fakeOctokit(issues: object[]) {
   return { calls, rest, octokit: { rest, paginate } as unknown as GitHub };
 }
 
+const result = (r: Partial<TriageResult>): TriageResult => ({ verdict: 'escalate', verified: false, reason: 'no run', ...r });
+const verified = result({ verdict: 'root_cause', root_cause: 'off by one in a.js:3', confidence: 'high', verified: true, reason: 'fails',
+  repro_test: 'matroid-web/src/a.test.ts', fix_files: ['matroid-web/src/a.js'], failure: 'Tests: 1 failed' });
+const unverified = result({ ...verified, verified: false, reason: 'a.test.ts passed' });
+const missing = result({ verdict: 'missing_info', missing: '- logs' });
+
 const update = async () => ({ dir: '/clone', sha: 'abc' });
-const poll = (fake: ReturnType<typeof fakeOctokit>, triageFn: TriageFn, updateFn: UpdateFn = update) => pollOnce(fake.octokit, triageFn, updateFn, quiet);
+const worktree: WorktreeFn = async (n) => ({ dir: `/wt-${n}`, remove: async () => {} });
+const poll = (fake: ReturnType<typeof fakeOctokit>, triageFn: TriageFn, updateFn: UpdateFn = update, worktreeFn: WorktreeFn = worktree) =>
+  pollOnce(fake.octokit, triageFn, updateFn, worktreeFn, quiet);
 const claim = (n: number): Call[] => [['removeLabel', n, TO_TRIAGE], ['addLabels', n, TRIAGING]];
 const finish = (n: number, label: string): Call[] => [['removeLabel', n, TRIAGING], ['addLabels', n, label]];
+const comment = (n: number, body: string): Call => ['createComment', n, body];
 
-// Comment posting is turned off, so no case expects createComment.
 const cases: [string, TriageFn, Call[]][] = [
-  ['escalate', async () => ({ verdict: 'escalate', message: '' }), finish(1, ESCALATE)],
-  ['root cause', async () => ({ verdict: 'root_cause', message: 'Root Cause Step: x' }), finish(1, VERIFIED)],
-  ['missing info', async () => ({ verdict: 'missing_info', message: 'Missing information: x' }), finish(1, MISSING)],
+  ['escalate', async () => result({}), finish(1, ESCALATE)],
+  ['verified root cause', async () => verified, [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED)]],
+  ['unverified root cause', async () => unverified, [comment(1, toComment(unverified, ESCALATE, 'abc')), ...finish(1, ESCALATE)]],
+  ['missing info', async () => missing, [comment(1, toComment(missing, MISSING, 'abc')), ...finish(1, MISSING)]],
+  ['backend', async () => result({ verdict: 'backend', fix_files: ['matroid-python/x.py'] }), [comment(1, REJECTED_MESSAGE), ...finish(1, REJECTED)]],
   ['agent failure', async () => { throw new Error('boom'); }, finish(1, ERROR)],
-  ['empty root cause', async () => ({ verdict: 'root_cause', message: ' ' }), finish(1, ERROR)],
+  ['empty root cause', async () => result({ ...verified, root_cause: ' ' }), finish(1, ERROR)],
 ];
 
 for (const [name, triageFn, expected] of cases) {
@@ -55,27 +68,96 @@ for (const [name, triageFn, expected] of cases) {
 }
 
 test('getNextState', () => {
-  const table: [string, string | undefined, string | undefined, string][] = [
-    [TO_TRIAGE, undefined, undefined, TRIAGING],
-    [TRIAGING, 'escalate', '', ESCALATE],
-    [TRIAGING, 'root_cause', 'why', VERIFIED],
-    [TRIAGING, 'root_cause', ' ', ERROR],
-    [TRIAGING, 'missing_info', 'what', MISSING],
-    [TRIAGING, 'missing_info', '', ERROR],
-    [TRIAGING, 'nonsense', 'x', ERROR],
-    [TRIAGING, undefined, undefined, ERROR],
-    [VERIFIED, 'root_cause', 'why', ERROR],
+  const table: [string, TriageResult | undefined, string][] = [
+    [TO_TRIAGE, undefined, TRIAGING],
+    [TRIAGING, result({}), ESCALATE],
+    [TRIAGING, verified, VERIFIED],
+    [TRIAGING, { ...verified, verified: false }, ESCALATE],
+    [TRIAGING, { ...verified, confidence: 'medium' }, ESCALATE],
+    [TRIAGING, { ...verified, confidence: undefined }, ESCALATE],
+    [TRIAGING, { ...verified, fix_files: [] }, ESCALATE],
+    [TRIAGING, { ...verified, root_cause: ' ' }, ERROR],
+    [TRIAGING, { ...verified, fix_files: ['matroid-web/src/a.js', 'k8s/x.yaml'] }, REJECTED],
+    [TRIAGING, { ...verified, fix_files: ['matroid-web/src/style.scss'] }, REJECTED],
+    [TRIAGING, result({ verdict: 'backend' }), REJECTED],
+    [TRIAGING, result({ verdict: 'missing_info', missing: 'what' }), MISSING],
+    [TRIAGING, result({ verdict: 'missing_info', missing: '' }), ERROR],
+    [TRIAGING, result({ verdict: 'nonsense' as never }), ERROR],
+    [TRIAGING, undefined, ERROR],
+    [VERIFIED, verified, ERROR],
   ];
-  for (const [current, verdict, message, next] of table) assert.equal(getNextState(current, verdict, message), next, `${current} ${verdict} ${message}`);
+  for (const [current, r, next] of table) assert.equal(getNextState(current, r), next, `${current} ${JSON.stringify(r)}`);
 });
 
-test('toMessage writes the comments', () => {
-  assert.deepEqual(toMessage({ verdict: 'root_cause', root_cause: ' off by one in a.js:3 ' }, 'abc'),
-    { verdict: 'root_cause', message: 'Root Cause Step: off by one in a.js:3\n\nChecked against commit abc.' });
-  assert.deepEqual(toMessage({ verdict: 'missing_info', missing: '- steps to reproduce' }, 'abc'),
-    { verdict: 'missing_info', message: `Missing information:\n- steps to reproduce\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.` });
-  assert.deepEqual(toMessage({ verdict: 'escalate' }, 'abc'), { verdict: 'escalate', message: '' });
-  assert.deepEqual(toMessage({ verdict: 'root_cause', root_cause: ' ' }, 'abc'), { verdict: 'root_cause', message: '' });
+test('isFrontendPath and isReproPath', () => {
+  for (const p of ['routes/src/a.ts', 'matroid-web/src/x/y.tsx', './common/src/a.js', 'lib/src/a.jsx', 'models/src/a.ts', 'types/src/a.ts']) assert.ok(isFrontendPath(p), p);
+  for (const p of ['routes/dist/a.js', 'matroid-web/src/a.scss', 'matroid-python/a.py', 'src/a.ts', 'test/controller/a.ts', '../routes/src/a.ts']) assert.ok(!isFrontendPath(p), p);
+  assert.ok(isReproPath('test/controller/api/a.ts'));
+  assert.ok(!isReproPath('test/routes/a.js'));
+});
+
+test('verifyRepro only counts a test that failed in a test', () => {
+  const jest = (output: string, isError = true): Run[] => [{ command: 'yarn jest matroid-web/src/a.test.ts', output, isError }];
+  assert.equal(verifyRepro(jest('Tests:       1 failed, 1 total'), 'matroid-web/src/a.test.ts').verified, true);
+  assert.equal(verifyRepro([{ command: 'yarn test-controller-one-ts test/controller/a.ts', output: '0 passing\n  1 failing\n  1) a\n AssertionError', isError: true }], 'test/controller/a.ts').verified, true);
+  // Workspace commands take the path from the workspace.
+  assert.equal(verifyRepro([{ command: 'yarn workspace @matroid/common test src/a.test.ts', output: 'Tests: 1 failed', isError: true }], 'common/src/a.test.ts').verified, true);
+  const cases: [Run[], string | undefined, RegExp][] = [
+    [jest('Tests: 1 passed', false), 'matroid-web/src/a.test.ts', /passed/],
+    [jest('Test suite failed to run\nCannot find module x'), 'matroid-web/src/a.test.ts', /setup/],
+    [jest('0 passing (15s)\n1 failing\n1) "before all" hook in "{root}":\nError: Timeout of 15000ms exceeded.'), 'matroid-web/src/a.test.ts', /setup/],
+    [jest('bwrap: execvp /usr/bin/zsh: No such file or directory'), 'matroid-web/src/a.test.ts', /no failing test/],
+    [jest('Tests: 1 failed'), 'matroid-web/src/b.test.ts', /no bare test command run/],
+    [[{ command: 'echo matroid-web/src/a.test.ts', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no bare test command run/],
+    // A pipe hides jest's exit status, so a wrapped run never counts.
+    [[{ command: 'timeout 300 yarn jest matroid-web/src/a.test.ts 2>&1 | tail -40', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no bare test command run/],
+    [[{ command: 'cd matroid-web && yarn jest matroid-web/src/a.test.ts', output: 'Tests: 1 failed', isError: true }], 'matroid-web/src/a.test.ts', /no bare test command run/],
+    [jest('Tests: 1 failed'), 'matroid-python/a_test.py', /no reproduction test/],
+    [jest('Tests: 1 failed'), undefined, /no reproduction test/],
+  ];
+  for (const [runs, path, reason] of cases) {
+    const r = verifyRepro(runs, path);
+    assert.equal(r.verified, false, `${path} ${runs[0].output}`);
+    assert.match(r.reason, reason);
+  }
+  // The last run of the test decides.
+  assert.equal(verifyRepro([...jest('Tests: 1 failed'), ...jest('Tests: 1 passed', false)], 'matroid-web/src/a.test.ts').verified, false);
+});
+
+test('toComment writes the comment for each outcome', () => {
+  const v = toComment({ ...verified, testSource: 'it("x")' }, VERIFIED, 'abc');
+  assert.match(v, /^Root Cause Step: off by one in a\.js:3\n\nReproduced by `matroid-web\/src\/a\.test\.ts`, which fails on commit abc:/);
+  assert.match(v, /it\("x"\)/);
+  assert.equal(toComment(result({ verdict: 'missing_info', missing: ' - steps ' }), MISSING, 'abc'),
+    `Missing information:\n- steps\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`);
+  assert.equal(toComment(result({ verdict: 'backend' }), REJECTED, 'abc'), REJECTED_MESSAGE);
+  assert.equal(toComment({ ...verified, confidence: 'medium', verified: false, reason: 'a.test.ts passed' }, ESCALATE, 'abc'),
+    'Unverified lead, needs a person.\n\nRoot Cause Step: off by one in a.js:3\n\nConfidence: medium. Not verified: a.test.ts passed. Checked against commit abc.');
+  assert.equal(toComment(result({}), ESCALATE, 'abc'), '');
+  // Nobody gets pinged from prose, and code keeps its @ so imports still copy.
+  const pinged = toComment({ ...verified, root_cause: 'ask @kenneth', testSource: "import x from '@matroid/common';" }, VERIFIED, 'abc');
+  assert.ok(!pinged.includes('@kenneth'));
+  assert.ok(pinged.includes("'@matroid/common'"));
+});
+
+test('repoPath keeps agent paths inside the worktree', () => {
+  assert.equal(repoPath('/wt', 'matroid-web/src/a.ts'), 'matroid-web/src/a.ts');
+  assert.equal(repoPath('/wt', './common/src/a.ts'), 'common/src/a.ts');
+  assert.equal(repoPath('/wt', '/wt/routes/src/a.ts'), 'routes/src/a.ts');
+  assert.equal(repoPath('/wt', 'routes/src/../../x.ts'), 'x.ts'); // inside the worktree, and not frontend
+  assert.equal(repoPath('/wt', 'routes/../../x.ts'), undefined);
+  assert.equal(repoPath('/wt', 'routes/src/../a.ts'), 'routes/a.ts');
+  assert.equal(repoPath('/wt', '/etc/passwd'), undefined);
+  assert.equal(repoPath('/wt', '.'), undefined);
+  assert.ok(!isFrontendPath('routes/src/../../x.ts'));
+});
+
+test('treeProblem only accepts a newly added test', () => {
+  const before = ' M public/version.json\n?? local.env\n';
+  assert.equal(treeProblem(before, `${before}?? matroid-web/src/a.test.ts\n`, 'matroid-web/src/a.test.ts'), '');
+  assert.match(treeProblem(before, `${before} M matroid-web/src/a.ts\n?? matroid-web/src/a.test.ts\n`, 'matroid-web/src/a.test.ts'), /changed existing files: matroid-web\/src\/a\.ts/);
+  assert.match(treeProblem(before, before, 'matroid-web/src/old.test.ts'), /not a file the agent added/);
+  assert.equal(treeProblem(before, before, undefined), '');
 });
 
 test('issueLogger appends step start and end to <issue>.log', async () => {
@@ -118,16 +200,33 @@ test('runUsage tags each model the run used', () => {
 test('the triage step end message carries the run usage', async () => {
   const { lines, logger } = capture();
   const fake = fakeOctokit([{ number: 1 }]);
-  await pollOnce(fake.octokit, async () => ({ verdict: 'escalate', message: '', usage: '[m, 1 input tokens, 2 output tokens]' }), update, () => logger);
+  await pollOnce(fake.octokit, async () => result({ usage: '[m, 1 input tokens, 2 output tokens]' }), update, worktree, () => logger);
   assert.ok(lines.some((l) => l.message === 'end triage [m, 1 input tokens, 2 output tokens]'));
   assert.ok(lines.some((l) => l.message === 'end fetch comments'));
 });
 
-test('the agent gets the issue, its comments, the clone and the commit', async () => {
+test('the agent gets the issue, its comments, its own worktree and the commit', async () => {
   let seen: unknown;
   const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
-  await poll(fake, async (...args) => { seen = args.slice(0, 3); return { verdict: 'escalate', message: '' }; });
-  assert.deepEqual(seen,['/clone', { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] }, 'abc']);
+  await poll(fake, async (...args) => { seen = args.slice(0, 3); return result({}); });
+  assert.deepEqual(seen, ['/wt-1', { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] }, 'abc']);
+});
+
+test('the worktree is removed after triage, even when the agent fails', async () => {
+  const events: string[] = [];
+  const worktreeFn: WorktreeFn = async (n, sha) => { events.push(`add ${n} ${sha}`); return { dir: '/wt', remove: async () => void events.push('remove') }; };
+  const fake = fakeOctokit([{ number: 1 }]);
+  await poll(fake, async () => { events.push('triage'); throw new Error('boom'); }, update, worktreeFn);
+  assert.deepEqual(events, ['add 1 abc', 'triage', 'remove']);
+  assert.deepEqual(fake.calls, [...claim(1), ...finish(1, ERROR)]);
+});
+
+test('a failed worktree goes to Error without running the agent', async () => {
+  let ran = false;
+  const fake = fakeOctokit([{ number: 1 }]);
+  await poll(fake, async () => { ran = true; return result({}); }, update, async () => { throw new Error('compose did not come up'); });
+  assert.equal(ran, false);
+  assert.deepEqual(fake.calls, [...claim(1), ...finish(1, ERROR)]);
 });
 
 test('a failed Triaging label goes to Error', async () => {
@@ -137,7 +236,7 @@ test('a failed Triaging label goes to Error', async () => {
     if (args.labels?.[0] === TRIAGING) throw new Error('github down');
     return addLabels(args);
   };
-  await poll(fake, async () => ({ verdict: 'escalate', message: '' }));
+  await poll(fake, async () => result({}));
   assert.deepEqual(fake.calls, [['removeLabel', 1, TO_TRIAGE], ...finish(1, ERROR)]);
 });
 
@@ -148,17 +247,18 @@ test('a failed outcome label does not block the next issue', async () => {
     if (args.issue_number === 1 && args.labels?.[0] === VERIFIED) throw new Error('github down');
     return addLabels(args);
   };
-  await poll(fake, async () => ({ verdict: 'root_cause', message: 'x' }));
-  assert.deepEqual(fake.calls, [...claim(1), ['removeLabel', 1, TRIAGING], ...claim(3), ...finish(3, VERIFIED)]);
+  await poll(fake, async () => verified);
+  const body = toComment(verified, VERIFIED, 'abc');
+  assert.deepEqual(fake.calls, [...claim(1), comment(1, body), ['removeLabel', 1, TRIAGING], ...claim(3), comment(3, body), ...finish(3, VERIFIED)]);
 });
 
 test('a failed clone update leaves issues in To Triage', async () => {
   const fake = fakeOctokit([{ number: 1 }]);
-  await poll(fake, async () => ({ verdict: 'escalate', message: '' }), async () => { throw new Error('fetch failed'); });
+  await poll(fake, async () => result({}), async () => { throw new Error('fetch failed'); });
   assert.deepEqual(fake.calls, []);
 });
 
-test('confineTo keeps tools inside the clone', async () => {
+test('confineTo keeps tools inside the worktree and out of node_modules', async () => {
   const root = await mkdtemp(join(tmpdir(), 'confine-'));
   await writeFile(join(root, 'a.js'), '');
   await symlink('/etc/hostname', join(root, 'link'));
@@ -177,4 +277,12 @@ test('confineTo keeps tools inside the clone', async () => {
   assert.equal(await denied('Grep', { pattern: 'x', glob: '../**' }), true);
   assert.equal(await denied('Glob', { pattern: '/etc/*' }), true);
   assert.equal(await denied('Glob', { pattern: '**/*.js', path: '/home' }), true);
+  await mkdir(join(root, 'node_modules', 'jest'), { recursive: true });
+  assert.equal(await denied('Write', { file_path: join(root, 'src/__tests__/new.test.ts') }), false); // a new file in a new folder
+  assert.equal(await denied('Write', { file_path: join(root, 'node_modules/jest/index.js') }), true);
+  assert.equal(await denied('Write', { file_path: join(root, '.git') }), true);
+  assert.equal(await denied('Write', { file_path: '/tmp/x.test.ts' }), true);
+  assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
+  assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
+  assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
 });

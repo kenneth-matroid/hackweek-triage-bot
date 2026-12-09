@@ -4,30 +4,27 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
-import { ERROR, TO_TRIAGE, TRIAGING, getNextState } from './agent.ts';
+import { TO_TRIAGE, TRIAGING, getNextState, toComment } from './agent.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import type { MakeLogger } from './log.ts';
-import type { TriageFn, UpdateFn } from './types.ts';
+import type { TriageFn, UpdateFn, WorktreeFn } from './types.ts';
+import { gitEnv } from './worktree.ts';
 
 const run = promisify(execFile);
 
 const OWNER = 'matroid';
 const REPO = 'matroid';
 
+// The persistent shallow clone. updateClone resets it to the remote default branch on every poll.
+export const CLONE_DIR = join(tmpdir(), 'triage-bot', OWNER, REPO);
+
 export type GitHub = Pick<Octokit, 'rest' | 'paginate'>;
 type GitHubIssue = { number: number; title: string; body?: string | null; html_url: string; pull_request?: unknown };
 
 // Brings the persistent clone up to the remote default branch and returns its path and commit.
 export async function updateClone(token: string) {
-  const dir = join(tmpdir(), 'triage-bot', OWNER, REPO);
-  // Token goes in through git's environment, so it is never in .git/config (the agent can read that)
-  // or in the command line (execFile errors print that).
-  const env = {
-    ...process.env,
-    GIT_CONFIG_COUNT: '1',
-    GIT_CONFIG_KEY_0: 'http.extraheader',
-    GIT_CONFIG_VALUE_0: `Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`,
-  };
+  const dir = CLONE_DIR;
+  const env = gitEnv(token);
   const git = (...args: string[]) => run('git', ['-C', dir, ...args], { env });
   if (!existsSync(join(dir, '.git'))) {
     await run('git', ['clone', '--depth=1', `https://github.com/${OWNER}/${REPO}.git`, dir], { env });
@@ -41,11 +38,12 @@ export async function updateClone(token: string) {
 
 // Moves one issue from To Triage through Triaging to its outcome, as getNextState decides. An issue carries
 // one TriageBot label at a time. Removing To Triage is the claim, so an issue is handled at most once even if
-// a later write fails.
+// a later write fails. The agent works in a worktree of its own, removed when triage ends.
 export async function handleIssue(
   octokit: GitHub,
   triageFn: TriageFn,
-  { issue, dir, sha }: { issue: GitHubIssue; dir: string; sha: string },
+  worktreeFn: WorktreeFn,
+  { issue, sha }: { issue: GitHubIssue; sha: string },
   makeLogger: MakeLogger = issueLogger,
 ) {
   const logger = makeLogger(issue.number);
@@ -57,22 +55,21 @@ export async function handleIssue(
     try {
       await addLabel(getNextState(TO_TRIAGE));
       const comments = await step(logger, 'fetch comments', () => octokit.paginate(octokit.rest.issues.listComments, ref));
-      const { verdict, message: body } = (await step(logger, 'triage', () =>
-        triageFn(dir, {
+      const worktree = await step(logger, 'add worktree', () => worktreeFn(issue.number, sha));
+      const result = await step(logger, 'triage', () =>
+        triageFn(worktree.dir, {
           number: issue.number,
           title: issue.title,
           body: issue.body ?? '',
           url: issue.html_url,
           comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
-        }, sha, logger), (r) => r?.usage)) ?? {};
-      const next = getNextState(TRIAGING, verdict, body);
-      logger.info('triage result', { verdict, next });
-      if (body && next !== ERROR) {
+        }, sha, logger), (r) => r?.usage).finally(() => step(logger, 'remove worktree', worktree.remove).catch(() => {}));
+      const next = getNextState(TRIAGING, result);
+      logger.info('triage result', { verdict: result?.verdict, confidence: result?.confidence, verified: result?.verified, fix_files: result?.fix_files, next });
+      const body = result ? toComment(result, next, sha) : '';
+      if (body) {
         // GitHub rejects comments over 65536 characters.
-        await step(logger, 'comment', async () => {
-          logger.info(`would be commenting: ${body.slice(0, 65000)}`);
-          // await octokit.rest.issues.createComment({ ...ref, body: body.slice(0, 65000) });
-        });
+        await step(logger, 'comment', () => octokit.rest.issues.createComment({ ...ref, body: body.slice(0, 65000) }));
       }
       outcome = next;
     } catch (err) {
@@ -90,16 +87,16 @@ export async function handleIssue(
 
 // ponytail: one issue at a time, and an issue a crash leaves in Triaging stays there until someone relabels it.
 // Requeue Triaging issues on startup if that happens often.
-export async function pollOnce(octokit: GitHub, triageFn: TriageFn, updateFn: UpdateFn, makeLogger: MakeLogger = issueLogger) {
+export async function pollOnce(octokit: GitHub, triageFn: TriageFn, updateFn: UpdateFn, worktreeFn: WorktreeFn, makeLogger: MakeLogger = issueLogger) {
   try {
     await step(log, 'poll', async () => {
-      const { dir, sha } = await step(log, 'update clone', updateFn);
+      const { sha } = await step(log, 'update clone', updateFn);
       const issues = await step(log, 'list issues', () =>
         octokit.paginate(octokit.rest.issues.listForRepo, { owner: OWNER, repo: REPO, labels: TO_TRIAGE, state: 'open' }));
       for (const issue of issues) {
         if (issue.pull_request) continue; // the issues endpoint also returns pull requests
         try {
-          await step(log, `handle #${issue.number}`, () => handleIssue(octokit, triageFn, { issue, dir, sha }, makeLogger));
+          await step(log, `handle #${issue.number}`, () => handleIssue(octokit, triageFn, worktreeFn, { issue, sha }, makeLogger));
         } catch {
           // step logged it. The next issue still runs.
         }
