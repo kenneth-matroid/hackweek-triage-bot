@@ -1,0 +1,16 @@
+#!/bin/sh
+# Formats and lints the staged files with Biome, then stages the result. yarn install turns it on through the prepare script.
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+# Restaging a partially staged file would commit its unstaged changes too, so refuse those.
+partial=$(git diff --name-only -- $files)
+if [ -n "$partial" ]; then
+  echo "pre-commit: these files have unstaged changes, stage or set them aside first:"
+  echo "$partial"
+  exit 1
+fi
+
+# ponytail: file names with spaces break the word splitting here, we have none.
+node_modules/.bin/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true $files || exit 1
+git add -- $files
