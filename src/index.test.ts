@@ -7,12 +7,12 @@ import { join } from 'node:path';
 import { Writable } from 'node:stream';
 import { createLogger, format, transports } from 'winston';
 import {
-  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED,
-  confineTo, getNextState, isFrontendPath, isReproPath, logModelBlocks, repoPath, runUsage, toComment, treeProblem, verifyRepro,
+  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED, getNextState, toComment,
 } from './agent.ts';
+import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
-import { issueLogger, log, step } from './log.ts';
+import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
 import type { Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
