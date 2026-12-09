@@ -8,7 +8,7 @@ import { Writable } from 'node:stream';
 import { createLogger, format, transports } from 'winston';
 import {
   ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED,
-  confineTo, getNextState, isFrontendPath, isReproPath, logModelBlocks, toComment, verifyRepro,
+  confineTo, getNextState, isFrontendPath, isReproPath, logModelBlocks, repoPath, toComment, treeProblem, verifyRepro,
 } from './agent.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
@@ -131,8 +131,30 @@ test('toComment writes the comment for each outcome', () => {
   assert.equal(toComment({ ...verified, confidence: 'medium', verified: false, reason: 'a.test.ts passed' }, ESCALATE, 'abc'),
     'Unverified lead, needs a person.\n\nRoot Cause Step: off by one in a.js:3\n\nConfidence: medium. Not verified: a.test.ts passed. Checked against commit abc.');
   assert.equal(toComment(result({}), ESCALATE, 'abc'), '');
-  // Nobody gets pinged.
-  assert.ok(!toComment({ ...verified, root_cause: 'ask @kenneth' }, VERIFIED, 'abc').includes('@kenneth'));
+  // Nobody gets pinged from prose, and code keeps its @ so imports still copy.
+  const pinged = toComment({ ...verified, root_cause: 'ask @kenneth', testSource: "import x from '@matroid/common';" }, VERIFIED, 'abc');
+  assert.ok(!pinged.includes('@kenneth'));
+  assert.ok(pinged.includes("'@matroid/common'"));
+});
+
+test('repoPath keeps agent paths inside the worktree', () => {
+  assert.equal(repoPath('/wt', 'matroid-web/src/a.ts'), 'matroid-web/src/a.ts');
+  assert.equal(repoPath('/wt', './common/src/a.ts'), 'common/src/a.ts');
+  assert.equal(repoPath('/wt', '/wt/routes/src/a.ts'), 'routes/src/a.ts');
+  assert.equal(repoPath('/wt', 'routes/src/../../x.ts'), 'x.ts'); // inside the worktree, and not frontend
+  assert.equal(repoPath('/wt', 'routes/../../x.ts'), undefined);
+  assert.equal(repoPath('/wt', 'routes/src/../a.ts'), 'routes/a.ts');
+  assert.equal(repoPath('/wt', '/etc/passwd'), undefined);
+  assert.equal(repoPath('/wt', '.'), undefined);
+  assert.ok(!isFrontendPath('routes/src/../../x.ts'));
+});
+
+test('treeProblem only accepts a newly added test', () => {
+  const before = ' M public/version.json\n?? local.env\n';
+  assert.equal(treeProblem(before, `${before}?? matroid-web/src/a.test.ts\n`, 'matroid-web/src/a.test.ts'), '');
+  assert.match(treeProblem(before, `${before} M matroid-web/src/a.ts\n?? matroid-web/src/a.test.ts\n`, 'matroid-web/src/a.test.ts'), /changed existing files: matroid-web\/src\/a\.ts/);
+  assert.match(treeProblem(before, before, 'matroid-web/src/old.test.ts'), /not a file the agent added/);
+  assert.equal(treeProblem(before, before, undefined), '');
 });
 
 test('issueLogger appends step start and end to <issue>.log', async () => {
@@ -237,6 +259,7 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   await mkdir(join(root, 'node_modules', 'jest'), { recursive: true });
   assert.equal(await denied('Write', { file_path: join(root, 'src/__tests__/new.test.ts') }), false); // a new file in a new folder
   assert.equal(await denied('Write', { file_path: join(root, 'node_modules/jest/index.js') }), true);
+  assert.equal(await denied('Write', { file_path: join(root, '.git') }), true);
   assert.equal(await denied('Write', { file_path: '/tmp/x.test.ts' }), true);
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);

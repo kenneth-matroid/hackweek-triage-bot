@@ -1,7 +1,9 @@
+import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
+import { promisify } from 'node:util';
 import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
 import type { Issue, Repro, Run, TriageResult, Verdict } from './types.ts';
@@ -31,9 +33,17 @@ const TEST_COMMANDS = [
 // and routes/src issues end in Escalate. Point this at a bridge the sandbox can reach once one works.
 const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
 
+const run = promisify(execFile);
+
+// Turns a path the agent gave into one relative to the worktree root, or undefined if it leaves the worktree.
+export function repoPath(root: string, path: string): string | undefined {
+  const rel = posix.normalize((isAbsolute(path) ? relative(root, path) : path).replaceAll('\\', '/'));
+  return rel === '.' || rel.startsWith('../') || rel === '..' || isAbsolute(rel) ? undefined : rel;
+}
+
 // Frontend source the bot will attempt. A fix touching anything else is rejected.
 export function isFrontendPath(path: string) {
-  return /^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(path.replace(/^\.\//, ''));
+  return !path.split('/').includes('..') && /^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(path.replace(/^\.\//, ''));
 }
 
 // Where a reproduction test may live: frontend source, or the controller tests that cover routes/src.
@@ -61,6 +71,17 @@ export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
   return { verified: true, reason: `${reproTest} fails on this commit`, failure };
 }
 
+// Compares git status before and after the agent ran. The agent may only add files, and its test must be one of them,
+// so a test that already existed or a change to existing code cannot pass as a reproduction. Empty when the tree is fine.
+export function treeProblem(before: string, after: string, reproTest: string | undefined): string {
+  const seen = new Set(before.split('\n'));
+  const changes = after.split('\n').filter((l) => l && !seen.has(l));
+  const changed = changes.filter((l) => !l.startsWith('?? ')).map((l) => l.slice(3));
+  if (changed.length) return `the agent changed existing files: ${changed.join(', ')}`;
+  if (reproTest && !changes.includes(`?? ${reproTest}`)) return `${reproTest} is not a file the agent added`;
+  return '';
+}
+
 // Decides every label move. To Triage is claimed into Triaging. Triaging goes to the outcome of the agent's result.
 // A fix outside the frontend is Rejected. A root cause is Verified only when the agent said high and the bot confirmed
 // its failing test; any other root cause goes to Escalate. No result, an unusable one or any other current state goes
@@ -76,22 +97,23 @@ export function getNextState(currentState: string, result?: TriageResult): strin
   return result.confidence === 'high' && result.verified && fix_files.length > 0 ? VERIFIED : ESCALATE;
 }
 
-// Model and test text must not mention anyone, so every @ gets a zero-width joiner.
-const quiet = (text: string) => text.replaceAll('@', '@‍');
+// Model text must not mention anyone, so every @ in prose gets a zero-width joiner. Code blocks are left alone: they
+// ping no one, and a joiner would break imports such as @matroid/common.
+const quiet = (text: string) => text.replaceAll('@', '@\u200d');
 
 // Writes the comment for the label the issue is moving to. Empty when there is nothing to say.
 export function toComment(result: TriageResult, next: string, sha: string): string {
   const rootCause = result.root_cause?.trim() ?? '';
   if (next === REJECTED) return REJECTED_MESSAGE;
   if (next === MISSING) {
-    return quiet(`Missing information:\n${result.missing?.trim()}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`);
+    return `Missing information:\n${quiet(result.missing?.trim() ?? '')}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`;
   }
   if (next === VERIFIED) {
     const test = result.testSource ? `\n\n<details><summary>${result.repro_test}</summary>\n\n\`\`\`\n${result.testSource}\n\`\`\`\n</details>` : '';
-    return quiet(`Root Cause Step: ${rootCause}\n\nReproduced by \`${result.repro_test}\`, which fails on commit ${sha}:\n\n\`\`\`\n${result.failure?.trim()}\n\`\`\`${test}`);
+    return `Root Cause Step: ${quiet(rootCause)}\n\nReproduced by \`${result.repro_test}\`, which fails on commit ${sha}:\n\n\`\`\`\n${result.failure?.trim()}\n\`\`\`${test}`;
   }
   if (next === ESCALATE && rootCause) {
-    return quiet(`Unverified lead, needs a person.\n\nRoot Cause Step: ${rootCause}\n\nConfidence: ${result.confidence ?? 'not given'}. Not verified: ${result.reason}. Checked against commit ${sha}.`);
+    return `Unverified lead, needs a person.\n\nRoot Cause Step: ${quiet(rootCause)}\n\nConfidence: ${result.confidence ?? 'not given'}. Not verified: ${quiet(result.reason)}. Checked against commit ${sha}.`;
   }
   return '';
 }
@@ -146,7 +168,9 @@ export function confineTo(root: string): HookCallback {
     if (target === undefined) return {};
     const rel = relative(root, await realpathExisting(resolve(root, String(target))));
     if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
-    if (tool_name === 'Write' && rel.split(/[\\/]/)[0] === 'node_modules') return deny('node_modules is shared with the clone');
+    const top = rel.split(/[\\/]/)[0];
+    // node_modules is hardlinked into the clone. .git decides which git config the bot's own git commands read.
+    if (tool_name === 'Write' && (top === 'node_modules' || top === '.git')) return deny(`${top} is not the agent's to write`);
     return {};
   };
 }
@@ -193,6 +217,10 @@ ${comments}
 </comments>
 </issue>`;
 
+  // The bot reads the tree with this git dir afterwards, never with the worktree's .git file, which the agent could replace.
+  const gitDir = (await run('git', ['-C', root, 'rev-parse', '--absolute-git-dir'])).stdout.trim();
+  const status = async () => (await run('git', [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '--untracked-files=all'], { maxBuffer: 64 * 1024 * 1024 })).stdout;
+  const before = await status();
   const runs: Run[] = [];
   const commands = new Map<string, string>();
   const abortController = new AbortController();
@@ -223,7 +251,7 @@ ${comments}
           filesystem: {
             denyRead: ['/'],
             allowRead: [root, '/usr', '/bin', '/lib', '/lib64', '/etc', dirname(dirname(process.execPath)), join(homedir(), '.npm-global')],
-            denyWrite: [join(root, 'node_modules')],
+            denyWrite: [join(root, 'node_modules'), join(root, '.git')],
           },
         },
         hooks: { PreToolUse: [{ hooks: [confineTo(root)], onFailure: 'block' }] },
@@ -243,13 +271,20 @@ ${comments}
       }
       if (msg.type !== 'result') continue;
       if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
-      const verdict = (msg.structured_output ?? {}) as Verdict;
+      const raw = (msg.structured_output ?? {}) as Verdict;
+      // A path outside the worktree stays as given, so it fails the frontend check.
+      const verdict: Verdict = {
+        ...raw,
+        repro_test: raw.repro_test && repoPath(root, raw.repro_test),
+        fix_files: raw.fix_files?.map((f) => repoPath(root, f) ?? f),
+      };
       const repro: Repro = verifyRepro(runs, verdict.repro_test);
+      const problem = treeProblem(before, await status(), verdict.repro_test);
+      if (repro.verified && problem) Object.assign(repro, { verified: false, reason: problem });
       // The worktree is removed after triage, so the test text goes into the result and the issue log.
       const testPath = verdict.repro_test && join(root, verdict.repro_test);
       if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
-      else if (repro.verified) Object.assign(repro, { verified: false, reason: `${verdict.repro_test} does not exist` });
-      logger.info('repro check', { ...repro, repro_test: verdict.repro_test, runs: runs.length });
+      logger.info('repro check', { ...repro, repro_test: verdict.repro_test, tree: problem, runs: runs.length });
       return { ...verdict, ...repro };
     }
     throw new Error('agent returned no result');

@@ -48,12 +48,15 @@ export function worktrees(clone: string, token: string): WorktreeFn {
     const slug = `triage-${issue}`;
     const dir = join(MAIN_REPO, '..', `matroid-wt-${slug}`);
     const git = (...args: string[]) => run('git', ['-C', MAIN_REPO, ...args], { ...opts, env: gitEnv(token) });
+    // Takes the stack down by its compose project name and deletes its traefik route, which is what
+    // worktree-compose.sh down does, without running anything from the worktree: the agent can write there.
     const remove = async () => {
-      if (existsSync(join(dir, 'local.env'))) await run('./worktree-compose.sh', ['down'], { ...opts, cwd: dir }).catch(() => {});
+      await run('docker', ['compose', '-p', `matroid-wt-${slug}`, 'down'], opts);
+      await rm(join(MAIN_REPO, 'scripts', 'in_a_box', 'traefik', 'dynamic', `wt-${slug}.yml`), { force: true });
       await git('worktree', 'remove', '--force', dir).catch(() => rm(dir, { recursive: true, force: true }));
       await git('worktree', 'prune');
     };
-    await remove(); // left over from a crash
+    await remove().catch(() => {}); // left over from a crash
     await git('fetch', 'origin', sha);
     await git('worktree', 'add', '--detach', dir, sha);
     try {
@@ -82,8 +85,12 @@ export function worktrees(clone: string, token: string): WorktreeFn {
         if (i === 40) throw new Error(`${host} did not serve this worktree's version.json`);
         await sleep(5000);
       }
+      // Both files inline the main stack's secrets and the agent can read the worktree. The running containers
+      // already have their settings, and teardown does not need either file.
+      await rm(join(dir, 'local.env'));
+      await rm(join(dir, '.worktree-compose-generated.yaml'), { force: true });
     } catch (err) {
-      await remove();
+      await remove().catch(() => {});
       throw err;
     }
     return { dir, remove };
