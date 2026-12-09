@@ -338,17 +338,32 @@ test('mediaErrorComment lists each failure and the media the bot can read', () =
   for (const kind of ['images attached', 'videos attached', 'public Loom share links', `relabel this issue "${TO_TRIAGE}"`]) assert.ok(body.includes(kind), kind);
 });
 
-test('collectMedia throws a MediaError naming every attachment it could not read', async () => {
+test('collectMedia retries each attachment once, then throws a MediaError naming every one it could not read', async () => {
   const realFetch = globalThis.fetch;
   const fetched: string[] = [];
   globalThis.fetch = (async (url: string) => { fetched.push(String(url)); return new Response(null, { status: 404 }); }) as typeof fetch;
   try {
     const issue = { number: 1, title: 't', url: 'u', body: `${IMG} and https://youtu.be/abc`, comments: [{ body: LOOM_URL }] };
-    const err = await collectMedia(issue, 'token', quiet()).catch((e) => e);
+    const err = await collectMedia(issue, 'token', quiet(), 0).catch((e) => e);
     assert.ok(err instanceof MediaError);
     assert.deepEqual(err.failures, [{ url: IMG, reason: 'HTTP 404' }, { url: LOOM_URL, reason: 'HTTP 404' }]);
-    assert.deepEqual(fetched, [IMG, LOOM_URL]); // the YouTube link is only logged
-    assert.equal((await collectMedia({ ...issue, body: 'no media', comments: [] }, 'token', quiet())).size, 0);
+    assert.deepEqual(fetched, [IMG, IMG, LOOM_URL, LOOM_URL]); // the YouTube link is only logged
+    assert.equal((await collectMedia({ ...issue, body: 'no media', comments: [] }, 'token', quiet(), 0)).size, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('collectMedia keeps an attachment that loads on the retry', async () => {
+  const realFetch = globalThis.fetch;
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+  let calls = 0;
+  globalThis.fetch = (async () => (++calls === 1 ? new Response(null, { status: 502 }) : new Response(png, { headers: { 'content-type': 'image/png' } }))) as typeof fetch;
+  try {
+    const media = await collectMedia({ number: 1, title: 't', url: 'u', body: IMG, comments: [] }, 'token', quiet(), 0);
+    assert.equal(calls, 2);
+    const item = media.get(IMG);
+    assert.ok(item && 'images' in item && item.images.length === 1 && item.images[0].mediaType === 'image/jpeg');
   } finally {
     globalThis.fetch = realFetch;
   }

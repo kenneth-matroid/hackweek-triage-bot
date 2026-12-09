@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import type { Logger } from 'winston';
 import { message, step } from './log.ts';
@@ -13,6 +14,7 @@ const opts = { maxBuffer: 64 * 1024 * 1024 };
 const MAX_IMAGES = 60; // per issue
 const MAX_FRAMES = 30; // per video
 const MAX_BYTES = 200 * 1024 * 1024;
+const ATTEMPTS = 2; // the first read and one retry, for a flaky download or a Loom playlist that expired mid-read
 const TIMEOUT_MS = 60_000;
 
 // GitHub attachments, in the current and the older form, and public Loom shares.
@@ -113,8 +115,9 @@ export class MediaError extends Error {
 // Downloads every attachment in the issue and turns each into images: an image as is, a video or a Loom as frames.
 // Works in a temp directory outside the worktree, which it deletes. Attachments past the image cap, in order of
 // appearance, get a note and are not fetched. Video links the bot cannot fetch (YouTube and the like) are only logged.
-// If any attachment fails to load, or anything else goes wrong, it throws a MediaError once it has tried them all.
-export async function collectMedia(issue: Issue, token: string, logger: Logger): Promise<Media> {
+// Each attachment is read up to ATTEMPTS times, retryDelayMs apart. If any attachment still fails, or anything else
+// goes wrong, it throws a MediaError once it has tried them all.
+export async function collectMedia(issue: Issue, token: string, logger: Logger, retryDelayMs = 2000): Promise<Media> {
   const media: Media = new Map();
   const { media: urls, skipped } = findMedia([issue.body, ...issue.comments.map((c) => c.body)]);
   for (const url of skipped) logger.info('media: skipped a video link the bot cannot fetch', { url });
@@ -130,20 +133,30 @@ export async function collectMedia(issue: Issue, token: string, logger: Logger):
         media.set(url, { note: `not attached: over the ${MAX_IMAGES} image cap` });
         continue;
       }
-      const dir = join(root, String(i));
-      await mkdir(dir);
       const max = Math.min(MAX_FRAMES, left);
-      try {
-        // Unsigned inside the step, because step logs the error it gets before rethrowing it.
-        const item = await step(logger, `media ${url}`, () => (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max))
-          .catch((err) => { throw new Error(unsign(message(err))); }));
-        media.set(url, item);
-        left -= item.images.length;
-        logger.info('media: attached', { url, caption: item.caption, images: item.images.length });
-      } catch (err) {
-        const reason = unsign(message(err)).slice(0, 300);
-        failures.push({ url, reason });
-        logger.info('media: not loaded', { url, reason });
+      for (let attempt = 1; ; attempt++) {
+        // A fresh directory per attempt, so a half-written file from a failed one is never read.
+        const dir = join(root, `${i}-${attempt}`);
+        await mkdir(dir);
+        try {
+          // Unsigned inside the step, because step logs the error it gets before rethrowing it.
+          const item = await step(logger, `media ${url} (attempt ${attempt} of ${ATTEMPTS})`, () => (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max))
+            .catch((err) => { throw new Error(unsign(message(err))); }));
+          media.set(url, item);
+          left -= item.images.length;
+          logger.info('media: attached', { url, caption: item.caption, images: item.images.length, attempt });
+          break;
+        } catch (err) {
+          const reason = unsign(message(err)).slice(0, 300);
+          if (attempt < ATTEMPTS) {
+            logger.info('media: retrying', { url, reason, attempt });
+            await sleep(retryDelayMs);
+            continue;
+          }
+          failures.push({ url, reason });
+          logger.info('media: not loaded', { url, reason, attempts: attempt });
+          break;
+        }
       }
     }
   } catch (err) {
