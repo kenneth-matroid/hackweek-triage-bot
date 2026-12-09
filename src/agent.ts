@@ -26,15 +26,27 @@ export function getNextState(currentState: string, verdict?: string, message = '
   return ERROR;
 }
 
+// "[model, N input tokens, M output tokens]". Input counts cache reads and writes too.
+export const usageTag = (model: string, input: number, output: number) => `[${model}, ${input} input tokens, ${output} output tokens]`;
+
+type ApiUsage = { input_tokens?: number | null; output_tokens?: number | null; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null };
+type ModelMessage = { model: string; content: { type: string; [key: string]: unknown }[]; usage?: ApiUsage | null };
+
 // Logs each content block of one model message under the logger name <model>:<block type>, such as
-// claude-opus-5-5:thinking, claude-opus-5-5:text or claude-opus-5-5:tool_use.
-export function logModelBlocks(logger: Logger, model: string, content: { type: string; [key: string]: unknown }[]) {
+// claude-opus-5-5:thinking, claude-opus-5-5:text or claude-opus-5-5:tool_use, with the message's usage appended.
+export function logModelBlocks(logger: Logger, { model, content, usage }: ModelMessage) {
+  const u = usage ?? {};
+  const tag = usageTag(model, (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), u.output_tokens ?? 0);
   for (const block of content) {
     const text = block.type === 'thinking' ? block.thinking : block.type === 'text' ? block.text
       : block.type === 'tool_use' ? `${block.name} ${JSON.stringify(block.input)}` : JSON.stringify(block);
-    logger.child({ logger: `${model}:${block.type}` }).info(String(text));
+    logger.child({ logger: `${model}:${block.type}` }).info(`${String(text)} ${tag}`);
   }
 }
+
+// Totals for the whole run, one tag per model the run used.
+export const runUsage = (modelUsage: Record<string, { inputTokens: number; outputTokens: number; cacheReadInputTokens: number; cacheCreationInputTokens: number }>) =>
+  Object.entries(modelUsage).map(([model, u]) => usageTag(model, u.inputTokens + u.cacheReadInputTokens + u.cacheCreationInputTokens, u.outputTokens)).join(' ');
 
 // Turns the agent's raw output into the comment to post. Empty when there is nothing to say.
 export function toMessage({ verdict, root_cause, missing }: Verdict, sha: string): TriageResult {
@@ -129,10 +141,10 @@ ${comments}
         outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
       },
     })) {
-      if (msg.type === 'assistant') logModelBlocks(logger, msg.message.model, msg.message.content);
+      if (msg.type === 'assistant') logModelBlocks(logger, msg.message);
       if (msg.type !== 'result') continue;
       if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
-      return toMessage((msg.structured_output ?? {}) as Verdict, sha);
+      return { ...toMessage((msg.structured_output ?? {}) as Verdict, sha), usage: runUsage(msg.modelUsage) };
     }
     throw new Error('agent returned no result');
   } finally {
