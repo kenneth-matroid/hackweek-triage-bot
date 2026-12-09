@@ -1,0 +1,35 @@
+src/types.ts
+  s_bfbf96a353349c::t_be3807b8fa2a51 19-20
+  s_bfbf96a353349c::t_9808f7b371c3ba 3,5-18,23-24
+src/github.ts
+  s_bfbf96a353349c::t_9808f7b371c3ba 7,10-11,18-20,26-27,41,45-46,58-60,67-70,72,90,93,99
+  s_bfbf96a353349c::t_be3807b8fa2a51 66
+src/index.ts
+  s_bfbf96a353349c::t_9808f7b371c3ba 3-5,17-21,24
+CLAUDE.md
+  s_bfbf96a353349c::t_9808f7b371c3ba 7,14,16,18-20,24
+src/index.test.ts
+  s_bfbf96a353349c::t_9808f7b371c3ba 4,9-10,12,16,38-43,45-47,50,53-57,59,71-87,89-140,143-160,208,211-229,239,250-252,257,261,280-287
+  s_bfbf96a353349c::t_be3807b8fa2a51 11,203
+src/worktree.ts
+  s_bfbf96a353349c::t_9808f7b371c3ba 1-98
+src/agent.ts
+  s_bfbf96a353349c::t_9808f7b371c3ba 1-6,9,17,19,21-90,92-94,96-119,147,150-152,158-170,176,182-186,191-192,196,198-202,206-223,235-240,248,252-253,258,260-271,276,278-286,289-302
+  s_bfbf96a353349c::t_be3807b8fa2a51 277,303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c4e023329aee4aceb85eb80b81b0d89b8c355ab2",
+  "prompts": {},
+  "sessions": {
+    "s_bfbf96a353349c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c66f8af0-70a9-465e-946e-8056ab5804f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
