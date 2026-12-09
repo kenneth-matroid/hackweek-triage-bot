@@ -51,6 +51,20 @@ export function toComment(result: TriageResult, next: string, sha: string): stri
   return '';
 }
 
+// The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.
+export function mediaErrorComment(failures: { url: string; reason: string }[]): string {
+  return `TriageBot could not read some of the media on this issue, so it did not triage it.
+
+${failures.map((f) => `- ${f.url}: ${quiet(f.reason)}`).join('\n')}
+
+TriageBot can read:
+- images attached to the issue or a comment on GitHub (PNG, JPEG, GIF, WebP)
+- videos attached to the issue or a comment on GitHub (MP4, MOV, WebM), up to 200 MB
+- public Loom share links (https://www.loom.com/share/...)
+
+It cannot read private Looms. Links to YouTube, Vimeo or Google Drive are ignored. Fix or replace the media above, then relabel this issue "${TO_TRIAGE}" to triage it again.`;
+}
+
 // The agent that handles issues in each state.
 const AGENTS: Record<string, Agent> = { [TO_TRIAGE]: new InvestigationAgent() };
 

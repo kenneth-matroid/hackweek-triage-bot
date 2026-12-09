@@ -18,6 +18,9 @@ export type Run = { command: string; output: string; isError: boolean };
 export type Repro = { verified: boolean; reason: string; failure?: string; testSource?: string };
 // What a triage function returns: the agent's verdict, the bot's own check of its reproduction and the run's usage tag.
 export type TriageResult = Verdict & Repro & { usage?: string };
+export type Image = { mediaType: 'image/jpeg'; data: string };
+// The issue's attachments, keyed by the URL as written in the issue: the images to show, or why there are none.
+export type Media = Map<string, { caption: string; images: Image[] } | { note: string }>;
 export type TriageFn = (dir: string, issue: Issue, sha: string, logger: Logger) => Promise<TriageResult>;
 export type UpdateFn = () => Promise<{ dir: string; sha: string }>;
 // Checks out a worktree for one issue and returns its path and how to remove it.
