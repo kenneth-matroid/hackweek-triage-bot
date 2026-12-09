@@ -1,8 +1,10 @@
-import { realpath } from 'node:fs/promises';
-import { isAbsolute, relative, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { readFile, realpath } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
-import type { Issue, TriageResult, Verdict } from './types.ts';
+import type { Issue, Repro, Run, TriageResult, Verdict } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
 export const TRIAGING = 'TriageBot: Triaging';
@@ -10,20 +12,88 @@ export const ERROR = 'TriageBot: Error';
 export const ESCALATE = 'TriageBot: Escalate';
 export const MISSING = 'TriageBot: Missing information on Issue';
 export const VERIFIED = 'TriageBot: Verified';
+export const REJECTED = 'TriageBot: Rejected';
 
-const TIMEOUT_MS = 10 * 60_000;
+export const REJECTED_MESSAGE = 'The current iteration of the TriageBot will not attempt any issue requiring backend changes.';
 
-// Decides every label move. To Triage is claimed into Triaging. Triaging goes to its outcome, which needs a
-// comment for Verified and Missing information. A thrown triage (no verdict), an unusable verdict or any
-// other current state goes to Error.
-export function getNextState(currentState: string, verdict?: string, message = ''): string {
+const TIMEOUT_MS = 20 * 60_000;
+
+// The only commands the agent may run. Each takes the test file to run.
+const TEST_COMMANDS = [
+  'yarn jest',
+  'yarn workspace @matroid/common test',
+  'yarn workspace @matroid/lib test',
+  'yarn workspace @matroid/models test',
+  'yarn test-controller-one-ts',
+];
+
+// ponytail: the sandbox cannot reach Mongo yet, so controller tests fail in their setup, verifyRepro rejects that,
+// and routes/src issues end in Escalate. Point this at a bridge the sandbox can reach once one works.
+const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
+
+// Frontend source the bot will attempt. A fix touching anything else is rejected.
+export function isFrontendPath(path: string) {
+  return /^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(path.replace(/^\.\//, ''));
+}
+
+// Where a reproduction test may live: frontend source, or the controller tests that cover routes/src.
+export function isReproPath(path: string) {
+  return isFrontendPath(path) || /^test\/controller\/.+\.(js|ts)$/.test(path.replace(/^\.\//, ''));
+}
+
+// A failure in test setup says nothing about the bug, so it never counts as a reproduction.
+const SETUP_FAILURE = /Test suite failed to run|"(before|after) (all|each)" hook|Timeout of \d+ms exceeded|Exceeded timeout of \d+ ?ms|Cannot find module|SyntaxError/;
+// jest prints "Tests: 1 failed", mocha prints "1 failing".
+const TEST_FAILURE = /Tests:\s+\d+ failed|\b\d+ failing\b/;
+
+// Decides from the agent's own test runs whether it reproduced the bug: the last run of its test must have failed,
+// and failed in a test, not in setup. The model's claim of high confidence is not enough.
+export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
+  if (!reproTest || !isReproPath(reproTest)) return { verified: false, reason: 'no reproduction test in the frontend source or controller tests' };
+  // Workspace commands take the path relative to the workspace, such as src/a.test.ts for common/src/a.test.ts.
+  const names = [reproTest.replace(/^\.\//, ''), reproTest.replace(/^\.\//, '').split('/').slice(1).join('/')];
+  const run = runs.findLast((r) => TEST_COMMANDS.some((c) => r.command.startsWith(`${c} `)) && names.some((n) => r.command.includes(n)));
+  if (!run) return { verified: false, reason: `the bot found no run of ${reproTest}` };
+  const failure = run.output.slice(-1500);
+  if (!run.isError) return { verified: false, reason: `${reproTest} passed`, failure };
+  if (SETUP_FAILURE.test(run.output)) return { verified: false, reason: `${reproTest} failed in test setup, not in a test`, failure };
+  if (!TEST_FAILURE.test(run.output)) return { verified: false, reason: `${reproTest} exited with an error but reported no failing test`, failure };
+  return { verified: true, reason: `${reproTest} fails on this commit`, failure };
+}
+
+// Decides every label move. To Triage is claimed into Triaging. Triaging goes to the outcome of the agent's result.
+// A fix outside the frontend is Rejected. A root cause is Verified only when the agent said high and the bot confirmed
+// its failing test; any other root cause goes to Escalate. No result, an unusable one or any other current state goes
+// to Error.
+export function getNextState(currentState: string, result?: TriageResult): string {
   if (currentState === TO_TRIAGE) return TRIAGING;
-  if (currentState !== TRIAGING) return ERROR;
+  if (currentState !== TRIAGING || !result) return ERROR;
+  const { verdict, fix_files = [] } = result;
+  if (verdict === 'backend' || fix_files.some((f) => !isFrontendPath(f))) return REJECTED;
   if (verdict === 'escalate') return ESCALATE;
-  if (!message.trim()) return ERROR;
-  if (verdict === 'root_cause') return VERIFIED;
-  if (verdict === 'missing_info') return MISSING;
-  return ERROR;
+  if (verdict === 'missing_info') return result.missing?.trim() ? MISSING : ERROR;
+  if (verdict !== 'root_cause' || !result.root_cause?.trim()) return ERROR;
+  return result.confidence === 'high' && result.verified && fix_files.length > 0 ? VERIFIED : ESCALATE;
+}
+
+// Model and test text must not mention anyone, so every @ gets a zero-width joiner.
+const quiet = (text: string) => text.replaceAll('@', '@‍');
+
+// Writes the comment for the label the issue is moving to. Empty when there is nothing to say.
+export function toComment(result: TriageResult, next: string, sha: string): string {
+  const rootCause = result.root_cause?.trim() ?? '';
+  if (next === REJECTED) return REJECTED_MESSAGE;
+  if (next === MISSING) {
+    return quiet(`Missing information:\n${result.missing?.trim()}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`);
+  }
+  if (next === VERIFIED) {
+    const test = result.testSource ? `\n\n<details><summary>${result.repro_test}</summary>\n\n\`\`\`\n${result.testSource}\n\`\`\`\n</details>` : '';
+    return quiet(`Root Cause Step: ${rootCause}\n\nReproduced by \`${result.repro_test}\`, which fails on commit ${sha}:\n\n\`\`\`\n${result.failure?.trim()}\n\`\`\`${test}`);
+  }
+  if (next === ESCALATE && rootCause) {
+    return quiet(`Unverified lead, needs a person.\n\nRoot Cause Step: ${rootCause}\n\nConfidence: ${result.confidence ?? 'not given'}. Not verified: ${result.reason}. Checked against commit ${sha}.`);
+  }
+  return '';
 }
 
 // Logs each content block of one model message under the logger name <model>:<block type>, such as
@@ -36,61 +106,82 @@ export function logModelBlocks(logger: Logger, model: string, content: { type: s
   }
 }
 
-// Turns the agent's raw output into the comment to post. Empty when there is nothing to say.
-export function toMessage({ verdict, root_cause, missing }: Verdict, sha: string): TriageResult {
-  if (verdict === 'root_cause' && root_cause?.trim()) {
-    return { verdict, message: `Root Cause Step: ${root_cause.trim()}\n\nChecked against commit ${sha}.` };
-  }
-  if (verdict === 'missing_info' && missing?.trim()) {
-    return { verdict, message: `Missing information:\n${missing.trim()}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.` };
-  }
-  return { verdict, message: '' };
-}
-
 const VERDICT_SCHEMA = {
   type: 'object',
   properties: {
-    verdict: { enum: ['escalate', 'missing_info', 'root_cause'] },
+    verdict: { enum: ['escalate', 'missing_info', 'root_cause', 'backend'] },
     root_cause: { type: 'string' },
     missing: { type: 'string' },
+    confidence: { enum: ['high', 'medium', 'low'] },
+    repro_test: { type: 'string' },
+    fix_files: { type: 'array', items: { type: 'string' } },
   },
   required: ['verdict'],
   additionalProperties: false,
 };
 
-// Denies any Read, Grep or Glob that reaches outside the clone. allowedTools alone approves every path.
+// Resolves links in the longest part of the path that exists, so a file Write is about to create is checked too.
+async function realpathExisting(path: string): Promise<string> {
+  try {
+    return await realpath(path);
+  } catch {
+    const parent = dirname(path);
+    if (parent === path) throw new Error('no existing ancestor');
+    return join(await realpathExisting(parent), basename(path));
+  }
+}
+
+// Denies any Read, Grep, Glob or Write that reaches outside the worktree, and any Write into node_modules, whose
+// files are hardlinks into the clone. allowedTools alone approves every path.
 export function confineTo(root: string): HookCallback {
   const deny = (reason: string) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse' as const, permissionDecision: 'deny' as const, permissionDecisionReason: reason } });
   const escapes = (glob: unknown) => typeof glob === 'string' && (isAbsolute(glob) || glob.split(/[\\/]/).includes('..'));
   return async (hookInput) => {
     const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
+    if (tool_name === 'Bash') return {}; // the sandbox confines commands
     const input = (tool_input ?? {}) as { file_path?: unknown; path?: unknown; glob?: unknown; pattern?: unknown };
     // Grep's pattern is a regex, so only Glob's pattern and Grep's glob filter are checked as paths.
     if (escapes(input.glob) || (tool_name === 'Glob' && escapes(input.pattern))) return deny('glob must stay inside the repository');
     const target = input.file_path ?? input.path;
     if (target === undefined) return {};
-    try {
-      const rel = relative(root, await realpath(resolve(root, String(target))));
-      if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
-    } catch {
-      return deny('path does not exist');
-    }
+    const rel = relative(root, await realpathExisting(resolve(root, String(target))));
+    if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
+    if (tool_name === 'Write' && rel.split(/[\\/]/)[0] === 'node_modules') return deny('node_modules is shared with the clone');
     return {};
   };
 }
 
-// Asks a read-only agent, confined to dir, for a verdict and the comment that goes with it. The agent never talks to GitHub.
+// Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction from the test runs it
+// made. The agent never talks to GitHub.
 export async function askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
   const { query } = await import('@anthropic-ai/claude-agent-sdk');
   const root = await realpath(dir);
-  const { GITHUB_TOKEN, ...env } = process.env;
+  const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
   const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
-  const prompt = `Root cause the GitHub issue below against the repository in the current directory.
+  const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
+
+First work out which files a fix would change and list them in fix_files, relative to the repository root.
+The bot only handles fixes to .js, .ts, .jsx and .tsx files under routes/src, matroid-web/src, common/src,
+lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
 
 Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
 the error message or where it happens. Put what the reporter should add in missing, as a short list.
-Return verdict "escalate" if the issue has enough information but you cannot pin down a root cause with confidence.
-Otherwise return verdict "root_cause" and put the root cause in root_cause, with file paths and line numbers.
+Return verdict "escalate" only if you cannot find any plausible cause.
+Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
+confidence:
+- "high": you wrote a unit test that fails on this commit because of the bug, ran it, and saw it fail on an
+  assertion. Put its path in repro_test.
+- "medium": you found the lines that cause the bug but did not reproduce it.
+- "low": you have a plausible cause and nothing that confirms it.
+If confidence is not "high", say in root_cause which part is inferred. Do not claim "high" without the failing run:
+the bot checks your test run, and a failure in test setup (a hook, a timeout, a missing module) does not count.
+
+To reproduce, write one new test file with the Write tool, next to the code it tests (for routes/src, under
+test/controller/), and run only that file with one of these commands, passing the path:
+- matroid-web/src: yarn jest <path from the repository root>
+- common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
+- routes/src: yarn test-controller-one-ts <path from the repository root>
+Do not change existing files and do not fix the bug.
 
 <issue number="${issue.number}" url="${issue.url}">
 <title>${issue.title}</title>
@@ -102,6 +193,8 @@ ${comments}
 </comments>
 </issue>`;
 
+  const runs: Run[] = [];
+  const commands = new Map<string, string>();
   const abortController = new AbortController();
   const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
   try {
@@ -109,30 +202,55 @@ ${comments}
       prompt,
       options: {
         cwd: root,
-        env,
+        env: { ...env, TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
         model: 'claude-opus-5-5',
         // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
         thinking: { type: 'adaptive', display: 'summarized' },
-        tools: ['Read', 'Grep', 'Glob'],
-        allowedTools: ['Read', 'Grep', 'Glob'],
+        tools: ['Read', 'Grep', 'Glob', 'Write', 'Bash'],
+        allowedTools: ['Read', 'Grep', 'Glob', 'Write', ...TEST_COMMANDS.map((c) => `Bash(${c} *)`)],
         permissionMode: 'dontAsk',
         settingSources: [],
         maxTurns: 100,
         abortController,
-        // The sandbox only covers shell commands, and the agent has none, so these two settings are
-        // what keep Read, Grep and Glob (and any later Write or Edit) inside the clone.
+        // These two settings and confineTo keep Read, Grep, Glob and Write inside the worktree.
         settings: { permissions: { blockReadsOutsideWorkingDirectories: true, blockWritesOutsideWorkingDirectories: true } },
-        // Writes default to the working directory (plus a per-user temp directory). Needs bubblewrap and socat on Linux,
-        // or every run fails and the issue goes to Error.
-        sandbox: { enabled: true, allowUnsandboxedCommands: false, filesystem: { denyRead: ['/'], allowRead: [root] } },
+        // The sandbox confines the test commands: no network, writes only in the worktree outside node_modules, reads
+        // only the worktree and what the shell, Node and yarn need. Needs bubblewrap and socat on Linux, or every run fails.
+        // ponytail: the Node and yarn paths are this machine's; move them to config if the bot runs elsewhere.
+        sandbox: {
+          enabled: true,
+          allowUnsandboxedCommands: false,
+          filesystem: {
+            denyRead: ['/'],
+            allowRead: [root, '/usr', '/bin', '/lib', '/lib64', '/etc', dirname(dirname(process.execPath)), join(homedir(), '.npm-global')],
+            denyWrite: [join(root, 'node_modules')],
+          },
+        },
         hooks: { PreToolUse: [{ hooks: [confineTo(root)], onFailure: 'block' }] },
         outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
       },
     })) {
-      if (msg.type === 'assistant') logModelBlocks(logger, msg.message.model, msg.message.content);
+      if (msg.type === 'assistant') {
+        logModelBlocks(logger, msg.message.model, msg.message.content);
+        for (const b of msg.message.content) if (b.type === 'tool_use' && b.name === 'Bash') commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
+      }
+      if (msg.type === 'user' && Array.isArray(msg.message.content)) {
+        for (const b of msg.message.content) {
+          if (b.type !== 'tool_result' || !commands.has(b.tool_use_id)) continue;
+          const output = typeof b.content === 'string' ? b.content : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
+          runs.push({ command: commands.get(b.tool_use_id)!, output, isError: b.is_error === true });
+        }
+      }
       if (msg.type !== 'result') continue;
       if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
-      return toMessage((msg.structured_output ?? {}) as Verdict, sha);
+      const verdict = (msg.structured_output ?? {}) as Verdict;
+      const repro: Repro = verifyRepro(runs, verdict.repro_test);
+      // The worktree is removed after triage, so the test text goes into the result and the issue log.
+      const testPath = verdict.repro_test && join(root, verdict.repro_test);
+      if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
+      else if (repro.verified) Object.assign(repro, { verified: false, reason: `${verdict.repro_test} does not exist` });
+      logger.info('repro check', { ...repro, repro_test: verdict.repro_test, runs: runs.length });
+      return { ...verdict, ...repro };
     }
     throw new Error('agent returned no result');
   } finally {
