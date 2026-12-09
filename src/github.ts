@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
+import type { Logger } from 'winston';
 import { TO_TRIAGE, TRIAGING, getAgent, getNextState, toComment } from './agent.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import type { MakeLogger } from './log.ts';
@@ -20,6 +21,20 @@ export const CLONE_DIR = join(tmpdir(), 'triage-bot', OWNER, REPO);
 
 export type GitHub = Pick<Octokit, 'rest' | 'paginate'>;
 type GitHubIssue = { number: number; title: string; body?: string | null; html_url: string; pull_request?: unknown };
+
+// NO_WRITES=1 (or true) turns off every GitHub write. Read on each call so tests can set it.
+export const writesOff = () => ['1', 'true'].includes(process.env.NO_WRITES ?? '');
+
+// Runs one GitHub write as a step, or with NO_WRITES on, logs what it would have written and skips it.
+// Every label and comment write goes through here.
+async function write(logger: Logger, name: string, details: object, fn: () => Promise<unknown>) {
+  if (writesOff()) return void logger.info(`NO_WRITES: would ${name}`, details);
+  await step(logger, name, fn);
+}
+
+// ponytail: with NO_WRITES on, To Triage stays on the issue, so this keeps a poll from triaging it again. In memory
+// only, so a restart triages the same issues again. Persist it if NO_WRITES runs get long.
+const handledWithoutWrites = new Set<number>();
 
 // Brings the persistent clone up to the remote default branch and returns its path and commit.
 export async function updateClone(token: string) {
@@ -48,9 +63,9 @@ export async function handleIssue(
 ) {
   const logger = makeLogger(issue.number);
   const ref = { owner: OWNER, repo: REPO, issue_number: issue.number };
-  const addLabel = (name: string) => step(logger, `add label ${name}`, () => octokit.rest.issues.addLabels({ ...ref, labels: [name] }));
+  const addLabel = (name: string) => write(logger, `add label ${name}`, { labels: [name] }, () => octokit.rest.issues.addLabels({ ...ref, labels: [name] }));
   try {
-    await step(logger, `remove label ${TO_TRIAGE}`, () => octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }));
+    await write(logger, `remove label ${TO_TRIAGE}`, { name: TO_TRIAGE }, () => octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }));
     let outcome: string;
     try {
       await addLabel(getNextState(TO_TRIAGE));
@@ -69,14 +84,15 @@ export async function handleIssue(
       const body = result ? toComment(result, next, sha) : '';
       if (body) {
         // GitHub rejects comments over 65536 characters.
-        await step(logger, 'comment', () => octokit.rest.issues.createComment({ ...ref, body: body.slice(0, 65000) }));
+        const comment = body.slice(0, 65000);
+        await write(logger, 'comment', { body: comment }, () => octokit.rest.issues.createComment({ ...ref, body: comment }));
       }
       outcome = next;
     } catch (err) {
       logger.error('triage failed', { error: message(err) });
       outcome = getNextState(TRIAGING);
     }
-    await step(logger, `remove label ${TRIAGING}`, () => octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING })).catch((err: { status?: number }) => {
+    await write(logger, `remove label ${TRIAGING}`, { name: TRIAGING }, () => octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING })).catch((err: { status?: number }) => {
       if (err.status !== 404) throw err; // 404: Triaging was never added
     });
     await addLabel(outcome);
@@ -103,6 +119,10 @@ export async function pollOnce(
         octokit.paginate(octokit.rest.issues.listForRepo, { owner: OWNER, repo: REPO, labels: TO_TRIAGE, state: 'open' }));
       for (const issue of issues) {
         if (issue.pull_request) continue; // the issues endpoint also returns pull requests
+        if (writesOff()) {
+          if (handledWithoutWrites.has(issue.number)) continue;
+          handledWithoutWrites.add(issue.number);
+        }
         try {
           await step(log, `handle #${issue.number}`, () => handleIssue(octokit, triageFn, worktreeFn, { issue, sha }, makeLogger));
         } catch {

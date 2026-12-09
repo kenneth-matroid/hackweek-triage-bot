@@ -1,5 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises';
-import { CLONE_DIR, pollOnce, updateClone } from './github.ts';
+import { CLONE_DIR, pollOnce, updateClone, writesOff } from './github.ts';
 import { log, step } from './log.ts';
 import { prepareDeps, worktrees } from './worktree.ts';
 
@@ -13,6 +13,7 @@ if (import.meta.main) {
   }
   const { Octokit } = await import('octokit');
   const octokit = new Octokit({ auth: token });
+  if (writesOff()) log.info('NO_WRITES is on: labels and comments are logged, not written');
   const updateFn = async () => {
     const clone = await updateClone(token);
     await step(log, 'prepare deps', () => prepareDeps(clone.dir, clone.sha));

@@ -286,3 +286,38 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
   assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
 });
+
+// Maps a recorded octokit call to the line NO_WRITES logs in its place.
+const wouldLine = ([fn, , arg]: Call) =>
+  [fn === 'createComment' ? 'NO_WRITES: would comment' : `NO_WRITES: would ${fn === 'addLabels' ? 'add' : 'remove'} label ${arg}`, arg];
+
+test('NO_WRITES logs every write instead of making it, for each outcome', async () => {
+  process.env.NO_WRITES = '1';
+  try {
+    for (const [i, [name, triageFn, expected]] of cases.entries()) {
+      const n = 100 + i; // writes off triages an issue once per process, so each case needs its own number
+      const { lines, logger } = capture();
+      const fake = fakeOctokit([{ number: n, title: 't', body: null, html_url: 'u' }]);
+      await pollOnce(fake.octokit, update, worktree, () => logger, () => ({ askAgent: triageFn }));
+      assert.deepEqual(fake.calls, [], name);
+      const would = lines.filter((l) => String(l.message).startsWith('NO_WRITES:'))
+        .map((l) => [l.message, (l.labels as string[] | undefined)?.[0] ?? l.name ?? l.body]);
+      assert.deepEqual(would, [...claim(1), ...expected].map(wouldLine), name);
+    }
+  } finally {
+    delete process.env.NO_WRITES;
+  }
+});
+
+test('NO_WRITES triages an issue once per process', async () => {
+  process.env.NO_WRITES = 'true';
+  try {
+    let runs = 0;
+    const fake = fakeOctokit([{ number: 200, title: 't', body: null, html_url: 'u' }]);
+    for (let i = 0; i < 2; i++) await poll(fake, async () => { runs++; return result({}); });
+    assert.equal(runs, 1);
+    assert.deepEqual(fake.calls, []);
+  } finally {
+    delete process.env.NO_WRITES;
+  }
+});
