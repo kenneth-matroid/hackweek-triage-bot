@@ -1,6 +1,7 @@
 import { realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve } from 'node:path';
 import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
+import type { Logger } from 'winston';
 import type { Issue, TriageResult, Verdict } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
@@ -23,6 +24,16 @@ export function getNextState(currentState: string, verdict?: string, message = '
   if (verdict === 'root_cause') return VERIFIED;
   if (verdict === 'missing_info') return MISSING;
   return ERROR;
+}
+
+// Logs each content block of one model message under the logger name <model>:<block type>, such as
+// claude-opus-5-5:thinking, claude-opus-5-5:text or claude-opus-5-5:tool_use.
+export function logModelBlocks(logger: Logger, model: string, content: { type: string; [key: string]: unknown }[]) {
+  for (const block of content) {
+    const text = block.type === 'thinking' ? block.thinking : block.type === 'text' ? block.text
+      : block.type === 'tool_use' ? `${block.name} ${JSON.stringify(block.input)}` : JSON.stringify(block);
+    logger.child({ logger: `${model}:${block.type}` }).info(String(text));
+  }
 }
 
 // Turns the agent's raw output into the comment to post. Empty when there is nothing to say.
@@ -69,7 +80,7 @@ export function confineTo(root: string): HookCallback {
 }
 
 // Asks a read-only agent, confined to dir, for a verdict and the comment that goes with it. The agent never talks to GitHub.
-export async function askAgent(dir: string, issue: Issue, sha: string): Promise<TriageResult> {
+export async function askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
   const { query } = await import('@anthropic-ai/claude-agent-sdk');
   const root = await realpath(dir);
   const { GITHUB_TOKEN, ...env } = process.env;
@@ -100,6 +111,8 @@ ${comments}
         cwd: root,
         env,
         model: 'claude-opus-5-5',
+        // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
+        thinking: { type: 'adaptive', display: 'summarized' },
         tools: ['Read', 'Grep', 'Glob'],
         allowedTools: ['Read', 'Grep', 'Glob'],
         permissionMode: 'dontAsk',
@@ -116,6 +129,7 @@ ${comments}
         outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
       },
     })) {
+      if (msg.type === 'assistant') logModelBlocks(logger, msg.message.model, msg.message.content);
       if (msg.type !== 'result') continue;
       if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
       return toMessage((msg.structured_output ?? {}) as Verdict, sha);

@@ -4,8 +4,9 @@ import { once } from 'node:events';
 import { mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createLogger } from 'winston';
-import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, confineTo, getNextState, toMessage } from './agent.ts';
+import { Writable } from 'node:stream';
+import { createLogger, format, transports } from 'winston';
+import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, confineTo, getNextState, logModelBlocks, toMessage } from './agent.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
 import { issueLogger, log, step } from './log.ts';
@@ -92,11 +93,23 @@ test('issueLogger appends step start and end to <issue>.log', async () => {
   assert.equal(typeof lines[1].ms, 'number');
 });
 
+test('model output logs under <model>:<block type>', () => {
+  const lines: Record<string, unknown>[] = [];
+  const stream = new Writable({ write(chunk, _, done) { lines.push(JSON.parse(String(chunk))); done(); } });
+  const logger = createLogger({ format: format.json(), transports: [new transports.Stream({ stream })] });
+  logModelBlocks(logger, 'm', [
+    { type: 'thinking', thinking: 'hmm' },
+    { type: 'text', text: 'hi' },
+    { type: 'tool_use', name: 'Read', input: { file_path: 'a.js' } },
+  ]);
+  assert.deepEqual(lines.map((l) => [l.logger, l.message]), [['m:thinking', 'hmm'], ['m:text', 'hi'], ['m:tool_use', 'Read {"file_path":"a.js"}']]);
+});
+
 test('the agent gets the issue, its comments, the clone and the commit', async () => {
   let seen: unknown;
   const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
-  await poll(fake, async (...args) => { seen = args; return { verdict: 'escalate', message: '' }; });
-  assert.deepEqual(seen, ['/clone', { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] }, 'abc']);
+  await poll(fake, async (...args) => { seen = args.slice(0, 3); return { verdict: 'escalate', message: '' }; });
+  assert.deepEqual(seen,['/clone', { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] }, 'abc']);
 });
 
 test('a failed Triaging label goes to Error', async () => {
