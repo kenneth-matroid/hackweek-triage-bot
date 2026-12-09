@@ -2,6 +2,7 @@ src/github.ts
   s_697863d64c5a86::t_69789af78556d8 7,25-38,66,68,87-88,95,122-125
 src/index.test.ts
   s_697863d64c5a86::t_99b63eecd51541 289-300,302-323
+  s_697863d64c5a86::t_a1f6865e885ed3 301
 src/index.ts
   s_697863d64c5a86::t_69789af78556d8 2,16
 CLAUDE.md
