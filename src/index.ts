@@ -1,5 +1,4 @@
 import { setTimeout as sleep } from 'node:timers/promises';
-import { askAgent } from './agent.ts';
 import { CLONE_DIR, pollOnce, updateClone } from './github.ts';
 import { log, step } from './log.ts';
 import { prepareDeps, worktrees } from './worktree.ts';
@@ -21,7 +20,7 @@ if (import.meta.main) {
   };
   // The next poll starts five minutes after the last one ends.
   for (;;) {
-    await pollOnce(octokit, askAgent, updateFn, worktrees(CLONE_DIR, token));
+    await pollOnce(octokit, updateFn, worktrees(CLONE_DIR, token));
     await sleep(POLL_MS);
   }
 }

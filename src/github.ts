@@ -4,10 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
-import { TO_TRIAGE, TRIAGING, getNextState, toComment } from './agent.ts';
+import { TO_TRIAGE, TRIAGING, getAgent, getNextState, toComment } from './agent.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import type { MakeLogger } from './log.ts';
-import type { TriageFn, UpdateFn, WorktreeFn } from './types.ts';
+import type { Agent, TriageFn, UpdateFn, WorktreeFn } from './types.ts';
 import { gitEnv } from './worktree.ts';
 
 const run = promisify(execFile);
@@ -87,9 +87,17 @@ export async function handleIssue(
 
 // ponytail: one issue at a time, and an issue a crash leaves in Triaging stays there until someone relabels it.
 // Requeue Triaging issues on startup if that happens often.
-export async function pollOnce(octokit: GitHub, triageFn: TriageFn, updateFn: UpdateFn, worktreeFn: WorktreeFn, makeLogger: MakeLogger = issueLogger) {
+export async function pollOnce(
+  octokit: GitHub,
+  updateFn: UpdateFn,
+  worktreeFn: WorktreeFn,
+  makeLogger: MakeLogger = issueLogger,
+  getAgentFn: (state: string) => Agent = getAgent,
+) {
   try {
     await step(log, 'poll', async () => {
+      const agent = getAgentFn(TO_TRIAGE);
+      const triageFn: TriageFn = (...args) => agent.askAgent(...args);
       const { sha } = await step(log, 'update clone', updateFn);
       const issues = await step(log, 'list issues', () =>
         octokit.paginate(octokit.rest.issues.listForRepo, { owner: OWNER, repo: REPO, labels: TO_TRIAGE, state: 'open' }));

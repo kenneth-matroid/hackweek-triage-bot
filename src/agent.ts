@@ -6,6 +6,8 @@ import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'n
 import { promisify } from 'node:util';
 import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
+import { issueLogger } from './log.ts';
+import { Agent } from './types.ts';
 import type { Issue, Repro, Run, TriageResult, Verdict } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
@@ -188,122 +190,153 @@ export function confineTo(root: string): HookCallback {
   };
 }
 
-// Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction from the test runs it
-// made. The agent never talks to GitHub.
-export async function askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
-  const { query } = await import('@anthropic-ai/claude-agent-sdk');
-  const root = await realpath(dir);
-  const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
-  const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
-  const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
+// Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction
+// from the test runs it made. The agent never talks to GitHub.
+export class InvestigationAgent extends Agent {
+  async askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
+    const { query } = await import('@anthropic-ai/claude-agent-sdk');
+    const root = await realpath(dir);
+    const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
+    const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
+    const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
-First work out which files a fix would change and list them in fix_files, relative to the repository root.
-The bot only handles fixes to .js, .ts, .jsx and .tsx files under routes/src, matroid-web/src, common/src,
-lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
+  First work out which files a fix would change and list them in fix_files, relative to the repository root.
+  The bot only handles fixes to .js, .ts, .jsx and .tsx files under routes/src, matroid-web/src, common/src,
+  lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
 
-Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
-the error message or where it happens. Put what the reporter should add in missing, as a short list.
-Return verdict "escalate" only if you cannot find any plausible cause.
-Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
-confidence:
-- "high": you wrote a unit test that fails on this commit because of the bug, ran it, and saw it fail on an
-  assertion. Put its path in repro_test.
-- "medium": you found the lines that cause the bug but did not reproduce it.
-- "low": you have a plausible cause and nothing that confirms it.
-If confidence is not "high", say in root_cause which part is inferred. Do not claim "high" without the failing run:
-the bot checks your test run, and a failure in test setup (a hook, a timeout, a missing module) does not count.
+  Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
+  the error message or where it happens. Put what the reporter should add in missing, as a short list.
+  Return verdict "escalate" only if you cannot find any plausible cause.
+  Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
+  confidence:
+  - "high": you wrote a unit test that fails on this commit because of the bug, ran it, and saw it fail on an
+    assertion. Put its path in repro_test.
+  - "medium": you found the lines that cause the bug but did not reproduce it.
+  - "low": you have a plausible cause and nothing that confirms it.
+  If confidence is not "high", say in root_cause which part is inferred. Do not claim "high" without the failing run:
+  the bot checks your test run, and a failure in test setup (a hook, a timeout, a missing module) does not count.
 
-To reproduce, write one new test file with the Write tool, next to the code it tests (for routes/src, under
-test/controller/), and run only that file with one of these commands, passing the path:
-- matroid-web/src: yarn jest <path from the repository root>
-- common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
-- routes/src: yarn test-controller-one-ts <path from the repository root>
-Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
-redirect. The bot reads the exit status of that exact command and ignores any other run.
-Do not change existing files and do not fix the bug.
+  To reproduce, write one new test file with the Write tool, next to the code it tests (for routes/src, under
+  test/controller/), and run only that file with one of these commands, passing the path:
+  - matroid-web/src: yarn jest <path from the repository root>
+  - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
+  - routes/src: yarn test-controller-one-ts <path from the repository root>
+  Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
+  redirect. The bot reads the exit status of that exact command and ignores any other run.
+  Do not change existing files and do not fix the bug.
 
-<issue number="${issue.number}" url="${issue.url}">
-<title>${issue.title}</title>
-<body>
-${issue.body}
-</body>
-<comments>
-${comments}
-</comments>
-</issue>`;
+  <issue number="${issue.number}" url="${issue.url}">
+  <title>${issue.title}</title>
+  <body>
+  ${issue.body}
+  </body>
+  <comments>
+  ${comments}
+  </comments>
+  </issue>`;
 
-  // The bot reads the tree with this git dir afterwards, never with the worktree's .git file, which the agent could replace.
-  const gitDir = (await run('git', ['-C', root, 'rev-parse', '--absolute-git-dir'])).stdout.trim();
-  const status = async () => (await run('git', [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '--untracked-files=all'], { maxBuffer: 64 * 1024 * 1024 })).stdout;
-  const before = await status();
-  const runs: Run[] = [];
-  const commands = new Map<string, string>();
-  const abortController = new AbortController();
-  const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
-  try {
-    for await (const msg of query({
-      prompt,
-      options: {
-        cwd: root,
-        env: { ...env, TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
-        model: 'claude-opus-5-5',
-        // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
-        thinking: { type: 'adaptive', display: 'summarized' },
-        tools: ['Read', 'Grep', 'Glob', 'Write', 'Bash'],
-        allowedTools: ['Read', 'Grep', 'Glob', 'Write', ...TEST_COMMANDS.map((c) => `Bash(${c} *)`)],
-        permissionMode: 'dontAsk',
-        settingSources: [],
-        maxTurns: 100,
-        abortController,
-        // These two settings and confineTo keep Read, Grep, Glob and Write inside the worktree.
-        settings: { permissions: { blockReadsOutsideWorkingDirectories: true, blockWritesOutsideWorkingDirectories: true } },
-        // The sandbox confines the test commands: no network, writes only in the worktree outside node_modules, reads
-        // only the worktree and what the shell, Node and yarn need. Needs bubblewrap and socat on Linux, or every run fails.
-        // ponytail: the Node and yarn paths are this machine's; move them to config if the bot runs elsewhere.
-        sandbox: {
-          enabled: true,
-          allowUnsandboxedCommands: false,
-          filesystem: {
-            denyRead: ['/'],
-            allowRead: [root, '/usr', '/bin', '/lib', '/lib64', '/etc', dirname(dirname(process.execPath)), join(homedir(), '.npm-global')],
-            denyWrite: [join(root, 'node_modules'), join(root, '.git')],
+    // The bot reads the tree with this git dir afterwards, never with the worktree's .git file, which the agent could replace.
+    const gitDir = (await run('git', ['-C', root, 'rev-parse', '--absolute-git-dir'])).stdout.trim();
+    const status = async () => (await run('git', [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '--untracked-files=all'], { maxBuffer: 64 * 1024 * 1024 })).stdout;
+    const before = await status();
+    const runs: Run[] = [];
+    const commands = new Map<string, string>();
+    const abortController = new AbortController();
+    const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
+    try {
+      for await (const msg of query({
+        prompt,
+        options: {
+          cwd: root,
+          env: { ...env, TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
+          model: 'claude-opus-5-5',
+          // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
+          thinking: { type: 'adaptive', display: 'summarized' },
+          tools: ['Read', 'Grep', 'Glob', 'Write', 'Bash'],
+          allowedTools: ['Read', 'Grep', 'Glob', 'Write', ...TEST_COMMANDS.map((c) => `Bash(${c} *)`)],
+          permissionMode: 'dontAsk',
+          settingSources: [],
+          maxTurns: 100,
+          abortController,
+          // These two settings and confineTo keep Read, Grep, Glob and Write inside the worktree.
+          settings: { permissions: { blockReadsOutsideWorkingDirectories: true, blockWritesOutsideWorkingDirectories: true } },
+          // The sandbox confines the test commands: no network, writes only in the worktree outside node_modules, reads
+          // only the worktree and what the shell, Node and yarn need. Needs bubblewrap and socat on Linux, or every run fails.
+          // ponytail: the Node and yarn paths are this machine's; move them to config if the bot runs elsewhere.
+          sandbox: {
+            enabled: true,
+            allowUnsandboxedCommands: false,
+            filesystem: {
+              denyRead: ['/'],
+              allowRead: [root, '/usr', '/bin', '/lib', '/lib64', '/etc', dirname(dirname(process.execPath)), join(homedir(), '.npm-global')],
+              denyWrite: [join(root, 'node_modules'), join(root, '.git')],
+            },
           },
+          hooks: { PreToolUse: [{ hooks: [confineTo(root)], onFailure: 'block' }] },
+          outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
         },
-        hooks: { PreToolUse: [{ hooks: [confineTo(root)], onFailure: 'block' }] },
-        outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
-      },
-    })) {
-      if (msg.type === 'assistant') {
-        logModelBlocks(logger, msg.message);
-        for (const b of msg.message.content) if (b.type === 'tool_use' && b.name === 'Bash') commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
-      }
-      if (msg.type === 'user' && Array.isArray(msg.message.content)) {
-        for (const b of msg.message.content) {
-          if (b.type !== 'tool_result' || !commands.has(b.tool_use_id)) continue;
-          const output = typeof b.content === 'string' ? b.content : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
-          runs.push({ command: commands.get(b.tool_use_id)!, output, isError: b.is_error === true });
+      })) {
+        if (msg.type === 'assistant') {
+          logModelBlocks(logger, msg.message);
+          for (const b of msg.message.content) if (b.type === 'tool_use' && b.name === 'Bash') commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
         }
+        if (msg.type === 'user' && Array.isArray(msg.message.content)) {
+          for (const b of msg.message.content) {
+            if (b.type !== 'tool_result' || !commands.has(b.tool_use_id)) continue;
+            const output = typeof b.content === 'string' ? b.content : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
+            runs.push({ command: commands.get(b.tool_use_id)!, output, isError: b.is_error === true });
+          }
+        }
+        if (msg.type !== 'result') continue;
+        if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
+        const raw = (msg.structured_output ?? {}) as Verdict;
+        // A path outside the worktree stays as given, so it fails the frontend check.
+        const verdict: Verdict = {
+          ...raw,
+          repro_test: raw.repro_test && repoPath(root, raw.repro_test),
+          fix_files: raw.fix_files?.map((f) => repoPath(root, f) ?? f),
+        };
+        const repro: Repro = verifyRepro(runs, verdict.repro_test);
+        const problem = treeProblem(before, await status(), verdict.repro_test);
+        if (repro.verified && problem) Object.assign(repro, { verified: false, reason: problem });
+        // The worktree is removed after triage, so the test text goes into the result and the issue log.
+        const testPath = verdict.repro_test && join(root, verdict.repro_test);
+        if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
+        logger.info('repro check', { ...repro, repro_test: verdict.repro_test, tree: problem, runs: runs.map((r) => ({ command: r.command, isError: r.isError })) });
+        return { ...verdict, ...repro, usage: runUsage(msg.modelUsage) };
       }
-      if (msg.type !== 'result') continue;
-      if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
-      const raw = (msg.structured_output ?? {}) as Verdict;
-      // A path outside the worktree stays as given, so it fails the frontend check.
-      const verdict: Verdict = {
-        ...raw,
-        repro_test: raw.repro_test && repoPath(root, raw.repro_test),
-        fix_files: raw.fix_files?.map((f) => repoPath(root, f) ?? f),
-      };
-      const repro: Repro = verifyRepro(runs, verdict.repro_test);
-      const problem = treeProblem(before, await status(), verdict.repro_test);
-      if (repro.verified && problem) Object.assign(repro, { verified: false, reason: problem });
-      // The worktree is removed after triage, so the test text goes into the result and the issue log.
-      const testPath = verdict.repro_test && join(root, verdict.repro_test);
-      if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
-      logger.info('repro check', { ...repro, repro_test: verdict.repro_test, tree: problem, runs: runs.map((r) => ({ command: r.command, isError: r.isError })) });
-      return { ...verdict, ...repro, usage: runUsage(msg.modelUsage) };
+      throw new Error('agent returned no result');
+    } finally {
+      clearTimeout(timer);
     }
-    throw new Error('agent returned no result');
+  }
+}
+
+// The agent that handles issues in each state.
+const AGENTS: Record<string, Agent> = { [TO_TRIAGE]: new InvestigationAgent() };
+
+export function getAgent(state: string): Agent {
+  const agent = AGENTS[state];
+  if (!agent) throw new Error(`no agent for state ${state}`);
+  return agent;
+}
+
+// Runs the agent for a state on test data, for experiments. It never touches GitHub. issue.json holds an Issue
+// (comments may be left out) and the log goes to stdout and logs/<issue number>.log. The agent writes tests and
+// runs them in dir, so pass a worktree with node_modules that you can throw away, never the bot's clone.
+// Usage: node src/agent.ts <worktree dir> <issue.json> [state, default To Triage]
+if (import.meta.main) {
+  const [dir, file, state = TO_TRIAGE] = process.argv.slice(2);
+  if (!dir || !file) {
+    console.error('Usage: node src/agent.ts <worktree dir> <issue.json> [state]');
+    process.exit(1);
+  }
+  const issue: Issue = { comments: [], ...JSON.parse(await readFile(file, 'utf8')) };
+  const sha = (await run('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim();
+  const logger = issueLogger(issue.number);
+  try {
+    logger.info('result', await getAgent(state).askAgent(dir, issue, sha, logger));
   } finally {
-    clearTimeout(timer);
+    logger.end();
   }
 }
