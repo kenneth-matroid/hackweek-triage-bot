@@ -1,5 +1,6 @@
 #!/bin/sh
 # Formats and lints the staged files with Biome, then stages the result. yarn install turns it on through the prepare script.
+[ -x node_modules/.bin/biome ] || { echo "pre-commit: Biome is not installed here, run yarn install first"; exit 1; }
 files=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$files" ] && exit 0
 
