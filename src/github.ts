@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
 import type { Logger } from 'winston';
-import { TO_TRIAGE, TRIAGING, getAgent, getNextState, mediaErrorComment, toComment } from './agent.ts';
-import { issueLogger, log, message, step } from './log.ts';
+import { getAgent, getNextState, mediaErrorComment, TO_TRIAGE, TRIAGING, toComment } from './agent.ts';
 import type { MakeLogger } from './log.ts';
+import { issueLogger, log, message, step } from './log.ts';
 import { MediaError } from './media.ts';
 import type { Agent, TriageFn, UpdateFn, WorktreeFn } from './types.ts';
 import { gitEnv } from './worktree.ts';
@@ -64,29 +64,54 @@ export async function handleIssue(
 ) {
   const logger = makeLogger(issue.number);
   const ref = { owner: OWNER, repo: REPO, issue_number: issue.number };
-  const addLabel = (name: string) => write(logger, `add label ${name}`, { labels: [name] }, () => octokit.rest.issues.addLabels({ ...ref, labels: [name] }));
+  const addLabel = (name: string) =>
+    write(logger, `add label ${name}`, { labels: [name] }, () =>
+      octokit.rest.issues.addLabels({ ...ref, labels: [name] }),
+    );
   try {
-    await write(logger, `remove label ${TO_TRIAGE}`, { name: TO_TRIAGE }, () => octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }));
+    await write(logger, `remove label ${TO_TRIAGE}`, { name: TO_TRIAGE }, () =>
+      octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }),
+    );
     let outcome: string;
     try {
       await addLabel(getNextState(TO_TRIAGE));
-      const comments = await step(logger, 'fetch comments', () => octokit.paginate(octokit.rest.issues.listComments, ref));
+      const comments = await step(logger, 'fetch comments', () =>
+        octokit.paginate(octokit.rest.issues.listComments, ref),
+      );
       const worktree = await step(logger, 'add worktree', () => worktreeFn(issue.number, sha));
-      const result = await step(logger, 'triage', () =>
-        triageFn(worktree.dir, {
-          number: issue.number,
-          title: issue.title,
-          body: issue.body ?? '',
-          url: issue.html_url,
-          comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
-        }, sha, logger), (r) => r?.usage).finally(() => step(logger, 'remove worktree', worktree.remove).catch(() => {}));
+      const result = await step(
+        logger,
+        'triage',
+        () =>
+          triageFn(
+            worktree.dir,
+            {
+              number: issue.number,
+              title: issue.title,
+              body: issue.body ?? '',
+              url: issue.html_url,
+              comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
+            },
+            sha,
+            logger,
+          ),
+        (r) => r?.usage,
+      ).finally(() => step(logger, 'remove worktree', worktree.remove).catch(() => {}));
       const next = getNextState(TRIAGING, result);
-      logger.info('triage result', { verdict: result?.verdict, confidence: result?.confidence, verified: result?.verified, fix_files: result?.fix_files, next });
+      logger.info('triage result', {
+        verdict: result?.verdict,
+        confidence: result?.confidence,
+        verified: result?.verified,
+        fix_files: result?.fix_files,
+        next,
+      });
       const body = result ? toComment(result, next, sha) : '';
       if (body) {
         // GitHub rejects comments over 65536 characters.
         const comment = body.slice(0, 65000);
-        await write(logger, 'comment', { body: comment }, () => octokit.rest.issues.createComment({ ...ref, body: comment }));
+        await write(logger, 'comment', { body: comment }, () =>
+          octokit.rest.issues.createComment({ ...ref, body: comment }),
+        );
       }
       outcome = next;
     } catch (err) {
@@ -94,11 +119,15 @@ export async function handleIssue(
       // The issue goes to Error either way. A failed comment is logged by step and does not stop the label move.
       if (err instanceof MediaError) {
         const body = mediaErrorComment(err.failures).slice(0, 65000);
-        await write(logger, 'comment', { body }, () => octokit.rest.issues.createComment({ ...ref, body })).catch(() => {});
+        await write(logger, 'comment', { body }, () => octokit.rest.issues.createComment({ ...ref, body })).catch(
+          () => {},
+        );
       }
       outcome = getNextState(TRIAGING);
     }
-    await write(logger, `remove label ${TRIAGING}`, { name: TRIAGING }, () => octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING })).catch((err: { status?: number }) => {
+    await write(logger, `remove label ${TRIAGING}`, { name: TRIAGING }, () =>
+      octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING }),
+    ).catch((err: { status?: number }) => {
       if (err.status !== 404) throw err; // 404: Triaging was never added
     });
     await addLabel(outcome);
@@ -122,7 +151,13 @@ export async function pollOnce(
       const triageFn: TriageFn = (...args) => agent.askAgent(...args);
       const { sha } = await step(log, 'update clone', updateFn);
       const issues = await step(log, 'list issues', () =>
-        octokit.paginate(octokit.rest.issues.listForRepo, { owner: OWNER, repo: REPO, labels: TO_TRIAGE, state: 'open' }));
+        octokit.paginate(octokit.rest.issues.listForRepo, {
+          owner: OWNER,
+          repo: REPO,
+          labels: TO_TRIAGE,
+          state: 'open',
+        }),
+      );
       for (const issue of issues) {
         if (issue.pull_request) continue; // the issues endpoint also returns pull requests
         if (writesOff()) {
@@ -130,7 +165,9 @@ export async function pollOnce(
           handledWithoutWrites.add(issue.number);
         }
         try {
-          await step(log, `handle #${issue.number}`, () => handleIssue(octokit, triageFn, worktreeFn, { issue, sha }, makeLogger));
+          await step(log, `handle #${issue.number}`, () =>
+            handleIssue(octokit, triageFn, worktreeFn, { issue, sha }, makeLogger),
+          );
         } catch {
           // step logged it. The next issue still runs.
         }

@@ -1,5 +1,11 @@
 import type { Logger } from 'winston';
-export type Issue = { number: number; title: string; body: string; url: string; comments: { author?: string; body: string }[] };
+export type Issue = {
+  number: number;
+  title: string;
+  body: string;
+  url: string;
+  comments: { author?: string; body: string }[];
+};
 export type Confidence = 'high' | 'medium' | 'low';
 // The agent's raw structured output.
 export type Verdict = {

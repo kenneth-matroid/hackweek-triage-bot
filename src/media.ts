@@ -18,7 +18,8 @@ const ATTEMPTS = 2; // the first read and one retry, for a flaky download or a L
 const TIMEOUT_MS = 60_000;
 
 // GitHub attachments, in the current and the older form, and public Loom shares.
-const GITHUB_ASSET = /https:\/\/github\.com\/(?:user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets\/\d+)\/[0-9a-f-]{36}/g;
+const GITHUB_ASSET =
+  /https:\/\/github\.com\/(?:user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets\/\d+)\/[0-9a-f-]{36}/g;
 const LOOM = /https:\/\/(?:www\.)?loom\.com\/share\/[0-9a-f]{32}/g;
 // Video links the bot cannot fetch. Logged so a missed attachment is visible.
 const SKIPPED = /https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com|drive\.google\.com)\/[^\s)"'<>\]]+/g;
@@ -35,7 +36,10 @@ export function findMedia(texts: string[]): { media: string[]; skipped: string[]
 // Loom playlists name their segments by relative path, and ffmpeg drops the signed query string when it resolves
 // them, which Loom answers with 403. This makes every segment an absolute URL that carries the query string.
 export function signPlaylist(text: string, baseUrl: string, query: string) {
-  return text.split('\n').map((line) => (line.trim() && !line.startsWith('#') ? `${new URL(line.trim(), baseUrl).href}?${query}` : line)).join('\n');
+  return text
+    .split('\n')
+    .map((line) => (line.trim() && !line.startsWith('#') ? `${new URL(line.trim(), baseUrl).href}?${query}` : line))
+    .join('\n');
 }
 
 // Signed URLs end up in fetch and ffmpeg errors. Their query string is the credential, so it never reaches a log or the prompt.
@@ -47,25 +51,49 @@ async function fetchOk(url: string, init: RequestInit = {}) {
   return res;
 }
 
-const ffmpegEnv = () => { const { GITHUB_TOKEN, ...env } = process.env; return env; };
+const ffmpegEnv = () => {
+  const { GITHUB_TOKEN, ...env } = process.env;
+  return env;
+};
 const ffmpeg = (...args: string[]) => run('ffmpeg', ['-v', 'error', '-y', ...args], { ...opts, env: ffmpegEnv() });
 
 async function readImages(dir: string): Promise<Image[]> {
   const files = (await readdir(dir)).filter((f) => f.endsWith('.jpg')).sort();
-  return Promise.all(files.map(async (f) => ({ mediaType: 'image/jpeg' as const, data: (await readFile(join(dir, f))).toString('base64') })));
+  return Promise.all(
+    files.map(async (f) => ({
+      mediaType: 'image/jpeg' as const,
+      data: (await readFile(join(dir, f))).toString('base64'),
+    })),
+  );
 }
 
 // Turns a video into at most max JPEG frames, one a second at most, evenly spaced.
 // ponytail: uniform sampling can miss a change shorter than the gap. Sample a window densely if verdicts need it.
 async function frames(file: string, dir: string, max: number, kind: string) {
-  const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { ...opts, env: ffmpegEnv() });
+  const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], {
+    ...opts,
+    env: ffmpegEnv(),
+  });
   const duration = Number(stdout.trim());
   if (!(duration > 0)) throw new Error('could not read the video length');
   const n = Math.max(1, Math.min(max, Math.ceil(duration)));
   await mkdir(dir);
-  await ffmpeg('-i', file, '-vf', `fps=${n / duration},scale='min(1280,iw)':-2`, '-frames:v', String(n), '-q:v', '3', join(dir, 'frame_%03d.jpg'));
+  await ffmpeg(
+    '-i',
+    file,
+    '-vf',
+    `fps=${n / duration},scale='min(1280,iw)':-2`,
+    '-frames:v',
+    String(n),
+    '-q:v',
+    '3',
+    join(dir, 'frame_%03d.jpg'),
+  );
   const images = await readImages(dir);
-  return { caption: `${kind}, ${images.length} frames in order, one every ${(duration / images.length).toFixed(1)} s`, images };
+  return {
+    caption: `${kind}, ${images.length} frames in order, one every ${(duration / images.length).toFixed(1)} s`,
+    images,
+  };
 }
 
 async function githubAttachment(url: string, token: string, dir: string, max: number) {
@@ -80,19 +108,35 @@ async function githubAttachment(url: string, token: string, dir: string, max: nu
   if (type.startsWith('video/')) return frames(file, join(dir, 'frames'), max, 'video');
   if (!type.startsWith('image/')) throw new Error(`not an image or a video (${type || 'no content type'})`);
   // One path for every image type: a JPEG no larger than 1568 px on its long edge, the first frame of a GIF.
-  await ffmpeg('-i', file, '-frames:v', '1', '-vf', "scale='min(1568,iw)':'min(1568,ih)':force_original_aspect_ratio=decrease", '-q:v', '3', join(dir, 'image.jpg'));
+  await ffmpeg(
+    '-i',
+    file,
+    '-frames:v',
+    '1',
+    '-vf',
+    "scale='min(1568,iw)':'min(1568,ih)':force_original_aspect_ratio=decrease",
+    '-q:v',
+    '3',
+    join(dir, 'image.jpg'),
+  );
   return { caption: 'image', images: await readImages(dir) };
 }
 
 // A public Loom share page embeds a signed HLS playlist. A private Loom has none.
 async function loomVideo(url: string, dir: string, max: number) {
   const html = await (await fetchOk(url)).text();
-  const master = html.match(/https:\/\/luna\.loom\.com\/[^"]*?\/hls\/playlist\.m3u8[^"]*/)?.[0]?.replaceAll('&amp;', '&');
+  const master = html
+    .match(/https:\/\/luna\.loom\.com\/[^"]*?\/hls\/playlist\.m3u8[^"]*/)?.[0]
+    ?.replaceAll('&amp;', '&');
   if (!master) throw new Error('no video in the share page, the Loom may be private');
   const query = master.split('?')[1] ?? '';
   // The rendition with the highest bandwidth.
   const lines = (await (await fetchOk(master)).text()).split('\n');
-  const renditions = lines.flatMap((l, i) => (l.startsWith('#EXT-X-STREAM-INF') ? [{ bw: Number(l.match(/BANDWIDTH=(\d+)/)?.[1] ?? 0), path: lines[i + 1]?.trim() }] : []));
+  const renditions = lines.flatMap((l, i) =>
+    l.startsWith('#EXT-X-STREAM-INF')
+      ? [{ bw: Number(l.match(/BANDWIDTH=(\d+)/)?.[1] ?? 0), path: lines[i + 1]?.trim() }]
+      : [],
+  );
   const best = renditions.filter((r) => r.path).sort((a, b) => b.bw - a.bw)[0];
   if (!best) throw new Error('no video rendition in the Loom playlist');
   const rendition = new URL(best.path, master.split('?')[0]).href;
@@ -107,7 +151,9 @@ async function loomVideo(url: string, dir: string, max: number) {
 export class MediaError extends Error {
   failures: { url: string; reason: string }[];
   constructor(failures: { url: string; reason: string }[]) {
-    super(`could not read ${failures.length} attachment(s): ${failures.map((f) => `${f.url} (${f.reason})`).join(', ')}`);
+    super(
+      `could not read ${failures.length} attachment(s): ${failures.map((f) => `${f.url} (${f.reason})`).join(', ')}`,
+    );
     this.failures = failures;
   }
 }
@@ -140,8 +186,13 @@ export async function collectMedia(issue: Issue, token: string, logger: Logger, 
         await mkdir(dir);
         try {
           // Unsigned inside the step, because step logs the error it gets before rethrowing it.
-          const item = await step(logger, `media ${url} (attempt ${attempt} of ${ATTEMPTS})`, () => (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max))
-            .catch((err) => { throw new Error(unsign(message(err))); }));
+          const item = await step(logger, `media ${url} (attempt ${attempt} of ${ATTEMPTS})`, () =>
+            (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max)).catch(
+              (err) => {
+                throw new Error(unsign(message(err)));
+              },
+            ),
+          );
           media.set(url, item);
           left -= item.images.length;
           logger.info('media: attached', { url, caption: item.caption, images: item.images.length, attempt });
@@ -168,9 +219,11 @@ export async function collectMedia(issue: Issue, token: string, logger: Logger, 
   return media;
 }
 
-export type Block = { type: 'text'; text: string } | { type: 'image'; source: { type: 'base64'; media_type: Image['mediaType']; data: string } };
+export type Block =
+  | { type: 'text'; text: string }
+  | { type: 'image'; source: { type: 'base64'; media_type: Image['mediaType']; data: string } };
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Splits one text (the issue body or one comment) at each attachment link and puts the attachment's images in its
 // place, after a numbered marker, so the agent sees each image where the reporter put it. The link is the whole
@@ -178,7 +231,10 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // are numbered in order of first appearance, and a link seen before gets a marker and no second copy of its images.
 export function interleave(text: string, media: Media, numbers: Map<string, number>): Block[] {
   if (!media.size) return [{ type: 'text', text }];
-  const keys = [...media.keys()].sort((a, b) => b.length - a.length).map(escape).join('|');
+  const keys = [...media.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp)
+    .join('|');
   const link = new RegExp(`<img\\b[^>]*?(${keys})[^>]*>|!\\[[^\\]]*\\]\\((${keys})\\)|(${keys})`, 'g');
   const blocks: Block[] = [];
   let at = 0;
@@ -194,7 +250,8 @@ export function interleave(text: string, media: Media, numbers: Map<string, numb
     else if ('note' in item) blocks.push({ type: 'text', text: `[attachment ${n}: ${url}, ${item.note}]` });
     else {
       blocks.push({ type: 'text', text: `[attachment ${n}: ${url}, ${item.caption}]` });
-      for (const img of item.images) blocks.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.data } });
+      for (const img of item.images)
+        blocks.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.data } });
     }
   }
   blocks.push({ type: 'text', text: text.slice(at) });
