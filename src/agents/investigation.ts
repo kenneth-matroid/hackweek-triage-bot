@@ -25,6 +25,16 @@ const TEST_COMMANDS = [
 // and routes/src issues end in Escalate. Point this at a bridge the sandbox can reach once one works.
 const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
 
+// The only variables the agent gets. Its test commands inherit them and can print them, so the rest of the bot's
+// environment (GitHub, AWS, CircleCI, Docker Hub, matroid client secrets) stays out. The Anthropic ones run the agent
+// itself, so a test can still print ANTHROPIC_API_KEY; a Claude login needs only HOME.
+const AGENT_ENV = ['PATH', 'HOME', 'USER', 'LOGNAME', 'SHELL', 'LANG', 'LC_ALL', 'TERM', 'TMPDIR',
+  'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CONFIG_DIR'];
+
+export function agentEnv(from: NodeJS.ProcessEnv): Record<string, string> {
+  return Object.fromEntries(AGENT_ENV.flatMap((k) => (from[k] === undefined ? [] : [[k, from[k]]])));
+}
+
 const run = promisify(execFile);
 
 // Turns a path the agent gave into one relative to the worktree root, or undefined if it leaves the worktree.
@@ -128,7 +138,6 @@ export class InvestigationAgent extends Agent {
   async askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
-    const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
     const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
@@ -180,7 +189,7 @@ export class InvestigationAgent extends Agent {
         prompt,
         options: {
           cwd: root,
-          env: { ...env, TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
+          env: { ...agentEnv(process.env), TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
           model: 'claude-opus-5-5',
           // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
           thinking: { type: 'adaptive', display: 'summarized' },

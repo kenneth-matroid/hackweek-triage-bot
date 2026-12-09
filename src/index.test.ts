@@ -9,7 +9,7 @@ import { createLogger, format, transports } from 'winston';
 import {
   ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED, getNextState, toComment,
 } from './agent.ts';
-import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
+import { agentEnv, confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
 import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
@@ -285,4 +285,9 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
   assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
+});
+
+test('agentEnv passes only the allowlisted variables', () => {
+  const env = agentEnv({ PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k', GITHUB_TOKEN: 'g', AWS_SECRET_ACCESS_KEY: 'a', MATROID_CLIENT_SECRET: 'm' });
+  assert.deepEqual(env, { PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k' });
 });
