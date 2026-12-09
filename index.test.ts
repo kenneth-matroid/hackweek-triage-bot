@@ -3,8 +3,10 @@ import { test } from 'node:test';
 import { mkdtemp, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, confineTo, pollOnce } from './index.ts';
-import type { GitHub, TriageFn, Verdict } from './index.ts';
+import { confineTo } from './agent.ts';
+import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, pollOnce } from './github.ts';
+import type { GitHub } from './github.ts';
+import type { TriageFn, Verdict } from './types.ts';
 
 type Args = { issue_number: number; labels?: string[]; body?: string; name?: string };
 type Call = [string, number, string | undefined];

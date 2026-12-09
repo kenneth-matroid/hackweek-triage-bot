@@ -1,0 +1,96 @@
+import { realpath } from 'node:fs/promises';
+import { isAbsolute, relative, resolve } from 'node:path';
+import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
+import type { Issue, Verdict } from './types.ts';
+
+const TIMEOUT_MS = 10 * 60_000;
+
+const VERDICT_SCHEMA = {
+  type: 'object',
+  properties: {
+    verdict: { enum: ['escalate', 'missing_info', 'root_cause'] },
+    root_cause: { type: 'string' },
+    missing: { type: 'string' },
+  },
+  required: ['verdict'],
+  additionalProperties: false,
+};
+
+// Denies any Read, Grep or Glob that reaches outside the clone. allowedTools alone approves every path.
+export function confineTo(root: string): HookCallback {
+  const deny = (reason: string) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse' as const, permissionDecision: 'deny' as const, permissionDecisionReason: reason } });
+  const escapes = (glob: unknown) => typeof glob === 'string' && (isAbsolute(glob) || glob.split(/[\\/]/).includes('..'));
+  return async (hookInput) => {
+    const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
+    const input = (tool_input ?? {}) as { file_path?: unknown; path?: unknown; glob?: unknown; pattern?: unknown };
+    // Grep's pattern is a regex, so only Glob's pattern and Grep's glob filter are checked as paths.
+    if (escapes(input.glob) || (tool_name === 'Glob' && escapes(input.pattern))) return deny('glob must stay inside the repository');
+    const target = input.file_path ?? input.path;
+    if (target === undefined) return {};
+    try {
+      const rel = relative(root, await realpath(resolve(root, String(target))));
+      if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
+    } catch {
+      return deny('path does not exist');
+    }
+    return {};
+  };
+}
+
+// Asks a read-only agent, confined to dir, for a verdict. The agent never talks to GitHub.
+export async function askAgent(dir: string, issue: Issue): Promise<Verdict> {
+  const { query } = await import('@anthropic-ai/claude-agent-sdk');
+  const root = await realpath(dir);
+  const { GITHUB_TOKEN, ...env } = process.env;
+  const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
+  const prompt = `Root cause the GitHub issue below against the repository in the current directory.
+
+Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
+the error message or where it happens. Put what the reporter should add in missing, as a short list.
+Return verdict "escalate" if the issue has enough information but you cannot pin down a root cause with confidence.
+Otherwise return verdict "root_cause" and put the root cause in root_cause, with file paths and line numbers.
+
+<issue number="${issue.number}" url="${issue.url}">
+<title>${issue.title}</title>
+<body>
+${issue.body}
+</body>
+<comments>
+${comments}
+</comments>
+</issue>`;
+
+  const abortController = new AbortController();
+  const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
+  try {
+    for await (const msg of query({
+      prompt,
+      options: {
+        cwd: root,
+        env,
+        model: 'claude-opus-5-5',
+        tools: ['Read', 'Grep', 'Glob'],
+        allowedTools: ['Read', 'Grep', 'Glob'],
+        permissionMode: 'dontAsk',
+        settingSources: [],
+        maxTurns: 100,
+        abortController,
+        // The sandbox only covers shell commands, and the agent has none, so these two settings are
+        // what keep Read, Grep and Glob (and any later Write or Edit) inside the clone.
+        settings: { permissions: { blockReadsOutsideWorkingDirectories: true, blockWritesOutsideWorkingDirectories: true } },
+        // Writes default to the working directory (plus a per-user temp directory). Needs bubblewrap and socat on Linux,
+        // or every run fails and the issue goes to Error.
+        sandbox: { enabled: true, allowUnsandboxedCommands: false, filesystem: { denyRead: ['/'], allowRead: [root] } },
+        hooks: { PreToolUse: [{ hooks: [confineTo(root)], onFailure: 'block' }] },
+        outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
+      },
+    })) {
+      if (msg.type !== 'result') continue;
+      if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
+      return msg.structured_output as Verdict;
+    }
+    throw new Error('agent returned no result');
+  } finally {
+    clearTimeout(timer);
+  }
+}
