@@ -13,7 +13,8 @@ export const MISSING = 'TriageBot: Missing information on Issue';
 export const VERIFIED = 'TriageBot: Verified';
 export const REJECTED = 'TriageBot: Rejected';
 
-export const REJECTED_MESSAGE = 'The current iteration of the TriageBot will not attempt any issue requiring backend changes.';
+export const REJECTED_MESSAGE =
+  'The current iteration of the TriageBot will not attempt any issue requiring backend changes.';
 
 // Decides every label move. To Triage is claimed into Triaging. Triaging goes to the outcome of the agent's result.
 // A fix outside the frontend is Rejected. A root cause is Verified only when the agent said high and the bot confirmed
@@ -42,7 +43,9 @@ export function toComment(result: TriageResult, next: string, sha: string): stri
     return `Missing information:\n${quiet(result.missing?.trim() ?? '')}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`;
   }
   if (next === VERIFIED) {
-    const test = result.testSource ? `\n\n<details><summary>${result.repro_test}</summary>\n\n\`\`\`\n${result.testSource}\n\`\`\`\n</details>` : '';
+    const test = result.testSource
+      ? `\n\n<details><summary>${result.repro_test}</summary>\n\n\`\`\`\n${result.testSource}\n\`\`\`\n</details>`
+      : '';
     return `Root Cause Step: ${quiet(rootCause)}\n\nReproduced by \`${result.repro_test}\`, which fails on commit ${sha}:\n\n\`\`\`\n${result.failure?.trim()}\n\`\`\`${test}`;
   }
   if (next === ESCALATE && rootCause) {
