@@ -5,9 +5,10 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
 import type { Logger } from 'winston';
-import { TO_TRIAGE, TRIAGING, getAgent, getNextState, toComment } from './agent.ts';
+import { TO_TRIAGE, TRIAGING, getAgent, getNextState, mediaErrorComment, toComment } from './agent.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import type { MakeLogger } from './log.ts';
+import { MediaError } from './media.ts';
 import type { Agent, TriageFn, UpdateFn, WorktreeFn } from './types.ts';
 import { gitEnv } from './worktree.ts';
 
@@ -90,6 +91,11 @@ export async function handleIssue(
       outcome = next;
     } catch (err) {
       logger.error('triage failed', { error: message(err) });
+      // The issue goes to Error either way. A failed comment is logged by step and does not stop the label move.
+      if (err instanceof MediaError) {
+        const body = mediaErrorComment(err.failures).slice(0, 65000);
+        await write(logger, 'comment', { body }, () => octokit.rest.issues.createComment({ ...ref, body })).catch(() => {});
+      }
       outcome = getNextState(TRIAGING);
     }
     await write(logger, `remove label ${TRIAGING}`, { name: TRIAGING }, () => octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING })).catch((err: { status?: number }) => {

@@ -100,18 +100,31 @@ async function loomVideo(url: string, dir: string, max: number) {
   return frames(join(dir, 'loom.mp4'), join(dir, 'frames'), max, 'Loom video');
 }
 
+// Thrown when any attachment in the issue could not be read. handleIssue posts the failures and the media the bot
+// supports, and the issue goes to Error without the agent running.
+export class MediaError extends Error {
+  failures: { url: string; reason: string }[];
+  constructor(failures: { url: string; reason: string }[]) {
+    super(`could not read ${failures.length} attachment(s): ${failures.map((f) => `${f.url} (${f.reason})`).join(', ')}`);
+    this.failures = failures;
+  }
+}
+
 // Downloads every attachment in the issue and turns each into images: an image as is, a video or a Loom as frames.
-// Works in a temp directory outside the worktree, which it deletes. A failed or skipped attachment gets a note, so it
-// never fails the issue. Attachments past the image cap, in order of appearance, are noted, not fetched.
+// Works in a temp directory outside the worktree, which it deletes. Attachments past the image cap, in order of
+// appearance, get a note and are not fetched. Video links the bot cannot fetch (YouTube and the like) are only logged.
+// If any attachment fails to load, or anything else goes wrong, it throws a MediaError once it has tried them all.
 export async function collectMedia(issue: Issue, token: string, logger: Logger): Promise<Media> {
   const media: Media = new Map();
   const { media: urls, skipped } = findMedia([issue.body, ...issue.comments.map((c) => c.body)]);
   for (const url of skipped) logger.info('media: skipped a video link the bot cannot fetch', { url });
   if (!urls.length) return media;
-  await mkdir(join(tmpdir(), 'triage-bot', 'media'), { recursive: true });
-  const root = await mkdtemp(join(tmpdir(), 'triage-bot', 'media', `${issue.number}-`));
-  let left = MAX_IMAGES;
+  const failures: { url: string; reason: string }[] = [];
+  let root = '';
   try {
+    await mkdir(join(tmpdir(), 'triage-bot', 'media'), { recursive: true });
+    root = await mkdtemp(join(tmpdir(), 'triage-bot', 'media', `${issue.number}-`));
+    let left = MAX_IMAGES;
     for (const [i, url] of urls.entries()) {
       if (left <= 0) {
         media.set(url, { note: `not attached: over the ${MAX_IMAGES} image cap` });
@@ -128,14 +141,17 @@ export async function collectMedia(issue: Issue, token: string, logger: Logger):
         left -= item.images.length;
         logger.info('media: attached', { url, caption: item.caption, images: item.images.length });
       } catch (err) {
-        const note = `not loaded: ${unsign(message(err)).slice(0, 300)}`;
-        media.set(url, { note });
-        logger.info('media: not loaded', { url, note });
+        const reason = unsign(message(err)).slice(0, 300);
+        failures.push({ url, reason });
+        logger.info('media: not loaded', { url, reason });
       }
     }
+  } catch (err) {
+    failures.push({ url: 'all attachments', reason: unsign(message(err)).slice(0, 300) });
   } finally {
-    await rm(root, { recursive: true, force: true });
+    if (root) await rm(root, { recursive: true, force: true });
   }
+  if (failures.length) throw new MediaError(failures);
   return media;
 }
 

@@ -132,11 +132,9 @@ export class InvestigationAgent extends Agent {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
     const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
-    // collectMedia notes a failed attachment itself, so the catch is only for an unexpected error, and the issue is
-    // then triaged on its text. Without a token, as in some experiment runs, there is no media.
-    const media: Media = GITHUB_TOKEN
-      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_TOKEN, logger)).catch(() => new Map())
-      : new Map();
+    // A failed attachment throws a MediaError before the agent runs, and handleIssue reports it on the issue. Without a
+    // token, as in some experiment runs, there is no media.
+    const media: Media = GITHUB_TOKEN ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_TOKEN, logger)) : new Map();
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
@@ -145,8 +143,7 @@ export class InvestigationAgent extends Agent {
 
   Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
   the error message or where it happens. Put what the reporter should add in missing, as a short list. Do not ask for
-  a screenshot or recording the issue already has. An attachment marked "not loaded" was given by the reporter; do not
-  ask for it again only because you cannot see it.
+  a screenshot or recording the issue already has.
   Return verdict "escalate" only if you cannot find any plausible cause.
   Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
   confidence:

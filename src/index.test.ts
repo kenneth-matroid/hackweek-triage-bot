@@ -7,13 +7,13 @@ import { join } from 'node:path';
 import { Writable } from 'node:stream';
 import { createLogger, format, transports } from 'winston';
 import {
-  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED, getNextState, toComment,
+  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED, getNextState, mediaErrorComment, toComment,
 } from './agent.ts';
 import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
 import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
-import { findMedia, interleave, mergeText, signPlaylist } from './media.ts';
+import { MediaError, collectMedia, findMedia, interleave, mergeText, signPlaylist } from './media.ts';
 import type { Media, Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
@@ -50,6 +50,7 @@ const claim = (n: number): Call[] => [['removeLabel', n, TO_TRIAGE], ['addLabels
 const finish = (n: number, label: string): Call[] => [['removeLabel', n, TRIAGING], ['addLabels', n, label]];
 const comment = (n: number, body: string): Call => ['createComment', n, body];
 
+const mediaFailures = [{ url: 'https://www.loom.com/share/0123456789abcdef0123456789abcdef', reason: 'no video in the share page, the Loom may be private' }];
 const cases: [string, TriageFn, Call[]][] = [
   ['escalate', async () => result({}), finish(1, ESCALATE)],
   ['verified root cause', async () => verified, [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED)]],
@@ -58,6 +59,7 @@ const cases: [string, TriageFn, Call[]][] = [
   ['backend', async () => result({ verdict: 'backend', fix_files: ['matroid-python/x.py'] }), [comment(1, REJECTED_MESSAGE), ...finish(1, REJECTED)]],
   ['agent failure', async () => { throw new Error('boom'); }, finish(1, ERROR)],
   ['empty root cause', async () => result({ ...verified, root_cause: ' ' }), finish(1, ERROR)],
+  ['media failure', async () => { throw new MediaError(mediaFailures); }, [comment(1, mediaErrorComment(mediaFailures)), ...finish(1, ERROR)]],
 ];
 
 for (const [name, triageFn, expected] of cases) {
@@ -327,6 +329,29 @@ test('interleave puts each attachment where its link was, numbered across body a
   ]);
   assert.deepEqual(mergeText(interleave('no links here', media, numbers)), [{ type: 'text', text: 'no links here' }]);
   assert.deepEqual(mergeText([{ type: 'text', text: 'a' }, ...interleave('', new Map(), new Map()), { type: 'text', text: 'b' }]), [{ type: 'text', text: 'ab' }]);
+});
+
+test('mediaErrorComment lists each failure and the media the bot can read', () => {
+  const body = mediaErrorComment([{ url: 'https://github.com/user-attachments/assets/x', reason: 'HTTP 404 from @someone' }]);
+  assert.match(body, /^TriageBot could not read some of the media on this issue/);
+  assert.ok(body.includes('- https://github.com/user-attachments/assets/x: HTTP 404 from @\u200dsomeone'));
+  for (const kind of ['images attached', 'videos attached', 'public Loom share links', `relabel this issue "${TO_TRIAGE}"`]) assert.ok(body.includes(kind), kind);
+});
+
+test('collectMedia throws a MediaError naming every attachment it could not read', async () => {
+  const realFetch = globalThis.fetch;
+  const fetched: string[] = [];
+  globalThis.fetch = (async (url: string) => { fetched.push(String(url)); return new Response(null, { status: 404 }); }) as typeof fetch;
+  try {
+    const issue = { number: 1, title: 't', url: 'u', body: `${IMG} and https://youtu.be/abc`, comments: [{ body: LOOM_URL }] };
+    const err = await collectMedia(issue, 'token', quiet()).catch((e) => e);
+    assert.ok(err instanceof MediaError);
+    assert.deepEqual(err.failures, [{ url: IMG, reason: 'HTTP 404' }, { url: LOOM_URL, reason: 'HTTP 404' }]);
+    assert.deepEqual(fetched, [IMG, LOOM_URL]); // the YouTube link is only logged
+    assert.equal((await collectMedia({ ...issue, body: 'no media', comments: [] }, 'token', quiet())).size, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
 
 // Maps a recorded octokit call to the line NO_WRITES logs in its place.
