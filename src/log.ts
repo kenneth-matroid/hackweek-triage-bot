@@ -36,3 +36,25 @@ export async function step<T>(logger: Logger, name: string, fn: () => Promise<T>
     throw err;
   }
 }
+
+// "[model, N input tokens, M output tokens]". Input counts cache reads and writes too.
+export const usageTag = (model: string, input: number, output: number) => `[${model}, ${input} input tokens, ${output} output tokens]`;
+
+type ApiUsage = { input_tokens?: number | null; output_tokens?: number | null; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null };
+type ModelMessage = { model: string; content: { type: string; [key: string]: unknown }[]; usage?: ApiUsage | null };
+
+// Logs each content block of one model message under the logger name <model>:<block type>, such as
+// claude-opus-5-5:thinking, claude-opus-5-5:text or claude-opus-5-5:tool_use, with the message's usage appended.
+export function logModelBlocks(logger: Logger, { model, content, usage }: ModelMessage) {
+  const u = usage ?? {};
+  const tag = usageTag(model, (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), u.output_tokens ?? 0);
+  for (const block of content) {
+    const text = block.type === 'thinking' ? block.thinking : block.type === 'text' ? block.text
+      : block.type === 'tool_use' ? `${block.name} ${JSON.stringify(block.input)}` : JSON.stringify(block);
+    logger.child({ logger: `${model}:${block.type}` }).info(`${String(text)} ${tag}`);
+  }
+}
+
+// Totals for the whole run, one tag per model the run used.
+export const runUsage = (modelUsage: Record<string, { inputTokens: number; outputTokens: number; cacheReadInputTokens: number; cacheCreationInputTokens: number }>) =>
+  Object.entries(modelUsage).map(([model, u]) => usageTag(model, u.inputTokens + u.cacheReadInputTokens + u.cacheCreationInputTokens, u.outputTokens)).join(' ');

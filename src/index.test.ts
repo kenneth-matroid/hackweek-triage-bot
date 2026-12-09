@@ -7,12 +7,12 @@ import { join } from 'node:path';
 import { Writable } from 'node:stream';
 import { createLogger, format, transports } from 'winston';
 import {
-  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED,
-  confineTo, getNextState, isFrontendPath, isReproPath, logModelBlocks, repoPath, runUsage, toComment, treeProblem, verifyRepro,
+  ERROR, ESCALATE, MISSING, REJECTED, REJECTED_MESSAGE, TO_TRIAGE, TRIAGING, VERIFIED, getNextState, toComment,
 } from './agent.ts';
+import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
 import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
-import { issueLogger, log, step } from './log.ts';
+import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
 import type { Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
@@ -44,7 +44,7 @@ const missing = result({ verdict: 'missing_info', missing: '- logs' });
 const update = async () => ({ dir: '/clone', sha: 'abc' });
 const worktree: WorktreeFn = async (n) => ({ dir: `/wt-${n}`, remove: async () => {} });
 const poll = (fake: ReturnType<typeof fakeOctokit>, triageFn: TriageFn, updateFn: UpdateFn = update, worktreeFn: WorktreeFn = worktree) =>
-  pollOnce(fake.octokit, triageFn, updateFn, worktreeFn, quiet);
+  pollOnce(fake.octokit, updateFn, worktreeFn, quiet, () => ({ askAgent: triageFn }));
 const claim = (n: number): Call[] => [['removeLabel', n, TO_TRIAGE], ['addLabels', n, TRIAGING]];
 const finish = (n: number, label: string): Call[] => [['removeLabel', n, TRIAGING], ['addLabels', n, label]];
 const comment = (n: number, body: string): Call => ['createComment', n, body];
@@ -200,7 +200,7 @@ test('runUsage tags each model the run used', () => {
 test('the triage step end message carries the run usage', async () => {
   const { lines, logger } = capture();
   const fake = fakeOctokit([{ number: 1 }]);
-  await pollOnce(fake.octokit, async () => result({ usage: '[m, 1 input tokens, 2 output tokens]' }), update, worktree, () => logger);
+  await pollOnce(fake.octokit, update, worktree, () => logger, () => ({ askAgent: async () => result({ usage: '[m, 1 input tokens, 2 output tokens]' }) }));
   assert.ok(lines.some((l) => l.message === 'end triage [m, 1 input tokens, 2 output tokens]'));
   assert.ok(lines.some((l) => l.message === 'end fetch comments'));
 });

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.ts",
+    "agent": "node src/agent.ts",
     "test": "node --test",
     "typecheck": "tsc"
   },

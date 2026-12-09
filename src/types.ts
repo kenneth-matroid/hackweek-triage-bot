@@ -22,3 +22,7 @@ export type TriageFn = (dir: string, issue: Issue, sha: string, logger: Logger) 
 export type UpdateFn = () => Promise<{ dir: string; sha: string }>;
 // Checks out a worktree for one issue and returns its path and how to remove it.
 export type WorktreeFn = (issue: number, sha: string) => Promise<{ dir: string; remove: () => Promise<void> }>;
+// The base class every agent extends. pollOnce gets one for a state from getAgent and calls askAgent.
+export abstract class Agent {
+  abstract askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult>;
+}
