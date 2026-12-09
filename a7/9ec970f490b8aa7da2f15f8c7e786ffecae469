@@ -1,0 +1,25 @@
+src/index.test.ts
+  s_8b4f0d8ff1ce02::t_a040b8d4b779ab 289-293
+  s_8b4f0d8ff1ce02::t_4396b61d6fc1b9 12
+CLAUDE.md
+  s_8b4f0d8ff1ce02::t_780ccf3caacdc5 21
+src/agents/investigation.ts
+  s_8b4f0d8ff1ce02::t_f322f99e4b38cf 192
+  s_8b4f0d8ff1ce02::t_3f5c597cf9a99a 28-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a79ec970f490b8aa7da2f15f8c7e786ffecae469",
+  "prompts": {},
+  "sessions": {
+    "s_8b4f0d8ff1ce02": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "029e9f1b-cddf-4691-9777-de5d147a81f0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
