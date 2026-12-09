@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, symlink, writeFile } from 'node:fs/promises';
+import { once } from 'node:events';
+import { mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { confineTo } from './agent.ts';
-import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, pollOnce } from './github.ts';
+import { createLogger } from 'winston';
+import { ERROR, ESCALATE, MISSING, TO_TRIAGE, TRIAGING, VERIFIED, confineTo, getNextState, toMessage } from './agent.ts';
+import { pollOnce } from './github.ts';
 import type { GitHub } from './github.ts';
-import type { TriageFn, Verdict } from './types.ts';
+import { issueLogger, log, step } from './log.ts';
+import type { TriageFn, UpdateFn } from './types.ts';
+
+log.silent = true;
+const quiet = () => createLogger({ silent: true });
 
 type Args = { issue_number: number; labels?: string[]; body?: string; name?: string };
 type Call = [string, number, string | undefined];
@@ -26,32 +32,71 @@ function fakeOctokit(issues: object[]) {
 }
 
 const update = async () => ({ dir: '/clone', sha: 'abc' });
+const poll = (fake: ReturnType<typeof fakeOctokit>, triageFn: TriageFn, updateFn: UpdateFn = update) => pollOnce(fake.octokit, triageFn, updateFn, quiet);
 const claim = (n: number): Call[] => [['removeLabel', n, TO_TRIAGE], ['addLabels', n, TRIAGING]];
 const finish = (n: number, label: string): Call[] => [['removeLabel', n, TRIAGING], ['addLabels', n, label]];
 
+// Comment posting is turned off, so no case expects createComment.
 const cases: [string, TriageFn, Call[]][] = [
-  ['escalate', async () => ({ verdict: 'escalate' as const }), finish(1, ESCALATE)],
-  ['root cause', async () => ({ verdict: 'root_cause' as const, root_cause: 'off by one in a.js:3' }),
-    [['createComment', 1, 'Root Cause Step: off by one in a.js:3\n\nChecked against commit abc.'], ...finish(1, VERIFIED)]],
-  ['missing info', async () => ({ verdict: 'missing_info' as const, missing: '- steps to reproduce' }),
-    [['createComment', 1, `Missing information:\n- steps to reproduce\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`], ...finish(1, MISSING)]],
+  ['escalate', async () => ({ verdict: 'escalate', message: '' }), finish(1, ESCALATE)],
+  ['root cause', async () => ({ verdict: 'root_cause', message: 'Root Cause Step: x' }), finish(1, VERIFIED)],
+  ['missing info', async () => ({ verdict: 'missing_info', message: 'Missing information: x' }), finish(1, MISSING)],
   ['agent failure', async () => { throw new Error('boom'); }, finish(1, ERROR)],
-  ['empty root cause', async () => ({ verdict: 'root_cause' as const, root_cause: ' ' }), finish(1, ERROR)],
+  ['empty root cause', async () => ({ verdict: 'root_cause', message: ' ' }), finish(1, ERROR)],
 ];
 
 for (const [name, triageFn, expected] of cases) {
   test(name, async () => {
     const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }, { number: 2, pull_request: {} }]);
-    await pollOnce(fake.octokit, triageFn, update);
+    await poll(fake, triageFn);
     assert.deepEqual(fake.calls, [...claim(1), ...expected]);
   });
 }
 
-test('the agent gets the issue, its comments and the clone', async () => {
+test('getNextState', () => {
+  const table: [string, string | undefined, string | undefined, string][] = [
+    [TO_TRIAGE, undefined, undefined, TRIAGING],
+    [TRIAGING, 'escalate', '', ESCALATE],
+    [TRIAGING, 'root_cause', 'why', VERIFIED],
+    [TRIAGING, 'root_cause', ' ', ERROR],
+    [TRIAGING, 'missing_info', 'what', MISSING],
+    [TRIAGING, 'missing_info', '', ERROR],
+    [TRIAGING, 'nonsense', 'x', ERROR],
+    [TRIAGING, undefined, undefined, ERROR],
+    [VERIFIED, 'root_cause', 'why', ERROR],
+  ];
+  for (const [current, verdict, message, next] of table) assert.equal(getNextState(current, verdict, message), next, `${current} ${verdict} ${message}`);
+});
+
+test('toMessage writes the comments', () => {
+  assert.deepEqual(toMessage({ verdict: 'root_cause', root_cause: ' off by one in a.js:3 ' }, 'abc'),
+    { verdict: 'root_cause', message: 'Root Cause Step: off by one in a.js:3\n\nChecked against commit abc.' });
+  assert.deepEqual(toMessage({ verdict: 'missing_info', missing: '- steps to reproduce' }, 'abc'),
+    { verdict: 'missing_info', message: `Missing information:\n- steps to reproduce\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.` });
+  assert.deepEqual(toMessage({ verdict: 'escalate' }, 'abc'), { verdict: 'escalate', message: '' });
+  assert.deepEqual(toMessage({ verdict: 'root_cause', root_cause: ' ' }, 'abc'), { verdict: 'root_cause', message: '' });
+});
+
+test('issueLogger appends step start and end to <issue>.log', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'logs-'));
+  for (const name of ['first', 'second']) {
+    const logger = issueLogger(7, dir);
+    logger.remove(logger.transports[0]); // keep the console quiet
+    await step(logger, name, async () => {});
+    const done = once(logger.transports[0], 'finish');
+    logger.end();
+    await done;
+  }
+  const lines = (await readFile(join(dir, '7.log'), 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(lines.map((l) => [l.issue, l.message]), [[7, 'start first'], [7, 'end first'], [7, 'start second'], [7, 'end second']]);
+  assert.equal(typeof lines[1].ms, 'number');
+});
+
+test('the agent gets the issue, its comments, the clone and the commit', async () => {
   let seen: unknown;
   const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
-  await pollOnce(fake.octokit, async (...args) => { seen = args; return { verdict: 'escalate' }; }, update);
-  assert.deepEqual(seen, ['/clone', { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] }]);
+  await poll(fake, async (...args) => { seen = args; return { verdict: 'escalate', message: '' }; });
+  assert.deepEqual(seen, ['/clone', { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] }, 'abc']);
 });
 
 test('a failed Triaging label goes to Error', async () => {
@@ -61,24 +106,24 @@ test('a failed Triaging label goes to Error', async () => {
     if (args.labels?.[0] === TRIAGING) throw new Error('github down');
     return addLabels(args);
   };
-  await pollOnce(fake.octokit, async () => ({ verdict: 'escalate' as const }), update);
+  await poll(fake, async () => ({ verdict: 'escalate', message: '' }));
   assert.deepEqual(fake.calls, [['removeLabel', 1, TO_TRIAGE], ...finish(1, ERROR)]);
 });
 
-test('a failed comment goes to Error and does not block the next issue', async () => {
+test('a failed outcome label does not block the next issue', async () => {
   const fake = fakeOctokit([{ number: 1 }, { number: 3 }]);
-  const createComment = fake.rest.issues.createComment;
-  fake.rest.issues.createComment = async (args: Args) => {
-    if (args.issue_number === 1) throw new Error('github down');
-    return createComment(args);
+  const addLabels = fake.rest.issues.addLabels;
+  fake.rest.issues.addLabels = async (args: Args) => {
+    if (args.issue_number === 1 && args.labels?.[0] === VERIFIED) throw new Error('github down');
+    return addLabels(args);
   };
-  await pollOnce(fake.octokit, async () => ({ verdict: 'root_cause' as const, root_cause: 'x' }), update);
-  assert.deepEqual(fake.calls, [...claim(1), ...finish(1, ERROR), ...claim(3), ['createComment', 3, 'Root Cause Step: x\n\nChecked against commit abc.'], ...finish(3, VERIFIED)]);
+  await poll(fake, async () => ({ verdict: 'root_cause', message: 'x' }));
+  assert.deepEqual(fake.calls, [...claim(1), ['removeLabel', 1, TRIAGING], ...claim(3), ...finish(3, VERIFIED)]);
 });
 
 test('a failed clone update leaves issues in To Triage', async () => {
   const fake = fakeOctokit([{ number: 1 }]);
-  await pollOnce(fake.octokit, async () => ({ verdict: 'escalate' }), async () => { throw new Error('fetch failed'); });
+  await poll(fake, async () => ({ verdict: 'escalate', message: '' }), async () => { throw new Error('fetch failed'); });
   assert.deepEqual(fake.calls, []);
 });
 

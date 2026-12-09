@@ -4,23 +4,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
+import { ERROR, TO_TRIAGE, TRIAGING, getNextState } from './agent.ts';
+import { issueLogger, log, message, step } from './log.ts';
+import type { MakeLogger } from './log.ts';
 import type { TriageFn, UpdateFn } from './types.ts';
 
 const run = promisify(execFile);
 
-export const TO_TRIAGE = 'TriageBot: To Triage';
-export const TRIAGING = 'TriageBot: Triaging';
-export const ERROR = 'TriageBot: Error';
-export const ESCALATE = 'TriageBot: Escalate';
-export const MISSING = 'TriageBot: Missing information on Issue';
-export const VERIFIED = 'TriageBot: Verified';
 const OWNER = 'matroid';
 const REPO = 'matroid';
 
 export type GitHub = Pick<Octokit, 'rest' | 'paginate'>;
 type GitHubIssue = { number: number; title: string; body?: string | null; html_url: string; pull_request?: unknown };
-
-const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
 // Brings the persistent clone up to the remote default branch and returns its path and commit.
 export async function updateClone(token: string) {
@@ -44,69 +39,73 @@ export async function updateClone(token: string) {
   return { dir, sha: stdout.trim() };
 }
 
-// Moves one issue from To Triage through Triaging to its outcome. An issue carries one TriageBot label at a time.
-// Removing To Triage is the claim, so an issue is handled at most once even if a later write fails.
+// Moves one issue from To Triage through Triaging to its outcome, as getNextState decides. An issue carries
+// one TriageBot label at a time. Removing To Triage is the claim, so an issue is handled at most once even if
+// a later write fails.
 export async function handleIssue(
   octokit: GitHub,
   triageFn: TriageFn,
   { issue, dir, sha }: { issue: GitHubIssue; dir: string; sha: string },
+  makeLogger: MakeLogger = issueLogger,
 ) {
+  const logger = makeLogger(issue.number);
   const ref = { owner: OWNER, repo: REPO, issue_number: issue.number };
-  const addLabel = (name: string) => octokit.rest.issues.addLabels({ ...ref, labels: [name] });
-  await octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE });
-  let outcome = ERROR;
+  const addLabel = (name: string) => step(logger, `add label ${name}`, () => octokit.rest.issues.addLabels({ ...ref, labels: [name] }));
   try {
-    await addLabel(TRIAGING);
-    const comments = await octokit.paginate(octokit.rest.issues.listComments, ref);
-    const { verdict, root_cause, missing } = (await triageFn(dir, {
-      number: issue.number,
-      title: issue.title,
-      body: issue.body ?? '',
-      url: issue.html_url,
-      comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
-    })) ?? {};
-    let next: string;
-    let body = '';
-    if (verdict === 'escalate') {
-      next = ESCALATE;
-    } else if (verdict === 'root_cause' && root_cause?.trim()) {
-      [next, body] = [VERIFIED, `Root Cause Step: ${root_cause.trim()}\n\nChecked against commit ${sha}.`];
-    } else if (verdict === 'missing_info' && missing?.trim()) {
-      [next, body] = [MISSING, `Missing information:\n${missing.trim()}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`];
-    } else {
-      throw new Error(`agent returned an unusable verdict: ${verdict}`);
+    await step(logger, `remove label ${TO_TRIAGE}`, () => octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }));
+    let outcome: string;
+    try {
+      await addLabel(getNextState(TO_TRIAGE));
+      const comments = await step(logger, 'fetch comments', () => octokit.paginate(octokit.rest.issues.listComments, ref));
+      const { verdict, message: body } = (await step(logger, 'triage', () =>
+        triageFn(dir, {
+          number: issue.number,
+          title: issue.title,
+          body: issue.body ?? '',
+          url: issue.html_url,
+          comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
+        }, sha))) ?? {};
+      const next = getNextState(TRIAGING, verdict, body);
+      logger.info('triage result', { verdict, next });
+      if (body && next !== ERROR) {
+        // GitHub rejects comments over 65536 characters.
+        await step(logger, 'comment', async () => {
+          logger.info(`would be commenting: ${body.slice(0, 65000)}`);
+          // await octokit.rest.issues.createComment({ ...ref, body: body.slice(0, 65000) });
+        });
+      }
+      outcome = next;
+    } catch (err) {
+      logger.error('triage failed', { error: message(err) });
+      outcome = getNextState(TRIAGING);
     }
-    // GitHub rejects comments over 65536 characters.
-    if (body){
-      console.log(`Would be commenting: ${body.slice(0, 65000)}`)
-      //await octokit.rest.issues.createComment({ ...ref, body: body.slice(0, 65000) });
-    } 
-    outcome = next;
-  } catch (err) {
-    console.error(`#${issue.number} triage failed:`, message(err));
+    await step(logger, `remove label ${TRIAGING}`, () => octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING })).catch((err: { status?: number }) => {
+      if (err.status !== 404) throw err; // 404: Triaging was never added
+    });
+    await addLabel(outcome);
+  } finally {
+    logger.end();
   }
-  await octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING }).catch((err: { status?: number }) => {
-    if (err.status !== 404) throw err; // 404: Triaging was never added
-  });
-  await addLabel(outcome);
 }
 
 // ponytail: one issue at a time, and an issue a crash leaves in Triaging stays there until someone relabels it.
 // Requeue Triaging issues on startup if that happens often.
-export async function pollOnce(octokit: GitHub, triageFn: TriageFn, updateFn: UpdateFn) {
+export async function pollOnce(octokit: GitHub, triageFn: TriageFn, updateFn: UpdateFn, makeLogger: MakeLogger = issueLogger) {
   try {
-    const { dir, sha } = await updateFn();
-    const issues = await octokit.paginate(octokit.rest.issues.listForRepo, { owner: OWNER, repo: REPO, labels: TO_TRIAGE, state: 'open' });
-    for (const issue of issues) {
-      if (issue.pull_request) continue; // the issues endpoint also returns pull requests
-      console.log(`triaging #${issue.number}`);
-      try {
-        await handleIssue(octokit, triageFn, { issue, dir, sha });
-      } catch (err) {
-        console.error(`#${issue.number} failed:`, message(err));
+    await step(log, 'poll', async () => {
+      const { dir, sha } = await step(log, 'update clone', updateFn);
+      const issues = await step(log, 'list issues', () =>
+        octokit.paginate(octokit.rest.issues.listForRepo, { owner: OWNER, repo: REPO, labels: TO_TRIAGE, state: 'open' }));
+      for (const issue of issues) {
+        if (issue.pull_request) continue; // the issues endpoint also returns pull requests
+        try {
+          await step(log, `handle #${issue.number}`, () => handleIssue(octokit, triageFn, { issue, dir, sha }, makeLogger));
+        } catch {
+          // step logged it. The next issue still runs.
+        }
       }
-    }
-  } catch (err) {
-    console.error('poll failed:', message(err));
+    });
+  } catch {
+    // step logged it. The next poll tries again.
   }
 }

@@ -1,9 +1,40 @@
 import { realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve } from 'node:path';
 import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
-import type { Issue, Verdict } from './types.ts';
+import type { Issue, TriageResult, Verdict } from './types.ts';
+
+export const TO_TRIAGE = 'TriageBot: To Triage';
+export const TRIAGING = 'TriageBot: Triaging';
+export const ERROR = 'TriageBot: Error';
+export const ESCALATE = 'TriageBot: Escalate';
+export const MISSING = 'TriageBot: Missing information on Issue';
+export const VERIFIED = 'TriageBot: Verified';
 
 const TIMEOUT_MS = 10 * 60_000;
+
+// Decides every label move. To Triage is claimed into Triaging. Triaging goes to its outcome, which needs a
+// comment for Verified and Missing information. A thrown triage (no verdict), an unusable verdict or any
+// other current state goes to Error.
+export function getNextState(currentState: string, verdict?: string, message = ''): string {
+  if (currentState === TO_TRIAGE) return TRIAGING;
+  if (currentState !== TRIAGING) return ERROR;
+  if (verdict === 'escalate') return ESCALATE;
+  if (!message.trim()) return ERROR;
+  if (verdict === 'root_cause') return VERIFIED;
+  if (verdict === 'missing_info') return MISSING;
+  return ERROR;
+}
+
+// Turns the agent's raw output into the comment to post. Empty when there is nothing to say.
+export function toMessage({ verdict, root_cause, missing }: Verdict, sha: string): TriageResult {
+  if (verdict === 'root_cause' && root_cause?.trim()) {
+    return { verdict, message: `Root Cause Step: ${root_cause.trim()}\n\nChecked against commit ${sha}.` };
+  }
+  if (verdict === 'missing_info' && missing?.trim()) {
+    return { verdict, message: `Missing information:\n${missing.trim()}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.` };
+  }
+  return { verdict, message: '' };
+}
 
 const VERDICT_SCHEMA = {
   type: 'object',
@@ -37,8 +68,8 @@ export function confineTo(root: string): HookCallback {
   };
 }
 
-// Asks a read-only agent, confined to dir, for a verdict. The agent never talks to GitHub.
-export async function askAgent(dir: string, issue: Issue): Promise<Verdict> {
+// Asks a read-only agent, confined to dir, for a verdict and the comment that goes with it. The agent never talks to GitHub.
+export async function askAgent(dir: string, issue: Issue, sha: string): Promise<TriageResult> {
   const { query } = await import('@anthropic-ai/claude-agent-sdk');
   const root = await realpath(dir);
   const { GITHUB_TOKEN, ...env } = process.env;
@@ -87,7 +118,7 @@ ${comments}
     })) {
       if (msg.type !== 'result') continue;
       if (msg.subtype !== 'success') throw new Error(`agent ended with ${msg.subtype}: ${msg.errors.join('; ')}`);
-      return msg.structured_output as Verdict;
+      return toMessage((msg.structured_output ?? {}) as Verdict, sha);
     }
     throw new Error('agent returned no result');
   } finally {
