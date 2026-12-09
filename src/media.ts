@@ -121,7 +121,9 @@ export async function collectMedia(issue: Issue, token: string, logger: Logger):
       await mkdir(dir);
       const max = Math.min(MAX_FRAMES, left);
       try {
-        const item = await step(logger, `media ${url}`, () => (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max)));
+        // Unsigned inside the step, because step logs the error it gets before rethrowing it.
+        const item = await step(logger, `media ${url}`, () => (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max))
+          .catch((err) => { throw new Error(unsign(message(err))); }));
         media.set(url, item);
         left -= item.images.length;
         logger.info('media: attached', { url, caption: item.caption, images: item.images.length });
