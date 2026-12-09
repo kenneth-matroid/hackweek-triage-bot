@@ -8,6 +8,9 @@ src/index.test.ts
 CLAUDE.md
   s_697863d64c5a86::t_8dcd5d764f4d4b 7
   s_697863d64c5a86::t_c46f63a98f3728 20
+  s_697863d64c5a86::t_3cba71178af7af 15,19
+src/agents/investigation.ts
+  s_697863d64c5a86::t_328e51f428ef72 7,9-11,13,128-129,135-139,147-149,168-171,175-191,203
 ---
 {
   "schema_version": "authorship/3.0.0",
