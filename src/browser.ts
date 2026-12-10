@@ -1,0 +1,161 @@
+import { readFileSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import type { HookCallback, McpStdioServerConfig, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
+import type { BrowserCall } from './types.ts';
+
+// The Playwright tools the agent may call. Left out: evaluate and run_code_unsafe (code in the page), file_upload
+// (reads the machine's files) and the recording and tracing tools (the trace holds the session cookie).
+export const BROWSER_TOOLS = [
+  'navigate',
+  'navigate_back',
+  'snapshot',
+  'click',
+  'type',
+  'fill_form',
+  'select_option',
+  'press_key',
+  'hover',
+  'wait_for',
+  'find',
+  'take_screenshot',
+  'console_messages',
+  'network_requests',
+  'network_request',
+  'tabs',
+  'close',
+  'handle_dialog',
+].map((t) => `mcp__playwright__browser_${t}`);
+
+// The app loads resumable.js from cdnjs. Blocking it adds console errors the agent could take for the bug.
+const CDN = 'https://cdnjs.cloudflare.com';
+
+// Nothing resolves the worktree host, so the browser maps it to this machine, where traefik serves it.
+const resolverArg = (url: string) => `--host-resolver-rules=MAP ${new URL(url).hostname} 127.0.0.1`;
+
+// The QA account from the environment or ~/.config/playwright-qa.env, as playwright-login.mjs reads it. Undefined
+// when there is none. Only bot code reads it; the agent's environment drops PLAYWRIGHT_*.
+export function qaAccount(): { email: string; pass: string } | undefined {
+  const file: Record<string, string> = {};
+  try {
+    for (const line of readFileSync(join(homedir(), '.config/playwright-qa.env'), 'utf8').split('\n')) {
+      const m = line.match(/^\s*(PLAYWRIGHT_\w+)\s*=\s*(.*?)\s*$/);
+      if (m) file[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2');
+    }
+  } catch {}
+  const email = process.env.PLAYWRIGHT_EMAIL ?? file.PLAYWRIGHT_EMAIL;
+  const pass = process.env.PLAYWRIGHT_PASS ?? file.PLAYWRIGHT_PASS;
+  return email && pass ? { email, pass } : undefined;
+}
+
+// Signs in to the stack at url and saves the session as a Playwright storage state, as playwright-login.mjs does.
+// The password never reaches the agent.
+export async function login(url: string, stateFile: string, account: { email: string; pass: string }) {
+  const { chromium } = await import('playwright-core');
+  const browser = await chromium.launch({ args: [resolverArg(url)] });
+  try {
+    const page = await browser.newPage({ ignoreHTTPSErrors: true });
+    const res = await page.goto(`${url}/signin`);
+    if (!res?.ok()) throw new Error(`${url}/signin returned HTTP ${res?.status()}`);
+    await page.fill('[data-selid=signin-email]', account.email);
+    await page.fill('[data-selid=signin-password]', account.pass);
+    const reply = page.waitForResponse((r) => r.url().endsWith('/signin') && r.request().method() === 'POST');
+    await page.click('[data-selid=signin-submit]');
+    // Only the status: the body could echo the account.
+    if (!(await reply).ok()) throw new Error(`POST /signin returned HTTP ${(await reply).status()}`);
+    await page.waitForURL((u) => !u.pathname.startsWith('/signin'), { timeout: 15000 });
+    await writeFile(stateFile, JSON.stringify(await page.context().storageState()), { mode: 0o600 });
+  } finally {
+    await browser.close();
+  }
+}
+
+// The Playwright MCP server for the stack at url, pinned in package.json and run from node_modules, signed in with
+// stateFile. Its config file goes in configDir and its output in outDir, both outside the worktree.
+export async function playwrightServer(
+  url: string,
+  stateFile: string,
+  configDir: string,
+  outDir: string,
+): Promise<McpStdioServerConfig> {
+  const config = join(configDir, 'playwright-mcp.json');
+  await writeFile(
+    config,
+    JSON.stringify({
+      browser: { browserName: 'chromium', isolated: true, launchOptions: { headless: true, args: [resolverArg(url)] } },
+    }),
+  );
+  return {
+    type: 'stdio',
+    command: join(import.meta.dirname, '..', 'node_modules', '.bin', 'playwright-mcp'),
+    args: [
+      '--config',
+      config,
+      '--ignore-https-errors',
+      // Not a security boundary and blind to redirects, says its help; confineBrowser is the check.
+      '--allowed-origins',
+      `${new URL(url).origin};${CDN}`,
+      '--storage-state',
+      stateFile,
+      '--output-dir',
+      outDir,
+    ],
+  };
+}
+
+const deny = (reason: string) => ({
+  hookSpecificOutput: {
+    hookEventName: 'PreToolUse' as const,
+    permissionDecision: 'deny' as const,
+    permissionDecisionReason: reason,
+  },
+});
+
+// Keeps the browser on the worktree stack. The browser runs in the MCP server, outside the Bash sandbox, so this
+// hook is what stops it opening another origin or a file:// URL. The origin must match exactly: a prefix would let
+// wt-triage-1 reach wt-triage-12. Any filename argument is denied, so the server writes only into its output dir.
+export function confineBrowser(origin: string): HookCallback {
+  return async (hookInput) => {
+    const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
+    if (!tool_name.startsWith('mcp__')) return {};
+    if (!BROWSER_TOOLS.includes(tool_name)) return deny(`${tool_name} is not allowed`);
+    const input = (tool_input ?? {}) as { url?: unknown; filename?: unknown };
+    if (input.filename !== undefined) return deny('leave out filename; output is saved for you');
+    if (input.url !== undefined) {
+      let ok = false;
+      try {
+        ok = new URL(String(input.url)).origin === origin;
+      } catch {}
+      if (!ok) return deny(`only ${origin} may be opened`);
+    }
+    return {};
+  };
+}
+
+// Decides from the agent's own browser calls whether it reproduced the bug: a page of the worktree origin loaded,
+// and a later browser result that is not an error holds browser_evidence word for word. The agent's claim is not
+// enough. ponytail: this proves the agent saw that text on this commit, not that the text is the bug.
+export function verifyBrowserRepro(
+  calls: BrowserCall[],
+  origin: string,
+  evidence: string | undefined,
+): { verified: boolean; reason: string } {
+  const text = evidence?.trim() ?? '';
+  if (text.length < 8) return { verified: false, reason: 'no browser evidence of at least 8 characters' };
+  // Text the agent typed would show up in later snapshots, so it cannot count.
+  if (calls.some((c) => JSON.stringify(c.input).includes(text)))
+    return { verified: false, reason: 'the browser evidence is text the agent sent to the browser' };
+  const loaded = calls.findIndex((c) => {
+    if (c.isError || !c.tool.endsWith('browser_navigate')) return false;
+    try {
+      return new URL(String(c.input.url)).origin === origin;
+    } catch {
+      return false;
+    }
+  });
+  if (loaded < 0) return { verified: false, reason: `no page of ${origin} loaded` };
+  if (!calls.slice(loaded + 1).some((c) => !c.isError && c.output.includes(text)))
+    return { verified: false, reason: 'the browser evidence is not in any browser result after the page loaded' };
+  return { verified: true, reason: 'the browser showed the evidence on this commit' };
+}

@@ -61,6 +61,7 @@ export function worktrees(clone: string, token: string): WorktreeFn {
     await remove().catch(() => {}); // left over from a crash
     await git('fetch', 'origin', sha);
     await git('worktree', 'add', '--detach', dir, sha);
+    let host: string;
     try {
       // Same commit, so the clone's dependencies fit. The '>' link that postinstall makes cannot be hardlinked, so cp
       // exits non-zero for it; the link is made again below.
@@ -76,19 +77,26 @@ export function worktrees(clone: string, token: string): WorktreeFn {
       }
       // Inherit the running stack's settings; worktree-compose.sh takes the last DNS_NAME, so the appended one wins.
       const mainEnv = await readFile(join(MAIN_REPO, 'local.env'), 'utf8');
-      const host = `wt-${slug}.${[...mainEnv.matchAll(/^DNS_NAME=(.*)$/gm)].at(-1)?.[1]}`;
+      // .test because DNS_NAME is an IP here, and a host ending in a number is an invalid URL to Chromium and to
+      // new URL. Nothing resolves the name; curl and the browser map it to 127.0.0.1, and traefik matches ^wt-<slug>\.
+      host = `wt-${slug}.${[...mainEnv.matchAll(/^DNS_NAME=(.*)$/gm)].at(-1)?.[1]}.test`;
       await writeFile(join(dir, 'local.env'), mainEnv);
       await appendFile(join(dir, 'local.env'), `\nWT_SLUG=${slug}\nDNS_NAME=${host}\n`);
       await run('./worktree-compose.sh', ['up', '-d'], { ...opts, cwd: dir });
-      // version.json comes from this worktree's own container, so the slug in it proves the route works.
+      const curl = (path: string, ...args: string[]) =>
+        run('curl', ['-sk', ...args, '--resolve', `${host}:443:127.0.0.1`, `https://${host}${path}`], opts).catch(
+          () => ({ stdout: '' }),
+        );
+      // version.json comes from this worktree's own container, so the slug in it proves the route works. /signin
+      // answers 200 only once webpack has compiled, which the browser needs.
       for (let i = 0; ; i++) {
-        const { stdout } = await run(
-          'curl',
-          ['-sk', '--resolve', `${host}:443:127.0.0.1`, `https://${host}/version.json`],
-          opts,
-        ).catch(() => ({ stdout: '' }));
-        if (stdout.includes(`"worktree": "${slug}"`)) break;
-        if (i === 40) throw new Error(`${host} did not serve this worktree's version.json`);
+        const { stdout } = await curl('/version.json');
+        if (
+          stdout.includes(`"worktree": "${slug}"`) &&
+          (await curl('/signin', '-o', '/dev/null', '-w', '%{http_code}')).stdout === '200'
+        )
+          break;
+        if (i === 60) throw new Error(`${host} did not serve this worktree's version.json and /signin`);
         await sleep(5000);
       }
       // Both files inline the main stack's secrets and the agent can read the worktree. The running containers
@@ -99,6 +107,6 @@ export function worktrees(clone: string, token: string): WorktreeFn {
       await remove().catch(() => {});
       throw err;
     }
-    return { dir, remove };
+    return { dir, url: `https://${host}`, remove };
   };
 }

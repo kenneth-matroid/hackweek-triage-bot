@@ -12,23 +12,27 @@ export const ESCALATE = 'TriageBot: Escalate';
 export const MISSING = 'TriageBot: Missing information on Issue';
 export const VERIFIED = 'TriageBot: Verified';
 export const REJECTED = 'TriageBot: Rejected';
+export const NOT_IN_CODE = 'TriageBot: can not find issue in code';
+export const CANT_REPRO = "TriageBot: can't repro";
 
 export const REJECTED_MESSAGE =
   'The current iteration of the TriageBot will not attempt any issue requiring backend changes.';
 
 // Decides every label move. To Triage is claimed into Triaging. Triaging goes to the outcome of the agent's result.
 // A fix outside the frontend is Rejected. A root cause is Verified only when the agent said high and the bot confirmed
-// its failing test; any other root cause goes to Escalate. No result, an unusable one or any other current state goes
-// to Error.
+// its failing unit test or its browser reproduction; any other root cause is can't repro. Escalate is for decisions
+// only a person can make. No result, an unusable one or any other current state goes to Error.
 export function getNextState(currentState: string, result?: TriageResult): string {
   if (currentState === TO_TRIAGE) return TRIAGING;
   if (currentState !== TRIAGING || !result) return ERROR;
   const { verdict, fix_files = [] } = result;
   if (verdict === 'backend' || fix_files.some((f) => !isFrontendPath(f))) return REJECTED;
   if (verdict === 'escalate') return ESCALATE;
+  if (verdict === 'not_in_code') return result.not_in_code?.trim() ? NOT_IN_CODE : ERROR;
   if (verdict === 'missing_info') return result.missing?.trim() ? MISSING : ERROR;
   if (verdict !== 'root_cause' || !result.root_cause?.trim()) return ERROR;
-  return result.confidence === 'high' && result.verified && fix_files.length > 0 ? VERIFIED : ESCALATE;
+  const reproduced = result.verified || result.browser?.verified;
+  return result.confidence === 'high' && reproduced && fix_files.length > 0 ? VERIFIED : CANT_REPRO;
 }
 
 // Model text must not mention anyone, so every @ in prose gets a zero-width joiner. Code blocks are left alone: they
@@ -42,14 +46,30 @@ export function toComment(result: TriageResult, next: string, sha: string): stri
   if (next === MISSING) {
     return `Missing information:\n${quiet(result.missing?.trim() ?? '')}\n\nAdd these details, then relabel this issue "${TO_TRIAGE}" to triage it again.`;
   }
-  if (next === VERIFIED) {
-    const test = result.testSource
-      ? `\n\n<details><summary>${result.repro_test}</summary>\n\n\`\`\`\n${result.testSource}\n\`\`\`\n</details>`
-      : '';
-    return `Root Cause Step: ${quiet(rootCause)}\n\nReproduced by \`${result.repro_test}\`, which fails on commit ${sha}:\n\n\`\`\`\n${result.failure?.trim()}\n\`\`\`${test}`;
+  if (next === NOT_IN_CODE) {
+    return `Can not find this issue in the code at commit ${sha}.\n\n${quiet(result.not_in_code?.trim() ?? '')}\n\nIf this still happens, add what you saw and where, then relabel this issue "${TO_TRIAGE}" to triage it again.`;
   }
-  if (next === ESCALATE && rootCause) {
-    return `Unverified lead, needs a person.\n\nRoot Cause Step: ${quiet(rootCause)}\n\nConfidence: ${result.confidence ?? 'not given'}. Not verified: ${quiet(result.reason)}. Checked against commit ${sha}.`;
+  if (next === ESCALATE && result.escalate?.trim()) return `Needs a person to decide: ${quiet(result.escalate.trim())}`;
+  if (next === VERIFIED) {
+    const parts = [`Root Cause Step: ${quiet(rootCause)}`];
+    if (result.verified) {
+      const test = result.testSource
+        ? `\n\n<details><summary>${result.repro_test}</summary>\n\n\`\`\`\n${result.testSource}\n\`\`\`\n</details>`
+        : '';
+      parts.push(
+        `Reproduced by \`${result.repro_test}\`, which fails on commit ${sha}:\n\n\`\`\`\n${result.failure?.trim()}\n\`\`\`${test}`,
+      );
+    }
+    if (result.browser?.verified) {
+      parts.push(
+        `Reproduced in the browser on commit ${sha}:\n\n${quiet(result.browser_steps?.trim() ?? '')}\n\nEvidence:\n\n\`\`\`\n${result.browser_evidence?.trim()}\n\`\`\``,
+      );
+    }
+    return parts.join('\n\n');
+  }
+  if (next === CANT_REPRO && rootCause) {
+    const browser = result.browser ? quiet(result.browser.reason) : 'not run';
+    return `Could not reproduce, needs a person.\n\nRoot Cause Step: ${quiet(rootCause)}\n\nConfidence: ${result.confidence ?? 'not given'}. Unit test: ${quiet(result.reason)}. Browser: ${browser}. Checked against commit ${sha}.`;
   }
   return '';
 }
@@ -80,18 +100,19 @@ export function getAgent(state: string): Agent {
 // Runs the agent for a state on test data, for experiments. It never touches GitHub. issue.json holds an Issue
 // (comments may be left out) and the log goes to stdout and logs/<issue number>.log. The agent writes tests and
 // runs them in dir, so pass a worktree with node_modules that you can throw away, never the bot's clone.
-// Usage: node src/agent.ts <worktree dir> <issue.json> [state, default To Triage]
+// Pass the worktree's stack URL (https://wt-<slug>.<DNS_NAME>.test) to give the agent a browser.
+// Usage: node src/agent.ts <worktree dir> <issue.json> [state, default To Triage] [stack url]
 if (import.meta.main) {
-  const [dir, file, state = TO_TRIAGE] = process.argv.slice(2);
+  const [dir, file, state = TO_TRIAGE, url] = process.argv.slice(2);
   if (!dir || !file) {
-    console.error('Usage: node src/agent.ts <worktree dir> <issue.json> [state]');
+    console.error('Usage: node src/agent.ts <worktree dir> <issue.json> [state] [stack url]');
     process.exit(1);
   }
   const issue: Issue = { comments: [], ...JSON.parse(await readFile(file, 'utf8')) };
   const sha = (await promisify(execFile)('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim();
   const logger = issueLogger(issue.number);
   try {
-    logger.info('result', await getAgent(state).askAgent(dir, issue, sha, logger));
+    logger.info('result', await getAgent(state).askAgent(dir, issue, sha, logger, url));
   } finally {
     logger.end();
   }

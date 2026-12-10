@@ -94,6 +94,7 @@ export async function handleIssue(
             },
             sha,
             logger,
+            worktree.url,
           ),
         (r) => r?.usage,
       ).finally(() => step(logger, 'remove worktree', worktree.remove).catch(() => {}));

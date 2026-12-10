@@ -7,11 +7,13 @@ import { Writable } from 'node:stream';
 import { test } from 'node:test';
 import { createLogger, format, transports } from 'winston';
 import {
+  CANT_REPRO,
   ERROR,
   ESCALATE,
   getNextState,
   MISSING,
   mediaErrorComment,
+  NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
   TO_TRIAGE,
@@ -20,11 +22,12 @@ import {
   VERIFIED,
 } from './agent.ts';
 import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
+import { BROWSER_TOOLS, confineBrowser, verifyBrowserRepro } from './browser.ts';
 import type { GitHub } from './github.ts';
 import { pollOnce } from './github.ts';
 import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
 import { collectMedia, findMedia, interleave, MediaError, mergeText, signPlaylist } from './media.ts';
-import type { Media, Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
+import type { BrowserCall, Media, Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
 const quiet = () => createLogger({ silent: true });
@@ -76,6 +79,14 @@ const verified = result({
 });
 const unverified = result({ ...verified, verified: false, reason: 'a.test.ts passed' });
 const missing = result({ verdict: 'missing_info', missing: '- logs' });
+const inBrowser = result({
+  ...unverified,
+  browser: { verified: true, reason: 'seen' },
+  browser_steps: '1. open /detectors',
+  browser_evidence: 'TypeError: x is undefined',
+});
+const notInCode = result({ verdict: 'not_in_code', not_in_code: 'a.js:3 already checks for null' });
+const decide = result({ verdict: 'escalate', escalate: 'should we drop IE?' });
 
 const update = async () => ({ dir: '/clone', sha: 'abc' });
 const worktree: WorktreeFn = async (n) => ({ dir: `/wt-${n}`, remove: async () => {} });
@@ -104,6 +115,21 @@ const mediaFailures = [
 const cases: [string, TriageFn, Call[]][] = [
   ['escalate', async () => result({}), finish(1, ESCALATE)],
   [
+    'escalate with a reason',
+    async () => decide,
+    [comment(1, toComment(decide, ESCALATE, 'abc')), ...finish(1, ESCALATE)],
+  ],
+  [
+    'not in code',
+    async () => notInCode,
+    [comment(1, toComment(notInCode, NOT_IN_CODE, 'abc')), ...finish(1, NOT_IN_CODE)],
+  ],
+  [
+    'root cause reproduced in the browser',
+    async () => inBrowser,
+    [comment(1, toComment(inBrowser, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
+  ],
+  [
     'verified root cause',
     async () => verified,
     [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
@@ -111,7 +137,7 @@ const cases: [string, TriageFn, Call[]][] = [
   [
     'unverified root cause',
     async () => unverified,
-    [comment(1, toComment(unverified, ESCALATE, 'abc')), ...finish(1, ESCALATE)],
+    [comment(1, toComment(unverified, CANT_REPRO, 'abc')), ...finish(1, CANT_REPRO)],
   ],
   ['missing info', async () => missing, [comment(1, toComment(missing, MISSING, 'abc')), ...finish(1, MISSING)]],
   [
@@ -152,10 +178,16 @@ test('getNextState', () => {
     [TO_TRIAGE, undefined, TRIAGING],
     [TRIAGING, result({}), ESCALATE],
     [TRIAGING, verified, VERIFIED],
-    [TRIAGING, { ...verified, verified: false }, ESCALATE],
-    [TRIAGING, { ...verified, confidence: 'medium' }, ESCALATE],
-    [TRIAGING, { ...verified, confidence: undefined }, ESCALATE],
-    [TRIAGING, { ...verified, fix_files: [] }, ESCALATE],
+    [TRIAGING, { ...verified, verified: false }, CANT_REPRO],
+    [TRIAGING, { ...verified, verified: false, browser: { verified: false, reason: 'r' } }, CANT_REPRO],
+    [TRIAGING, { ...verified, verified: false, browser: { verified: true, reason: 'r' } }, VERIFIED],
+    [TRIAGING, { ...inBrowser, confidence: 'medium' }, CANT_REPRO],
+    [TRIAGING, { ...verified, confidence: 'medium' }, CANT_REPRO],
+    [TRIAGING, { ...verified, confidence: undefined }, CANT_REPRO],
+    [TRIAGING, { ...verified, fix_files: [] }, CANT_REPRO],
+    [TRIAGING, notInCode, NOT_IN_CODE],
+    [TRIAGING, result({ verdict: 'not_in_code', not_in_code: ' ' }), ERROR],
+    [TRIAGING, decide, ESCALATE],
     [TRIAGING, { ...verified, root_cause: ' ' }, ERROR],
     [TRIAGING, { ...verified, fix_files: ['matroid-web/src/a.js', 'k8s/x.yaml'] }, REJECTED],
     [TRIAGING, { ...verified, fix_files: ['matroid-web/src/style.scss'] }, REJECTED],
@@ -279,10 +311,29 @@ test('toComment writes the comment for each outcome', () => {
   );
   assert.equal(toComment(result({ verdict: 'backend' }), REJECTED, 'abc'), REJECTED_MESSAGE);
   assert.equal(
-    toComment({ ...verified, confidence: 'medium', verified: false, reason: 'a.test.ts passed' }, ESCALATE, 'abc'),
-    'Unverified lead, needs a person.\n\nRoot Cause Step: off by one in a.js:3\n\nConfidence: medium. Not verified: a.test.ts passed. Checked against commit abc.',
+    toComment({ ...verified, confidence: 'medium', verified: false, reason: 'a.test.ts passed' }, CANT_REPRO, 'abc'),
+    'Could not reproduce, needs a person.\n\nRoot Cause Step: off by one in a.js:3\n\nConfidence: medium. Unit test: a.test.ts passed. Browser: not run. Checked against commit abc.',
+  );
+  assert.match(
+    toComment({ ...inBrowser, browser: { verified: false, reason: 'no page loaded' } }, CANT_REPRO, 'abc'),
+    /Browser: no page loaded\./,
   );
   assert.equal(toComment(result({}), ESCALATE, 'abc'), '');
+  assert.equal(toComment(decide, ESCALATE, 'abc'), 'Needs a person to decide: should we drop IE?');
+  assert.match(
+    toComment(notInCode, NOT_IN_CODE, 'abc'),
+    /^Can not find this issue in the code at commit abc\.\n\na\.js:3 already/,
+  );
+  // A browser-only reproduction has no test block, and a unit-test-only one has no browser block.
+  const b = toComment(inBrowser, VERIFIED, 'abc');
+  assert.match(
+    b,
+    /Reproduced in the browser on commit abc:\n\n1\. open \/detectors\n\nEvidence:\n\n```\nTypeError: x is undefined\n```$/,
+  );
+  assert.ok(!b.includes('Reproduced by'));
+  assert.ok(!v.includes('in the browser'));
+  const both = toComment({ ...inBrowser, verified: true }, VERIFIED, 'abc');
+  assert.ok(both.includes('Reproduced by') && both.includes('in the browser'));
   // Nobody gets pinged from prose, and code keeps its @ so imports still copy.
   const pinged = toComment(
     { ...verified, root_cause: 'ask @kenneth', testSource: "import x from '@matroid/common';" },
@@ -415,6 +466,68 @@ test('the agent gets the issue, its comments, its own worktree and the commit', 
     { number: 1, title: 't', body: '', url: 'u', comments: [{ author: 'u', body: 'more' }] },
     'abc',
   ]);
+});
+
+test('the agent gets the worktree stack URL', async () => {
+  let seen: unknown;
+  const fake = fakeOctokit([{ number: 1 }]);
+  await poll(
+    fake,
+    async (...args) => {
+      seen = args[4];
+      return result({});
+    },
+    update,
+    async () => ({ dir: '/wt', url: 'https://wt-triage-1.x.test', remove: async () => {} }),
+  );
+  assert.equal(seen, 'https://wt-triage-1.x.test');
+});
+
+const origin = 'https://wt-triage-1.10.0.0.1.test';
+const call = (tool: string, input: object, output = '', isError = false): BrowserCall => ({
+  tool: `mcp__playwright__browser_${tool}`,
+  input: input as Record<string, unknown>,
+  output,
+  isError,
+});
+
+test('verifyBrowserRepro needs the evidence in a browser result after a page of the origin loaded', () => {
+  const evidence = 'TypeError: x is undefined';
+  const nav = call('navigate', { url: `${origin}/detectors` }, 'Page URL: ...');
+  const seen = call('console_messages', { level: 'error' }, `[ERROR] ${evidence} at a.js:3`);
+  assert.equal(verifyBrowserRepro([nav, seen], origin, evidence).verified, true);
+  assert.equal(verifyBrowserRepro([nav, seen], origin, undefined).verified, false);
+  assert.equal(verifyBrowserRepro([nav, seen], origin, 'Type').verified, false); // too short to mean anything
+  assert.equal(verifyBrowserRepro([seen, nav], origin, evidence).verified, false); // before the page loaded
+  assert.equal(verifyBrowserRepro([{ ...nav, isError: true }, seen], origin, evidence).verified, false);
+  assert.equal(verifyBrowserRepro([nav, { ...seen, isError: true }], origin, evidence).verified, false);
+  const other = call('navigate', { url: 'https://wt-triage-12.10.0.0.1.test/' });
+  assert.equal(verifyBrowserRepro([other, seen], origin, evidence).verified, false);
+  const typed = call('type', { ref: 'e1', text: evidence });
+  assert.equal(verifyBrowserRepro([nav, typed, call('snapshot', {}, evidence)], origin, evidence).verified, false);
+});
+
+test('confineBrowser keeps the browser on the worktree origin', async () => {
+  const hook = confineBrowser(origin);
+  const decide = async (tool: string, input: object) => {
+    const out = (await hook({ hook_event_name: 'PreToolUse', tool_name: tool, tool_input: input } as never, undefined, {
+      signal: new AbortController().signal,
+    })) as { hookSpecificOutput?: { permissionDecision?: string } };
+    return out.hookSpecificOutput?.permissionDecision ?? 'allow';
+  };
+  const nav = 'mcp__playwright__browser_navigate';
+  assert.equal(await decide(nav, { url: `${origin}/detectors?x=1` }), 'allow');
+  assert.equal(await decide(nav, { url: 'https://wt-triage-12.10.0.0.1.test/' }), 'deny');
+  assert.equal(await decide(nav, { url: `${origin}.evil.com/` }), 'deny');
+  assert.equal(await decide(nav, { url: 'file:///etc/passwd' }), 'deny');
+  assert.equal(await decide(nav, { url: 'not a url' }), 'deny');
+  assert.equal(await decide('mcp__playwright__browser_tabs', { action: 'new', url: 'https://example.com' }), 'deny');
+  assert.equal(await decide('mcp__playwright__browser_take_screenshot', { filename: '/home/x/a.png' }), 'deny');
+  assert.equal(await decide('mcp__playwright__browser_take_screenshot', {}), 'allow');
+  assert.equal(await decide('mcp__playwright__browser_evaluate', { function: '() => 1' }), 'deny');
+  assert.equal(await decide('mcp__other__thing', {}), 'deny');
+  assert.equal(await decide('Read', { file_path: '/etc/passwd' }), 'allow'); // confineTo's job
+  assert.ok(!BROWSER_TOOLS.some((t) => /evaluate|run_code|file_upload|tracing|video/.test(t)));
 });
 
 test('the worktree is removed after triage, even when the agent fails', async () => {

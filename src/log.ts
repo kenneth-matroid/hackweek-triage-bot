@@ -4,7 +4,7 @@ import { createLogger, format, transports } from 'winston';
 
 export type MakeLogger = (issueNumber: number) => Logger;
 
-const LOG_DIR = join(import.meta.dirname, '..', 'logs');
+export const LOG_DIR = join(import.meta.dirname, '..', 'logs');
 const fmt = format.combine(format.timestamp(), format.json());
 
 export const message = (err: unknown) => (err instanceof Error ? err.message : String(err));

@@ -1,18 +1,25 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { readFile, realpath } from 'node:fs/promises';
-import { homedir } from 'node:os';
+import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import type { HookCallback, PreToolUseHookInput, SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
+import type {
+  HookCallback,
+  McpStdioServerConfig,
+  PreToolUseHookInput,
+  SDKUserMessage,
+} from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
-import { logModelBlocks, runUsage, step } from '../log.ts';
+import { BROWSER_TOOLS, confineBrowser, login, playwrightServer, qaAccount, verifyBrowserRepro } from '../browser.ts';
+import { LOG_DIR, logModelBlocks, runUsage, step } from '../log.ts';
 import type { Block } from '../media.ts';
 import { collectMedia, interleave, mergeText } from '../media.ts';
-import type { Issue, Media, Repro, Run, TriageResult, Verdict } from '../types.ts';
+import type { BrowserCall, Issue, Media, Repro, Run, TriageResult, Verdict } from '../types.ts';
 import { Agent } from '../types.ts';
 
-const TIMEOUT_MS = 20 * 60_000;
+// ponytail: 30 minutes is a guess for a run that also drives the browser. Tune it from the issue logs.
+const TIMEOUT_MS = 30 * 60_000;
 
 // The only commands the agent may run. Each takes the test file to run.
 const TEST_COMMANDS = [
@@ -87,8 +94,12 @@ export function treeProblem(before: string, after: string, reproTest: string | u
 const VERDICT_SCHEMA = {
   type: 'object',
   properties: {
-    verdict: { enum: ['escalate', 'missing_info', 'root_cause', 'backend'] },
+    verdict: { enum: ['escalate', 'missing_info', 'root_cause', 'backend', 'not_in_code'] },
     root_cause: { type: 'string' },
+    not_in_code: { type: 'string' },
+    escalate: { type: 'string' },
+    browser_steps: { type: 'string' },
+    browser_evidence: { type: 'string' },
     missing: { type: 'string' },
     confidence: { enum: ['high', 'medium', 'low'] },
     repro_test: { type: 'string' },
@@ -140,45 +151,76 @@ export function confineTo(root: string): HookCallback {
   };
 }
 
+// The browser section of the prompt, for an agent that has the worktree stack at url.
+const browserPrompt = (url: string, issue: number) => `
+  This commit's web app runs at ${url}, and the browser is already signed in. Reproduce there with the
+  mcp__playwright__browser_* tools when the bug is something a user sees in the app. Do both a unit test and the
+  browser when both apply.
+  - Open only ${url}. Other origins are blocked.
+  - Work from browser_snapshot, not screenshots. Use browser_find on list pages instead of a full snapshot.
+  - Take test data from the UI. Do not guess ids or URLs you have not seen on a page.
+  - The stack shares its database with other people. Only look, or create new objects whose names start with
+    "triagebot-${issue}". Never edit or delete anything you did not create.
+  - Read browser_console_messages (level "error") and browser_network_requests (filtered by the /api/ path) without a
+    filename, so the output comes back to you.
+  - If a page load fails right after a blocked one, retry it once.
+  - Put the steps you took in browser_steps. Put in browser_evidence one string copied exactly from a browser result
+    that shows the bug and would not be there if it were fixed, such as a console error, a failed request line or
+    the wrong text on the page. Never use text you typed. A bug that shows only visually, with no text to quote, does
+    not count as reproduced in the browser.
+`;
+
 // Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction
-// from the test runs it made. The agent never talks to GitHub. The issue's images, videos and Looms are fetched by bot
-// code with GITHUB_TOKEN and go into the prompt where their links were.
+// from the test runs and browser calls it made. The agent never talks to GitHub. The issue's images, videos and Looms
+// are fetched by bot code with GITHUB_TOKEN and go into the prompt where their links were. With url, the worktree
+// stack, and a QA account, the bot signs in and the agent gets a browser confined to that origin.
 export class InvestigationAgent extends Agent {
-  async askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
+  async askAgent(dir: string, issue: Issue, sha: string, logger: Logger, url?: string): Promise<TriageResult> {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
-    const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
+    const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...rest } = process.env;
+    const env = Object.fromEntries(Object.entries(rest).filter(([k]) => !k.startsWith('PLAYWRIGHT_')));
     // A failed attachment throws a MediaError before the agent runs, and handleIssue reports it on the issue. Without a
     // token, as in some experiment runs, there is no media.
     const media: Media = GITHUB_TOKEN
       ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_TOKEN, logger))
       : new Map();
+    // The agent gets a browser only with the worktree stack and a QA account to sign in with.
+    const account = url ? qaAccount() : undefined;
+    if (url && !account) logger.warn('no QA account in PLAYWRIGHT_EMAIL and PLAYWRIGHT_PASS, so no browser');
+    const browser = url && account ? new URL(url).origin : undefined;
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
   The bot only handles fixes to .js, .ts, .jsx and .tsx files under routes/src, matroid-web/src, common/src,
   lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
 
-  Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
-  the error message or where it happens. Put what the reporter should add in missing, as a short list. Do not ask for
-  a screenshot or recording the issue already has.
-  Return verdict "escalate" only if you cannot find any plausible cause.
-  Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
-  confidence:
-  - "high": you wrote a unit test that fails on this commit because of the bug, ran it, and saw it fail on an
-    assertion. Put its path in repro_test.
-  - "medium": you found the lines that cause the bug but did not reproduce it.
-  - "low": you have a plausible cause and nothing that confirms it.
-  If confidence is not "high", say in root_cause which part is inferred. Do not claim "high" without the failing run:
-  the bot checks your test run, and a failure in test setup (a hook, a timeout, a missing module) does not count.
+  Then pick one verdict:
+  - "missing_info": the issue lacks something you need to find the cause or to tell which code it means, such as
+    steps to reproduce, the error message or where it happens. Put what the reporter should add in missing, as a
+    short list. Do not ask for a screenshot or recording the issue already has.
+  - "not_in_code": the code shows the reported behavior cannot happen on this commit: the feature does not exist, or
+    the code already handles the case. Put what the code does instead in not_in_code, with file paths and line numbers.
+  - "escalate": the issue asks for a decision only a person can make: an open or scoping question ("should we...?"),
+    a product or permission decision, new infrastructure or a service rework, or any version upgrade. Put why in
+    escalate. Do not escalate a bug, even one whose fix might grow: reproduce it.
+  - "root_cause": otherwise, with the root cause in root_cause (file paths and line numbers) and an honest confidence:
+    - "high": you reproduced the bug on this commit${browser ? ' with a failing unit test, in the browser, or both' : ' with a failing unit test'}.
+    - "medium": you found the lines that cause the bug but did not reproduce it.
+    - "low": you have a plausible cause and nothing that confirms it.
+    If confidence is not "high", say in root_cause which part is inferred. The bot checks each reproduction against
+    your own tool calls, and an issue where none holds is labelled "can't repro".
 
-  To reproduce, write one new test file with the Write tool, next to the code it tests (for routes/src, under
-  test/controller/), and run only that file with one of these commands, passing the path:
+  To reproduce with a unit test, when the bug is in code a test can reach, write one new test file with the Write
+  tool, next to the code it tests (for routes/src, under test/controller/), and run only that file with one of these commands, passing the path:
   - matroid-web/src: yarn jest <path from the repository root>
   - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
   - routes/src: yarn test-controller-one-ts <path from the repository root>
   Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
-  redirect. The bot reads the exit status of that exact command and ignores any other run.
+  redirect. The bot reads the exit status of that exact command and ignores any other run. It counts only if it fails
+  on an assertion: a failure in test setup (a hook, a timeout, a missing module) does not count. Put its path in
+  repro_test.
+${browser ? browserPrompt(browser, issue.number) : ''}
   Do not change existing files and do not fix the bug.
 ${
   media.size
@@ -230,9 +272,22 @@ ${
     const before = await status();
     const runs: Run[] = [];
     const commands = new Map<string, string>();
+    const browserCalls: BrowserCall[] = [];
+    const browserInputs = new Map<string, { tool: string; input: Record<string, unknown> }>();
     const abortController = new AbortController();
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
+    let browserDir: string | undefined;
     try {
+      // The session file and the server config stay outside the worktree. The MCP output goes beside the issue log.
+      let server: McpStdioServerConfig | undefined;
+      if (browser && account) {
+        browserDir = await mkdtemp(join(tmpdir(), 'triage-browser-'));
+        const state = join(browserDir, 'state.json');
+        await step(logger, 'sign in to the stack', () => login(browser, state, account));
+        const outDir = join(LOG_DIR, String(issue.number));
+        await mkdir(outDir, { recursive: true });
+        server = await playwrightServer(browser, state, browserDir, outDir);
+      }
       for await (const msg of query({
         prompt: input,
         options: {
@@ -242,7 +297,17 @@ ${
           // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
           thinking: { type: 'adaptive', display: 'summarized' },
           tools: ['Read', 'Grep', 'Glob', 'Write', 'Bash'],
-          allowedTools: ['Read', 'Grep', 'Glob', 'Write', ...TEST_COMMANDS.map((c) => `Bash(${c} *)`)],
+          allowedTools: [
+            'Read',
+            'Grep',
+            'Glob',
+            'Write',
+            ...TEST_COMMANDS.map((c) => `Bash(${c} *)`),
+            ...(server ? BROWSER_TOOLS : []),
+          ],
+          // Without this the claude.ai connectors load even with no settings, about 120 tools the agent never needs.
+          strictMcpConfig: true,
+          mcpServers: server ? { playwright: server } : {},
           permissionMode: 'dontAsk',
           settingSources: [],
           maxTurns: 100,
@@ -272,24 +337,36 @@ ${
               denyWrite: [join(root, 'node_modules'), join(root, '.git')],
             },
           },
-          hooks: { PreToolUse: [{ hooks: [confineTo(root)], onFailure: 'block' }] },
+          hooks: {
+            PreToolUse: [
+              { hooks: [confineTo(root)], onFailure: 'block' },
+              ...(browser ? [{ hooks: [confineBrowser(browser)], onFailure: 'block' as const }] : []),
+            ],
+          },
           outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },
         },
       })) {
         if (msg.type === 'assistant') {
           logModelBlocks(logger, msg.message);
-          for (const b of msg.message.content)
+          for (const b of msg.message.content) {
             if (b.type === 'tool_use' && b.name === 'Bash')
               commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
+            if (b.type === 'tool_use' && b.name.startsWith('mcp__playwright__'))
+              browserInputs.set(b.id, { tool: b.name, input: (b.input ?? {}) as Record<string, unknown> });
+          }
         }
         if (msg.type === 'user' && Array.isArray(msg.message.content)) {
           for (const b of msg.message.content) {
-            if (b.type !== 'tool_result' || !commands.has(b.tool_use_id)) continue;
+            if (b.type !== 'tool_result') continue;
             const output =
               typeof b.content === 'string'
                 ? b.content
                 : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
-            runs.push({ command: commands.get(b.tool_use_id)!, output, isError: b.is_error === true });
+            const isError = b.is_error === true;
+            const command = commands.get(b.tool_use_id);
+            if (command !== undefined) runs.push({ command, output, isError });
+            const call = browserInputs.get(b.tool_use_id);
+            if (call) browserCalls.push({ ...call, output, isError });
           }
         }
         if (msg.type !== 'result') continue;
@@ -307,17 +384,27 @@ ${
         // The worktree is removed after triage, so the test text goes into the result and the issue log.
         const testPath = verdict.repro_test && join(root, verdict.repro_test);
         if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
+        // A tree problem also voids the browser check: the agent changed code the stack may serve.
+        const browserRepro =
+          server && browser
+            ? problem
+              ? { verified: false, reason: problem }
+              : verifyBrowserRepro(browserCalls, browser, verdict.browser_evidence)
+            : undefined;
         logger.info('repro check', {
           ...repro,
           repro_test: verdict.repro_test,
           tree: problem,
+          browser: browserRepro,
           runs: runs.map((r) => ({ command: r.command, isError: r.isError })),
+          browserCalls: browserCalls.map((c) => ({ tool: c.tool, isError: c.isError })),
         });
-        return { ...verdict, ...repro, usage: runUsage(msg.modelUsage) };
+        return { ...verdict, ...repro, browser: browserRepro, usage: runUsage(msg.modelUsage) };
       }
       throw new Error('agent returned no result');
     } finally {
       clearTimeout(timer);
+      if (browserDir) await rm(browserDir, { recursive: true, force: true });
     }
   }
 }
