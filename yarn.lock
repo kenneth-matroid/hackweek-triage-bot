@@ -370,6 +370,14 @@
     "@octokit/request-error" "^7.0.0"
     "@octokit/webhooks-methods" "^6.0.0"
 
+"@playwright/mcp@0.0.85":
+  version "0.0.85"
+  resolved "https://registry.yarnpkg.com/@playwright/mcp/-/mcp-0.0.85.tgz#9319f03746cd67a9cb9de1fbfd3652f66596717f"
+  integrity sha512-bSfECMbLXhJdWkGhLzNMxTZuazG+9IDJ679gflji3yyD94e7ARnGdqmJmG6lTPB+gYX+OiFLmX5myBl62+wZEw==
+  dependencies:
+    playwright "1.66.0-alpha-2026-11-09"
+    playwright-core "1.66.0-alpha-2026-11-09"
+
 "@so-ric/colorspace@^1.1.6":
   version "1.1.6"
   resolved "https://registry.yarnpkg.com/@so-ric/colorspace/-/colorspace-1.1.6.tgz#62515d8b9f27746b76950a83bde1af812d91923b"
@@ -617,6 +625,18 @@ one-time@^1.0.0:
   integrity sha512-5DXOiRKwuSEcQ/l0kGCF6Q3jcADFv5tSmRaJck/OqkVFcOzutB134KRSfF0xDrL39MNnqxbHBbUUcjZIhTgb2g==
   dependencies:
     fn.name "1.x.x"
+
+playwright-core@1.66.0-alpha-2026-11-09:
+  version "1.66.0-alpha-2026-11-09"
+  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.66.0-alpha-2026-11-09.tgz#d70f956e879c8d84347fcdda7b52b1a1c37dfac0"
+  integrity sha512-HZVc/E3nqrasH7PPvJNwc7aCNsKXKjvtViZBpeFfopGOeB0zr3r5q4TKfqzkrdIcCKWCulyLVVGtla/LYbmxUQ==
+
+playwright@1.66.0-alpha-2026-11-09:
+  version "1.66.0-alpha-2026-11-09"
+  resolved "https://registry.yarnpkg.com/playwright/-/playwright-1.66.0-alpha-2026-11-09.tgz#27db0e57138857e9c910f80529e9c94ff362381e"
+  integrity sha512-raaHhtTYsm9ydMdGa11MEIwI8KM9RP4CuyvAb/lbd6e3bYhsBHXPMVGvyYJWldQxwUgMYnngY2VY5vCpimB2Dg==
+  dependencies:
+    playwright-core "1.66.0-alpha-2026-11-09"
 
 readable-stream@^3.4.0, readable-stream@^3.6.2:
   version "3.6.2"

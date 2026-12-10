@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  CANT_REPRO,
   ERROR,
   ESCALATE,
   MISSING,
   mediaErrorComment,
+  NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
   TO_TRIAGE,
@@ -16,7 +18,7 @@ import type { GitHub } from './github.ts';
 import { pollOnce } from './github.ts';
 import { log } from './log.ts';
 import { MediaError } from './media.ts';
-import { capture, quiet, result, verified } from './testing.ts';
+import { capture, decide, inBrowser, notInCode, quiet, result, verified } from './testing.ts';
 import type { TriageFn, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
@@ -80,6 +82,21 @@ const mediaFailures = [
 const cases: [string, TriageFn, Call[]][] = [
   ['escalate', async () => result({}), finish(1, ESCALATE)],
   [
+    'escalate with a reason',
+    async () => decide,
+    [comment(1, toComment(decide, ESCALATE, 'abc')), ...finish(1, ESCALATE)],
+  ],
+  [
+    'not in code',
+    async () => notInCode,
+    [comment(1, toComment(notInCode, NOT_IN_CODE, 'abc')), ...finish(1, NOT_IN_CODE)],
+  ],
+  [
+    'root cause reproduced in the browser',
+    async () => inBrowser,
+    [comment(1, toComment(inBrowser, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
+  ],
+  [
     'verified root cause',
     async () => verified,
     [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
@@ -87,7 +104,7 @@ const cases: [string, TriageFn, Call[]][] = [
   [
     'unverified root cause',
     async () => unverified,
-    [comment(1, toComment(unverified, ESCALATE, 'abc')), ...finish(1, ESCALATE)],
+    [comment(1, toComment(unverified, CANT_REPRO, 'abc')), ...finish(1, CANT_REPRO)],
   ],
   ['missing info', async () => missing, [comment(1, toComment(missing, MISSING, 'abc')), ...finish(1, MISSING)]],
   [
@@ -135,6 +152,21 @@ test('the triage step end message carries the run usage', async () => {
   );
   assert.ok(lines.some((l) => l.message === 'end triage [m, 1 input tokens, 2 output tokens]'));
   assert.ok(lines.some((l) => l.message === 'end fetch comments'));
+});
+
+test('the agent gets the worktree stack URL', async () => {
+  let seen: unknown;
+  const fake = fakeOctokit([{ number: 1 }]);
+  await poll(
+    fake,
+    async (...args) => {
+      seen = args[4];
+      return result({});
+    },
+    update,
+    async () => ({ dir: '/wt', url: 'https://wt-triage-1.x.test', remove: async () => {} }),
+  );
+  assert.equal(seen, 'https://wt-triage-1.x.test');
 });
 
 test('the agent gets the issue, its comments, its own worktree and the commit', async () => {

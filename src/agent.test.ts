@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  CANT_REPRO,
   ERROR,
   ESCALATE,
   getNextState,
   MISSING,
   mediaErrorComment,
+  NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
   TO_TRIAGE,
@@ -13,7 +15,7 @@ import {
   toComment,
   VERIFIED,
 } from './agent.ts';
-import { result, verified } from './testing.ts';
+import { decide, inBrowser, notInCode, result, verified } from './testing.ts';
 import type { TriageResult } from './types.ts';
 
 test('getNextState', () => {
@@ -21,10 +23,16 @@ test('getNextState', () => {
     [TO_TRIAGE, undefined, TRIAGING],
     [TRIAGING, result({}), ESCALATE],
     [TRIAGING, verified, VERIFIED],
-    [TRIAGING, { ...verified, verified: false }, ESCALATE],
-    [TRIAGING, { ...verified, confidence: 'medium' }, ESCALATE],
-    [TRIAGING, { ...verified, confidence: undefined }, ESCALATE],
-    [TRIAGING, { ...verified, fix_files: [] }, ESCALATE],
+    [TRIAGING, { ...verified, verified: false }, CANT_REPRO],
+    [TRIAGING, { ...verified, verified: false, browser: { verified: false, reason: 'r' } }, CANT_REPRO],
+    [TRIAGING, { ...verified, verified: false, browser: { verified: true, reason: 'r' } }, VERIFIED],
+    [TRIAGING, { ...inBrowser, confidence: 'medium' }, CANT_REPRO],
+    [TRIAGING, { ...verified, confidence: 'medium' }, CANT_REPRO],
+    [TRIAGING, { ...verified, confidence: undefined }, CANT_REPRO],
+    [TRIAGING, { ...verified, fix_files: [] }, CANT_REPRO],
+    [TRIAGING, notInCode, NOT_IN_CODE],
+    [TRIAGING, result({ verdict: 'not_in_code', not_in_code: ' ' }), ERROR],
+    [TRIAGING, decide, ESCALATE],
     [TRIAGING, { ...verified, root_cause: ' ' }, ERROR],
     [TRIAGING, { ...verified, fix_files: ['matroid-web/src/a.js', 'k8s/x.yaml'] }, REJECTED],
     [TRIAGING, { ...verified, fix_files: ['matroid-web/src/style.scss'] }, REJECTED],
@@ -52,10 +60,29 @@ test('toComment writes the comment for each outcome', () => {
   );
   assert.equal(toComment(result({ verdict: 'backend' }), REJECTED, 'abc'), REJECTED_MESSAGE);
   assert.equal(
-    toComment({ ...verified, confidence: 'medium', verified: false, reason: 'a.test.ts passed' }, ESCALATE, 'abc'),
-    'Unverified lead, needs a person.\n\nRoot Cause Step: off by one in a.js:3\n\nConfidence: medium. Not verified: a.test.ts passed. Checked against commit abc.',
+    toComment({ ...verified, confidence: 'medium', verified: false, reason: 'a.test.ts passed' }, CANT_REPRO, 'abc'),
+    'Could not reproduce, needs a person.\n\nRoot Cause Step: off by one in a.js:3\n\nConfidence: medium. Unit test: a.test.ts passed. Browser: not run. Checked against commit abc.',
+  );
+  assert.match(
+    toComment({ ...inBrowser, browser: { verified: false, reason: 'no page loaded' } }, CANT_REPRO, 'abc'),
+    /Browser: no page loaded\./,
   );
   assert.equal(toComment(result({}), ESCALATE, 'abc'), '');
+  assert.equal(toComment(decide, ESCALATE, 'abc'), 'Needs a person to decide: should we drop IE?');
+  assert.match(
+    toComment(notInCode, NOT_IN_CODE, 'abc'),
+    /^Can not find this issue in the code at commit abc\.\n\na\.js:3 already/,
+  );
+  // A browser-only reproduction has no test block, and a unit-test-only one has no browser block.
+  const b = toComment(inBrowser, VERIFIED, 'abc');
+  assert.match(
+    b,
+    /Reproduced in the browser on commit abc:\n\n1\. open \/detectors\n\nEvidence:\n\n```\nTypeError: x is undefined\n```$/,
+  );
+  assert.ok(!b.includes('Reproduced by'));
+  assert.ok(!v.includes('in the browser'));
+  const both = toComment({ ...inBrowser, verified: true }, VERIFIED, 'abc');
+  assert.ok(both.includes('Reproduced by') && both.includes('in the browser'));
   // Nobody gets pinged from prose, and code keeps its @ so imports still copy.
   const pinged = toComment(
     { ...verified, root_cause: 'ask @kenneth', testSource: "import x from '@matroid/common';" },

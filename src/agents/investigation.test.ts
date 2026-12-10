@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import type { Run } from '../types.ts';
+import { CONFIDENCES, VERDICTS } from '../types.ts';
 import {
   agentEnv,
   confineTo,
@@ -11,6 +12,7 @@ import {
   isReproPath,
   repoPath,
   treeProblem,
+  verdictSection,
   verifyRepro,
 } from './investigation.ts';
 
@@ -181,4 +183,19 @@ test('agentEnv passes only the allowlisted variables', () => {
     MATROID_CLIENT_SECRET: 'm',
   });
   assert.deepEqual(env, { PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k' });
+});
+
+test('the prompt lists every verdict in order, with every confidence under root_cause', () => {
+  for (const browser of [false, true]) {
+    const section = verdictSection(browser);
+    const at = (s: string) => section.indexOf(s);
+    const starts = VERDICTS.map((v) => at(`  - "${v}": `));
+    assert.ok(starts.every((i) => i >= 0));
+    assert.deepEqual(
+      starts,
+      starts.toSorted((a, b) => a - b),
+    );
+    assert.ok(CONFIDENCES.every((c) => at(`    - "${c}": `) > at('  - "root_cause": ')));
+    assert.equal(section.includes('in the browser, or both'), browser);
+  }
 });

@@ -21,6 +21,17 @@ export const verified = result({
   fix_files: ['matroid-web/src/a.js'],
   failure: 'Tests: 1 failed',
 });
+// A root cause whose unit test passed but whose browser reproduction the bot confirmed.
+export const inBrowser = result({
+  ...verified,
+  verified: false,
+  reason: 'a.test.ts passed',
+  browser: { verified: true, reason: 'seen' },
+  browser_steps: '1. open /detectors',
+  browser_evidence: 'TypeError: x is undefined',
+});
+export const notInCode = result({ verdict: 'not_in_code', not_in_code: 'a.js:3 already checks for null' });
+export const decide = result({ verdict: 'escalate', escalate: 'should we drop IE?' });
 
 // A logger that keeps each JSON line it writes.
 export function capture() {
