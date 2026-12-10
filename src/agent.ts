@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { InvestigationAgent, isFrontendPath } from './agents/investigation.ts';
 import { issueLogger } from './log.ts';
-import type { Agent, Issue, TriageResult } from './types.ts';
+import type { Agent, Issue, TriageResult, VerdictName } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
 export const TRIAGING = 'TriageBot: Triaging';
@@ -25,15 +25,24 @@ export const REJECTED_MESSAGE =
 export function getNextState(currentState: string, result?: TriageResult): string {
   if (currentState === TO_TRIAGE) return TRIAGING;
   if (currentState !== TRIAGING || !result) return ERROR;
-  const { verdict, fix_files = [] } = result;
-  if (verdict === 'backend' || fix_files.some((f) => !isFrontendPath(f))) return REJECTED;
-  if (verdict === 'escalate') return ESCALATE;
-  if (verdict === 'not_in_code') return result.not_in_code?.trim() ? NOT_IN_CODE : ERROR;
-  if (verdict === 'missing_info') return result.missing?.trim() ? MISSING : ERROR;
-  if (verdict !== 'root_cause' || !result.root_cause?.trim()) return ERROR;
-  const reproduced = result.verified || result.browser?.verified;
-  return result.confidence === 'high' && reproduced && fix_files.length > 0 ? VERIFIED : CANT_REPRO;
+  if (result.fix_files?.some((f) => !isFrontendPath(f))) return REJECTED;
+  // The model's output is not checked against the type, so a verdict it made up goes to Error.
+  return Object.hasOwn(NEXT_STATE, result.verdict) ? NEXT_STATE[result.verdict](result) : ERROR;
 }
+
+// The label each verdict moves to. A Record over VerdictName, so a verdict added to VERDICTS without a label move fails
+// tsc.
+const NEXT_STATE: Record<VerdictName, (result: TriageResult) => string> = {
+  backend: () => REJECTED,
+  escalate: () => ESCALATE,
+  not_in_code: (r) => (r.not_in_code?.trim() ? NOT_IN_CODE : ERROR),
+  missing_info: (r) => (r.missing?.trim() ? MISSING : ERROR),
+  root_cause: (r) => {
+    if (!r.root_cause?.trim()) return ERROR;
+    const reproduced = r.verified || r.browser?.verified;
+    return r.confidence === 'high' && reproduced && r.fix_files?.length ? VERIFIED : CANT_REPRO;
+  },
+};
 
 // Model text must not mention anyone, so every @ in prose gets a zero-width joiner. Code blocks are left alone: they
 // ping no one, and a joiner would break imports such as @matroid/common.

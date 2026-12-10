@@ -6,10 +6,16 @@ export type Issue = {
   url: string;
   comments: { author?: string; body: string }[];
 };
-export type Confidence = 'high' | 'medium' | 'low';
+// The verdicts and confidences the agent can return. The types, the output schema, the prompt and getNextState all
+// come from these lists, and a verdict or confidence without its prompt text or label move fails tsc. The prompt lists
+// them in this order, so root_cause, the "otherwise" case, stays last.
+export const VERDICTS = ['backend', 'missing_info', 'not_in_code', 'escalate', 'root_cause'] as const;
+export type VerdictName = (typeof VERDICTS)[number];
+export const CONFIDENCES = ['high', 'medium', 'low'] as const;
+export type Confidence = (typeof CONFIDENCES)[number];
 // The agent's raw structured output.
 export type Verdict = {
-  verdict: 'escalate' | 'missing_info' | 'root_cause' | 'backend' | 'not_in_code';
+  verdict: VerdictName;
   root_cause?: string;
   // Why the code shows the reported behavior cannot happen, with file:line.
   not_in_code?: string;

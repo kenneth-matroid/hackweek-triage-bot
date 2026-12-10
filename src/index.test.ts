@@ -21,13 +21,22 @@ import {
   toComment,
   VERIFIED,
 } from './agent.ts';
-import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './agents/investigation.ts';
+import {
+  confineTo,
+  isFrontendPath,
+  isReproPath,
+  repoPath,
+  treeProblem,
+  verdictSection,
+  verifyRepro,
+} from './agents/investigation.ts';
 import { BROWSER_TOOLS, confineBrowser, verifyBrowserRepro } from './browser.ts';
 import type { GitHub } from './github.ts';
 import { pollOnce } from './github.ts';
 import { issueLogger, log, logModelBlocks, runUsage, step } from './log.ts';
 import { collectMedia, findMedia, interleave, MediaError, mergeText, signPlaylist } from './media.ts';
 import type { BrowserCall, Media, Run, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
+import { CONFIDENCES, VERDICTS } from './types.ts';
 
 log.silent = true;
 const quiet = () => createLogger({ silent: true });
@@ -172,6 +181,20 @@ for (const [name, triageFn, expected] of cases) {
     assert.deepEqual(fake.calls, [...claim(1), ...expected]);
   });
 }
+
+test('the prompt lists every verdict in order, with every confidence under root_cause', () => {
+  for (const browser of [false, true]) {
+    const section = verdictSection(browser);
+    const at = (s: string) => section.indexOf(s);
+    assert.deepEqual(
+      VERDICTS.map((v) => at(`  - "${v}": `)),
+      VERDICTS.map((v) => at(`  - "${v}": `)).toSorted((a, b) => a - b),
+    );
+    assert.ok(VERDICTS.every((v) => at(`  - "${v}": `) >= 0));
+    assert.ok(CONFIDENCES.every((c) => at(`    - "${c}": `) > at('  - "root_cause": ')));
+    assert.equal(section.includes('in the browser, or both'), browser);
+  }
+});
 
 test('getNextState', () => {
   const table: [string, TriageResult | undefined, string][] = [

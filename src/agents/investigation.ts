@@ -15,8 +15,18 @@ import { BROWSER_TOOLS, confineBrowser, login, playwrightServer, qaAccount, veri
 import { LOG_DIR, logModelBlocks, runUsage, step } from '../log.ts';
 import type { Block } from '../media.ts';
 import { collectMedia, interleave, mergeText } from '../media.ts';
-import type { BrowserCall, Issue, Media, Repro, Run, TriageResult, Verdict } from '../types.ts';
-import { Agent } from '../types.ts';
+import type {
+  BrowserCall,
+  Confidence,
+  Issue,
+  Media,
+  Repro,
+  Run,
+  TriageResult,
+  Verdict,
+  VerdictName,
+} from '../types.ts';
+import { Agent, CONFIDENCES, VERDICTS } from '../types.ts';
 
 // ponytail: 30 minutes is a guess for a run that also drives the browser. Tune it from the issue logs.
 const TIMEOUT_MS = 30 * 60_000;
@@ -94,14 +104,14 @@ export function treeProblem(before: string, after: string, reproTest: string | u
 const VERDICT_SCHEMA = {
   type: 'object',
   properties: {
-    verdict: { enum: ['escalate', 'missing_info', 'root_cause', 'backend', 'not_in_code'] },
+    verdict: { enum: [...VERDICTS] },
     root_cause: { type: 'string' },
     not_in_code: { type: 'string' },
     escalate: { type: 'string' },
     browser_steps: { type: 'string' },
     browser_evidence: { type: 'string' },
     missing: { type: 'string' },
-    confidence: { enum: ['high', 'medium', 'low'] },
+    confidence: { enum: [...CONFIDENCES] },
     repro_test: { type: 'string' },
     fix_files: { type: 'array', items: { type: 'string' } },
   },
@@ -151,6 +161,38 @@ export function confineTo(root: string): HookCallback {
   };
 }
 
+// What each confidence means. A Record over Confidence, so a confidence added to CONFIDENCES without its text fails tsc.
+const confidencePrompts = (browser: boolean): Record<Confidence, string> => ({
+  high: `you reproduced the bug on this commit with a failing unit test${browser ? ', in the browser, or both' : ''}.`,
+  medium: 'you found the lines that cause the bug but did not reproduce it.',
+  low: 'you have a plausible cause and nothing that confirms it.',
+});
+
+// When to return each verdict. A Record over VerdictName, so a verdict added to VERDICTS without its text fails tsc.
+const verdictPrompts = (browser: boolean): Record<VerdictName, string> => ({
+  backend: 'a fix needs a file outside the frontend source above. Put the files in fix_files and stop.',
+  missing_info:
+    'the issue lacks something you need to find the cause or to tell which code it means, such as steps to ' +
+    'reproduce, the error message or where it happens. Put what the reporter should add in missing, as a short ' +
+    'list. Do not ask for a screenshot or recording the issue already has. If you find no plausible cause, this is ' +
+    'the verdict: say what would point you to it.',
+  not_in_code:
+    'the code shows the reported behavior cannot happen on this commit: the feature does not exist, or the code ' +
+    'already handles the case. Put what the code does instead in not_in_code, with file paths and line numbers.',
+  escalate:
+    'the issue asks for a decision only a person can make: an open or scoping question ("should we...?"), a ' +
+    'product or permission decision, new infrastructure or a service rework, or any version upgrade. Put why in ' +
+    'escalate. Do not escalate a bug, even one whose fix might grow: reproduce it.',
+  root_cause: `otherwise, with the root cause in root_cause (file paths and line numbers) and an honest confidence:
+${CONFIDENCES.map((c) => `    - "${c}": ${confidencePrompts(browser)[c]}`).join('\n')}
+    If confidence is not "high", say in root_cause which part is inferred. The bot checks each reproduction against
+    your own tool calls, and an issue where none holds is labelled "can't repro".`,
+});
+
+// The verdict list of the prompt, in VERDICTS order.
+export const verdictSection = (browser: boolean) =>
+  VERDICTS.map((v) => `  - "${v}": ${verdictPrompts(browser)[v]}`).join('\n');
+
 // The browser section of the prompt, for an agent that has the worktree stack at url.
 const browserPrompt = (url: string, issue: number) => `
   This commit's web app runs at ${url}, and the browser is already signed in. Reproduce there with the
@@ -193,24 +235,10 @@ export class InvestigationAgent extends Agent {
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
   The bot only handles fixes to .js, .ts, .jsx and .tsx files under routes/src, matroid-web/src, common/src,
-  lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
+  lib/src, models/src and types/src.
 
   Then pick one verdict:
-  - "missing_info": the issue lacks something you need to find the cause or to tell which code it means, such as
-    steps to reproduce, the error message or where it happens. Put what the reporter should add in missing, as a
-    short list. Do not ask for a screenshot or recording the issue already has. If you find no plausible cause, this
-    is the verdict: say what would point you to it.
-  - "not_in_code": the code shows the reported behavior cannot happen on this commit: the feature does not exist, or
-    the code already handles the case. Put what the code does instead in not_in_code, with file paths and line numbers.
-  - "escalate": the issue asks for a decision only a person can make: an open or scoping question ("should we...?"),
-    a product or permission decision, new infrastructure or a service rework, or any version upgrade. Put why in
-    escalate. Do not escalate a bug, even one whose fix might grow: reproduce it.
-  - "root_cause": otherwise, with the root cause in root_cause (file paths and line numbers) and an honest confidence:
-    - "high": you reproduced the bug on this commit${browser ? ' with a failing unit test, in the browser, or both' : ' with a failing unit test'}.
-    - "medium": you found the lines that cause the bug but did not reproduce it.
-    - "low": you have a plausible cause and nothing that confirms it.
-    If confidence is not "high", say in root_cause which part is inferred. The bot checks each reproduction against
-    your own tool calls, and an issue where none holds is labelled "can't repro".
+${verdictSection(!!browser)}
 
   To reproduce with a unit test, when the bug is in code a test can reach, write one new test file with the Write
   tool, next to the code it tests (for routes/src, under test/controller/), and run only that file with one of these commands, passing the path:
