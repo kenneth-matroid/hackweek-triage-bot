@@ -1,0 +1,21 @@
+CLAUDE.md
+  s_23c03b6c3eebed::t_633d4208f94c08 23
+src/agents/spec.ts
+  s_23c03b6c3eebed::t_633d4208f94c08 144-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0d9d93f1637980795d7c5c9680cfa21ab126988b",
+  "prompts": {},
+  "sessions": {
+    "s_23c03b6c3eebed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73d9225f-3681-4876-a638-ac07f604fc18",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
