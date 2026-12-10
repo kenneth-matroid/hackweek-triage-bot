@@ -9,7 +9,9 @@ import {
   NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
+  SPECCING,
   specComment,
+  TO_IMPLEMENT,
   TO_TRIAGE,
   TRIAGING,
   toComment,
@@ -20,7 +22,7 @@ import { pollOnce } from './github.ts';
 import { log } from './log.ts';
 import { MediaError } from './media.ts';
 import { capture, decide, inBrowser, notInCode, quiet, result, specced, verified } from './testing.ts';
-import type { TriageFn, UpdateFn, WorktreeFn } from './types.ts';
+import type { TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
 
@@ -58,18 +60,32 @@ const missing = result({ verdict: 'missing_info', missing: '- logs' });
 
 const update = async () => ({ dir: '/clone', sha: 'abc' });
 const worktree: WorktreeFn = async (n) => ({ dir: `/wt-${n}`, remove: async () => {} });
+// A Spec agent that adds no spec, so a Verified issue goes to Speccing and back.
+const noSpec: TriageFn = async (...args) => args[5] as TriageResult;
+// The fake getAgent: the Spec agent for Verified, the triage function for To Triage.
+const agents =
+  (triageFn: TriageFn, specFn: TriageFn = noSpec) =>
+  (state: string) => ({ askAgent: state === VERIFIED ? specFn : triageFn });
 const poll = (
   fake: ReturnType<typeof fakeOctokit>,
   triageFn: TriageFn,
   updateFn: UpdateFn = update,
   worktreeFn: WorktreeFn = worktree,
-) => pollOnce(fake.octokit, updateFn, worktreeFn, quiet, () => ({ askAgent: triageFn }));
+  specFn: TriageFn = noSpec,
+) => pollOnce(fake.octokit, updateFn, worktreeFn, quiet, agents(triageFn, specFn));
 const claim = (n: number): Call[] => [
   ['removeLabel', n, TO_TRIAGE],
   ['addLabels', n, TRIAGING],
 ];
 const finish = (n: number, label: string): Call[] => [
   ['removeLabel', n, TRIAGING],
+  ['addLabels', n, label],
+];
+// The label moves of the spec step, ending in the given label.
+const specStep = (n: number, label: string): Call[] => [
+  ['removeLabel', n, VERIFIED],
+  ['addLabels', n, SPECCING],
+  ['removeLabel', n, SPECCING],
   ['addLabels', n, label],
 ];
 const comment = (n: number, body: string): Call => ['createComment', n, body];
@@ -80,7 +96,7 @@ const mediaFailures = [
     reason: 'no video in the share page, the Loom may be private',
   },
 ];
-const cases: [string, TriageFn, Call[]][] = [
+const cases: [string, TriageFn, Call[], TriageFn?][] = [
   ['escalate', async () => result({}), finish(1, ESCALATE)],
   [
     'escalate with a reason',
@@ -95,21 +111,34 @@ const cases: [string, TriageFn, Call[]][] = [
   [
     'root cause reproduced in the browser',
     async () => inBrowser,
-    [comment(1, toComment(inBrowser, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
+    [comment(1, toComment(inBrowser, VERIFIED, 'abc')), ...finish(1, VERIFIED), ...specStep(1, VERIFIED)],
   ],
   [
     'verified root cause',
     async () => verified,
-    [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
+    [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED), ...specStep(1, VERIFIED)],
   ],
   [
     'verified root cause with a spec',
-    async () => specced,
+    async () => verified,
     [
-      comment(1, toComment(specced, VERIFIED, 'abc')),
-      comment(1, specComment(specced, VERIFIED, 'abc')),
+      comment(1, toComment(verified, VERIFIED, 'abc')),
       ...finish(1, VERIFIED),
+      ['removeLabel', 1, VERIFIED],
+      ['addLabels', 1, SPECCING],
+      comment(1, specComment(specced, 'abc')),
+      ['removeLabel', 1, SPECCING],
+      ['addLabels', 1, TO_IMPLEMENT],
     ],
+    async () => specced,
+  ],
+  [
+    'verified root cause whose spec step fails',
+    async () => verified,
+    [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED), ...specStep(1, VERIFIED)],
+    async () => {
+      throw new Error('boom');
+    },
   ],
   [
     'unverified root cause',
@@ -139,13 +168,13 @@ const cases: [string, TriageFn, Call[]][] = [
   ],
 ];
 
-for (const [name, triageFn, expected] of cases) {
+for (const [name, triageFn, expected, specFn] of cases) {
   test(name, async () => {
     const fake = fakeOctokit([
       { number: 1, title: 't', body: null, html_url: 'u' },
       { number: 2, pull_request: {} },
     ]);
-    await poll(fake, triageFn);
+    await poll(fake, triageFn, update, worktree, specFn);
     assert.deepEqual(fake.calls, [...claim(1), ...expected]);
   });
 }
@@ -231,15 +260,44 @@ test('a failed worktree goes to Error without running the agent', async () => {
   assert.deepEqual(fake.calls, [...claim(1), ...finish(1, ERROR)]);
 });
 
-test('a failed spec comment leaves the issue Verified', async () => {
+test('a failed spec comment sends the issue back to Verified', async () => {
   const fake = fakeOctokit([{ number: 1 }]);
   const createComment = fake.rest.issues.createComment;
   fake.rest.issues.createComment = async (args: Args) => {
     if (args.body?.startsWith('<GENERATED_PLAN>')) throw new Error('github down');
     return createComment(args);
   };
-  await poll(fake, async () => specced);
-  assert.deepEqual(fake.calls, [...claim(1), comment(1, toComment(specced, VERIFIED, 'abc')), ...finish(1, VERIFIED)]);
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktree,
+    async () => specced,
+  );
+  assert.deepEqual(fake.calls, [
+    ...claim(1),
+    comment(1, toComment(verified, VERIFIED, 'abc')),
+    ...finish(1, VERIFIED),
+    ...specStep(1, VERIFIED),
+  ]);
+});
+
+test('the Spec agent runs only for a Verified issue, with the investigation result, before the worktree goes', async () => {
+  const events: string[] = [];
+  const worktreeFn: WorktreeFn = async () => ({
+    dir: '/wt',
+    url: 'https://wt',
+    remove: async () => void events.push('remove'),
+  });
+  const specFn: TriageFn = async (dir, issue, sha, _logger, url, prior) => {
+    events.push(`spec ${dir} ${issue.number} ${sha} ${url} ${prior === verified}`);
+    throw new Error('boom');
+  };
+  await poll(fakeOctokit([{ number: 1 }]), async () => verified, update, worktreeFn, specFn);
+  assert.deepEqual(events, ['spec /wt 1 abc https://wt true', 'remove']);
+  events.length = 0;
+  await poll(fakeOctokit([{ number: 1 }]), async () => unverified, update, worktreeFn, specFn);
+  assert.deepEqual(events, ['remove']);
 });
 
 test('a failed Triaging label goes to Error', async () => {
@@ -269,6 +327,7 @@ test('a failed outcome label does not block the next issue', async () => {
     ...claim(3),
     comment(3, body),
     ...finish(3, VERIFIED),
+    ...specStep(3, VERIFIED),
   ]);
 });
 
@@ -295,17 +354,11 @@ const wouldLine = ([fn, , arg]: Call) => [
 test('NO_WRITES logs every write instead of making it, for each outcome', async () => {
   process.env.NO_WRITES = '1';
   try {
-    for (const [i, [name, triageFn, expected]] of cases.entries()) {
+    for (const [i, [name, triageFn, expected, specFn]] of cases.entries()) {
       const n = 100 + i; // writes off triages an issue once per process, so each case needs its own number
       const { lines, logger } = capture();
       const fake = fakeOctokit([{ number: n, title: 't', body: null, html_url: 'u' }]);
-      await pollOnce(
-        fake.octokit,
-        update,
-        worktree,
-        () => logger,
-        () => ({ askAgent: triageFn }),
-      );
+      await pollOnce(fake.octokit, update, worktree, () => logger, agents(triageFn, specFn));
       assert.deepEqual(fake.calls, [], name);
       const would = lines
         .filter((l) => String(l.message).startsWith('NO_WRITES:'))

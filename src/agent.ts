@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { InvestigationAgent, isFrontendPath } from './agents/investigation.ts';
+import { SpecAgent } from './agents/spec.ts';
 import { issueLogger } from './log.ts';
 import type { Agent, FileNote, Issue, TriageResult, VerdictName } from './types.ts';
 
@@ -11,6 +12,8 @@ export const ERROR = 'TriageBot: Error';
 export const ESCALATE = 'TriageBot: Escalate';
 export const MISSING = 'TriageBot: Missing information on Issue';
 export const VERIFIED = 'TriageBot: Verified';
+export const SPECCING = 'TriageBot: Speccing';
+export const TO_IMPLEMENT = 'TriageBot: To Implement';
 export const REJECTED = 'TriageBot: Rejected';
 export const NOT_IN_CODE = 'TriageBot: can not find issue in code';
 export const CANT_REPRO = "TriageBot: can't repro";
@@ -21,9 +24,13 @@ export const REJECTED_MESSAGE =
 // Decides every label move. To Triage is claimed into Triaging. Triaging goes to the outcome of the agent's result.
 // A fix outside the frontend is Rejected. A root cause is Verified only when the agent said high and the bot confirmed
 // its failing unit test or its browser reproduction; any other root cause is can't repro. Escalate is for decisions
-// only a person can make. No result, an unusable one or any other current state goes to Error.
+// only a person can make. Verified is claimed into Speccing, as To Triage is into Triaging. Speccing goes to To
+// Implement when the Spec agent returned a usable spec, and back to Verified when it did not: the reproduction still
+// holds. No result, an unusable one or any other current state goes to Error.
 export function getNextState(currentState: string, result?: TriageResult): string {
   if (currentState === TO_TRIAGE) return TRIAGING;
+  if (currentState === VERIFIED) return SPECCING;
+  if (currentState === SPECCING) return result && usableSpec(result) ? TO_IMPLEMENT : VERIFIED;
   if (currentState !== TRIAGING || !result) return ERROR;
   if (result.fix_files?.some((f) => !isFrontendPath(f))) return REJECTED;
   // The model's output is not checked against the type, so a verdict it made up goes to Error.
@@ -43,6 +50,12 @@ const NEXT_STATE: Record<VerdictName, (result: TriageResult) => string> = {
     return r.confidence === 'high' && reproduced && r.fix_files?.length ? VERIFIED : CANT_REPRO;
   },
 };
+
+// A spec the implementing agent can act on: a goal, at least one change, and every changed file frontend source. The
+// spec's own file list is checked here, since the Spec agent may pick a fix that needs other files than fix_files.
+// cleanSpec already checked the shape.
+export const usableSpec = ({ spec }: TriageResult) =>
+  !!spec?.goal.trim() && spec.changes.length > 0 && spec.changes.every((c) => isFrontendPath(c.file));
 
 // Model text must not mention anyone, so every @ in prose gets a zero-width joiner. Code blocks are left alone: they
 // ping no one, and a joiner would break imports such as @matroid/common.
@@ -88,15 +101,12 @@ const block = (tag: string, text: string) => `<${tag}>\n\n${text}\n\n</${tag}>`;
 // Paths stay as they are, in backticks. Only prose is quieted, so whoever reads a path back has no joiner to strip.
 const fileNotes = (list: FileNote[]) => list.map((n) => `- \`${n.file}\`: ${quiet(n.note)}`).join('\n') || 'None';
 
-// Writes the second comment for a Verified issue: the fix plan, then the agent's decision log. The two tags are the
-// contract with the implementing agent, which reads only the plan block. The bot writes every line that rests on its
-// own checks: the commit, the repro test and the browser evidence. Empty when the spec's changes are not exactly
-// fix_files, since the frontend check ran on fix_files, or when the comment would be cut, since a cut drops a tag.
-export function specComment(result: TriageResult, next: string, sha: string): string {
-  const { spec, fix_files = [] } = result;
-  if (next !== VERIFIED || !spec?.goal.trim()) return ''; // cleanSpec already checked the shape
-  const files = spec.changes.map((c) => c.file);
-  if (!files.every((f) => fix_files.includes(f)) || !fix_files.every((f) => files.includes(f))) return '';
+// Writes the spec comment for an issue moving to To Implement: the fix plan, then the agent's decision log. The two
+// tags are the contract with the implementing agent, which reads only the plan block. The bot writes every line that
+// rests on its own checks: the commit, the repro test and the browser evidence. getNextState decides whether there is
+// a usable spec; this only renders it. The notes are cut so a long log cannot push the plan block past GitHub's limit.
+export function specComment(result: TriageResult, sha: string): string {
+  const spec = result.spec ?? { goal: '', changes: [], tests: [], playwright: [] };
   const cases = spec.playwright
     .map((c, i) => `${i + 1}. ${quiet(c.title)}\n   Steps: ${quiet(c.steps)}\n   Expected: ${quiet(c.expected)}`)
     .join('\n');
@@ -109,9 +119,8 @@ export function specComment(result: TriageResult, next: string, sha: string): st
       ? [`Shows the bug now and must be gone after the fix:\n\n\`\`\`\n${result.browser_evidence?.trim()}\n\`\`\``]
       : []),
   ].join('\n\n');
-  const notes = quiet(result.design_notes?.trim() || 'None.');
-  const body = `${block('GENERATED_PLAN', plan)}\n\n${block('DESIGN_NOTES', notes)}`;
-  return body.length > 65000 ? '' : body;
+  const notes = quiet(result.design_notes?.trim().slice(0, 20000) || 'None.');
+  return `${block('GENERATED_PLAN', plan)}\n\n${block('DESIGN_NOTES', notes)}`;
 }
 
 // The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.
@@ -129,7 +138,7 @@ It cannot read private Looms. Links to YouTube, Vimeo or Google Drive are ignore
 }
 
 // The agent that handles issues in each state.
-const AGENTS: Record<string, Agent> = { [TO_TRIAGE]: new InvestigationAgent() };
+const AGENTS: Record<string, Agent> = { [TO_TRIAGE]: new InvestigationAgent(), [VERIFIED]: new SpecAgent() };
 
 export function getAgent(state: string): Agent {
   const agent = AGENTS[state];
@@ -140,7 +149,8 @@ export function getAgent(state: string): Agent {
 // Runs the agent for a state on test data, for experiments. It never touches GitHub. issue.json holds an Issue
 // (comments may be left out) and the log goes to stdout and logs/<issue number>.log. The agent writes tests and
 // runs them in dir, so pass a worktree with node_modules that you can throw away, never the bot's clone.
-// Pass the worktree's stack URL (https://wt-<slug>.<DNS_NAME>.test) to give the agent a browser.
+// Pass the worktree's stack URL (https://wt-<slug>.<DNS_NAME>.test) to give the agent a browser. A To Triage result
+// that would be Verified also goes through the Spec agent, as in the bot, and logs a second result.
 // Usage: node src/agent.ts <worktree dir> <issue.json> [state, default To Triage] [stack url]
 if (import.meta.main) {
   const [dir, file, state = TO_TRIAGE, url] = process.argv.slice(2);
@@ -152,7 +162,12 @@ if (import.meta.main) {
   const sha = (await promisify(execFile)('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim();
   const logger = issueLogger(issue.number);
   try {
-    logger.info('result', await getAgent(state).askAgent(dir, issue, sha, logger, url));
+    const result = await getAgent(state).askAgent(dir, issue, sha, logger, url);
+    logger.info('result', result);
+    if (state === TO_TRIAGE && getNextState(TRIAGING, result) === VERIFIED) {
+      const specced = await getAgent(VERIFIED).askAgent(dir, issue, sha, logger, url, result);
+      logger.info('result', { ...specced, next: getNextState(SPECCING, specced) });
+    }
   } finally {
     logger.end();
   }

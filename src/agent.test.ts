@@ -10,7 +10,9 @@ import {
   NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
+  SPECCING,
   specComment,
+  TO_IMPLEMENT,
   TO_TRIAGE,
   TRIAGING,
   toComment,
@@ -42,7 +44,20 @@ test('getNextState', () => {
     [TRIAGING, result({ verdict: 'missing_info', missing: '' }), ERROR],
     [TRIAGING, result({ verdict: 'nonsense' as never }), ERROR],
     [TRIAGING, undefined, ERROR],
-    [VERIFIED, verified, ERROR],
+    [VERIFIED, undefined, SPECCING],
+    [SPECCING, specced, TO_IMPLEMENT],
+    // The Spec agent may pick other frontend files than the investigation listed.
+    [SPECCING, { ...specced, fix_files: ['matroid-web/src/c.js'] }, TO_IMPLEMENT],
+    [SPECCING, verified, VERIFIED],
+    [SPECCING, undefined, VERIFIED],
+    [SPECCING, { ...specced, spec: { ...specced.spec, goal: ' ' } as TriageResult['spec'] }, VERIFIED],
+    [SPECCING, { ...specced, spec: { ...specced.spec, changes: [] } as TriageResult['spec'] }, VERIFIED],
+    [
+      SPECCING,
+      { ...specced, spec: { ...specced.spec, changes: [{ file: 'k8s/x.yaml', note: 'n' }] } as TriageResult['spec'] },
+      VERIFIED,
+    ],
+    [TO_IMPLEMENT, specced, ERROR],
   ];
   for (const [current, r, next] of table)
     assert.equal(getNextState(current, r), next, `${current} ${JSON.stringify(r)}`);
@@ -94,9 +109,9 @@ test('toComment writes the comment for each outcome', () => {
   assert.ok(pinged.includes("'@matroid/common'"));
 });
 
-test('specComment writes the fix plan and the design notes for a Verified issue', () => {
+test('specComment writes the fix plan and the design notes', () => {
   assert.equal(
-    specComment(specced, VERIFIED, 'abc'),
+    specComment(specced, 'abc'),
     `<GENERATED_PLAN>
 
 Commit: abc
@@ -124,21 +139,15 @@ smallest diff picked
   );
   // Only what the bot verified is named: no unit test here, and the browser evidence must be gone after the fix.
   const spec = { ...specced.spec, tests: [], playwright: [] } as TriageResult['spec'];
-  const browser = specComment({ ...inBrowser, spec, design_notes: ' ' }, VERIFIED, 'abc');
+  const browser = specComment({ ...inBrowser, spec, design_notes: ' ' }, 'abc');
   assert.match(browser, /Repro test: none\n/);
   assert.match(browser, /### Tests\nNone\n\n### Playwright cases\nNone\n\nShows the bug now and must be gone/);
   assert.match(browser, /```\nTypeError: x is undefined\n```\n\n<\/GENERATED_PLAN>/);
   assert.match(browser, /<DESIGN_NOTES>\n\nNone\.\n\n<\/DESIGN_NOTES>$/);
-  const change = (file: string) => ({ file, note: 'n' });
-  for (const [r, next] of [
-    [specced, CANT_REPRO],
-    [verified, VERIFIED],
-    [{ ...specced, spec: { ...specced.spec, goal: ' ' } }, VERIFIED],
-    [{ ...specced, spec: { ...specced.spec, changes: [...(specced.spec?.changes ?? []), change('x.py')] } }, VERIFIED],
-    [{ ...specced, fix_files: ['matroid-web/src/a.js', 'matroid-web/src/c.js'] }, VERIFIED],
-    [{ ...specced, design_notes: 'x'.repeat(65000) }, VERIFIED],
-  ] as [TriageResult, string][])
-    assert.equal(specComment(r, next, 'abc'), '');
+  // Long notes are cut, and both blocks still close.
+  const long = specComment({ ...specced, design_notes: 'x'.repeat(30000) }, 'abc');
+  assert.ok(long.length < 21000);
+  assert.match(long, /<\/GENERATED_PLAN>\n\n<DESIGN_NOTES>\n\nx+\n\n<\/DESIGN_NOTES>$/);
 });
 
 test('mediaErrorComment lists each failure and the media the bot can read', () => {

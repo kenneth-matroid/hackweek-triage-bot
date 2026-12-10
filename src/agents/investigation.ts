@@ -22,7 +22,6 @@ import type {
   Media,
   Repro,
   Run,
-  Spec,
   TriageResult,
   Verdict,
   VerdictName,
@@ -76,16 +75,6 @@ export function repoPath(root: string, path: string): string | undefined {
   return rel === '.' || rel.startsWith('../') || rel === '..' || isAbsolute(rel) ? undefined : rel;
 }
 
-// The agent's spec with its change paths made relative to the worktree root, or undefined when it has the wrong shape:
-// the model's output is not checked against the type, and the comment code would throw on a missing string.
-export function cleanSpec(root: string, spec: Spec | undefined): Spec | undefined {
-  const lists = [spec?.changes, spec?.tests, spec?.playwright];
-  const strings = (o: unknown) => !!o && Object.values(o).every((v) => typeof v === 'string');
-  if (typeof spec?.goal !== 'string' || !lists.every((l) => Array.isArray(l) && l.every(strings))) return;
-  if (!spec.changes.every((c) => c.file) || !spec.tests.every((t) => t.file)) return;
-  return { ...spec, changes: spec.changes.map((c) => ({ ...c, file: repoPath(root, c.file) ?? c.file })) };
-}
-
 // Frontend source the bot will attempt. A fix touching anything else is rejected.
 export function isFrontendPath(path: string) {
   return (
@@ -135,14 +124,6 @@ export function treeProblem(before: string, after: string, reproTest: string | u
   return '';
 }
 
-// An object schema whose keys are all required strings.
-const strings = (...keys: string[]) => ({
-  type: 'object',
-  properties: Object.fromEntries(keys.map((k) => [k, { type: 'string' }])),
-  required: keys,
-  additionalProperties: false,
-});
-
 const VERDICT_SCHEMA = {
   type: 'object',
   properties: {
@@ -152,18 +133,6 @@ const VERDICT_SCHEMA = {
     escalate: { type: 'string' },
     browser_steps: { type: 'string' },
     browser_evidence: { type: 'string' },
-    spec: {
-      type: 'object',
-      properties: {
-        goal: { type: 'string' },
-        changes: { type: 'array', items: strings('file', 'note') },
-        tests: { type: 'array', items: strings('file', 'note') },
-        playwright: { type: 'array', items: strings('title', 'steps', 'expected') },
-      },
-      required: ['goal', 'changes', 'tests', 'playwright'],
-      additionalProperties: false,
-    },
-    design_notes: { type: 'string' },
     missing: { type: 'string' },
     confidence: { enum: [...CONFIDENCES] },
     repro_test: { type: 'string' },
@@ -247,37 +216,6 @@ ${CONFIDENCES.map((c) => `    - "${c}": ${confidencePrompts(browser)[c]}`).join(
 export const verdictSection = (browser: boolean) =>
   VERDICTS.map((v) => `  - "${v}": ${verdictPrompts(browser)[v]}`).join('\n');
 
-// The spec section of the prompt. The steps follow how we spec by hand: define the issue, answer the open questions,
-// weigh the smallest diff against the biggest swing, dig for what the pick breaks. Without a browser the agent walked
-// no page, so it writes no Playwright cases.
-export const specPrompt = (browser: boolean) => `
-  If confidence is "high", also spec out the fix. Nobody will answer questions, so take the most reasonable answer to
-  each one and move on. Prefer the simplest design that removes the root cause. Spend at most ten more tool calls.
-  1. Define the issue. Put in spec.goal, in one or two sentences, what the app does now and what it does once fixed.
-  2. List what the issue leaves open: the correct behavior where it does not say, what a caller or the public API
-     sees, and what is left out. Answer each one yourself.
-  3. Write two options: the smallest diff, and the biggest swing (the fix if you could rework the code around it).
-     Pick the smallest diff unless it only hides the symptom or leaves the same bug in another caller. If your pick
-     changes which files a fix touches, change fix_files to match.
-  4. Dig once with Grep for what your pick breaks: other callers of the code you change, tests that assert the
-     current behavior, and selectors under test/system/pom when markup changes.
-  5. Fill the rest of spec. Paths are relative to the repository root.
-     - changes: one entry per file in fix_files, every one of them and no other file, with what changes and why.
-     - tests: leave out repro_test, the bot adds it. If no unit test of yours failed on an assertion, add one new
-       unit test to write and what it asserts. Then the existing tests that cover the code you change.
-     - playwright: ${
-       browser
-         ? `the fewest cases that would fail if the fix were wrong. Case 1 is the flow from the issue. Add a
-       second only if the dig found another screen that the same change affects. Never more than two, and none if the
-       bug does not show in the app. Use only pages and steps you walked in this run. expected is the exact text on
-       the page once fixed, copied from the source that renders it.`
-         : 'an empty list.'
-     }
-  6. Put in design_notes one line each for: every question from step 2 with your answer, ending in "(check)" when a
-     person should confirm it; both options from step 3 and why you picked one; every dig finding with file and line
-     and whether the spec handles it; everything you left out. The spec must stand alone without these notes.
-`;
-
 // The browser section of the prompt, for an agent that has the worktree stack at url.
 const browserPrompt = (url: string, issue: number) => `
   This commit's web app runs at ${url}, and the browser is already signed in. Reproduce there with the
@@ -334,7 +272,7 @@ ${verdictSection(!!browser)}
   redirect. The bot reads the exit status of that exact command and ignores any other run. It counts only if it fails
   on an assertion: a failure in test setup (a hook, a timeout, a missing module) does not count. Put its path in
   repro_test.
-${browser ? browserPrompt(browser, issue.number) : ''}${specPrompt(!!browser)}
+${browser ? browserPrompt(browser, issue.number) : ''}
   Do not change existing files and do not fix the bug.
 ${
   media.size
@@ -492,8 +430,6 @@ ${
           ...raw,
           repro_test: raw.repro_test && repoPath(root, raw.repro_test),
           fix_files: raw.fix_files?.map((f) => repoPath(root, f) ?? f),
-          spec: cleanSpec(root, raw.spec),
-          design_notes: typeof raw.design_notes === 'string' ? raw.design_notes : undefined,
         };
         const repro: Repro = verifyRepro(runs, verdict.repro_test);
         const problem = treeProblem(before, await status(), verdict.repro_test);
@@ -515,7 +451,14 @@ ${
           runs: runs.map((r) => ({ command: r.command, isError: r.isError })),
           browserCalls: browserCalls.map((c) => ({ tool: c.tool, isError: c.isError })),
         });
-        return { ...verdict, ...repro, browser: browserRepro, usage: runUsage(msg.modelUsage) };
+        // The session lets the Spec agent pick up where this run stopped.
+        return {
+          ...verdict,
+          ...repro,
+          browser: browserRepro,
+          session: msg.session_id,
+          usage: runUsage(msg.modelUsage),
+        };
       }
       throw new Error('agent returned no result');
     } finally {

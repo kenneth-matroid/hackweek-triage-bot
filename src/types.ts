@@ -30,14 +30,14 @@ export type Verdict = {
   // The steps the agent took in the browser, and a string copied from a browser result that shows the bug.
   browser_steps?: string;
   browser_evidence?: string;
-  // The spec for the fix, on a high confidence root cause, and the decisions behind it. The notes are for people,
-  // never for the implementing agent.
+  // The spec for the fix, which the Spec agent adds to a Verified result, and the decisions behind it. The notes are
+  // for people, never for the implementing agent.
   spec?: Spec;
   design_notes?: string;
 };
 // A file and one line about it.
 export type FileNote = { file: string; note: string };
-// The fix as the implementing agent will read it. changes names every file in fix_files and no other.
+// The fix as the implementing agent will read it. Every file in changes is frontend source.
 export type Spec = {
   goal: string;
   changes: FileNote[];
@@ -51,13 +51,23 @@ export type Repro = { verified: boolean; reason: string; failure?: string; testS
 // One Playwright MCP call the agent made and what came back.
 export type BrowserCall = { tool: string; input: Record<string, unknown>; output: string; isError: boolean };
 // What a triage function returns: the agent's verdict, the bot's own check of its unit test and of its browser
-// reproduction, and the run's usage tag. verified is the unit test's; browser is undefined when no browser ran.
-export type TriageResult = Verdict & Repro & { browser?: { verified: boolean; reason: string }; usage?: string };
+// reproduction, the SDK session of the run and its usage tag. verified is the unit test's; browser is undefined when
+// no browser ran.
+export type TriageResult = Verdict &
+  Repro & { browser?: { verified: boolean; reason: string }; session?: string; usage?: string };
 export type Image = { mediaType: 'image/jpeg'; data: string };
 // The issue's attachments, keyed by the URL as written in the issue: the images to show, or why there are none.
 export type Media = Map<string, { caption: string; images: Image[] } | { note: string }>;
-// url is the worktree stack's origin; without it the agent gets no browser.
-export type TriageFn = (dir: string, issue: Issue, sha: string, logger: Logger, url?: string) => Promise<TriageResult>;
+// url is the worktree stack's origin; without it the agent gets no browser. prior is the result of the agent that
+// ran before this one on the issue.
+export type TriageFn = (
+  dir: string,
+  issue: Issue,
+  sha: string,
+  logger: Logger,
+  url?: string,
+  prior?: TriageResult,
+) => Promise<TriageResult>;
 export type UpdateFn = () => Promise<{ dir: string; sha: string }>;
 // Checks out a worktree for one issue and returns its path and how to remove it.
 export type WorktreeFn = (
@@ -66,5 +76,12 @@ export type WorktreeFn = (
 ) => Promise<{ dir: string; url?: string; remove: () => Promise<void> }>;
 // The base class every agent extends. pollOnce gets one for a state from getAgent and calls askAgent.
 export abstract class Agent {
-  abstract askAgent(dir: string, issue: Issue, sha: string, logger: Logger, url?: string): Promise<TriageResult>;
+  abstract askAgent(
+    dir: string,
+    issue: Issue,
+    sha: string,
+    logger: Logger,
+    url?: string,
+    prior?: TriageResult,
+  ): Promise<TriageResult>;
 }
