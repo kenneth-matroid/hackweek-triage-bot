@@ -1,0 +1,50 @@
+src/github.test.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 1-3,5-8,10-20,22-84,100-106,108-154,170-314
+  s_88fa08974ec238::t_1456c38617973b 4,9,21,85-99,107,155-169
+src/agents/investigation.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 47-69,247,250-251,347-352
+  s_88fa08974ec238::t_443e41c95a0e5c 240-242
+CLAUDE.md
+  s_88fa08974ec238::t_428c9125469af3 7,23,25,31-33
+  s_88fa08974ec238::t_210c1a7075a8e4 19
+src/media.test.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 1-160
+src/media.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 55,99-126,215-220
+src/index.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 9,11
+src/agents/investigation.test.ts
+  s_88fa08974ec238::t_1456c38617973b 7,15,186-193,198-200
+  s_88fa08974ec238::t_7ac3a8b0191360 194-197
+  s_88fa08974ec238::t_210c1a7075a8e4 1-6,8-14,16-185,201
+src/testing.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 1-23,35-46
+  s_88fa08974ec238::t_1456c38617973b 24-34
+src/worktree.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 38
+README.md
+  s_88fa08974ec238::t_ebb362c4cdc160 26
+src/browser.test.ts
+  s_88fa08974ec238::t_1456c38617973b 1-54
+src/agent.test.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 1-3,5-9,11-17,19-25,36-62,65,70,86-109
+  s_88fa08974ec238::t_1456c38617973b 4,10,18,26-35,63-64,66-69,71-85
+src/log.test.ts
+  s_88fa08974ec238::t_210c1a7075a8e4 1-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ad3b10913ab1d45b00972f68a3e4fc79a0ac28c8",
+  "prompts": {},
+  "sessions": {
+    "s_88fa08974ec238": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9bc79f81-2519-40f9-81ff-a6b87d0493fd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
