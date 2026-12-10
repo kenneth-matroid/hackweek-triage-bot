@@ -198,7 +198,8 @@ export class InvestigationAgent extends Agent {
   Then pick one verdict:
   - "missing_info": the issue lacks something you need to find the cause or to tell which code it means, such as
     steps to reproduce, the error message or where it happens. Put what the reporter should add in missing, as a
-    short list. Do not ask for a screenshot or recording the issue already has.
+    short list. Do not ask for a screenshot or recording the issue already has. If you find no plausible cause, this
+    is the verdict: say what would point you to it.
   - "not_in_code": the code shows the reported behavior cannot happen on this commit: the feature does not exist, or
     the code already handles the case. Put what the code does instead in not_in_code, with file paths and line numbers.
   - "escalate": the issue asks for a decision only a person can make: an open or scoping question ("should we...?"),

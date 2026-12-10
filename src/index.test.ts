@@ -503,6 +503,9 @@ test('verifyBrowserRepro needs the evidence in a browser result after a page of 
   assert.equal(verifyBrowserRepro([nav, { ...seen, isError: true }], origin, evidence).verified, false);
   const other = call('navigate', { url: 'https://wt-triage-12.10.0.0.1.test/' });
   assert.equal(verifyBrowserRepro([other, seen], origin, evidence).verified, false);
+  // Indented YAML and a rewrapped copy still match.
+  const yaml = call('snapshot', {}, '- alert:\n    TypeError: x is\n    undefined');
+  assert.equal(verifyBrowserRepro([nav, yaml], origin, 'TypeError: x is\nundefined').verified, true);
   const typed = call('type', { ref: 'e1', text: evidence });
   assert.equal(verifyBrowserRepro([nav, typed, call('snapshot', {}, evidence)], origin, evidence).verified, false);
 });

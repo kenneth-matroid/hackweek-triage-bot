@@ -61,6 +61,8 @@ export async function login(url: string, stateFile: string, account: { email: st
     await page.fill('[data-selid=signin-email]', account.email);
     await page.fill('[data-selid=signin-password]', account.pass);
     const reply = page.waitForResponse((r) => r.url().endsWith('/signin') && r.request().method() === 'POST');
+    // If the click throws, this rejects when the browser closes, and unhandled it would take down the bot.
+    reply.catch(() => {});
     await page.click('[data-selid=signin-submit]');
     // Only the status: the body could echo the account.
     if (!(await reply).ok()) throw new Error(`POST /signin returned HTTP ${(await reply).status()}`);
@@ -141,10 +143,12 @@ export function verifyBrowserRepro(
   origin: string,
   evidence: string | undefined,
 ): { verified: boolean; reason: string } {
-  const text = evidence?.trim() ?? '';
+  // Whitespace is collapsed on both sides: snapshots are indented YAML and the model may rewrap what it copies.
+  const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
+  const text = flat(evidence ?? '');
   if (text.length < 8) return { verified: false, reason: 'no browser evidence of at least 8 characters' };
-  // Text the agent typed would show up in later snapshots, so it cannot count.
-  if (calls.some((c) => JSON.stringify(c.input).includes(text)))
+  // Text the agent typed would show up in later snapshots, and results repeat the URL it opened, so neither counts.
+  if (calls.some((c) => flat(JSON.stringify(c.input)).includes(text)))
     return { verified: false, reason: 'the browser evidence is text the agent sent to the browser' };
   const loaded = calls.findIndex((c) => {
     if (c.isError || !c.tool.endsWith('browser_navigate')) return false;
@@ -155,7 +159,7 @@ export function verifyBrowserRepro(
     }
   });
   if (loaded < 0) return { verified: false, reason: `no page of ${origin} loaded` };
-  if (!calls.slice(loaded + 1).some((c) => !c.isError && c.output.includes(text)))
+  if (!calls.slice(loaded + 1).some((c) => !c.isError && flat(c.output).includes(text)))
     return { verified: false, reason: 'the browser evidence is not in any browser result after the page loaded' };
   return { verified: true, reason: 'the browser showed the evidence on this commit' };
 }
