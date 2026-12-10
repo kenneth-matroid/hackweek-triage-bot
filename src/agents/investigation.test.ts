@@ -4,7 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import type { Run } from '../types.ts';
-import { confineTo, isFrontendPath, isReproPath, repoPath, treeProblem, verifyRepro } from './investigation.ts';
+import {
+  agentEnv,
+  confineTo,
+  isFrontendPath,
+  isReproPath,
+  repoPath,
+  treeProblem,
+  verifyRepro,
+} from './investigation.ts';
 
 test('isFrontendPath and isReproPath', () => {
   for (const p of [
@@ -160,4 +168,17 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
   assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
+});
+
+test('agentEnv passes only the allowlisted variables', () => {
+  const env = agentEnv({
+    PATH: '/bin',
+    HOME: '/h',
+    ANTHROPIC_API_KEY: 'k',
+    GITHUB_PAT: 'p',
+    GITHUB_TOKEN: 'g',
+    AWS_SECRET_ACCESS_KEY: 'a',
+    MATROID_CLIENT_SECRET: 'm',
+  });
+  assert.deepEqual(env, { PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k' });
 });
