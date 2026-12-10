@@ -272,9 +272,9 @@ ${
       ).stdout;
     const before = await status();
     const runs: Run[] = [];
-    const commands = new Map<string, string>();
     const browserCalls: BrowserCall[] = [];
-    const browserInputs = new Map<string, { tool: string; input: Record<string, unknown> }>();
+    // The Bash and browser calls the agent made, by tool use id, until their results come back.
+    const calls = new Map<string, { tool: string; input: Record<string, unknown> }>();
     const abortController = new AbortController();
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
     let browserDir: string | undefined;
@@ -283,11 +283,11 @@ ${
       let server: McpStdioServerConfig | undefined;
       if (browser && account) {
         browserDir = await mkdtemp(join(tmpdir(), 'triage-browser-'));
-        const state = join(browserDir, 'state.json');
-        await step(logger, 'sign in to the stack', () => login(browser, state, account));
+        const dir = browserDir;
+        await step(logger, 'sign in to the stack', () => login(browser, dir, account));
         const outDir = join(LOG_DIR, String(issue.number));
         await mkdir(outDir, { recursive: true });
-        server = await playwrightServer(browser, state, browserDir, outDir);
+        server = await playwrightServer(browser, dir, outDir);
       }
       for await (const msg of query({
         prompt: input,
@@ -349,12 +349,9 @@ ${
       })) {
         if (msg.type === 'assistant') {
           logModelBlocks(logger, msg.message);
-          for (const b of msg.message.content) {
-            if (b.type === 'tool_use' && b.name === 'Bash')
-              commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
-            if (b.type === 'tool_use' && b.name.startsWith('mcp__playwright__'))
-              browserInputs.set(b.id, { tool: b.name, input: (b.input ?? {}) as Record<string, unknown> });
-          }
+          for (const b of msg.message.content)
+            if (b.type === 'tool_use' && (b.name === 'Bash' || b.name.startsWith('mcp__playwright__')))
+              calls.set(b.id, { tool: b.name, input: (b.input ?? {}) as Record<string, unknown> });
         }
         if (msg.type === 'user' && Array.isArray(msg.message.content)) {
           for (const b of msg.message.content) {
@@ -364,10 +361,9 @@ ${
                 ? b.content
                 : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
             const isError = b.is_error === true;
-            const command = commands.get(b.tool_use_id);
-            if (command !== undefined) runs.push({ command, output, isError });
-            const call = browserInputs.get(b.tool_use_id);
-            if (call) browserCalls.push({ ...call, output, isError });
+            const call = calls.get(b.tool_use_id);
+            if (call?.tool === 'Bash') runs.push({ command: String(call.input.command ?? ''), output, isError });
+            else if (call) browserCalls.push({ ...call, output, isError });
           }
         }
         if (msg.type !== 'result') continue;
@@ -386,12 +382,11 @@ ${
         const testPath = verdict.repro_test && join(root, verdict.repro_test);
         if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
         // A tree problem also voids the browser check: the agent changed code the stack may serve.
-        const browserRepro =
-          server && browser
-            ? problem
-              ? { verified: false, reason: problem }
-              : verifyBrowserRepro(browserCalls, browser, verdict.browser_evidence)
-            : undefined;
+        const browserRepro = browser
+          ? problem
+            ? { verified: false, reason: problem }
+            : verifyBrowserRepro(browserCalls, browser, verdict.browser_evidence)
+          : undefined;
         logger.info('repro check', {
           ...repro,
           repro_test: verdict.repro_test,

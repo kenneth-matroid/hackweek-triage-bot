@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -31,27 +30,26 @@ export const BROWSER_TOOLS = [
 // The app loads resumable.js from cdnjs. Blocking it adds console errors the agent could take for the bug.
 const CDN = 'https://cdnjs.cloudflare.com';
 
+// The signed-in session login saves and the MCP server loads, in the per-issue temp dir.
+const STATE = 'state.json';
+
 // Nothing resolves the worktree host, so the browser maps it to this machine, where traefik serves it.
 const resolverArg = (url: string) => `--host-resolver-rules=MAP ${new URL(url).hostname} 127.0.0.1`;
 
 // The QA account from the environment or ~/.config/playwright-qa.env, as playwright-login.mjs reads it. Undefined
 // when there is none. Only bot code reads it; the agent's environment drops PLAYWRIGHT_*.
 export function qaAccount(): { email: string; pass: string } | undefined {
-  const file: Record<string, string> = {};
+  // Variables already in the environment win over the file.
   try {
-    for (const line of readFileSync(join(homedir(), '.config/playwright-qa.env'), 'utf8').split('\n')) {
-      const m = line.match(/^\s*(PLAYWRIGHT_\w+)\s*=\s*(.*?)\s*$/);
-      if (m) file[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2');
-    }
+    process.loadEnvFile(join(homedir(), '.config/playwright-qa.env'));
   } catch {}
-  const email = process.env.PLAYWRIGHT_EMAIL ?? file.PLAYWRIGHT_EMAIL;
-  const pass = process.env.PLAYWRIGHT_PASS ?? file.PLAYWRIGHT_PASS;
+  const { PLAYWRIGHT_EMAIL: email, PLAYWRIGHT_PASS: pass } = process.env;
   return email && pass ? { email, pass } : undefined;
 }
 
-// Signs in to the stack at url and saves the session as a Playwright storage state, as playwright-login.mjs does.
-// The password never reaches the agent.
-export async function login(url: string, stateFile: string, account: { email: string; pass: string }) {
+// Signs in to the stack at url and saves the session as a Playwright storage state in dir, as playwright-login.mjs
+// does. The password never reaches the agent.
+export async function login(url: string, dir: string, account: { email: string; pass: string }) {
   const { chromium } = await import('playwright-core');
   const browser = await chromium.launch({ args: [resolverArg(url)] });
   try {
@@ -68,23 +66,19 @@ export async function login(url: string, stateFile: string, account: { email: st
     reply.catch(() => {});
     await page.click('[data-selid=signin-submit]');
     // Only the status: the body could echo the account.
-    if (!(await reply).ok()) throw new Error(`POST /signin returned HTTP ${(await reply).status()}`);
+    const r = await reply;
+    if (!r.ok()) throw new Error(`POST /signin returned HTTP ${r.status()}`);
     await page.waitForURL((u) => !u.pathname.startsWith('/signin'), { timeout: 15000 });
-    await writeFile(stateFile, JSON.stringify(await page.context().storageState()), { mode: 0o600 });
+    await writeFile(join(dir, STATE), JSON.stringify(await page.context().storageState()), { mode: 0o600 });
   } finally {
     await browser.close();
   }
 }
 
 // The Playwright MCP server for the stack at url, pinned in package.json and run from node_modules, signed in with
-// stateFile. Its config file goes in configDir and its output in outDir, both outside the worktree.
-export async function playwrightServer(
-  url: string,
-  stateFile: string,
-  configDir: string,
-  outDir: string,
-): Promise<McpStdioServerConfig> {
-  const config = join(configDir, 'playwright-mcp.json');
+// the session login saved in dir. Its config file goes in dir and its output in outDir, both outside the worktree.
+export async function playwrightServer(url: string, dir: string, outDir: string): Promise<McpStdioServerConfig> {
+  const config = join(dir, 'playwright-mcp.json');
   await writeFile(
     config,
     JSON.stringify({
@@ -102,7 +96,7 @@ export async function playwrightServer(
       '--allowed-origins',
       `${new URL(url).origin};${CDN}`,
       '--storage-state',
-      stateFile,
+      join(dir, STATE),
       '--output-dir',
       outDir,
     ],
