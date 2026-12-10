@@ -10,12 +10,13 @@ import {
   NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
+  specComment,
   TO_TRIAGE,
   TRIAGING,
   toComment,
   VERIFIED,
 } from './agent.ts';
-import { decide, inBrowser, notInCode, result, verified } from './testing.ts';
+import { decide, inBrowser, notInCode, result, specced, verified } from './testing.ts';
 import type { TriageResult } from './types.ts';
 
 test('getNextState', () => {
@@ -91,6 +92,53 @@ test('toComment writes the comment for each outcome', () => {
   );
   assert.ok(!pinged.includes('@kenneth'));
   assert.ok(pinged.includes("'@matroid/common'"));
+});
+
+test('specComment writes the fix plan and the design notes for a Verified issue', () => {
+  assert.equal(
+    specComment(specced, VERIFIED, 'abc'),
+    `<GENERATED_PLAN>
+
+Commit: abc
+Repro test: \`matroid-web/src/a.test.ts\`
+Goal: The list skips the last row. It shows every row once fixed.
+
+### Changes
+- \`matroid-web/src/a.js\`: loop to length, ask @\u200dkenneth
+
+### Tests
+- \`matroid-web/src/b.test.ts\`: covers the list
+
+### Playwright cases
+1. Last row shows
+   Steps: 1. open /detectors
+   Expected: Row 3
+
+</GENERATED_PLAN>
+
+<DESIGN_NOTES>
+
+smallest diff picked
+
+</DESIGN_NOTES>`,
+  );
+  // Only what the bot verified is named: no unit test here, and the browser evidence must be gone after the fix.
+  const spec = { ...specced.spec, tests: [], playwright: [] } as TriageResult['spec'];
+  const browser = specComment({ ...inBrowser, spec, design_notes: ' ' }, VERIFIED, 'abc');
+  assert.match(browser, /Repro test: none\n/);
+  assert.match(browser, /### Tests\nNone\n\n### Playwright cases\nNone\n\nShows the bug now and must be gone/);
+  assert.match(browser, /```\nTypeError: x is undefined\n```\n\n<\/GENERATED_PLAN>/);
+  assert.match(browser, /<DESIGN_NOTES>\n\nNone\.\n\n<\/DESIGN_NOTES>$/);
+  const change = (file: string) => ({ file, note: 'n' });
+  for (const [r, next] of [
+    [specced, CANT_REPRO],
+    [verified, VERIFIED],
+    [{ ...specced, spec: { ...specced.spec, goal: ' ' } }, VERIFIED],
+    [{ ...specced, spec: { ...specced.spec, changes: [...(specced.spec?.changes ?? []), change('x.py')] } }, VERIFIED],
+    [{ ...specced, fix_files: ['matroid-web/src/a.js', 'matroid-web/src/c.js'] }, VERIFIED],
+    [{ ...specced, design_notes: 'x'.repeat(65000) }, VERIFIED],
+  ] as [TriageResult, string][])
+    assert.equal(specComment(r, next, 'abc'), '');
 });
 
 test('mediaErrorComment lists each failure and the media the bot can read', () => {

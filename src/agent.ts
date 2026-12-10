@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { InvestigationAgent, isFrontendPath } from './agents/investigation.ts';
 import { issueLogger } from './log.ts';
-import type { Agent, Issue, TriageResult, VerdictName } from './types.ts';
+import type { Agent, FileNote, Issue, TriageResult, VerdictName } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
 export const TRIAGING = 'TriageBot: Triaging';
@@ -81,6 +81,37 @@ export function toComment(result: TriageResult, next: string, sha: string): stri
     return `Could not reproduce, needs a person.\n\nRoot Cause Step: ${quiet(rootCause)}\n\nConfidence: ${result.confidence ?? 'not given'}. Unit test: ${quiet(result.reason)}. Browser: ${browser}. Checked against commit ${sha}.`;
   }
   return '';
+}
+
+// A blank line inside each tag, so GitHub renders the Markdown between them.
+const block = (tag: string, text: string) => `<${tag}>\n\n${text}\n\n</${tag}>`;
+// Paths stay as they are, in backticks. Only prose is quieted, so whoever reads a path back has no joiner to strip.
+const fileNotes = (list: FileNote[]) => list.map((n) => `- \`${n.file}\`: ${quiet(n.note)}`).join('\n') || 'None';
+
+// Writes the second comment for a Verified issue: the fix plan, then the agent's decision log. The two tags are the
+// contract with the implementing agent, which reads only the plan block. The bot writes every line that rests on its
+// own checks: the commit, the repro test and the browser evidence. Empty when the spec's changes are not exactly
+// fix_files, since the frontend check ran on fix_files, or when the comment would be cut, since a cut drops a tag.
+export function specComment(result: TriageResult, next: string, sha: string): string {
+  const { spec, fix_files = [] } = result;
+  if (next !== VERIFIED || !spec?.goal.trim()) return ''; // cleanSpec already checked the shape
+  const files = spec.changes.map((c) => c.file);
+  if (!files.every((f) => fix_files.includes(f)) || !fix_files.every((f) => files.includes(f))) return '';
+  const cases = spec.playwright
+    .map((c, i) => `${i + 1}. ${quiet(c.title)}\n   Steps: ${quiet(c.steps)}\n   Expected: ${quiet(c.expected)}`)
+    .join('\n');
+  const plan = [
+    `Commit: ${sha}\nRepro test: ${result.verified ? `\`${result.repro_test}\`` : 'none'}\nGoal: ${quiet(spec.goal.trim())}`,
+    `### Changes\n${fileNotes(spec.changes)}`,
+    `### Tests\n${fileNotes(spec.tests)}`,
+    `### Playwright cases\n${cases || 'None'}`,
+    ...(result.browser?.verified
+      ? [`Shows the bug now and must be gone after the fix:\n\n\`\`\`\n${result.browser_evidence?.trim()}\n\`\`\``]
+      : []),
+  ].join('\n\n');
+  const notes = quiet(result.design_notes?.trim() || 'None.');
+  const body = `${block('GENERATED_PLAN', plan)}\n\n${block('DESIGN_NOTES', notes)}`;
+  return body.length > 65000 ? '' : body;
 }
 
 // The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.

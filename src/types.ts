@@ -30,6 +30,19 @@ export type Verdict = {
   // The steps the agent took in the browser, and a string copied from a browser result that shows the bug.
   browser_steps?: string;
   browser_evidence?: string;
+  // The spec for the fix, on a high confidence root cause, and the decisions behind it. The notes are for people,
+  // never for the implementing agent.
+  spec?: Spec;
+  design_notes?: string;
+};
+// A file and one line about it.
+export type FileNote = { file: string; note: string };
+// The fix as the implementing agent will read it. changes names every file in fix_files and no other.
+export type Spec = {
+  goal: string;
+  changes: FileNote[];
+  tests: FileNote[];
+  playwright: { title: string; steps: string; expected: string }[];
 };
 // One Bash command the agent ran and what came back.
 export type Run = { command: string; output: string; isError: boolean };

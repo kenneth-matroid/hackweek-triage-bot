@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
 import type { Logger } from 'winston';
-import { getAgent, getNextState, mediaErrorComment, TO_TRIAGE, TRIAGING, toComment } from './agent.ts';
+import { getAgent, getNextState, mediaErrorComment, specComment, TO_TRIAGE, TRIAGING, toComment } from './agent.ts';
 import type { MakeLogger } from './log.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import { MediaError } from './media.ts';
@@ -99,11 +99,13 @@ export async function handleIssue(
         (r) => r?.usage,
       ).finally(() => step(logger, 'remove worktree', worktree.remove).catch(() => {}));
       const next = getNextState(TRIAGING, result);
+      const spec = result ? specComment(result, next, sha) : '';
       logger.info('triage result', {
         verdict: result?.verdict,
         confidence: result?.confidence,
         verified: result?.verified,
         fix_files: result?.fix_files,
+        spec: Boolean(spec),
         next,
       });
       const body = result ? toComment(result, next, sha) : '';
@@ -114,6 +116,11 @@ export async function handleIssue(
           octokit.rest.issues.createComment({ ...ref, body: comment }),
         );
       }
+      // A failed spec comment is logged, as the media error comment is. The issue is still Verified.
+      if (spec)
+        await write(logger, 'comment', { body: spec }, () =>
+          octokit.rest.issues.createComment({ ...ref, body: spec }),
+        ).catch(() => {});
       outcome = next;
     } catch (err) {
       logger.error('triage failed', { error: message(err) });

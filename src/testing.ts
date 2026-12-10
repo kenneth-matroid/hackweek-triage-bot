@@ -30,6 +30,17 @@ export const inBrowser = result({
   browser_steps: '1. open /detectors',
   browser_evidence: 'TypeError: x is undefined',
 });
+// A verified root cause that also carries a spec for the fix.
+export const specced = result({
+  ...verified,
+  spec: {
+    goal: 'The list skips the last row. It shows every row once fixed.',
+    changes: [{ file: 'matroid-web/src/a.js', note: 'loop to length, ask @kenneth' }],
+    tests: [{ file: 'matroid-web/src/b.test.ts', note: 'covers the list' }],
+    playwright: [{ title: 'Last row shows', steps: '1. open /detectors', expected: 'Row 3' }],
+  },
+  design_notes: 'smallest diff picked',
+});
 export const notInCode = result({ verdict: 'not_in_code', not_in_code: 'a.js:3 already checks for null' });
 export const decide = result({ verdict: 'escalate', escalate: 'should we drop IE?' });
 

@@ -9,6 +9,7 @@ import {
   NOT_IN_CODE,
   REJECTED,
   REJECTED_MESSAGE,
+  specComment,
   TO_TRIAGE,
   TRIAGING,
   toComment,
@@ -18,7 +19,7 @@ import type { GitHub } from './github.ts';
 import { pollOnce } from './github.ts';
 import { log } from './log.ts';
 import { MediaError } from './media.ts';
-import { capture, decide, inBrowser, notInCode, quiet, result, verified } from './testing.ts';
+import { capture, decide, inBrowser, notInCode, quiet, result, specced, verified } from './testing.ts';
 import type { TriageFn, UpdateFn, WorktreeFn } from './types.ts';
 
 log.silent = true;
@@ -100,6 +101,15 @@ const cases: [string, TriageFn, Call[]][] = [
     'verified root cause',
     async () => verified,
     [comment(1, toComment(verified, VERIFIED, 'abc')), ...finish(1, VERIFIED)],
+  ],
+  [
+    'verified root cause with a spec',
+    async () => specced,
+    [
+      comment(1, toComment(specced, VERIFIED, 'abc')),
+      comment(1, specComment(specced, VERIFIED, 'abc')),
+      ...finish(1, VERIFIED),
+    ],
   ],
   [
     'unverified root cause',
@@ -219,6 +229,17 @@ test('a failed worktree goes to Error without running the agent', async () => {
   );
   assert.equal(ran, false);
   assert.deepEqual(fake.calls, [...claim(1), ...finish(1, ERROR)]);
+});
+
+test('a failed spec comment leaves the issue Verified', async () => {
+  const fake = fakeOctokit([{ number: 1 }]);
+  const createComment = fake.rest.issues.createComment;
+  fake.rest.issues.createComment = async (args: Args) => {
+    if (args.body?.startsWith('<GENERATED_PLAN>')) throw new Error('github down');
+    return createComment(args);
+  };
+  await poll(fake, async () => specced);
+  assert.deepEqual(fake.calls, [...claim(1), comment(1, toComment(specced, VERIFIED, 'abc')), ...finish(1, VERIFIED)]);
 });
 
 test('a failed Triaging label goes to Error', async () => {

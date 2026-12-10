@@ -3,14 +3,16 @@ import { mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import type { Run } from '../types.ts';
+import type { Run, Spec } from '../types.ts';
 import { CONFIDENCES, VERDICTS } from '../types.ts';
 import {
   agentEnv,
+  cleanSpec,
   confineTo,
   isFrontendPath,
   isReproPath,
   repoPath,
+  specPrompt,
   treeProblem,
   verdictSection,
   verifyRepro,
@@ -124,6 +126,14 @@ test('repoPath keeps agent paths inside the worktree', () => {
   assert.ok(!isFrontendPath('routes/src/../../x.ts'));
 });
 
+test('cleanSpec makes change paths relative and drops a spec of the wrong shape', () => {
+  const spec: Spec = { goal: 'g', changes: [{ file: '/wt/routes/src/a.ts', note: 'n' }], tests: [], playwright: [] };
+  assert.deepEqual(cleanSpec('/wt', spec), { ...spec, changes: [{ file: 'routes/src/a.ts', note: 'n' }] });
+  assert.equal(cleanSpec('/wt', undefined), undefined);
+  assert.equal(cleanSpec('/wt', { ...spec, goal: undefined } as unknown as Spec), undefined);
+  assert.equal(cleanSpec('/wt', { ...spec, changes: 'a.ts' } as unknown as Spec), undefined);
+});
+
 test('treeProblem only accepts a newly added test', () => {
   const before = ' M public/version.json\n?? local.env\n';
   assert.equal(treeProblem(before, `${before}?? matroid-web/src/a.test.ts\n`, 'matroid-web/src/a.test.ts'), '');
@@ -198,4 +208,9 @@ test('the prompt lists every verdict in order, with every confidence under root_
     assert.ok(CONFIDENCES.every((c) => at(`    - "${c}": `) > at('  - "root_cause": ')));
     assert.equal(section.includes('in the browser, or both'), browser);
   }
+});
+
+test('the spec prompt asks for Playwright cases only with a browser', () => {
+  assert.match(specPrompt(true), /- playwright: the fewest cases/);
+  assert.match(specPrompt(false), /- playwright: an empty list\./);
 });
