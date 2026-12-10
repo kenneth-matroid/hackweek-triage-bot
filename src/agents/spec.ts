@@ -141,6 +141,8 @@ export class SpecAgent extends Agent {
           ...prior,
           spec: cleanSpec(root, out.spec),
           design_notes: typeof out.design_notes === 'string' ? out.design_notes : undefined,
+          // ponytail: the SDK reports usage for the whole resumed session, so this tag includes the investigation's
+          // tokens. Subtract the investigation's counts if the spec step's own cost matters.
           usage: runUsage(msg.modelUsage),
         };
       }
