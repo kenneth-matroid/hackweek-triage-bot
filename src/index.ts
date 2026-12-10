@@ -6,9 +6,9 @@ import { prepareDeps, worktrees } from './worktree.ts';
 const POLL_MS = 5 * 60_000;
 
 if (import.meta.main) {
-  const token = process.env.GITHUB_TOKEN;
+  const token = process.env.GITHUB_PAT;
   if (!token) {
-    log.error('Set GITHUB_TOKEN');
+    log.error('Set GITHUB_PAT');
     process.exit(1);
   }
   const { Octokit } = await import('octokit');

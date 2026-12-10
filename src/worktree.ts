@@ -35,7 +35,7 @@ export async function prepareDeps(clone: string, sha: string) {
     .update(await readFile(join(clone, 'yarn.lock')))
     .digest('hex');
   const stamp = existsSync(stampFile) ? JSON.parse(await readFile(stampFile, 'utf8')) : {};
-  const { GITHUB_TOKEN, ...env } = process.env;
+  const { GITHUB_PAT, GITHUB_TOKEN, ...env } = process.env;
   if (stamp.lock !== lock || !existsSync(join(clone, 'node_modules'))) {
     await run('yarn', ['install', '--frozen-lockfile'], { ...opts, cwd: clone, env });
   }
