@@ -118,11 +118,21 @@ export function specComment(result: TriageResult, sha: string): string {
     `### Tests\n${fileNotes(spec.tests)}`,
     `### Playwright cases\n${cases || 'None'}`,
     ...(result.browser?.verified
-      ? [`Shows the bug now and must be gone after the fix:\n\n\`\`\`\n${result.browser_evidence?.trim()}\n\`\`\``]
+      ? [
+          `Shows the bug now and must be gone after the fix:\n\n\`\`\`\n${result.browser_evidence?.trim().slice(0, 5000)}\n\`\`\``,
+        ]
       : []),
   ].join('\n\n');
   const notes = quiet(result.design_notes?.trim().slice(0, 20000) || 'None.');
   return `${block('GENERATED_PLAN', plan)}\n\n${block('DESIGN_NOTES', notes)}`;
+}
+
+// The comment for an issue that stays Verified because the spec's fix changes files outside the frontend source, or
+// '' for any other spec. Without it the issue reads as a frontend fix that only lacks a plan.
+export function specOutsideComment({ spec }: TriageResult): string {
+  const outside = spec?.changes.map((c) => c.file).filter((f) => !isFrontendPath(f)) ?? [];
+  if (!outside.length) return '';
+  return `TriageBot did not write a fix plan. The fix it would spec changes files outside the frontend source, so a person has to take it from here:\n\n${outside.map((f) => `- \`${f}\``).join('\n')}`;
 }
 
 // The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.

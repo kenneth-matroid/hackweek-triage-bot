@@ -11,6 +11,7 @@ import {
   REJECTED_MESSAGE,
   SPECCING,
   specComment,
+  specOutsideComment,
   TO_IMPLEMENT,
   TO_TRIAGE,
   TRIAGING,
@@ -96,6 +97,7 @@ const mediaFailures = [
     reason: 'no video in the share page, the Loom may be private',
   },
 ];
+const outside = { ...specced, spec: { ...specced.spec, changes: [{ file: 'k8s/x.yaml', note: 'n' }] } } as TriageResult;
 const cases: [string, TriageFn, Call[], TriageFn?][] = [
   ['escalate', async () => result({}), finish(1, ESCALATE)],
   [
@@ -131,6 +133,20 @@ const cases: [string, TriageFn, Call[], TriageFn?][] = [
       ['addLabels', 1, TO_IMPLEMENT],
     ],
     async () => specced,
+  ],
+  [
+    'verified root cause whose spec changes a file outside the frontend',
+    async () => verified,
+    [
+      comment(1, toComment(verified, VERIFIED, 'abc')),
+      ...finish(1, VERIFIED),
+      ['removeLabel', 1, VERIFIED],
+      ['addLabels', 1, SPECCING],
+      comment(1, specOutsideComment(outside)),
+      ['removeLabel', 1, SPECCING],
+      ['addLabels', 1, VERIFIED],
+    ],
+    async () => outside,
   ],
   [
     'verified root cause whose spec step fails',

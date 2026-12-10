@@ -12,6 +12,7 @@ import {
   REJECTED_MESSAGE,
   SPECCING,
   specComment,
+  specOutsideComment,
   TO_IMPLEMENT,
   TO_TRIAGE,
   TRIAGING,
@@ -144,6 +145,9 @@ smallest diff picked
   assert.match(browser, /### Tests\nNone\n\n### Playwright cases\nNone\n\nShows the bug now and must be gone/);
   assert.match(browser, /```\nTypeError: x is undefined\n```\n\n<\/GENERATED_PLAN>/);
   assert.match(browser, /<DESIGN_NOTES>\n\nNone\.\n\n<\/DESIGN_NOTES>$/);
+  // Long browser evidence is cut.
+  const big = specComment({ ...inBrowser, spec: specced.spec, browser_evidence: 'e'.repeat(9000) }, 'abc');
+  assert.match(big, /```\ne{5000}\n```/);
   // A line break in model text stays inside its list item.
   const steps = { title: 't', steps: '1. open /a\n2. click b', expected: 'e' };
   const multi = specComment(
@@ -155,6 +159,14 @@ smallest diff picked
   const long = specComment({ ...specced, design_notes: 'x'.repeat(30000) }, 'abc');
   assert.ok(long.length < 21000);
   assert.match(long, /<\/GENERATED_PLAN>\n\n<DESIGN_NOTES>\n\nx+\n\n<\/DESIGN_NOTES>$/);
+});
+
+test('specOutsideComment lists the spec files outside the frontend, and is empty without one', () => {
+  assert.equal(specOutsideComment(specced), '');
+  assert.equal(specOutsideComment(verified), '');
+  const changes = [...(specced.spec?.changes ?? []), { file: 'k8s/x.yaml', note: 'n' }];
+  const body = specOutsideComment({ ...specced, spec: { ...specced.spec, changes } as TriageResult['spec'] });
+  assert.match(body, /did not write a fix plan.*\n\n- `k8s\/x\.yaml`$/);
 });
 
 test('mediaErrorComment lists each failure and the media the bot can read', () => {

@@ -11,6 +11,7 @@ import {
   mediaErrorComment,
   SPECCING,
   specComment,
+  specOutsideComment,
   TO_IMPLEMENT,
   TO_TRIAGE,
   TRIAGING,
@@ -155,7 +156,8 @@ export async function handleIssue(
         changes: specced?.spec?.changes.map((c) => c.file),
         next,
       });
-      if (next === TO_IMPLEMENT) await comment(specComment(specced, sha));
+      const body = next === TO_IMPLEMENT ? specComment(specced, sha) : specOutsideComment(specced);
+      if (body) await comment(body.slice(0, 65000));
     } catch (err) {
       logger.error('spec failed', { error: message(err) });
       next = VERIFIED;
