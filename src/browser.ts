@@ -56,8 +56,11 @@ export async function login(url: string, stateFile: string, account: { email: st
   const browser = await chromium.launch({ args: [resolverArg(url)] });
   try {
     const page = await browser.newPage({ ignoreHTTPSErrors: true });
-    const res = await page.goto(`${url}/signin`);
+    // On a fresh stack /signin answers at once but webpack is still building the bundle, so the load event can take
+    // minutes. Wait for the form instead.
+    const res = await page.goto(`${url}/signin`, { waitUntil: 'commit' });
     if (!res?.ok()) throw new Error(`${url}/signin returned HTTP ${res?.status()}`);
+    await page.waitForSelector('[data-selid=signin-email]', { timeout: 5 * 60_000 });
     await page.fill('[data-selid=signin-email]', account.email);
     await page.fill('[data-selid=signin-password]', account.pass);
     const reply = page.waitForResponse((r) => r.url().endsWith('/signin') && r.request().method() === 'POST');
