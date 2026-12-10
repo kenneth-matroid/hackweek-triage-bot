@@ -10,7 +10,11 @@ The bot triages matroid/matroid issues labelled `TriageBot: To Triage`. For each
 | `TriageBot: Missing information on Issue` | the agent needs more from the reporter                                    |
 | `TriageBot: Escalate`                     | a decision only a person can make                                         |
 | `TriageBot: Rejected`                     | the fix needs files outside the frontend source                           |
+| `TriageBot: Speccing`                     | the spec agent is writing a fix plan for a Verified issue                 |
+| `TriageBot: To Implement`                 | reproduced, and the fix plan is posted on the issue                       |
 | `TriageBot: Error`                        | the bot failed: worktree, sign-in, media, timeout or an unusable result   |
+
+A Verified issue then goes to a second agent that specs out the fix. The issue carries `TriageBot: Speccing` while it runs. With a usable spec the bot posts it as a second comment and moves the issue to `TriageBot: To Implement`. The fix plan is inside `<GENERATED_PLAN>` tags (the commit, the repro test, the goal, then `### Changes`, `### Tests` and `### Playwright cases`) and the agent's decision log is inside `<DESIGN_NOTES>` tags. The plan block is written for an implementing agent to read later. The notes are for people. Without a usable spec, or when the spec step fails, the issue goes back to `TriageBot: Verified`.
 
 ## Requirements
 

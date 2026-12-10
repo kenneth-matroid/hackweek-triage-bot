@@ -451,7 +451,14 @@ ${
           runs: runs.map((r) => ({ command: r.command, isError: r.isError })),
           browserCalls: browserCalls.map((c) => ({ tool: c.tool, isError: c.isError })),
         });
-        return { ...verdict, ...repro, browser: browserRepro, usage: runUsage(msg.modelUsage) };
+        // The session lets the Spec agent pick up where this run stopped.
+        return {
+          ...verdict,
+          ...repro,
+          browser: browserRepro,
+          session: msg.session_id,
+          usage: runUsage(msg.modelUsage),
+        };
       }
       throw new Error('agent returned no result');
     } finally {

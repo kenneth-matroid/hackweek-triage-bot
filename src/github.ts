@@ -5,11 +5,23 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Octokit } from 'octokit';
 import type { Logger } from 'winston';
-import { getAgent, getNextState, mediaErrorComment, TO_TRIAGE, TRIAGING, toComment } from './agent.ts';
+import {
+  getAgent,
+  getNextState,
+  mediaErrorComment,
+  SPECCING,
+  specComment,
+  specOutsideComment,
+  TO_IMPLEMENT,
+  TO_TRIAGE,
+  TRIAGING,
+  toComment,
+  VERIFIED,
+} from './agent.ts';
 import type { MakeLogger } from './log.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import { MediaError } from './media.ts';
-import type { Agent, TriageFn, UpdateFn, WorktreeFn } from './types.ts';
+import type { Agent, Issue, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 import { gitEnv } from './worktree.ts';
 
 const run = promisify(execFile);
@@ -54,10 +66,13 @@ export async function updateClone(token: string) {
 
 // Moves one issue from To Triage through Triaging to its outcome, as getNextState decides. An issue carries
 // one TriageBot label at a time. Removing To Triage is the claim, so an issue is handled at most once even if
-// a later write fails. The agent works in a worktree of its own, removed when triage ends.
+// a later write fails. A Verified issue then goes through Speccing: the Spec agent picks up the investigation's
+// session, and the issue ends in To Implement with a spec comment, or back in Verified without one. Both agents work
+// in one worktree of the issue's own, removed when the issue is done.
 export async function handleIssue(
   octokit: GitHub,
   triageFn: TriageFn,
+  specFn: TriageFn,
   worktreeFn: WorktreeFn,
   { issue, sha }: { issue: GitHubIssue; sha: string },
   makeLogger: MakeLogger = issueLogger,
@@ -68,36 +83,45 @@ export async function handleIssue(
     write(logger, `add label ${name}`, { labels: [name] }, () =>
       octokit.rest.issues.addLabels({ ...ref, labels: [name] }),
     );
+  // Swaps one TriageBot label for the next.
+  const move = async (from: string, to: string) => {
+    await write(logger, `remove label ${from}`, { name: from }, () =>
+      octokit.rest.issues.removeLabel({ ...ref, name: from }),
+    ).catch((err: { status?: number }) => {
+      if (err.status !== 404) throw err; // 404: the label was never added
+    });
+    await addLabel(to);
+  };
+  const comment = (body: string) =>
+    write(logger, 'comment', { body }, () => octokit.rest.issues.createComment({ ...ref, body }));
+  let worktree: Awaited<ReturnType<WorktreeFn>> | undefined;
   try {
     await write(logger, `remove label ${TO_TRIAGE}`, { name: TO_TRIAGE }, () =>
       octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }),
     );
     let outcome: string;
+    // Set once triage has a result: runs the Spec agent on it, in the same worktree.
+    let runSpec: (() => Promise<TriageResult>) | undefined;
     try {
       await addLabel(getNextState(TO_TRIAGE));
       const comments = await step(logger, 'fetch comments', () =>
         octokit.paginate(octokit.rest.issues.listComments, ref),
       );
-      const worktree = await step(logger, 'add worktree', () => worktreeFn(issue.number, sha));
+      const wt = await step(logger, 'add worktree', () => worktreeFn(issue.number, sha));
+      worktree = wt;
+      const data: Issue = {
+        number: issue.number,
+        title: issue.title,
+        body: issue.body ?? '',
+        url: issue.html_url,
+        comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
+      };
       const result = await step(
         logger,
         'triage',
-        () =>
-          triageFn(
-            worktree.dir,
-            {
-              number: issue.number,
-              title: issue.title,
-              body: issue.body ?? '',
-              url: issue.html_url,
-              comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
-            },
-            sha,
-            logger,
-            worktree.url,
-          ),
+        () => triageFn(wt.dir, data, sha, logger, wt.url),
         (r) => r?.usage,
-      ).finally(() => step(logger, 'remove worktree', worktree.remove).catch(() => {}));
+      );
       const next = getNextState(TRIAGING, result);
       logger.info('triage result', {
         verdict: result?.verdict,
@@ -106,33 +130,41 @@ export async function handleIssue(
         fix_files: result?.fix_files,
         next,
       });
+      runSpec = () => specFn(wt.dir, data, sha, logger, wt.url, result);
       const body = result ? toComment(result, next, sha) : '';
-      if (body) {
-        // GitHub rejects comments over 65536 characters.
-        const comment = body.slice(0, 65000);
-        await write(logger, 'comment', { body: comment }, () =>
-          octokit.rest.issues.createComment({ ...ref, body: comment }),
-        );
-      }
+      // GitHub rejects comments over 65536 characters.
+      if (body) await comment(body.slice(0, 65000));
       outcome = next;
     } catch (err) {
       logger.error('triage failed', { error: message(err) });
       // The issue goes to Error either way. A failed comment is logged by step and does not stop the label move.
-      if (err instanceof MediaError) {
-        const body = mediaErrorComment(err.failures).slice(0, 65000);
-        await write(logger, 'comment', { body }, () => octokit.rest.issues.createComment({ ...ref, body })).catch(
-          () => {},
-        );
-      }
+      if (err instanceof MediaError) await comment(mediaErrorComment(err.failures).slice(0, 65000)).catch(() => {});
       outcome = getNextState(TRIAGING);
     }
-    await write(logger, `remove label ${TRIAGING}`, { name: TRIAGING }, () =>
-      octokit.rest.issues.removeLabel({ ...ref, name: TRIAGING }),
-    ).catch((err: { status?: number }) => {
-      if (err.status !== 404) throw err; // 404: Triaging was never added
-    });
-    await addLabel(outcome);
+    await move(TRIAGING, outcome);
+    if (outcome !== VERIFIED || !runSpec) return;
+    // The spec step. The reproduction is verified and its comment is posted, so nothing that fails from here on moves
+    // the issue to Error: it goes back to Verified, with no spec.
+    let next = VERIFIED;
+    try {
+      // The claim is inside the try, so a failed Speccing label also ends in Verified, not in no label.
+      await move(VERIFIED, getNextState(VERIFIED));
+      const specced = await step(logger, 'spec', runSpec, (r) => r?.usage);
+      next = getNextState(SPECCING, specced);
+      logger.info('spec result', {
+        spec: Boolean(specced?.spec),
+        changes: specced?.spec?.changes.map((c) => c.file),
+        next,
+      });
+      const body = next === TO_IMPLEMENT ? specComment(specced, sha) : specOutsideComment(specced);
+      if (body) await comment(body.slice(0, 65000));
+    } catch (err) {
+      logger.error('spec failed', { error: message(err) });
+      next = VERIFIED;
+    }
+    await move(SPECCING, next);
   } finally {
+    if (worktree) await step(logger, 'remove worktree', worktree.remove).catch(() => {});
     logger.end();
   }
 }
@@ -150,6 +182,8 @@ export async function pollOnce(
     await step(log, 'poll', async () => {
       const agent = getAgentFn(TO_TRIAGE);
       const triageFn: TriageFn = (...args) => agent.askAgent(...args);
+      const specAgent = getAgentFn(VERIFIED);
+      const specFn: TriageFn = (...args) => specAgent.askAgent(...args);
       const { sha } = await step(log, 'update clone', updateFn);
       const issues = await step(log, 'list issues', () =>
         octokit.paginate(octokit.rest.issues.listForRepo, {
@@ -167,7 +201,7 @@ export async function pollOnce(
         }
         try {
           await step(log, `handle #${issue.number}`, () =>
-            handleIssue(octokit, triageFn, worktreeFn, { issue, sha }, makeLogger),
+            handleIssue(octokit, triageFn, specFn, worktreeFn, { issue, sha }, makeLogger),
           );
         } catch {
           // step logged it. The next issue still runs.
