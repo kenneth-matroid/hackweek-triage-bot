@@ -609,6 +609,29 @@ test('mediaErrorComment lists each failure and the media the bot can read', () =
     assert.ok(body.includes(kind), kind);
 });
 
+const ISSUE_URL = 'https://github.com/o/r/issues/1';
+const API_URL = 'https://api.github.com/repos/o/r/issues/1';
+const SIGNED =
+  'https://private-user-images.githubusercontent.com/1/2-5e24a65d-f935-421c-a689-70d279256dd3.png?jwt=a&b=c';
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+// Fakes fetch for collectMedia: the issue and its comments from the API, with bodyHtml as the issue's rendered body,
+// and signed answers every other URL. Records each URL and its Authorization header.
+function fakeGitHub(bodyHtml: string, signed: () => Response) {
+  const calls: { url: string; auth?: string }[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    calls.push({ url: String(url), auth: (init?.headers as Record<string, string> | undefined)?.Authorization });
+    if (url === API_URL) return Response.json({ body_html: bodyHtml });
+    if (url === `${API_URL}/comments?per_page=100`) return Response.json([]);
+    return signed();
+  }) as typeof fetch;
+  return { calls, restore: () => (globalThis.fetch = realFetch) };
+}
+
 test('collectMedia retries each attachment once, then throws a MediaError naming every one it could not read', async () => {
   const realFetch = globalThis.fetch;
   const fetched: string[] = [];
@@ -620,41 +643,60 @@ test('collectMedia retries each attachment once, then throws a MediaError naming
     const issue = {
       number: 1,
       title: 't',
-      url: 'u',
+      url: ISSUE_URL,
       body: `${IMG} and https://youtu.be/abc`,
       comments: [{ body: LOOM_URL }],
     };
     const err = await collectMedia(issue, 'token', quiet(), 0).catch((e) => e);
     assert.ok(err instanceof MediaError);
     assert.deepEqual(err.failures, [
-      { url: IMG, reason: 'HTTP 404' },
+      { url: IMG, reason: 'could not read the issue from the API: HTTP 404' },
       { url: LOOM_URL, reason: 'HTTP 404' },
     ]);
-    assert.deepEqual(fetched, [IMG, IMG, LOOM_URL, LOOM_URL]); // the YouTube link is only logged
+    assert.deepEqual(fetched, [API_URL, API_URL, LOOM_URL, LOOM_URL]); // the YouTube link is only logged
     assert.equal((await collectMedia({ ...issue, body: 'no media', comments: [] }, 'token', quiet(), 0)).size, 0);
   } finally {
     globalThis.fetch = realFetch;
   }
 });
 
-test('collectMedia keeps an attachment that loads on the retry', async () => {
-  const realFetch = globalThis.fetch;
-  const png = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
-    'base64',
-  );
-  let calls = 0;
-  globalThis.fetch = (async () =>
-    ++calls === 1
+test('collectMedia reads an attachment from the signed link in the API HTML, again on the retry, without the token', async () => {
+  let downloads = 0;
+  const gh = fakeGitHub(`<p><img src="${SIGNED.replace('&', '&amp;')}" alt="x"></p>`, () =>
+    ++downloads === 1
       ? new Response(null, { status: 502 })
-      : new Response(png, { headers: { 'content-type': 'image/png' } })) as typeof fetch;
+      : new Response(PNG, { headers: { 'content-type': 'image/png' } }),
+  );
   try {
-    const media = await collectMedia({ number: 1, title: 't', url: 'u', body: IMG, comments: [] }, 'token', quiet(), 0);
-    assert.equal(calls, 2);
+    const issue = { number: 1, title: 't', url: ISSUE_URL, body: IMG, comments: [] };
+    const media = await collectMedia(issue, 'token', quiet(), 0);
     const item = media.get(IMG);
     assert.ok(item && 'images' in item && item.images.length === 1 && item.images[0].mediaType === 'image/jpeg');
+    // The issue HTML is read again before the retry, since the signature expires, and only the API gets the token.
+    const comments = `${API_URL}/comments?per_page=100`;
+    assert.deepEqual(gh.calls, [
+      { url: API_URL, auth: 'Bearer token' },
+      { url: comments, auth: 'Bearer token' },
+      { url: SIGNED, auth: undefined },
+      { url: API_URL, auth: 'Bearer token' },
+      { url: comments, auth: 'Bearer token' },
+      { url: SIGNED, auth: undefined },
+    ]);
   } finally {
-    globalThis.fetch = realFetch;
+    gh.restore();
+  }
+});
+
+test('collectMedia fails an attachment the API HTML has no signed link for, and never asks github.com', async () => {
+  const gh = fakeGitHub('<p>no images</p>', () => new Response(null, { status: 500 }));
+  try {
+    const issue = { number: 1, title: 't', url: ISSUE_URL, body: IMG, comments: [] };
+    const err = await collectMedia(issue, 'token', quiet(), 0).catch((e) => e);
+    assert.ok(err instanceof MediaError);
+    assert.deepEqual(err.failures, [{ url: IMG, reason: 'no signed link for it in the issue HTML from the API' }]);
+    assert.ok(gh.calls.every((c) => c.url.startsWith(API_URL)));
+  } finally {
+    gh.restore();
   }
 });
 
