@@ -52,7 +52,7 @@ async function fetchOk(url: string, init: RequestInit = {}) {
 }
 
 const ffmpegEnv = () => {
-  const { GITHUB_TOKEN, ...env } = process.env;
+  const { GITHUB_PAT, GITHUB_TOKEN, ...env } = process.env;
   return env;
 };
 const ffmpeg = (...args: string[]) => run('ffmpeg', ['-v', 'error', '-y', ...args], { ...opts, env: ffmpegEnv() });

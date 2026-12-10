@@ -142,16 +142,17 @@ export function confineTo(root: string): HookCallback {
 
 // Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction
 // from the test runs it made. The agent never talks to GitHub. The issue's images, videos and Looms are fetched by bot
-// code with GITHUB_TOKEN and go into the prompt where their links were.
+// code with GITHUB_PAT and go into the prompt where their links were.
 export class InvestigationAgent extends Agent {
   async askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
-    const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } = process.env;
+    const { GITHUB_PAT, GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...env } =
+      process.env;
     // A failed attachment throws a MediaError before the agent runs, and handleIssue reports it on the issue. Without a
     // token, as in some experiment runs, there is no media.
-    const media: Media = GITHUB_TOKEN
-      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_TOKEN, logger))
+    const media: Media = GITHUB_PAT
+      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_PAT, logger))
       : new Map();
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
