@@ -44,6 +44,29 @@ const TEST_COMMANDS = [
 // and routes/src issues end in Escalate. Point this at a bridge the sandbox can reach once one works.
 const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
 
+// The only variables the agent gets. Its test commands inherit them and can print them, so the rest of the bot's
+// environment (GitHub, AWS, CircleCI, Docker Hub, matroid client secrets) stays out. The Anthropic ones run the agent
+// itself, so a test can still print ANTHROPIC_API_KEY; a Claude login needs only HOME.
+const AGENT_ENV = [
+  'PATH',
+  'HOME',
+  'USER',
+  'LOGNAME',
+  'SHELL',
+  'LANG',
+  'LC_ALL',
+  'TERM',
+  'TMPDIR',
+  'ANTHROPIC_API_KEY',
+  'ANTHROPIC_BASE_URL',
+  'CLAUDE_CODE_OAUTH_TOKEN',
+  'CLAUDE_CONFIG_DIR',
+];
+
+export function agentEnv(from: NodeJS.ProcessEnv): Record<string, string> {
+  return Object.fromEntries(AGENT_ENV.flatMap((k) => (from[k] === undefined ? [] : [[k, from[k]]])));
+}
+
 const run = promisify(execFile);
 
 // Turns a path the agent gave into one relative to the worktree root, or undefined if it leaves the worktree.
@@ -214,18 +237,18 @@ const browserPrompt = (url: string, issue: number) => `
 
 // Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction
 // from the test runs and browser calls it made. The agent never talks to GitHub. The issue's images, videos and Looms
-// are fetched by bot code with GITHUB_TOKEN and go into the prompt where their links were. With url, the worktree
-// stack, and a QA account, the bot signs in and the agent gets a browser confined to that origin.
+// are fetched by bot code with GITHUB_PAT and go into the prompt where their links were. With url, the worktree
+// stack, and a QA account, the bot signs in and the agent gets a browser confined to that origin. agentEnv keeps
+// PLAYWRIGHT_* out of the agent's environment.
 export class InvestigationAgent extends Agent {
   async askAgent(dir: string, issue: Issue, sha: string, logger: Logger, url?: string): Promise<TriageResult> {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
-    const { GITHUB_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, ...rest } = process.env;
-    const env = Object.fromEntries(Object.entries(rest).filter(([k]) => !k.startsWith('PLAYWRIGHT_')));
+    const { GITHUB_PAT } = process.env;
     // A failed attachment throws a MediaError before the agent runs, and handleIssue reports it on the issue. Without a
     // token, as in some experiment runs, there is no media.
-    const media: Media = GITHUB_TOKEN
-      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_TOKEN, logger))
+    const media: Media = GITHUB_PAT
+      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_PAT, logger))
       : new Map();
     // The agent gets a browser only with the worktree stack and a QA account to sign in with.
     const account = url ? qaAccount() : undefined;
@@ -321,7 +344,12 @@ ${
         prompt: input,
         options: {
           cwd: root,
-          env: { ...env, TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
+          env: {
+            ...agentEnv(process.env),
+            TEST_MONGO_URI,
+            BASH_DEFAULT_TIMEOUT_MS: '600000',
+            BASH_MAX_TIMEOUT_MS: '600000',
+          },
           model: 'claude-opus-5-5',
           // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
           thinking: { type: 'adaptive', display: 'summarized' },

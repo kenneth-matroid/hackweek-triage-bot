@@ -52,7 +52,7 @@ async function fetchOk(url: string, init: RequestInit = {}) {
 }
 
 const ffmpegEnv = () => {
-  const { GITHUB_TOKEN, ...env } = process.env;
+  const { GITHUB_PAT, GITHUB_TOKEN, ...env } = process.env;
   return env;
 };
 const ffmpeg = (...args: string[]) => run('ffmpeg', ['-v', 'error', '-y', ...args], { ...opts, env: ffmpegEnv() });
@@ -96,9 +96,34 @@ async function frames(file: string, dir: string, max: number, kind: string) {
   };
 }
 
-async function githubAttachment(url: string, token: string, dir: string, max: number) {
-  // The token goes to github.com only. fetch drops it on the redirect to the signed private-user-images URL.
-  const res = await fetchOk(url, { headers: { Authorization: `Bearer ${token}` } });
+// github.com answers an attachment link in a private repository with 404 for most tokens (fine-grained PATs, and
+// probably app tokens), and only the gh CLI's OAuth token gets through. The REST API's rendered HTML of the issue and
+// its comments has every attachment as a signed private-user-images URL that needs no token, with the attachment's
+// UUID in its path. The signature expires after a few minutes, so this runs again for every attempt.
+// ponytail: one or two API calls per attachment, at most about 120 an issue. Cache the URLs for a minute if that matters.
+async function signedUrls(issueUrl: string, token: string): Promise<string[]> {
+  const api = issueUrl.replace(/^https:\/\/github\.com\//, 'https://api.github.com/repos/');
+  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.full+json' };
+  const html: string[] = [(await (await fetchOk(api, { headers })).json()).body_html ?? ''];
+  for (let next: string | undefined = `${api}/comments?per_page=100`; next; ) {
+    const res = await fetchOk(next, { headers });
+    html.push(...(await res.json()).map((c: { body_html?: string }) => c.body_html ?? ''));
+    next = res.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+  }
+  return [...html.join('\n').matchAll(/https:\/\/private-user-images\.githubusercontent\.com\/[^"'\s<>]+/g)].map((m) =>
+    m[0].replaceAll('&amp;', '&'),
+  );
+}
+
+async function githubAttachment(url: string, issueUrl: string, token: string, dir: string, max: number) {
+  const signed = await signedUrls(issueUrl, token).catch((err) => {
+    throw new Error(`could not read the issue from the API: ${message(err)}`);
+  });
+  const uuid = url.slice(-36);
+  const link = signed.find((u) => u.split('?')[0].includes(uuid));
+  if (!link) throw new Error('no signed link for it in the issue HTML from the API');
+  // No token: the signature in the query string is the credential.
+  const res = await fetchOk(link);
   if (Number(res.headers.get('content-length')) > MAX_BYTES) throw new Error('over 200 MB');
   const bytes = Buffer.from(await res.arrayBuffer());
   if (bytes.length > MAX_BYTES) throw new Error('over 200 MB');
@@ -187,11 +212,12 @@ export async function collectMedia(issue: Issue, token: string, logger: Logger, 
         try {
           // Unsigned inside the step, because step logs the error it gets before rethrowing it.
           const item = await step(logger, `media ${url} (attempt ${attempt} of ${ATTEMPTS})`, () =>
-            (url.includes('loom.com') ? loomVideo(url, dir, max) : githubAttachment(url, token, dir, max)).catch(
-              (err) => {
-                throw new Error(unsign(message(err)));
-              },
-            ),
+            (url.includes('loom.com')
+              ? loomVideo(url, dir, max)
+              : githubAttachment(url, issue.url, token, dir, max)
+            ).catch((err) => {
+              throw new Error(unsign(message(err)));
+            }),
           );
           media.set(url, item);
           left -= item.images.length;
