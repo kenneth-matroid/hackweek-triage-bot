@@ -144,6 +144,13 @@ smallest diff picked
   assert.match(browser, /### Tests\nNone\n\n### Playwright cases\nNone\n\nShows the bug now and must be gone/);
   assert.match(browser, /```\nTypeError: x is undefined\n```\n\n<\/GENERATED_PLAN>/);
   assert.match(browser, /<DESIGN_NOTES>\n\nNone\.\n\n<\/DESIGN_NOTES>$/);
+  // A line break in model text stays inside its list item.
+  const steps = { title: 't', steps: '1. open /a\n2. click b', expected: 'e' };
+  const multi = specComment(
+    { ...specced, spec: { ...specced.spec, playwright: [steps] } as TriageResult['spec'] },
+    'abc',
+  );
+  assert.match(multi, / {3}Steps: 1\. open \/a\n {3}2\. click b\n {3}Expected: e/);
   // Long notes are cut, and both blocks still close.
   const long = specComment({ ...specced, design_notes: 'x'.repeat(30000) }, 'abc');
   assert.ok(long.length < 21000);

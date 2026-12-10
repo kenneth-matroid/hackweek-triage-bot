@@ -15,6 +15,16 @@ test('cleanSpec makes change paths relative and drops a spec of the wrong shape'
   assert.equal(cleanSpec('/wt', { ...spec, playwright: [{ title: 1 }] } as unknown as Spec), undefined);
 });
 
+test('cleanSpec makes test paths relative too', () => {
+  const spec: Spec = {
+    goal: 'g',
+    changes: [],
+    tests: [{ file: '/wt/matroid-web/src/b.test.ts', note: 'n' }],
+    playwright: [],
+  };
+  assert.equal(cleanSpec('/wt', spec)?.tests[0].file, 'matroid-web/src/b.test.ts');
+});
+
 test('the spec prompt says what the bot verified and asks for Playwright cases only with a browser', () => {
   const unit = specPrompt(verified);
   assert.match(unit, /it held: matroid-web\/src\/a\.test\.ts fails on this commit\. Now spec/);

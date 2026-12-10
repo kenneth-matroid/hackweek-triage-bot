@@ -99,8 +99,8 @@ export async function handleIssue(
       octokit.rest.issues.removeLabel({ ...ref, name: TO_TRIAGE }),
     );
     let outcome: string;
-    let result: TriageResult | undefined;
-    let issueData: Issue | undefined;
+    // Set once triage has a result: runs the Spec agent on it, in the same worktree.
+    let runSpec: (() => Promise<TriageResult>) | undefined;
     try {
       await addLabel(getNextState(TO_TRIAGE));
       const comments = await step(logger, 'fetch comments', () =>
@@ -115,8 +115,7 @@ export async function handleIssue(
         url: issue.html_url,
         comments: comments.map((c) => ({ author: c.user?.login, body: c.body ?? '' })),
       };
-      issueData = data;
-      result = await step(
+      const result = await step(
         logger,
         'triage',
         () => triageFn(wt.dir, data, sha, logger, wt.url),
@@ -130,6 +129,7 @@ export async function handleIssue(
         fix_files: result?.fix_files,
         next,
       });
+      runSpec = () => specFn(wt.dir, data, sha, logger, wt.url, result);
       const body = result ? toComment(result, next, sha) : '';
       // GitHub rejects comments over 65536 characters.
       if (body) await comment(body.slice(0, 65000));
@@ -141,19 +141,14 @@ export async function handleIssue(
       outcome = getNextState(TRIAGING);
     }
     await move(TRIAGING, outcome);
-    if (outcome !== VERIFIED || !result || !issueData || !worktree) return;
+    if (outcome !== VERIFIED || !runSpec) return;
     // The spec step. The reproduction is verified and its comment is posted, so nothing that fails from here on moves
     // the issue to Error: it goes back to Verified, with no spec.
-    const [prior, data, wt] = [result, issueData, worktree];
-    await move(VERIFIED, getNextState(VERIFIED));
     let next = VERIFIED;
     try {
-      const specced = await step(
-        logger,
-        'spec',
-        () => specFn(wt.dir, data, sha, logger, wt.url, prior),
-        (r) => r?.usage,
-      );
+      // The claim is inside the try, so a failed Speccing label also ends in Verified, not in no label.
+      await move(VERIFIED, getNextState(VERIFIED));
+      const specced = await step(logger, 'spec', runSpec, (r) => r?.usage);
       next = getNextState(SPECCING, specced);
       logger.info('spec result', {
         spec: Boolean(specced?.spec),
@@ -161,8 +156,8 @@ export async function handleIssue(
         next,
       });
       if (next === TO_IMPLEMENT) await comment(specComment(specced, sha));
-    } catch {
-      // step and write logged it.
+    } catch (err) {
+      logger.error('spec failed', { error: message(err) });
       next = VERIFIED;
     }
     await move(SPECCING, next);

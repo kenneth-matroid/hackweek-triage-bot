@@ -260,6 +260,32 @@ test('a failed worktree goes to Error without running the agent', async () => {
   assert.deepEqual(fake.calls, [...claim(1), ...finish(1, ERROR)]);
 });
 
+test('a failed Speccing label leaves the issue Verified', async () => {
+  const fake = fakeOctokit([{ number: 1 }]);
+  const addLabels = fake.rest.issues.addLabels;
+  fake.rest.issues.addLabels = async (args: Args) => {
+    if (args.labels?.[0] === SPECCING) throw new Error('github down');
+    return addLabels(args);
+  };
+  let specs = 0;
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktree,
+    async () => {
+      specs++;
+      return specced;
+    },
+  );
+  assert.equal(specs, 0);
+  assert.deepEqual(fake.calls.slice(-3), [
+    ['removeLabel', 1, VERIFIED],
+    ['removeLabel', 1, SPECCING],
+    ['addLabels', 1, VERIFIED],
+  ]);
+});
+
 test('a failed spec comment sends the issue back to Verified', async () => {
   const fake = fakeOctokit([{ number: 1 }]);
   const createComment = fake.rest.issues.createComment;

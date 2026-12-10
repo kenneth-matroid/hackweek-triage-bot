@@ -99,7 +99,9 @@ export function toComment(result: TriageResult, next: string, sha: string): stri
 // A blank line inside each tag, so GitHub renders the Markdown between them.
 const block = (tag: string, text: string) => `<${tag}>\n\n${text}\n\n</${tag}>`;
 // Paths stay as they are, in backticks. Only prose is quieted, so whoever reads a path back has no joiner to strip.
-const fileNotes = (list: FileNote[]) => list.map((n) => `- \`${n.file}\`: ${quiet(n.note)}`).join('\n') || 'None';
+// Later lines of model text are indented, so a line break does not end the list item it is in.
+const inItem = (text: string) => quiet(text.trim()).replaceAll('\n', '\n   ');
+const fileNotes = (list: FileNote[]) => list.map((n) => `- \`${n.file}\`: ${inItem(n.note)}`).join('\n') || 'None';
 
 // Writes the spec comment for an issue moving to To Implement: the fix plan, then the agent's decision log. The two
 // tags are the contract with the implementing agent, which reads only the plan block. The bot writes every line that
@@ -108,7 +110,7 @@ const fileNotes = (list: FileNote[]) => list.map((n) => `- \`${n.file}\`: ${quie
 export function specComment(result: TriageResult, sha: string): string {
   const spec = result.spec ?? { goal: '', changes: [], tests: [], playwright: [] };
   const cases = spec.playwright
-    .map((c, i) => `${i + 1}. ${quiet(c.title)}\n   Steps: ${quiet(c.steps)}\n   Expected: ${quiet(c.expected)}`)
+    .map((c, i) => `${i + 1}. ${inItem(c.title)}\n   Steps: ${inItem(c.steps)}\n   Expected: ${inItem(c.expected)}`)
     .join('\n');
   const plan = [
     `Commit: ${sha}\nRepro test: ${result.verified ? `\`${result.repro_test}\`` : 'none'}\nGoal: ${quiet(spec.goal.trim())}`,

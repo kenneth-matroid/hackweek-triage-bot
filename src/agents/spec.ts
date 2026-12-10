@@ -1,7 +1,7 @@
 import { realpath } from 'node:fs/promises';
 import type { Logger } from 'winston';
 import { logModelBlocks, runUsage } from '../log.ts';
-import type { Issue, Spec, TriageResult } from '../types.ts';
+import type { FileNote, Issue, Spec, TriageResult } from '../types.ts';
 import { Agent } from '../types.ts';
 import { agentEnv, confineTo, repoPath } from './investigation.ts';
 
@@ -36,7 +36,7 @@ const SPEC_SCHEMA = {
   additionalProperties: false,
 };
 
-// The agent's spec with its change paths made relative to the worktree root, or undefined when it has the wrong shape:
+// The agent's spec with its change and test paths made relative to the worktree root, or undefined when it has the wrong shape:
 // the model's output is not checked against the type, and the comment code would throw on a missing string.
 export function cleanSpec(root: string, spec: Spec | undefined): Spec | undefined {
   const list = (l: unknown, ...keys: string[]) =>
@@ -44,7 +44,8 @@ export function cleanSpec(root: string, spec: Spec | undefined): Spec | undefine
   if (typeof spec?.goal !== 'string') return;
   if (!list(spec.changes, 'file', 'note') || !list(spec.tests, 'file', 'note')) return;
   if (!list(spec.playwright, 'title', 'steps', 'expected')) return;
-  return { ...spec, changes: spec.changes.map((c) => ({ ...c, file: repoPath(root, c.file) ?? c.file })) };
+  const relative = (l: FileNote[]) => l.map((n) => ({ ...n, file: repoPath(root, n.file) ?? n.file }));
+  return { ...spec, changes: relative(spec.changes), tests: relative(spec.tests) };
 }
 
 // What the Spec agent is asked, as the next message of the investigation's session. The steps follow how we spec by
