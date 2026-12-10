@@ -76,9 +76,13 @@ export function repoPath(root: string, path: string): string | undefined {
   return rel === '.' || rel.startsWith('../') || rel === '..' || isAbsolute(rel) ? undefined : rel;
 }
 
-// The agent's spec with its change paths made relative to the worktree root, or undefined when it has the wrong shape.
+// The agent's spec with its change paths made relative to the worktree root, or undefined when it has the wrong shape:
+// the model's output is not checked against the type, and the comment code would throw on a missing string.
 export function cleanSpec(root: string, spec: Spec | undefined): Spec | undefined {
-  if (typeof spec?.goal !== 'string' || ![spec.changes, spec.tests, spec.playwright].every(Array.isArray)) return;
+  const lists = [spec?.changes, spec?.tests, spec?.playwright];
+  const strings = (o: unknown) => !!o && Object.values(o).every((v) => typeof v === 'string');
+  if (typeof spec?.goal !== 'string' || !lists.every((l) => Array.isArray(l) && l.every(strings))) return;
+  if (!spec.changes.every((c) => c.file) || !spec.tests.every((t) => t.file)) return;
   return { ...spec, changes: spec.changes.map((c) => ({ ...c, file: repoPath(root, c.file) ?? c.file })) };
 }
 
@@ -489,6 +493,7 @@ ${
           repro_test: raw.repro_test && repoPath(root, raw.repro_test),
           fix_files: raw.fix_files?.map((f) => repoPath(root, f) ?? f),
           spec: cleanSpec(root, raw.spec),
+          design_notes: typeof raw.design_notes === 'string' ? raw.design_notes : undefined,
         };
         const repro: Repro = verifyRepro(runs, verdict.repro_test);
         const problem = treeProblem(before, await status(), verdict.repro_test);

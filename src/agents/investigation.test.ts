@@ -132,6 +132,8 @@ test('cleanSpec makes change paths relative and drops a spec of the wrong shape'
   assert.equal(cleanSpec('/wt', undefined), undefined);
   assert.equal(cleanSpec('/wt', { ...spec, goal: undefined } as unknown as Spec), undefined);
   assert.equal(cleanSpec('/wt', { ...spec, changes: 'a.ts' } as unknown as Spec), undefined);
+  assert.equal(cleanSpec('/wt', { ...spec, changes: [{ note: 'n' }] } as unknown as Spec), undefined);
+  assert.equal(cleanSpec('/wt', { ...spec, playwright: [{ title: 1 }] } as unknown as Spec), undefined);
 });
 
 test('treeProblem only accepts a newly added test', () => {
