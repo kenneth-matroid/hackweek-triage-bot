@@ -31,9 +31,11 @@ export function gitEnv(token: string) {
 // issue worktree can hardlink node_modules and copy dist from it. What was done is kept in a file beside the clone.
 export async function prepareDeps(clone: string, sha: string) {
   const stampFile = `${clone}.deps.json`;
-  const lock = createHash('sha256').update(await readFile(join(clone, 'yarn.lock'))).digest('hex');
+  const lock = createHash('sha256')
+    .update(await readFile(join(clone, 'yarn.lock')))
+    .digest('hex');
   const stamp = existsSync(stampFile) ? JSON.parse(await readFile(stampFile, 'utf8')) : {};
-  const { GITHUB_TOKEN, ...env } = process.env;
+  const { GITHUB_PAT, GITHUB_TOKEN, ...env } = process.env;
   if (stamp.lock !== lock || !existsSync(join(clone, 'node_modules'))) {
     await run('yarn', ['install', '--frozen-lockfile'], { ...opts, cwd: clone, env });
   }
@@ -80,7 +82,11 @@ export function worktrees(clone: string, token: string): WorktreeFn {
       await run('./worktree-compose.sh', ['up', '-d'], { ...opts, cwd: dir });
       // version.json comes from this worktree's own container, so the slug in it proves the route works.
       for (let i = 0; ; i++) {
-        const { stdout } = await run('curl', ['-sk', '--resolve', `${host}:443:127.0.0.1`, `https://${host}/version.json`], opts).catch(() => ({ stdout: '' }));
+        const { stdout } = await run(
+          'curl',
+          ['-sk', '--resolve', `${host}:443:127.0.0.1`, `https://${host}/version.json`],
+          opts,
+        ).catch(() => ({ stdout: '' }));
         if (stdout.includes(`"worktree": "${slug}"`)) break;
         if (i === 40) throw new Error(`${host} did not serve this worktree's version.json`);
         await sleep(5000);

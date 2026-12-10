@@ -4,11 +4,13 @@ import { readFile, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import type { HookCallback, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
+import type { HookCallback, PreToolUseHookInput, SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
-import { logModelBlocks, runUsage } from '../log.ts';
+import { logModelBlocks, runUsage, step } from '../log.ts';
+import type { Block } from '../media.ts';
+import { collectMedia, interleave, mergeText } from '../media.ts';
+import type { Issue, Media, Repro, Run, TriageResult, Verdict } from '../types.ts';
 import { Agent } from '../types.ts';
-import type { Issue, Repro, Run, TriageResult, Verdict } from '../types.ts';
 
 const TIMEOUT_MS = 20 * 60_000;
 
@@ -28,8 +30,21 @@ const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directC
 // The only variables the agent gets. Its test commands inherit them and can print them, so the rest of the bot's
 // environment (GitHub, AWS, CircleCI, Docker Hub, matroid client secrets) stays out. The Anthropic ones run the agent
 // itself, so a test can still print ANTHROPIC_API_KEY; a Claude login needs only HOME.
-const AGENT_ENV = ['PATH', 'HOME', 'USER', 'LOGNAME', 'SHELL', 'LANG', 'LC_ALL', 'TERM', 'TMPDIR',
-  'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CONFIG_DIR'];
+const AGENT_ENV = [
+  'PATH',
+  'HOME',
+  'USER',
+  'LOGNAME',
+  'SHELL',
+  'LANG',
+  'LC_ALL',
+  'TERM',
+  'TMPDIR',
+  'ANTHROPIC_API_KEY',
+  'ANTHROPIC_BASE_URL',
+  'CLAUDE_CODE_OAUTH_TOKEN',
+  'CLAUDE_CONFIG_DIR',
+];
 
 export function agentEnv(from: NodeJS.ProcessEnv): Record<string, string> {
   return Object.fromEntries(AGENT_ENV.flatMap((k) => (from[k] === undefined ? [] : [[k, from[k]]])));
@@ -45,7 +60,10 @@ export function repoPath(root: string, path: string): string | undefined {
 
 // Frontend source the bot will attempt. A fix touching anything else is rejected.
 export function isFrontendPath(path: string) {
-  return !path.split('/').includes('..') && /^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(path.replace(/^\.\//, ''));
+  return (
+    !path.split('/').includes('..') &&
+    /^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(path.replace(/^\.\//, ''))
+  );
 }
 
 // Where a reproduction test may live: frontend source, or the controller tests that cover routes/src.
@@ -54,14 +72,16 @@ export function isReproPath(path: string) {
 }
 
 // A failure in test setup says nothing about the bug, so it never counts as a reproduction.
-const SETUP_FAILURE = /Test suite failed to run|"(before|after) (all|each)" hook|Timeout of \d+ms exceeded|Exceeded timeout of \d+ ?ms|Cannot find module|SyntaxError/;
+const SETUP_FAILURE =
+  /Test suite failed to run|"(before|after) (all|each)" hook|Timeout of \d+ms exceeded|Exceeded timeout of \d+ ?ms|Cannot find module|SyntaxError/;
 // jest prints "Tests: 1 failed", mocha prints "1 failing".
 const TEST_FAILURE = /Tests:\s+\d+ failed|\b\d+ failing\b/;
 
 // Decides from the agent's own test runs whether it reproduced the bug: the last run of its test must have failed,
 // and failed in a test, not in setup. The model's claim of high confidence is not enough.
 export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
-  if (!reproTest || !isReproPath(reproTest)) return { verified: false, reason: 'no reproduction test in the frontend source or controller tests' };
+  if (!reproTest || !isReproPath(reproTest))
+    return { verified: false, reason: 'no reproduction test in the frontend source or controller tests' };
   // Workspace commands take the path relative to the workspace, such as src/a.test.ts for common/src/a.test.ts.
   const names = [reproTest.replace(/^\.\//, ''), reproTest.replace(/^\.\//, '').split('/').slice(1).join('/')];
   // Only the bare command counts: a wrapper or a pipe (timeout, | tail) changes the exit status the bot reads.
@@ -69,8 +89,10 @@ export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
   if (!run) return { verified: false, reason: `the bot found no bare test command run of ${reproTest}` };
   const failure = run.output.slice(-1500);
   if (!run.isError) return { verified: false, reason: `${reproTest} passed`, failure };
-  if (SETUP_FAILURE.test(run.output)) return { verified: false, reason: `${reproTest} failed in test setup, not in a test`, failure };
-  if (!TEST_FAILURE.test(run.output)) return { verified: false, reason: `${reproTest} exited with an error but reported no failing test`, failure };
+  if (SETUP_FAILURE.test(run.output))
+    return { verified: false, reason: `${reproTest} failed in test setup, not in a test`, failure };
+  if (!TEST_FAILURE.test(run.output))
+    return { verified: false, reason: `${reproTest} exited with an error but reported no failing test`, failure };
   return { verified: true, reason: `${reproTest} fails on this commit`, failure };
 }
 
@@ -113,32 +135,47 @@ async function realpathExisting(path: string): Promise<string> {
 // Denies any Read, Grep, Glob or Write that reaches outside the worktree, and any Write into node_modules, whose
 // files are hardlinks into the clone. allowedTools alone approves every path.
 export function confineTo(root: string): HookCallback {
-  const deny = (reason: string) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse' as const, permissionDecision: 'deny' as const, permissionDecisionReason: reason } });
-  const escapes = (glob: unknown) => typeof glob === 'string' && (isAbsolute(glob) || glob.split(/[\\/]/).includes('..'));
+  const deny = (reason: string) => ({
+    hookSpecificOutput: {
+      hookEventName: 'PreToolUse' as const,
+      permissionDecision: 'deny' as const,
+      permissionDecisionReason: reason,
+    },
+  });
+  const escapes = (glob: unknown) =>
+    typeof glob === 'string' && (isAbsolute(glob) || glob.split(/[\\/]/).includes('..'));
   return async (hookInput) => {
     const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
     if (tool_name === 'Bash') return {}; // the sandbox confines commands
     const input = (tool_input ?? {}) as { file_path?: unknown; path?: unknown; glob?: unknown; pattern?: unknown };
     // Grep's pattern is a regex, so only Glob's pattern and Grep's glob filter are checked as paths.
-    if (escapes(input.glob) || (tool_name === 'Glob' && escapes(input.pattern))) return deny('glob must stay inside the repository');
+    if (escapes(input.glob) || (tool_name === 'Glob' && escapes(input.pattern)))
+      return deny('glob must stay inside the repository');
     const target = input.file_path ?? input.path;
     if (target === undefined) return {};
     const rel = relative(root, await realpathExisting(resolve(root, String(target))));
     if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
     const top = rel.split(/[\\/]/)[0];
     // node_modules is hardlinked into the clone. .git decides which git config the bot's own git commands read.
-    if (tool_name === 'Write' && (top === 'node_modules' || top === '.git')) return deny(`${top} is not the agent's to write`);
+    if (tool_name === 'Write' && (top === 'node_modules' || top === '.git'))
+      return deny(`${top} is not the agent's to write`);
     return {};
   };
 }
 
 // Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction
-// from the test runs it made. The agent never talks to GitHub.
+// from the test runs it made. The agent never talks to GitHub. The issue's images, videos and Looms are fetched by bot
+// code with GITHUB_PAT and go into the prompt where their links were.
 export class InvestigationAgent extends Agent {
   async askAgent(dir: string, issue: Issue, sha: string, logger: Logger): Promise<TriageResult> {
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const root = await realpath(dir);
-    const comments = issue.comments.map((c) => `<comment author="${c.author}">\n${c.body}\n</comment>`).join('\n');
+    const { GITHUB_PAT } = process.env;
+    // A failed attachment throws a MediaError before the agent runs, and handleIssue reports it on the issue. Without a
+    // token, as in some experiment runs, there is no media.
+    const media: Media = GITHUB_PAT
+      ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_PAT, logger))
+      : new Map();
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
@@ -146,7 +183,8 @@ export class InvestigationAgent extends Agent {
   lib/src, models/src and types/src. If a fix needs any other file, return verdict "backend" with fix_files and stop.
 
   Return verdict "missing_info" if the issue lacks something you need to find the cause, such as steps to reproduce,
-  the error message or where it happens. Put what the reporter should add in missing, as a short list.
+  the error message or where it happens. Put what the reporter should add in missing, as a short list. Do not ask for
+  a screenshot or recording the issue already has.
   Return verdict "escalate" only if you cannot find any plausible cause.
   Otherwise return verdict "root_cause", with the root cause in root_cause (file paths and line numbers) and an honest
   confidence:
@@ -165,20 +203,53 @@ export class InvestigationAgent extends Agent {
   Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
   redirect. The bot reads the exit status of that exact command and ignores any other run.
   Do not change existing files and do not fix the bug.
-
+${
+  media.size
+    ? `
+  Images and video frames attached to the issue appear in place of their link, after a marker such as
+  [attachment 1: ...]. Use them for the steps to reproduce and for what the reporter saw on screen.
+`
+    : ''
+}
   <issue number="${issue.number}" url="${issue.url}">
   <title>${issue.title}</title>
   <body>
-  ${issue.body}
-  </body>
-  <comments>
-  ${comments}
-  </comments>
-  </issue>`;
+  `;
+    // The issue text with each attachment's images where its link was. With no images this is one text block, sent
+    // as a plain string as before.
+    const numbers = new Map<string, number>();
+    const text = (t: string): Block => ({ type: 'text', text: t });
+    const content = mergeText([
+      text(prompt),
+      ...interleave(issue.body, media, numbers),
+      text('\n  </body>\n  <comments>\n  '),
+      ...issue.comments.flatMap((c, i) => [
+        text(`${i ? '\n' : ''}<comment author="${c.author}">\n`),
+        ...interleave(c.body, media, numbers),
+        text('\n</comment>'),
+      ]),
+      text('\n  </comments>\n  </issue>'),
+    ]);
+    logger.info('prompt', { images: content.filter((b) => b.type === 'image').length, attachments: numbers.size });
+    async function* oneMessage(): AsyncIterable<SDKUserMessage> {
+      yield {
+        type: 'user',
+        message: { role: 'user', content: content as SDKUserMessage['message']['content'] },
+        parent_tool_use_id: null,
+      };
+    }
+    const input = content.length === 1 && content[0].type === 'text' ? content[0].text : oneMessage();
 
     // The bot reads the tree with this git dir afterwards, never with the worktree's .git file, which the agent could replace.
     const gitDir = (await run('git', ['-C', root, 'rev-parse', '--absolute-git-dir'])).stdout.trim();
-    const status = async () => (await run('git', [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '--untracked-files=all'], { maxBuffer: 64 * 1024 * 1024 })).stdout;
+    const status = async () =>
+      (
+        await run(
+          'git',
+          [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '--untracked-files=all'],
+          { maxBuffer: 64 * 1024 * 1024 },
+        )
+      ).stdout;
     const before = await status();
     const runs: Run[] = [];
     const commands = new Map<string, string>();
@@ -186,10 +257,15 @@ export class InvestigationAgent extends Agent {
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
     try {
       for await (const msg of query({
-        prompt,
+        prompt: input,
         options: {
           cwd: root,
-          env: { ...agentEnv(process.env), TEST_MONGO_URI, BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '600000' },
+          env: {
+            ...agentEnv(process.env),
+            TEST_MONGO_URI,
+            BASH_DEFAULT_TIMEOUT_MS: '600000',
+            BASH_MAX_TIMEOUT_MS: '600000',
+          },
           model: 'claude-opus-5-5',
           // Adaptive thinking is the default, but its text can be omitted. Summarized returns it so we can log it.
           thinking: { type: 'adaptive', display: 'summarized' },
@@ -200,7 +276,9 @@ export class InvestigationAgent extends Agent {
           maxTurns: 100,
           abortController,
           // These two settings and confineTo keep Read, Grep, Glob and Write inside the worktree.
-          settings: { permissions: { blockReadsOutsideWorkingDirectories: true, blockWritesOutsideWorkingDirectories: true } },
+          settings: {
+            permissions: { blockReadsOutsideWorkingDirectories: true, blockWritesOutsideWorkingDirectories: true },
+          },
           // The sandbox confines the test commands: no network, writes only in the worktree outside node_modules, reads
           // only the worktree and what the shell, Node and yarn need. Needs bubblewrap and socat on Linux, or every run fails.
           // ponytail: the Node and yarn paths are this machine's; move them to config if the bot runs elsewhere.
@@ -209,7 +287,16 @@ export class InvestigationAgent extends Agent {
             allowUnsandboxedCommands: false,
             filesystem: {
               denyRead: ['/'],
-              allowRead: [root, '/usr', '/bin', '/lib', '/lib64', '/etc', dirname(dirname(process.execPath)), join(homedir(), '.npm-global')],
+              allowRead: [
+                root,
+                '/usr',
+                '/bin',
+                '/lib',
+                '/lib64',
+                '/etc',
+                dirname(dirname(process.execPath)),
+                join(homedir(), '.npm-global'),
+              ],
               denyWrite: [join(root, 'node_modules'), join(root, '.git')],
             },
           },
@@ -219,12 +306,17 @@ export class InvestigationAgent extends Agent {
       })) {
         if (msg.type === 'assistant') {
           logModelBlocks(logger, msg.message);
-          for (const b of msg.message.content) if (b.type === 'tool_use' && b.name === 'Bash') commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
+          for (const b of msg.message.content)
+            if (b.type === 'tool_use' && b.name === 'Bash')
+              commands.set(b.id, String((b.input as { command?: unknown }).command ?? ''));
         }
         if (msg.type === 'user' && Array.isArray(msg.message.content)) {
           for (const b of msg.message.content) {
             if (b.type !== 'tool_result' || !commands.has(b.tool_use_id)) continue;
-            const output = typeof b.content === 'string' ? b.content : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
+            const output =
+              typeof b.content === 'string'
+                ? b.content
+                : (b.content ?? []).map((c: { type: string; text?: string }) => c.text ?? '').join('\n');
             runs.push({ command: commands.get(b.tool_use_id)!, output, isError: b.is_error === true });
           }
         }
@@ -243,7 +335,12 @@ export class InvestigationAgent extends Agent {
         // The worktree is removed after triage, so the test text goes into the result and the issue log.
         const testPath = verdict.repro_test && join(root, verdict.repro_test);
         if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
-        logger.info('repro check', { ...repro, repro_test: verdict.repro_test, tree: problem, runs: runs.map((r) => ({ command: r.command, isError: r.isError })) });
+        logger.info('repro check', {
+          ...repro,
+          repro_test: verdict.repro_test,
+          tree: problem,
+          runs: runs.map((r) => ({ command: r.command, isError: r.isError })),
+        });
         return { ...verdict, ...repro, usage: runUsage(msg.modelUsage) };
       }
       throw new Error('agent returned no result');
