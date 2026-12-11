@@ -80,6 +80,26 @@ test('verifyFix: a new test must fail before the first fix and pass after the la
   assert.equal(late.proof, false);
 });
 
+test('verifyFix: a run of another workspace with the same relative path, or of no test, is no pass', () => {
+  const p = { ...plan, reproTest: 'common/src/a.test.ts', tests: [] };
+  const e = [edit('common/src/a.ts', 1)];
+  const lib: At<Run> = {
+    command: 'yarn workspace @matroid/lib test src/a.test.ts',
+    isError: false,
+    output: '3 passing',
+    at: 2,
+  };
+  assert.equal(verifyFix([lib], e, p, [], fixed).proof, false);
+  const common = { ...lib, command: 'yarn workspace @matroid/common test src/a.test.ts' };
+  assert.equal(verifyFix([common], e, p, [], fixed).proof, true);
+  assert.equal(verifyFix([{ ...common, output: '0 passing\n3 pending' }], e, p, [], fixed).proof, false);
+  // Setup-failure words in a passing run's log do not make it fail.
+  assert.equal(
+    verifyFix([{ ...common, output: 'warn: Cannot find module x\n3 passing' }], e, p, [], fixed).proof,
+    true,
+  );
+});
+
 test('verifyFix: a new test changed after the failure it counts does not count', () => {
   const noRepro = { ...plan, reproTest: undefined };
   const t = 'matroid-web/src/b.test.ts';
@@ -195,6 +215,7 @@ test('verifyBrowserCases: no browser, no page after the last edit, or a case mis
     problems: [],
     checks: [],
     proof: false,
+    found: [],
   });
 });
 
@@ -209,6 +230,11 @@ test('changedLines, treeCheck and planDeviations', () => {
     ' M package.json',
   ].join('\n');
   const changed = changedLines(before, after);
+  // git status -z separates entries with NUL and does not quote paths.
+  assert.deepEqual(changedLines('', '?? matroid-web/src/Ünï.tsx\0 M a.js\0'), [
+    ['??', 'matroid-web/src/Ünï.tsx'],
+    [' M', 'a.js'],
+  ]);
   assert.deepEqual(changed[0], [' M', 'matroid-web/src/a.js']);
   assert.deepEqual(treeCheck(changed), ['the agent changed package.json, outside the frontend source and tests']);
   assert.deepEqual(planDeviations({ ...plan, changes: ['matroid-web/src/a.js', 'lib/src/d.ts'] }, changed), [
@@ -220,7 +246,13 @@ test('changedLines, treeCheck and planDeviations', () => {
 });
 
 test('isTestPath and canWrite', () => {
-  for (const p of ['test/controller/a.js', 'matroid-web/src/__tests__/a.js', 'lib/src/a.spec.ts', 'x/a.test.tsx'])
+  for (const p of [
+    'test/controller/a.js',
+    'matroid-web/src/__tests__/a.js',
+    'lib/src/a.spec.ts',
+    'x/a.test.tsx',
+    'matroid-web/src/__tests__/__snapshots__/A.test.tsx.snap',
+  ])
     assert.ok(isTestPath(p), p);
   for (const p of ['matroid-web/src/a.js', 'package.json', 'matroid-web/src/testing.ts', 'test/system/run.sh'])
     assert.ok(!isTestPath(p), p);

@@ -1,18 +1,13 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
-import { homedir, tmpdir } from 'node:os';
+import { readFile, realpath } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import type {
-  HookCallback,
-  McpStdioServerConfig,
-  PreToolUseHookInput,
-  SDKUserMessage,
-} from '@anthropic-ai/claude-agent-sdk';
+import type { HookCallback, PreToolUseHookInput, SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
-import { BROWSER_TOOLS, confineBrowser, login, playwrightServer, qaAccount, verifyBrowserRepro } from '../browser.ts';
-import { LOG_DIR, logModelBlocks, runUsage, step } from '../log.ts';
+import { BROWSER_TOOLS, confineBrowser, openBrowser, verifyBrowserRepro } from '../browser.ts';
+import { logModelBlocks, runUsage, step } from '../log.ts';
 import type { Block } from '../media.ts';
 import { collectMedia, interleave, mergeText } from '../media.ts';
 import type {
@@ -99,9 +94,15 @@ export const TEST_FAILURE = /Tests:\s+\d+ failed|\b\d+ failing\b/;
 // The last run of the test at path, by one of TEST_COMMANDS with nothing before or after it. A wrapper or a pipe
 // (timeout, | tail) changes the exit status the bot reads, so such a run never counts.
 export function lastBareRun<R extends Run>(runs: R[], path: string): R | undefined {
-  // Workspace commands take the path relative to the workspace, such as src/a.test.ts for common/src/a.test.ts.
-  const names = [path.replace(/^\.\//, ''), path.replace(/^\.\//, '').split('/').slice(1).join('/')];
-  return runs.findLast((r) => TEST_COMMANDS.some((c) => names.some((n) => r.command.trim() === `${c} ${n}`)));
+  const [top, ...rest] = path.replace(/^\.\//, '').split('/');
+  // A workspace command takes the path relative to its own workspace, such as src/a.test.ts for common/src/a.test.ts,
+  // and runs no other workspace's file. The rest take the path from the repository root.
+  const forms = TEST_COMMANDS.flatMap((c) => {
+    const ws = c.match(/^yarn workspace @matroid\/(\w+) test$/)?.[1];
+    if (!ws) return [`${c} ${[top, ...rest].join('/')}`];
+    return ws === top ? [`${c} ${rest.join('/')}`] : [];
+  });
+  return runs.findLast((r) => forms.includes(r.command.trim()));
 }
 
 export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
@@ -243,19 +244,22 @@ ${CONFIDENCES.map((c) => `    - "${c}": ${confidencePrompts(browser)[c]}`).join(
 export const verdictSection = (browser: boolean) =>
   VERDICTS.map((v) => `  - "${v}": ${verdictPrompts(browser)[v]}`).join('\n');
 
-// The browser section of the prompt, for an agent that has the worktree stack at url.
-const browserPrompt = (url: string, issue: number) => `
-  This commit's web app runs at ${url}, and the browser is already signed in. Reproduce there with the
-  mcp__playwright__browser_* tools when the bug is something a user sees in the app. Do both a unit test and the
-  browser when both apply.
-  - Open only ${url}. Other origins are blocked.
+// The rules for an agent's browser on the worktree stack at url. The Implementer's prompt has them too.
+export const browserRules = (url: string, issue: number) => `  - Open only ${url}. Other origins are blocked.
   - Work from browser_snapshot, not screenshots. Use browser_find on list pages instead of a full snapshot.
   - Take test data from the UI. Do not guess ids or URLs you have not seen on a page.
   - The stack shares its database with other people. Only look, or create new objects whose names start with
     "triagebot-${issue}". Never edit or delete anything you did not create.
   - Read browser_console_messages (level "error") and browser_network_requests (filtered by the /api/ path) without a
     filename, so the output comes back to you.
-  - If a page load fails right after a blocked one, retry it once.
+  - If a page load fails right after a blocked one, retry it once.`;
+
+// The browser section of the prompt, for an agent that has the worktree stack at url.
+const browserPrompt = (url: string, issue: number) => `
+  This commit's web app runs at ${url}, and the browser is already signed in. Reproduce there with the
+  mcp__playwright__browser_* tools when the bug is something a user sees in the app. Do both a unit test and the
+  browser when both apply.
+${browserRules(url, issue)}
   - Put the steps you took in browser_steps. Put in browser_evidence one string copied exactly from a browser result
     that shows the bug and would not be there if it were fixed, such as a console error, a failed request line or
     the wrong text on the page. Never use text you typed. When browser_hover or browser_click fails because another
@@ -279,9 +283,10 @@ export class InvestigationAgent extends Agent {
       ? await step(logger, 'fetch media', () => collectMedia(issue, GITHUB_PAT, logger))
       : new Map();
     // The agent gets a browser only with the worktree stack and a QA account to sign in with.
-    const account = url ? qaAccount() : undefined;
-    if (url && !account) logger.warn('no QA account in PLAYWRIGHT_EMAIL and PLAYWRIGHT_PASS, so no browser');
-    const browser = url && account ? new URL(url).origin : undefined;
+    // ponytail: a failed git command between here and the try leaves the session file in its temp dir.
+    const opened = url ? await openBrowser(url, issue.number, logger) : undefined;
+    const browser = opened?.origin;
+    const server = opened?.server;
     const prompt = `Root cause the GitHub issue below against the repository in the current directory, a matroid worktree at commit ${sha}.
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
@@ -356,18 +361,7 @@ ${
     const calls = new Map<string, { tool: string; input: Record<string, unknown> }>();
     const abortController = new AbortController();
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
-    let browserDir: string | undefined;
     try {
-      // The session file and the server config stay outside the worktree. The MCP output goes beside the issue log.
-      let server: McpStdioServerConfig | undefined;
-      if (browser && account) {
-        browserDir = await mkdtemp(join(tmpdir(), 'triage-browser-'));
-        const dir = browserDir;
-        await step(logger, 'sign in to the stack', () => login(browser, dir, account));
-        const outDir = join(LOG_DIR, String(issue.number));
-        await mkdir(outDir, { recursive: true });
-        server = await playwrightServer(browser, dir, outDir);
-      }
       for await (const msg of query({
         prompt: input,
         options: {
@@ -474,7 +468,7 @@ ${
       throw new Error('agent returned no result');
     } finally {
       clearTimeout(timer);
-      if (browserDir) await rm(browserDir, { recursive: true, force: true });
+      await opened?.close();
     }
   }
 }

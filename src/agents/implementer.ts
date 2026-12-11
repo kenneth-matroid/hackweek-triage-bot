@@ -11,6 +11,7 @@ import type { BrowserCall, ImplementResult, ImplementVerdict, Issue, Plan, Run }
 import { Agent } from '../types.ts';
 import {
   agentEnv,
+  browserRules,
   confineTo,
   isFrontendPath,
   lastBareRun,
@@ -21,6 +22,7 @@ import {
   TEST_FAILURE,
   TEST_MONGO_URI,
 } from './investigation.ts';
+import { strings } from './spec.ts';
 
 // ponytail: 30 minutes and 150 turns are guesses for a run that edits, tests and walks the browser. Tune them from the
 // issue logs.
@@ -44,7 +46,8 @@ const CLOSE = '</GENERATED_PLAN>';
 // numbered. Undefined when no comment has a block of that shape.
 export function parsePlan(comments: { body: string }[]): Plan | undefined {
   for (const { body } of comments.toReversed()) {
-    const start = body.lastIndexOf(OPEN);
+    // The bot writes the plan block first; the design notes after it are model text and may quote the tags.
+    const start = body.indexOf(OPEN);
     const end = body.indexOf(CLOSE, start);
     if (start < 0 || end < 0) continue;
     // specComment quiets every @ in prose with a zero-width joiner. The agent reads the plan as it was written.
@@ -56,11 +59,14 @@ export function parsePlan(comments: { body: string }[]): Plan | undefined {
     const commit = first?.match(/^Commit: (\S+)$/)?.[1];
     const repro = second?.match(/^Repro test: (?:`([^`]+)`|none)$/);
     if (!commit || !repro) continue;
+    // Before the evidence fence, the only unindented lines of model text are the goal's, which come first, so each
+    // heading is its last occurrence there.
+    const main = text.split('\nShows the bug now and must be gone after the fix:')[0];
     const section = (heading: string) => {
-      const from = text.indexOf(`\n### ${heading}\n`);
+      const from = main.lastIndexOf(`\n### ${heading}\n`);
       if (from < 0) return '';
-      const rest = text.slice(from + heading.length + 6);
-      const to = rest.search(/\n### |\nShows the bug now and must be gone after the fix:/);
+      const rest = main.slice(from + heading.length + 6);
+      const to = rest.indexOf('\n### ');
       return to < 0 ? rest : rest.slice(0, to);
     };
     const paths = (s: string) => [...s.matchAll(/^- `([^`]+)`:/gm)].map((m) => m[1]);
@@ -77,22 +83,25 @@ export function parsePlan(comments: { body: string }[]): Plan | undefined {
   }
 }
 
-// A test file: under a test directory or named .test or .spec. The agent may write these besides the plan's changes.
+// A test file: under a test directory or named .test or .spec, or a jest snapshot, which a test run writes and matroid
+// commits. The agent may write these besides the plan's changes.
 export const isTestPath = (path: string) =>
-  /(^|\/)(test|tests|__tests__)\/.+\.(js|ts|jsx|tsx)$/.test(path) || /\.(test|spec)\.(js|ts|jsx|tsx)$/.test(path);
+  /(^|\/)(test|tests|__tests__)\/.+\.(js|ts|jsx|tsx)$/.test(path) ||
+  /\.(test|spec)\.(js|ts|jsx|tsx)$/.test(path) ||
+  /(^|\/)__snapshots__\/.+\.snap$/.test(path);
 
 // What the agent may write: frontend source or a test. The stack serves the worktree outside the sandbox, so confineTo
 // enforces this as the agent writes, and treeCheck again on the tree afterwards.
 export const canWrite = (path: string) => isFrontendPath(path) || isTestPath(path);
 
-// jest prints "Tests: 2 passed", mocha prints "2 passing".
-const TEST_PASS = /Tests:.*\b\d+ passed|\b\d+ passing\b/;
-const passed = (r: Run | undefined) =>
-  !!r && !r.isError && TEST_PASS.test(r.output) && !TEST_FAILURE.test(r.output) && !SETUP_FAILURE.test(r.output);
+// jest prints "Tests: 2 passed", mocha prints "2 passing". At least one, so a run that skipped every test is no pass.
+// A pass rests on the exit status and the counts: setup-failure text can be in a passing run's log.
+const TEST_PASS = /Tests:.*\b[1-9]\d* passed|\b[1-9]\d* passing\b/;
+const passed = (r: Run | undefined) => !!r && !r.isError && TEST_PASS.test(r.output) && !TEST_FAILURE.test(r.output);
 const failedInATest = (r: Run) => r.isError && TEST_FAILURE.test(r.output) && !SETUP_FAILURE.test(r.output);
 
 // found holds what differs from the plan without failing the work, such as a plan test that could not run.
-type Check = { problems: string[]; checks: string[]; proof: boolean; found?: string[] };
+type Check = { problems: string[]; checks: string[]; proof: boolean; found: string[] };
 
 // Decides from the agent's own test runs whether its fix makes the tests pass. Only bare runs after the agent's last
 // edit count, since a later edit can break a test that passed. The verified repro test must be the one from hand-off
@@ -147,7 +156,7 @@ export function verifyFix(
     if (passed(last)) out.checks.push(`\`${test}\` passes`);
     else if (last && failedInATest(last)) out.problems.push(`${test} fails after the last edit`);
     else
-      out.found?.push(
+      out.found.push(
         `\`${test}\`, which the plan lists, ${last ? 'failed in setup' : 'was not run'} after the last edit`,
       );
   }
@@ -171,7 +180,7 @@ export function verifyBrowserCases(
   plan: Plan,
   reported: ImplementVerdict['playwright'] = [],
 ): Check {
-  const out: Check = { problems: [], checks: [], proof: false };
+  const out: Check = { problems: [], checks: [], proof: false, found: [] };
   if (!plan.cases && !plan.evidence) return out;
   if (!origin) return { ...out, problems: ['the plan has browser checks, but the agent had no browser'] };
   const lastEdit = Math.max(-1, ...edits.map((e) => e.at));
@@ -204,11 +213,11 @@ export function verifyBrowserCases(
   return out;
 }
 
-// The git status lines that are new since hand-off, as [status, path].
+// The git status entries (from --porcelain -z, or one per line) that are new since hand-off, as [status, path].
 export function changedLines(before: string, after: string): [string, string][] {
-  const seen = new Set(before.split('\n'));
+  const seen = new Set(before.split(/[\0\n]/));
   return after
-    .split('\n')
+    .split(/[\0\n]/)
     .filter((l) => l && !seen.has(l))
     .map((l) => [l.slice(0, 2), l.slice(3)]);
 }
@@ -231,13 +240,6 @@ export function planDeviations(plan: Plan, changed: [string, string][]): string[
     ...changed.filter(([s, p]) => s !== '??' && isTestPath(p)).map(([, p]) => `changed the existing test \`${p}\``),
   ];
 }
-
-const strings = (...keys: string[]) => ({
-  type: 'object',
-  properties: Object.fromEntries(keys.map((k) => [k, { type: 'string' }])),
-  required: keys,
-  additionalProperties: false,
-});
 
 const IMPLEMENT_SCHEMA = {
   type: 'object',
@@ -267,18 +269,11 @@ const browserPrompt = (origin: string, issue: number) => `
   This commit's web app runs at ${origin}, the browser is already signed in, and the app serves the files in this
   worktree, so it shows your changes once webpack has rebuilt them. After your last code change, walk each Playwright
   case with the mcp__playwright__browser_* tools. If a page still shows the old behavior, wait a few seconds and reload.
-  - Open only ${origin}. Other origins are blocked.
-  - Work from browser_snapshot, not screenshots. Use browser_find on list pages instead of a full snapshot.
-  - Take test data from the UI. Do not guess ids or URLs you have not seen on a page.
-  - The stack shares its database with other people. Only look, or create new objects whose names start with
-    "triagebot-${issue}". Never edit or delete anything you did not create.
-  - Read browser_console_messages (level "error") and browser_network_requests (filtered by the /api/ path) without a
-    filename, so the output comes back to you.
-  - If a page load fails right after a blocked one, retry it once.
+${browserRules(origin, issue)}
   - Put one entry per case in playwright: its number, whether the page showed what Expected says, and what you saw.
 `;
 
-export const implementPrompt = (
+const implementPrompt = (
   plan: Plan,
   issue: Issue,
   origin: string | undefined,
@@ -347,29 +342,22 @@ export class ImplementerAgent extends Agent<ImplementResult> {
       (
         await run(
           'git',
-          [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '--untracked-files=all'],
+          [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'status', '--porcelain', '-z', '--untracked-files=all'],
           { maxBuffer: 64 * 1024 * 1024 },
         )
       ).stdout;
     const before = await status();
-    // Files git does not track at hand-off, such as the investigation's tests, stay ?? in both snapshots, so a change to
-    // one only shows in its hash.
-    const untracked = new Map<string, string>();
-    for (const [code, p] of changedLines('', before)) if (code === '??') untracked.set(p, await sha256(join(root, p)));
+    // A file already changed or untracked at hand-off, such as the investigation's tests, keeps its status line when
+    // it changes again, so a change to one only shows in its hash.
+    const handoff = new Map<string, { code: string; hash: string }>();
+    for (const [code, p] of changedLines('', before)) handoff.set(p, { code, hash: await sha256(join(root, p)) });
     const reproHash = plan.reproTest
-      ? (untracked.get(plan.reproTest) ?? (await sha256(join(root, plan.reproTest))))
+      ? (handoff.get(plan.reproTest)?.hash ?? (await sha256(join(root, plan.reproTest))))
       : '';
     // With no verified repro test, a plan test git does not track is the one the agent writes, so it must fail first.
-    const tracked = plan.tests.length
-      ? (
-          await run('git', [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'ls-files', '--', ...plan.tests], {
-            cwd: root,
-          })
-        ).stdout
-          .split('\n')
-          .filter(Boolean)
-      : [];
-    const newTests = plan.reproTest ? [] : plan.tests.filter((t) => !tracked.includes(t));
+    const newTests = plan.reproTest
+      ? []
+      : plan.tests.filter((t) => handoff.get(t)?.code === '??' || !existsSync(join(root, t)));
     const runs: At<Run>[] = [];
     const browserCalls: At<BrowserCall>[] = [];
     const edits: Edit[] = [];
@@ -454,8 +442,8 @@ export class ImplementerAgent extends Agent<ImplementResult> {
         const raw = (msg.structured_output ?? {}) as ImplementVerdict;
         const testsRun = (raw.tests_run ?? []).flatMap((t) => repoPath(root, t) ?? []);
         const changed = changedLines(before, await status());
-        for (const [p, hash] of untracked)
-          if (!changed.some(([, c]) => c === p) && (await sha256(join(root, p))) !== hash) changed.push(['??', p]);
+        for (const [p, { code, hash }] of handoff)
+          if (!changed.some(([, c]) => c === p) && (await sha256(join(root, p))) !== hash) changed.push([code, p]);
         const fix = verifyFix(runs, edits, plan, testsRun, {
           reproChanged: !!plan.reproTest && (await sha256(join(root, plan.reproTest))) !== reproHash,
           newTests,

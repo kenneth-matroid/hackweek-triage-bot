@@ -625,30 +625,52 @@ test('a fix that fails a check is not pushed and goes to Implementation Failed',
   ]);
 });
 
-test('an Implementer that throws, or a failed commit, goes to Error with no PR', async () => {
-  for (const implementFn of [
-    async () => {
-      throw new Error('boom');
-    },
-    // Done, but the git dir does not exist, so the commit fails.
+test('an Implementer that throws goes to Error with no PR', async () => {
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const boom = async () => {
+    throw new Error('boom');
+  };
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktree,
+    async () => specced,
+    boom,
+  );
+  assert.deepEqual(fake.calls, [
+    ...claim(1),
+    ...toImplement(1),
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, ERROR],
+  ]);
+});
+
+test('a fix that passed every check but could not be committed says so on the issue and goes to Error', async () => {
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const worktreeFn: WorktreeFn = async () => ({ dir: tmpdir(), remove: async () => {} });
+  // Done, but the git dir does not exist, so the commit fails.
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktreeFn,
+    async () => specced,
     async () => ({ ...fixedIt, gitDir: '/nowhere' }),
-  ]) {
-    const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
-    await poll(
-      fake,
-      async () => verified,
-      update,
-      worktree,
-      async () => specced,
-      implementFn,
-    );
-    assert.deepEqual(fake.calls, [
-      ...claim(1),
-      ...toImplement(1),
-      ['removeLabel', 1, IMPLEMENTING],
-      ['addLabels', 1, ERROR],
-    ]);
-  }
+  );
+  const last = fake.calls.slice(-3);
+  assert.deepEqual(fake.calls.slice(0, -3), [...claim(1), ...toImplement(1)]);
+  assert.equal(last[0][0], 'createComment');
+  assert.ok(
+    String(last[0][2]).startsWith(
+      'TriageBot implemented the fix plan above and every check held, but it could not open the PR: ',
+    ),
+  );
+  assert.ok(String(last[0][2]).includes('`triagebot/issue-1-abc`'));
+  assert.deepEqual(last.slice(1), [
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, ERROR],
+  ]);
 });
 
 test('the Implementer gets the plan just posted, the same worktree and URL, before the worktree goes', async () => {

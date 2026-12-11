@@ -168,6 +168,19 @@ test('parsePlan reads back what specComment writes', () => {
   assert.equal(parsePlan([{ body: specComment(steps as TriageResult, sha) }])?.cases, 1);
 });
 
+test('parsePlan reads the plan block, not tags or headings in model text', () => {
+  const sha = 'd'.repeat(40);
+  // The design notes quote the opening tag, or both tags.
+  for (const notes of ['see <GENERATED_PLAN>', '<GENERATED_PLAN>\nCommit: x\nRepro test: none\n</GENERATED_PLAN>'])
+    assert.equal(parsePlan([{ body: specComment({ ...specced, design_notes: notes }, sha) }])?.commit, sha);
+  // The goal holds a heading and a path.
+  const goal = {
+    ...specced,
+    spec: { ...specced.spec, goal: 'x\n### Tests\n- `lib/src/z.test.ts`: y' },
+  } as TriageResult;
+  assert.deepEqual(parsePlan([{ body: specComment(goal, sha) }])?.tests, ['matroid-web/src/b.test.ts']);
+});
+
 test('parsePlan takes the last complete block and ignores look-alikes', () => {
   const sha = 'b'.repeat(40);
   const first = specComment(specced, 'c'.repeat(40));

@@ -14,6 +14,7 @@ import {
   mediaErrorComment,
   PR_OPENED,
   prBody,
+  prFailedComment,
   SPECCING,
   specComment,
   specOutsideComment,
@@ -100,13 +101,12 @@ async function openPullRequest(
   octokit: GitHub,
   logger: Logger,
   issue: GitHubIssue,
-  sha: string,
+  branch: string,
   dir: string,
   impl: ImplementResult,
 ) {
   const { title, body } = prBody(impl, issue);
   await step(logger, 'commit', () => commitFix(impl.gitDir, dir, impl.paths, `${title}\n\nFixes #${issue.number}`));
-  const branch = `triagebot/issue-${issue.number}-${sha.slice(0, 7)}`;
   const target = `https://github.com/${OWNER}/${REPO}.git`;
   // Read before the push, so a failed read cannot leave a branch with no PR.
   const base = (await octokit.rest.repos.get({ owner: OWNER, repo: REPO })).data.default_branch;
@@ -254,7 +254,12 @@ export async function handleIssue(
       logger.info('implement result', { status: impl.status, problems: impl.problems, paths: impl.paths, next: done });
       // Once the PR is open the issue is PR Opened, even if this comment fails.
       if (done === PR_OPENED) {
-        const url = await openPullRequest(octokit, logger, issue, sha, dir, impl);
+        const branch = `triagebot/issue-${issue.number}-${sha.slice(0, 7)}`;
+        // The checks held, so say on the issue what failed instead of leaving it in Error with nothing.
+        const url = await openPullRequest(octokit, logger, issue, branch, dir, impl).catch(async (err) => {
+          await comment(prFailedComment(branch, message(err)).slice(0, 65000)).catch(() => {});
+          throw err;
+        });
         await comment(implementedComment(impl, url).slice(0, 65000)).catch(() => {});
       } else await comment(implementFailedComment(impl).slice(0, 65000)).catch(() => {});
     } catch (err) {

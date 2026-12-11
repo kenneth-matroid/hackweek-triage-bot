@@ -176,7 +176,8 @@ ${deviations(r)}
 
 Opened by TriageBot from the fix plan on the issue. The Playwright results are what the agent reported; the bot only
 checked that the cases were walked after the last edit and that the bug's evidence no longer shows.`;
-  return { title, body };
+  // GitHub rejects a body over 65536 characters, and by then the branch is pushed.
+  return { title, body: body.slice(0, 60000) };
 }
 
 // The comment on the issue once its draft PR is open, or would be with writes off.
@@ -204,6 +205,13 @@ ${list(r.checks)}
 
 Deviations from the plan so far:
 ${deviations(r)}`;
+}
+
+// The comment for an issue whose fix passed every check but whose commit, push or PR failed. The issue goes to Error.
+export function prFailedComment(branch: string, error: string): string {
+  return `TriageBot implemented the fix plan above and every check held, but it could not open the PR: ${noRefs(error)}
+
+If the branch \`${branch}\` was pushed, delete it before relabeling this issue, or the next push fails.`;
 }
 
 // The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.
