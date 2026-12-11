@@ -1,0 +1,25 @@
+src/index.ts
+  s_0b3892e49df47b::t_7f6c38cbf7c14e 4,16-20
+src/github.test.ts
+  s_0b3892e49df47b::t_7f6c38cbf7c14e 34
+src/agents/implementer.ts
+  s_0b3892e49df47b::t_7f6c38cbf7c14e 194-199,219-224,499
+src/agent.ts
+  s_0b3892e49df47b::t_7f6c38cbf7c14e 152-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63b5660a227663cbf61d6d01f45ec4b4de75b063",
+  "prompts": {},
+  "sessions": {
+    "s_0b3892e49df47b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e16d3cec-1c72-4b4d-99c4-d3500737df4d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
