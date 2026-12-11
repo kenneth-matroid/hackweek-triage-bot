@@ -1,0 +1,33 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/annotatorActions.ts
+  s_89750e58adf03f::t_4b6545ec552071 6-9,18,85-95,163
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/__tests__/NewStudioAnnotator.test.tsx
+  s_89750e58adf03f::t_a9b216a7abfff8 30
+  s_89750e58adf03f::t_c7768660f5b83e 867-868,886-887
+  s_89750e58adf03f::t_93d7effdf5f329 888,890
+  s_89750e58adf03f::t_26208867fa844e 889
+  s_89750e58adf03f::t_bd6f4d109e0c02 861-866,869-885,891-892
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/__tests__/annotatorReducer.test.ts
+  s_89750e58adf03f::t_d927d7f4779290 172-193
+  s_89750e58adf03f::t_95861cc5dce1f3 16,21
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/NewStudioImageAnnotator.tsx
+  s_89750e58adf03f::t_4b6545ec552071 55,138,391,424
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/annotatorReducer.ts
+  s_89750e58adf03f::t_e68c485bd8b60b 2,167
+  s_89750e58adf03f::t_4b6545ec552071 3-5,14-16,75-76,113-116,164-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a383eca1a2ea777e41219af4ac9b706e0ea0d56a",
+  "prompts": {},
+  "sessions": {
+    "s_89750e58adf03f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16d917cd-8493-41fc-9d0d-9e52cb6d19dd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}

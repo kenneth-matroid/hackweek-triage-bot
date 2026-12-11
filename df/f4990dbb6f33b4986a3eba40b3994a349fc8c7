@@ -1,0 +1,64 @@
+public/styles/site/streams_page/_stream_overview.scss
+  s_64e4eef83ce216::t_8e0d96809ba94a 891-912
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamOverview.jsx.js
+  s_64e4eef83ce216::t_953aeaee67279c 116-121
+  s_64e4eef83ce216::t_2ec9e541a9ce4c 1625
+  s_64e4eef83ce216::t_9f5fe312f95790 1527,1529
+  s_64e4eef83ce216::t_9d96aada28e6b9 1322-1324,1326,1328-1330,1335
+  s_64e4eef83ce216::t_3f605cb6abb2af 1325
+public/styles/site/_streams.scss
+  s_64e4eef83ce216::t_8e0d96809ba94a 817-872
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/StreamSettingsSections.tsx
+  s_64e4eef83ce216::t_eab30ecee11c50 55,332
+  s_64e4eef83ce216::t_1cf1b616ad2c11 1-2,4-37,39-54,56-88,90-331,333-524,554-556
+  s_823dad998c594e::t_09d4b563365166 525-546,549-553
+  s_823dad998c594e::t_fc2097843a711b 3
+  s_823dad998c594e::t_8c1260b4342166 89
+  s_823dad998c594e::t_14da7ce1a98913 547-548
+  s_823dad998c594e::t_cc1a016005360a 38
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/StreamSettingsHeader.tsx
+  s_64e4eef83ce216::t_cb96ef8cb7b8b4 1-50
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/StreamSettingsModal.test.tsx
+  s_64e4eef83ce216::t_da1d52c974821f 491,493
+  s_64e4eef83ce216::t_2b59e7ed00d91c 461-481,483,487-490,492,494-602,606-619,623-655
+  s_64e4eef83ce216::t_cec943a13df6ff 482,484-486
+  s_64e4eef83ce216::t_eab30ecee11c50 603-605,620-622
+  s_64e4eef83ce216::t_7108ef63aa1873 656-657
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/types.ts
+  s_64e4eef83ce216::t_eab30ecee11c50 1
+  s_64e4eef83ce216::t_07222cb8a74b39 2-46,48
+  s_823dad998c594e::t_f4b4d3715eb1af 47
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/MonitoringApiEndpointFieldsTable.tsx
+  s_64e4eef83ce216::t_2b59e7ed00d91c 56,58
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamSettingsModal.tsx
+  s_64e4eef83ce216::t_a2e4f66f1f317e 84-85,89-98,121,152,207,243-251,389,393,398,471-475,478-489,491,494-511,515-524,531-546,553-559
+  s_64e4eef83ce216::t_e8cf8be9ae1100 29,123
+  s_64e4eef83ce216::t_4a6318deefd713 1,3-4,27-28,30-32,34-43
+  s_823dad998c594e::t_dcabe2701458f7 490
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/__snapshots__/StreamSettingsModal.test.tsx.snap
+  s_64e4eef83ce216::t_df0a7ac4a7af7e 6,9,12,14-15,17-18,20,22,25-28,30-31,33-37,39,42,44,47,50-51,53-54,56-62,65-66,68-69,71-78,87,89-90,93-96,98-99,101-112,114-127,129-131,133-163,166,171,174,178,183,249,277,279-281,283-344,346-715,717-721,723-724,727-730,733-790,792-801,803-804,806-814,816-821,823-870,875-876,878-965
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dff4990dbb6f33b4986a3eba40b3994a349fc8c7",
+  "prompts": {},
+  "sessions": {
+    "s_64e4eef83ce216": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55e1018-7462-4e2e-bb44-db808ad8d4e9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_823dad998c594e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dda96063-0a11-4f13-8057-13bb4510d049",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

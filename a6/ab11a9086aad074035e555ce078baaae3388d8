@@ -1,0 +1,42 @@
+routes/src/api/detector/new_studio/dataset_utils.ts
+  s_9e809e468a6011::t_816be514d3fe5b 268-270,277-278,287-288,297-308
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  h_1155c4d52f4430 71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "a6ab11a9086aad074035e555ce078baaae3388d8",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  },
+  "sessions": {
+    "s_9e809e468a6011": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cae19e4b-06f1-4197-b046-7b1df28691a1",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_b896625b6b8002": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9086c622-e11b-4536-b57a-f5a3e0925f52",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_f087b00358196e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f106be24-ad62-476c-9b88-dbada89641d6",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}

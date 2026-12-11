@@ -1,0 +1,24 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/__tests__/MonitoringRegionOfInterest.test.tsx
+  s_91034c9660716b::t_7a183641b61f3d 61-62
+  s_91034c9660716b::t_732fa54b849006 71,86,90,103
+matroid-web/src/legacy-components/frontend/components/__tests__/PolygonSelectorTool.test.tsx
+  s_91034c9660716b::t_732fa54b849006 200,219,466-471,473-475,477-481,638,971,1006,1111,1115,1167,1197
+matroid-web/src/legacy-components/frontend/components/PolygonSelectorTool.tsx
+  s_91034c9660716b::t_732fa54b849006 1125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "353def01920d5c281a2352003292357c9377bae8",
+  "prompts": {},
+  "sessions": {
+    "s_91034c9660716b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f913d670-03a0-46d0-be1c-f4cbefcf22fb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+public/styles/site/streams_page/_stream_viewer.scss
+  s_eed1970f196f89::t_04df7f8ce40456 762
+matroid-web/src/components/PolygonSelectorTool.tsx
+  s_eed1970f196f89::t_04df7f8ce40456 1200
+matroid-web/src/components/__tests__/PolygonSelectorTool.test.tsx
+  s_eed1970f196f89::t_cc651f5f33918c 1105-1107
+  s_eed1970f196f89::t_f6de6fa70bc49d 1108-1110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5639eac8247de2a8868dc7612fcd6ffc2cccc95a",
+  "prompts": {},
+  "sessions": {
+    "s_eed1970f196f89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a69406f9-fcbc-4356-a2f3-d4048b3019e8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+matroid-web/src/components/shared/classified_image_overlay/__tests__/DecisionPanel.test.tsx
+  s_47aee6be799b1b::t_4b7b1aaccaeeb3 6,101,108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e7d74edd131d5a954eef1edb5968421bcb61268",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/auto_annotate/__tests__/AutoAnnotateModal.test.tsx
+  s_77f0315b838127::t_c1ea6beb263a01 1767-1775,1779-1786
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f1e9d279104fa9e120542b28a3f9459b8e0b9e4f",
+  "prompts": {},
+  "sessions": {
+    "s_77f0315b838127": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf814c52-e8eb-4ab1-9d15-63f467ade666",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

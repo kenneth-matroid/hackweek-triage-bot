@@ -1,0 +1,67 @@
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 27-28,162,202
+  s_d508cc8c0a118b::t_73ed99b83c9961 26
+lib/src/streams/create_monitoring_helper.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 47-50,142,214-218,225
+  s_d508cc8c0a118b::t_8df4cb6da6042d 46
+routes/src/public_api/monitor_feed.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 141-164
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 14,16,104-158,172-178,180-181,187,404-447
+test/controller/api/feed/feedtask/get_monitorings_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 1-94
+routes/src/public_api/update_monitoring.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 85-108,238-263,471,529-531
+test/controller/api/feed/feedtask/update_monitoring_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 86-101,133-138,343,351,365-369,678,693-850,1278
+lib/src/streams/focus_area_labels.test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 1-195
+routes/src/api/feed/feedtask/replace_detector.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 22,47-49,240-247,283-324
+routes/src/api/feed/feedtask/create_feed_detecting.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 109,272
+lib/src/streams/focus_area_labels.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 1-200
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 30-32,239-240,242-246,289-293,350
+  s_d508cc8c0a118b::t_7da4b4a4b2bd4d 29
+test/controller/api/feed/detection/get_detections_in_range_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 57-70,78,308,653-667
+  s_d508cc8c0a118b::t_d508bba61467eb 668
+test/controller/public_api/update_monitoring_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 189-247
+routes/src/public_api/streams/batch/batch_create_streams.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 173-180
+lib/src/streams/update_monitoring_helper.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 39-43,126,403-404,425-433,443,710-713,719,882,890,897-903
+  s_d508cc8c0a118b::t_32125b284de66b 904-905
+test/controller/lib/streams/create_monitoring_helper_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 569-605
+test/controller/api/feed/feedtask/batch/batch_create_streams_test.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 17,253-273,495-520
+  s_d508cc8c0a118b::t_8008b1cdb242f1 521
+test/controller/public_api/search_monitorings_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 94-100,505
+routes/src/public_api/search_monitorings.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 268
+routes/src/api/feed/detection/get_detections_in_range.ts
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 147
+test/controller/api/feed/feedtask/replace_detector_test.js
+  s_d508cc8c0a118b::t_7cc30dfdcabd02 3,185-253,322,330-331,333,347-349,653-708
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "11e2796482e4a3001f67e3b9b030ec0f87f6487d",
+  "prompts": {},
+  "sessions": {
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

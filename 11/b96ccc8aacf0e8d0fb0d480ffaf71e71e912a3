@@ -1,0 +1,28 @@
+matroid-web/src/legacy-components/frontend/components/label_color_picker/LabelColorPicker.tsx
+  s_d8abc2335ab2be::t_c91bcc07318cc8 7,15-18,23-39
+public/styles/site/show_page/detectors/_detector_overview.scss
+  s_d8abc2335ab2be::t_3cd7e3009b2e1a 170-183
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_labels_view/__tests__/DetectorInfoLabels.test.tsx
+  s_d8abc2335ab2be::t_53504fe1d78ca0 120-125,170,193,247,324-326,345,380
+  s_d8abc2335ab2be::t_c191cc705b185c 229-231,262-264,285,292-293,319
+  s_d8abc2335ab2be::t_1cdb528ef1cda3 248-249
+  s_d8abc2335ab2be::t_f79d18b2894ee6 320-321
+  s_d8abc2335ab2be::t_616420913887e5 346-347
+  s_d8abc2335ab2be::t_a846bee393040b 213-215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "11b96ccc8aacf0e8d0fb0d480ffaf71e71e912a3",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

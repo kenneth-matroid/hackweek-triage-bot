@@ -1,0 +1,50 @@
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_e397e87e0bd017::t_b024099de4cfb0 998-1029,1047,1049-1050,1054-1056,1058-1060,1062-1079,1081-1103
+  s_e397e87e0bd017::t_48796edd4f9861 1080
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_e397e87e0bd017::t_d563b3dc4bf373 5
+  s_e397e87e0bd017::t_6250fccc2ee26c 23
+  s_e397e87e0bd017::t_a8310bf5f4a2f6 50
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/focusAreaHelpers.test.ts
+  s_e397e87e0bd017::t_6d7bbfe47e4160 3
+  s_e397e87e0bd017::t_3accd6c55922c3 65-99
+AGENTS.md
+  s_e397e87e0bd017::t_19dfdf038865f1 85
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/focusAreaHelpers.ts
+  s_e397e87e0bd017::t_bab972a03369ee 28-48
+  s_e397e87e0bd017::t_210b3489736f4f 2
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_e397e87e0bd017::t_d68735da5d880a 947-948,953-954
+  s_e397e87e0bd017::t_dc0d3e2b850d32 999-1000
+  s_e397e87e0bd017::t_3a4e393d95b2d7 153
+  s_e397e87e0bd017::t_c3a50d4f30b3c1 1814-1815,1817-1819,1821
+  s_e397e87e0bd017::t_d91f31acc68ea3 2501
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_e397e87e0bd017::t_97b9f0ab65b52f 69,77
+  s_e397e87e0bd017::t_1e2c043068aa7d 2,6-15,21
+  s_e397e87e0bd017::t_33102dfc3b2307 95
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaToggleButton.test.tsx
+  s_e397e87e0bd017::t_6c52bd1ff5cf99 31,36,49,51,53-68,70,72,90-104
+  s_e397e87e0bd017::t_6ec495c81c265b 105
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionView.tsx
+  s_e397e87e0bd017::t_a161a8ddafade5 472-478
+  s_e397e87e0bd017::t_8078092ae4466d 38
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/FocusAreaToggleButton.tsx
+  s_e397e87e0bd017::t_9754cc4d5832f7 31-34,51-66,77,89,106,110,117,120-123,125,127,130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "40b98e2f515553398e8798983ca4410eddf6e1a1",
+  "prompts": {},
+  "sessions": {
+    "s_e397e87e0bd017": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75b98a32-36e0-4b90-bc18-0e1634174406",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}

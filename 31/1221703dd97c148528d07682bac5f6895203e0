@@ -1,0 +1,39 @@
+test/system/utils/utils.py
+  s_0f9786eb30eab7::t_d9113422bed984 457-465
+  s_0f9786eb30eab7::t_f79f58261b34e7 423,428,431,433-436
+  s_0f9786eb30eab7::t_39865693dc4f35 466-473
+  s_0f9786eb30eab7::t_2f4ee7cf6ce1a4 401-413,424-427,429-430
+  s_0f9786eb30eab7::t_26138670081fcc 395-400
+test/system/run_selenium.sh
+  s_0f9786eb30eab7::t_15ce2fa602ce7e 20-21
+test/system/pom/base.py
+  s_0f9786eb30eab7::t_23de9dcf91afb3 16
+  s_0f9786eb30eab7::t_0ed7c92e8d9bfe 762
+  s_0f9786eb30eab7::t_cba349cd8b3745 792-795
+  s_0f9786eb30eab7::t_36794c4c7de237 189,212,227,241,260,280
+test/system/utils/wait_timeout_test.py
+  s_0f9786eb30eab7::t_ccbd76648079e2 19-44
+  s_0f9786eb30eab7::t_ed0c3cfa32ce2b 65,79,83-89
+  s_0f9786eb30eab7::t_e1af0819246e24 1-18,45-64,66-78,80-82,90-118,134-140
+  s_0f9786eb30eab7::t_66c182361b6535 119-133
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/__tests__/TrainingProgressBar.test.tsx
+  s_0f9786eb30eab7::t_3499d4e4537bec 150-159
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/TrainingProgressBar.tsx
+  s_0f9786eb30eab7::t_89a991d0d7f3f5 240-243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "311221703dd97c148528d07682bac5f6895203e0",
+  "prompts": {},
+  "sessions": {
+    "s_0f9786eb30eab7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3382090-507b-4789-ad89-9215775d3d7b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

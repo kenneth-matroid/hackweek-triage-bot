@@ -1,0 +1,44 @@
+jest-setup.ts
+  s_c2f4dd37bf43c2::t_9d5fa42fa8f92c 302-303
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/saml_providers/__tests__/SamlProvidersPage.test.tsx
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 121
+  s_c2f4dd37bf43c2::t_6bc4298d55febe 2,122-126
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/AdvancedDetectorSettingsModal.test.tsx
+  s_c2f4dd37bf43c2::t_77462b99c81156 1335,1373,1462,1497
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 148,156,164,167,180,192,194,198,203,205,220,234,236,240,248,262,264,268,276,289,292,296,305,307,320,322,337,339,378,430,432,460,505,507,528,550,552,561,572,576,599,601,609,619,624,641,643,648,657,678,693,695,704,725,729,754,756,767,822,824,834,886,888,898,929,931,954,956,966,983,1029,1031,1081,1083,1132,1134,1187,1196,1218,1221,1249,1334,1372,1394,1426,1429-1430,1450,1459-1460,1487,1496
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/__tests__/NewStudioSidebar.test.tsx
+  s_c2f4dd37bf43c2::t_e49ccac1c2534a 10
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 87
+matroid-web/src/templates/components/account/permissions-management/__tests__/FeatureFlagForm.test.tsx
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 308,369,374,397,400,426,431
+  s_c2f4dd37bf43c2::t_e49ccac1c2534a 3
+  s_c2f4dd37bf43c2::t_6bc4298d55febe 368,370-371,398-399,427-428
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/DashboardHeaderSoundMenu.test.tsx
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 101,124,140,144,149,163,168,172,190,194
+  s_c2f4dd37bf43c2::t_e49ccac1c2534a 5
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/RecordingBookmarksTable.test.tsx
+  s_c2f4dd37bf43c2::t_30812881e626dd 409-410,412-413,415
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 946,951,954
+  s_c2f4dd37bf43c2::t_e49ccac1c2534a 11
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_c2f4dd37bf43c2::t_1fd312d0a6b516 76
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/AssignSplitsModal.test.tsx
+  s_c2f4dd37bf43c2::t_1db6cfc77e4a47 333,467,546,561,659,718,791
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "1ee5cf57c5a231c93d3cffb79427c83c936f2775",
+  "prompts": {},
+  "sessions": {
+    "s_c2f4dd37bf43c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2844b48-0d67-4e2f-9e08-061aaba05f70",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

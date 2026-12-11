@@ -1,0 +1,29 @@
+package.json
+  s_90dc928a031ed5::t_af8139a4253047 412
+yarn.lock
+  s_b77746743291af::t_ff9bb6fa1a6eaa 6855-6857,6862
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc107b35f4de44c60df2a42b7ff270297ad85081",
+  "prompts": {},
+  "sessions": {
+    "s_90dc928a031ed5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8f0ac2b-9b01-40ad-88e5-b2bad3c80d99",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_b77746743291af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02ea8118-9c2c-47bc-9ca4-26d526f11396",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

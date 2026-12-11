@@ -1,0 +1,99 @@
+public/styles/site/show_page/detectors/_detector_overview.scss
+  s_c6630dfdd66d81::t_69078f9a418c08 253
+  s_c6630dfdd66d81::t_152e1596585f29 223
+  s_c6630dfdd66d81::t_84e93bdd410ece 246,249-252,254-261
+  s_c6630dfdd66d81::t_9c95c70dbc1b3b 263,265-274
+  s_c6630dfdd66d81::t_12670b52fe5e46 226
+  s_c6630dfdd66d81::t_1e5ef0c8c07f34 217,222,225,247-248,262,264
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/ImageInput.jsx.js
+  s_c6630dfdd66d81::t_a0b28aa2e2b0cd 170-180,183-194,196,202
+  s_c6630dfdd66d81::t_8946acd2d46aed 8,10,13
+  s_c6630dfdd66d81::t_67d746c2abb513 64-65
+  s_c6630dfdd66d81::t_7f3a1b30c219fb 80,84
+  s_c6630dfdd66d81::t_2bebb1bfb529a5 67,83,104,109,120
+  s_c6630dfdd66d81::t_af2ca13568b604 14
+public/styles/site/show_page/_classify_images.scss
+  s_c6630dfdd66d81::t_e6d1c1d6245b17 4-5,15,19,22,24,31
+  s_c6630dfdd66d81::t_92c0821ff6d465 64,66,68
+  s_c6630dfdd66d81::t_1f9258fb552b52 218-220,222,225-226,230,236-248
+  s_c6630dfdd66d81::t_6995ee816a2dfa 6
+  s_c6630dfdd66d81::t_28f4a3ce776956 14
+  s_c6630dfdd66d81::t_d0d191dbdffc26 249
+test/system/pom/detector.py
+  s_c6630dfdd66d81::t_457d1677e192e3 530
+  s_c6630dfdd66d81::t_969b16c61d09be 656,665,684
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/__tests__/AutoMaskDemo.test.tsx
+  s_c6630dfdd66d81::t_4af958ab4d82e1 657-663,683,698
+  s_c6630dfdd66d81::t_594f1269af6427 295-297,371,412,540
+  s_c6630dfdd66d81::t_fdd99ae273875f 271,299,417-419,549,571
+  s_c6630dfdd66d81::t_0d456c92e4fadc 293
+  s_c6630dfdd66d81::t_67d746c2abb513 411,656
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/__tests__/ImageInput.test.js
+  s_c6630dfdd66d81::t_8a06af454d6703 139-142,145,148,152,154,161-162,172-173,176-186
+  s_c6630dfdd66d81::t_0d456c92e4fadc 155-160,165-170
+  s_c6630dfdd66d81::t_b307c5acff2054 2,7
+  s_c6630dfdd66d81::t_8dd8dfd6074c17 187
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskWebcamTab.tsx
+  s_c6630dfdd66d81::t_54a350491365ae 75
+  s_c6630dfdd66d81::t_b18e6d5498fd1e 84
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskVideoUploadAndPlayer.tsx
+  s_c6630dfdd66d81::t_9a5377ddefdc8c 77,79,81
+  s_c6630dfdd66d81::t_7ef2246ade85d5 108-112
+  s_c6630dfdd66d81::t_cb54e8bea57dbb 9
+matroid-web/src/legacy-components/frontend/components/shared/DropzoneText.tsx
+  s_c6630dfdd66d81::t_6be809f5b879d8 34-37
+  s_c6630dfdd66d81::t_66709f349bcf1b 54-56
+  s_c6630dfdd66d81::t_d057ee5c83408f 16
+matroid-web/src/legacy-components/frontend/components/shared/InputSourcePanel.tsx
+  s_c6630dfdd66d81::t_425a84a248bce5 10,13,18,21,26-32,49-57
+  s_c6630dfdd66d81::t_67d746c2abb513 5-6
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/WebcamForm.jsx.js
+  s_c6630dfdd66d81::t_67d746c2abb513 80
+  s_c6630dfdd66d81::t_2b56115ab072de 73
+  s_c6630dfdd66d81::t_0888e4acd2e073 81-115
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskStreamInputAndPlayer.tsx
+  s_c6630dfdd66d81::t_67d746c2abb513 505
+  s_c6630dfdd66d81::t_359d95e96c7c29 547
+  s_c6630dfdd66d81::t_3d1d9da32fe2b7 493,506-507
+  s_c6630dfdd66d81::t_1859d8d98d593d 570
+  s_c6630dfdd66d81::t_397b7dc1d3dda7 393-396,398-399
+  s_c6630dfdd66d81::t_39ea3ea3cd577b 509
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskDemo.tsx
+  s_c6630dfdd66d81::t_5a26c5820377e8 119,122
+  s_c6630dfdd66d81::t_733f40960c9c60 720-722
+  s_c6630dfdd66d81::t_c26157689a10ed 867
+  s_c6630dfdd66d81::t_99cbbfb015ca32 745
+  s_c6630dfdd66d81::t_39abb36b39a66a 752
+  s_c6630dfdd66d81::t_67d746c2abb513 120-121,750-751,788-789,866
+  s_c6630dfdd66d81::t_87d0a4045138c0 800,804
+  s_c6630dfdd66d81::t_082e77a1e568b9 51-52
+  s_c6630dfdd66d81::t_e5c29cee946ce7 854-860
+  s_c6630dfdd66d81::t_2b2909c1913de3 790-796
+public/styles/site/show_page/_auto_mask.scss
+  s_c6630dfdd66d81::t_581933473e05d5 57-59,61-62
+  s_c6630dfdd66d81::t_22f1a6f245ceb3 55,60
+public/styles/site/mixins.scss
+  s_c6630dfdd66d81::t_95431ac78f6051 125-126,128-132,135-138,144-182
+  s_c6630dfdd66d81::t_81d52693d0e17b 134,139-140,142-143
+  s_c6630dfdd66d81::t_9b64ecae01198b 127,133,141
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/overview/DetectorCapabilityStrip.tsx
+  s_c6630dfdd66d81::t_2105ae5d0d1105 47-48
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/__tests__/__snapshots__/ImageInput.test.js.snap
+  s_c6630dfdd66d81::t_42b48a9bf9ac8d 10-14,16-34,36,50-51,72,77,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "1d37347566d06c7e4af205f8e52966deb5fcccca",
+  "prompts": {},
+  "sessions": {
+    "s_c6630dfdd66d81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "541c3a22-eb6a-4e27-b12a-d5301f79c326",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

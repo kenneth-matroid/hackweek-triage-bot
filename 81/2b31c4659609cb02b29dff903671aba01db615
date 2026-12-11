@@ -1,0 +1,16 @@
+common/src/shared_constants.ts
+  h_1155c4d52f4430 20
+src/python/matroid_utils/constants.py
+  h_1155c4d52f4430 204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "812b31c4659609cb02b29dff903671aba01db615",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

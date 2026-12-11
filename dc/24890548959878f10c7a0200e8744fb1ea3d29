@@ -1,0 +1,42 @@
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_80962bf954abbf::t_ecb66ff8bd1e38 21-42,921-939
+  s_80962bf954abbf::t_51bbbc9b9fa831 920
+  s_80962bf954abbf::t_d842b5977b2971 940-941
+matroid-web/src/legacy-components/frontend/components/feedback/FeedbackEditor.tsx
+  s_80962bf954abbf::t_5ee6ceabd9c968 66,223,1188
+  s_6fe488cd7bb972::t_06a2b18a5621fc 963
+  s_6fe488cd7bb972::t_c0cb1454026a18 974-975,986
+matroid-web/src/legacy-components/frontend/hooks/useMeasuredRef.ts
+  s_80962bf954abbf::t_67d02380e32324 3-6,12-15,17,20-24,39-41
+  s_80962bf954abbf::t_2f6ffb01811994 19
+  s_80962bf954abbf::t_dfda82032eb24c 1-2,7-11,16,18,25-38
+matroid-web/src/legacy-components/frontend/hooks/__tests__/useMeasuredRef.test.tsx
+  s_80962bf954abbf::t_55bc91b9b58c70 1-8,16-18,22-32,36-87
+  s_80962bf954abbf::t_2f6ffb01811994 9-15,19-21,33-35
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/PromptImageEditor.tsx
+  s_80962bf954abbf::t_5ee6ceabd9c968 13,53,207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "dc24890548959878f10c7a0200e8744fb1ea3d29",
+  "prompts": {},
+  "sessions": {
+    "s_6fe488cd7bb972": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d0b61ce9-b044-40ce-a2a3-9e4d82833d2b",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_80962bf954abbf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "317a076a-e975-44ec-84d2-1f56b6dcbb2b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

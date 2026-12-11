@@ -1,0 +1,19 @@
+models/src/RoleInstance.ts
+  s_c2f4dd37bf43c2::t_7b7e218f444a89 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "279bbb995f25251c50981bbf91a49efcdf98ad18",
+  "prompts": {},
+  "sessions": {
+    "s_c2f4dd37bf43c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2844b48-0d67-4e2f-9e08-061aaba05f70",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

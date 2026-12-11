@@ -1,0 +1,22 @@
+data-migration-service/src/migrations/20260909212516-remove-public-detector-retrain.ts
+  s_0f41f0e495390a::t_67d234ac5de4de 1,5-7,28-31,34-36,39,45-64,66-76,80-81
+  s_0f41f0e495390a::t_22199bf2e3a08f 77-79
+test/controller/public_api/redo_detector_authz_test.ts
+  s_0f41f0e495390a::t_67d234ac5de4de 90-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "8e3de93e43dbad2f07395f1c1062e460696a0c31",
+  "prompts": {},
+  "sessions": {
+    "s_0f41f0e495390a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52b70738-f3e4-4d45-b3cd-c0322ceca1d4",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

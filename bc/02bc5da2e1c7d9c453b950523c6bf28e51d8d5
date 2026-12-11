@@ -1,0 +1,49 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorInfoHeader.tsx
+  s_d8abc2335ab2be::t_d9e3df44e924ad 200-206
+  s_d8abc2335ab2be::t_27b8624903f8f7 3,13-14,198
+  s_d8abc2335ab2be::t_42ea1d012eaa1b 85,88-112,115,122-144,146-150,152-153
+  s_d8abc2335ab2be::t_a43bac7febbf10 12
+  s_d8abc2335ab2be::t_a6c6806f635c1c 36-37
+  s_d8abc2335ab2be::t_f55d84daa52c87 174-175,177-179
+  s_d8abc2335ab2be::t_f3c9901aa90ed5 55,87
+  s_d8abc2335ab2be::t_4e53885e12e452 7-9,113,145
+  s_d8abc2335ab2be::t_6c2e148041a400 2
+public/styles/site/_detector.scss
+  s_d8abc2335ab2be::t_a4ab6a5694b8de 425-426,438,450-451
+  s_d8abc2335ab2be::t_9d992806a268ef 458,460-461
+  s_d8abc2335ab2be::t_2efc91e4e37774 457
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorActionModals.tsx
+  s_d8abc2335ab2be::t_c0ff5f9352ef24 1-12,14-125
+  s_d8abc2335ab2be::t_7567724fcc92b0 13
+  s_d8abc2335ab2be::t_0e585114b41dec 126-127
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/DetectorInfoHeader.test.tsx
+  s_d8abc2335ab2be::t_3e17c248b5cc0d 83-85,88-90
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/useDetectorActions.ts
+  s_d8abc2335ab2be::t_7567724fcc92b0 19,37
+  s_d8abc2335ab2be::t_5274c71dca86d4 20-27,58
+  s_d8abc2335ab2be::t_e837e428e68ec8 1-18,28-36,38-57,59-72
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorRetrainButton.tsx
+  s_d8abc2335ab2be::t_19dd2f37ef9737 1-27,35-38,44-126
+  s_d8abc2335ab2be::t_9b423945be6b31 28
+  s_d8abc2335ab2be::t_1fee79f13b30ab 29-34,39-43
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/DetectorRetrainButton.test.tsx
+  s_d8abc2335ab2be::t_a9702dd130f852 65,74,97-109
+  s_d8abc2335ab2be::t_c1b098ee71a3e5 1-48,51,55-56,58-64,66-67,69-73,75-78,80-84,86-93,95-96,110,112-113
+  s_d8abc2335ab2be::t_c090e62a09719a 49-50,52-54,57,68,79,85,94,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "bc02bc5da2e1c7d9c453b950523c6bf28e51d8d5",
+  "prompts": {},
+  "sessions": {
+    "s_d8abc2335ab2be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c88431de-311b-4257-ba1c-b4e7bee453ab",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+matroid-web/src/components/PolygonSelectorTool.tsx
+  h_1155c4d52f4430 796-797
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2a1b654036d9922562680995f6637911db2ba21b",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/hooks/__tests__/useClipExport.test.tsx
+  s_811be70d19bfcb::t_a12dc045de1109 71-72,163-164
+matroid-web/src/legacy-components/frontend/hooks/useClipExport.ts
+  s_811be70d19bfcb::t_9691e6ff50f74d 239-243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "24fd0a9ba843923ea892e0771ad0497f099398ea",
+  "prompts": {},
+  "sessions": {
+    "s_811be70d19bfcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b214a622-ae64-4d10-93eb-72f5f15b8aee",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}

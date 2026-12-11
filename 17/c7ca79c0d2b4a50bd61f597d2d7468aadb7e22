@@ -1,0 +1,159 @@
+public/styles/site/_variables.scss
+  s_68166bc563dcde::t_f11ee699448f52 21
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_e397e87e0bd017::t_33102dfc3b2307 104
+  s_6a20743e71d90d::t_4a236240bab9da 20-21
+  s_e397e87e0bd017::t_1e2c043068aa7d 2,7-16,24,40,204
+  s_e397e87e0bd017::t_97b9f0ab65b52f 78-86
+  s_6a20743e71d90d::t_bd756d8d59ce07 53-58
+  s_6a20743e71d90d::t_2f57589c692aef 3
+  s_6a20743e71d90d::t_5c78e69402019b 178
+  s_6a20743e71d90d::t_efa421216d2923 162-171
+  s_e397e87e0bd017::t_1010b445d58e54 1
+  s_e397e87e0bd017::t_444874c946b80e 25-27,37-39
+  s_e397e87e0bd017::t_72e06fadd00e85 87-89,101-103
+  s_6a20743e71d90d::t_1130ced76eb12d 172-177
+  s_e397e87e0bd017::t_c9a80d7b52e3e5 205-206
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/MultiFocusAreaToggleButton.test.tsx
+  s_e5426f0b236845::t_449e49ef9be9dc 34
+  s_e5426f0b236845::t_9109aabd5852be 1-33,35-98
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/focusAreaHelpers.test.ts
+  s_e397e87e0bd017::t_6d7bbfe47e4160 3
+  s_e397e87e0bd017::t_3accd6c55922c3 21,24,30,33,36,39,42,48,51,58,63-99
+  s_e397e87e0bd017::t_151752a93f93a3 1-2
+  s_e397e87e0bd017::t_82bf2104a7d5c5 4-6,18-20
+  s_e397e87e0bd017::t_a100299b750412 22-23
+  s_e397e87e0bd017::t_6d5f902e25183a 25-29
+  s_e397e87e0bd017::t_03bc2ef01829a4 31-32
+  s_e397e87e0bd017::t_d0561007d93ed9 34-35
+  s_e397e87e0bd017::t_11f45f72f30f20 37-38
+  s_e397e87e0bd017::t_cd7d7d614e3d1c 40-41
+  s_e397e87e0bd017::t_363d05560ec1ab 43-47
+  s_e397e87e0bd017::t_18c86ff1286cfd 49-50
+  s_e397e87e0bd017::t_8bf06160bdb084 52-57
+  s_e397e87e0bd017::t_81d78cd3c11986 59-62
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaToggleButton.test.tsx
+  s_e397e87e0bd017::t_6ec495c81c265b 29,105
+  s_e397e87e0bd017::t_6c52bd1ff5cf99 16-17,21-23,31-104
+  s_e397e87e0bd017::t_14cf839b5c5a95 13-15
+  s_e397e87e0bd017::t_769e9f65b927bf 18-20
+  s_e397e87e0bd017::t_ea3076f890c7fb 24-28
+  s_e397e87e0bd017::t_62842e56cca3a7 30
+  s_e397e87e0bd017::t_a2f7939e2b1160 106
+AGENTS.md
+  s_e397e87e0bd017::t_19dfdf038865f1 85
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/FocusAreaOverlay.test.tsx
+  s_e397e87e0bd017::t_6250fccc2ee26c 27
+  s_e397e87e0bd017::t_a8310bf5f4a2f6 79
+  s_e397e87e0bd017::t_d563b3dc4bf373 9
+  s_6a20743e71d90d::t_187ea5920c9710 33,39,47,49-73,81,87,89,92,101,106,108
+  s_6a20743e71d90d::t_f254774d5adc81 5-8
+  s_6a20743e71d90d::t_450808651fd5c7 2-4
+  s_e397e87e0bd017::t_44805c90dbd092 10-12,24-26
+  s_6a20743e71d90d::t_a2a287fee1bbb2 34-38
+  s_6a20743e71d90d::t_c7493d9ac6c8c5 40-42,44-46
+  s_6a20743e71d90d::t_431dd99c023771 48
+  s_6a20743e71d90d::t_24fdea47b2111a 82-86
+  s_6a20743e71d90d::t_794239630b9ccd 88
+  s_6a20743e71d90d::t_fc99ebf15974be 90-91
+  s_6a20743e71d90d::t_e5f21d19ddd740 93-95,98-100
+  s_6a20743e71d90d::t_a2982117babec6 102-105
+  s_6a20743e71d90d::t_45f7f6b82737dd 107
+  s_6a20743e71d90d::t_faa2507f4f41a4 109
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionView.tsx
+  s_e397e87e0bd017::t_8078092ae4466d 37
+  s_e397e87e0bd017::t_a161a8ddafade5 471-477
+  s_6a20743e71d90d::t_20ad56f6959573 2
+  s_e397e87e0bd017::t_4dc1c7030bc043 34-36
+  s_e397e87e0bd017::t_ae091a60a144c4 468-470
+  s_e397e87e0bd017::t_b000904458a8a8 478
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_6a20743e71d90d::t_1898f0ea3e6f15 2486-2490
+  s_e397e87e0bd017::t_dc0d3e2b850d32 422-423,999-1000
+  s_e397e87e0bd017::t_c3a50d4f30b3c1 1814-1821
+  s_e397e87e0bd017::t_3a4e393d95b2d7 153
+  s_e397e87e0bd017::t_d68735da5d880a 947-948,953-954
+  s_e397e87e0bd017::t_3d023ccc00ae34 150-152
+  s_e397e87e0bd017::t_d79c728998c5c8 154
+  s_e397e87e0bd017::t_136c344e599d75 1811-1813
+  s_e397e87e0bd017::t_6526f2f75f5fce 1822-1823
+  s_6a20743e71d90d::t_688be17b5d651d 2483-2485
+  s_6a20743e71d90d::t_57de971c942486 2491-2493
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/MultiFocusAreaToggleButton.tsx
+  s_e5426f0b236845::t_2fe7a5fb5764e3 1-92
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_6a20743e71d90d::t_02b7d8d35e069b 997
+  s_e397e87e0bd017::t_b024099de4cfb0 1030,1033,1036
+  s_6a20743e71d90d::t_51fdffd0c1c436 998-1029,1031-1032,1034-1035,1037-1110
+  s_6a20743e71d90d::t_84156865b43247 1111
+  s_6a20743e71d90d::t_d858257d568396 1112-1113
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/focusAreaHelpers.ts
+  s_e397e87e0bd017::t_210b3489736f4f 2
+  s_e397e87e0bd017::t_bab972a03369ee 4,9,27-48
+  s_e397e87e0bd017::t_2b3fc194ded40d 1
+  s_e397e87e0bd017::t_7fb84cc7b7fa9d 3
+  s_e397e87e0bd017::t_7d8072d7abb0de 5-8
+  s_e397e87e0bd017::t_38053e0b53fb70 10-12,24-26
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/FocusAreaToggleButton.tsx
+  s_e5426f0b236845::t_3ab75853bfa983 2-21,42,54,79-87,106
+  s_e397e87e0bd017::t_9754cc4d5832f7 32-35,52-53,55-67,92-105
+  s_e5426f0b236845::t_8677225d5ef6e3 1
+  s_e5426f0b236845::t_ed90180475bdcf 107-109
+public/styles/site/streams_page/_detections_slider.scss
+  s_68166bc563dcde::t_804e8cf7b1110c 1003,1007
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx
+  s_2a2f19ba3314be::t_2925f373a5d3c9 513,519,522,526,531
+  s_2a2f19ba3314be::t_62a76be609524f 158,164-180
+  s_2a2f19ba3314be::t_e4d0b063b08360 219,236,249-251,253
+  s_2a2f19ba3314be::t_33770bee90291a 318
+  s_2a2f19ba3314be::t_1a216beca353a1 395,403,406,423
+  s_2a2f19ba3314be::t_a6553eed65b5d4 375-376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "17c7ca79c0d2b4a50bd61f597d2d7468aadb7e22",
+  "prompts": {},
+  "sessions": {
+    "s_2a2f19ba3314be": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e3650437-b06f-4453-b8f3-ecb7fb209b08",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_68166bc563dcde": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b54c3835-a463-412c-a5e7-b03d963c521d",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_6a20743e71d90d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ea00fed-1621-426a-a73e-6f9f50aa2060",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_e397e87e0bd017": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75b98a32-36e0-4b90-bc18-0e1634174406",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    },
+    "s_e5426f0b236845": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f26081f5-e4fc-4e60-af81-2ac911aaa118",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

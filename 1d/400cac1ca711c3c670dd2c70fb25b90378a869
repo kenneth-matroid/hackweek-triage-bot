@@ -1,0 +1,19 @@
+lib/src/detector/delete_detector.js
+  s_8ef9e8f793bd82::t_f23c4b329fdf7f 330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1d400cac1ca711c3c670dd2c70fb25b90378a869",
+  "prompts": {},
+  "sessions": {
+    "s_8ef9e8f793bd82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4374629-615c-4886-bab5-b3ec92d53b38",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

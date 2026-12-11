@@ -1,0 +1,16 @@
+matroid-web/src/templates/components/feeds/StreamFPSSelectorWithoutLabel.tsx
+  h_1155c4d52f4430 119-124,126,301-302,317
+public/styles/site/_streams.scss
+  h_1155c4d52f4430 751
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "72b1c6f95e696b547464752e71c7b574ebbfb7a7",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

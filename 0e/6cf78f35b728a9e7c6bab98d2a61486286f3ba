@@ -1,0 +1,23 @@
+test/controller/api/detector/get_descendant_detectors_test.ts
+  s_5acdaa06dcc988::t_8d801009f2b19a 11-12,69-88,102-107,208-218
+  s_5acdaa06dcc988::t_afdb3ce8fecf94 219
+routes/src/api/detector/get_descendant_detectors.ts
+  s_5acdaa06dcc988::t_5b397a59c1d4ac 52
+  s_5acdaa06dcc988::t_e4c6196f751900 4,9-12,14-15,38,58,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e6cf78f35b728a9e7c6bab98d2a61486286f3ba",
+  "prompts": {},
+  "sessions": {
+    "s_5acdaa06dcc988": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b30f616-ddea-4983-bd9f-9f83fdeddbb8",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

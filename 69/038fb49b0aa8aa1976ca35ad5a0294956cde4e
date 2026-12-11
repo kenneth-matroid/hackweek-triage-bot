@@ -1,0 +1,26 @@
+routes/src/api/detector/new_studio/get_dataset.ts
+  s_ebbef52e2fbbd4::t_cd88dc553424bb 90-93,124-126
+test/controller/api/detector/new_studio/get_dataset_test.ts
+  s_ebbef52e2fbbd4::t_fc89058bcf37c1 1795-1796,1799-1800,1804,1842-1853
+  s_ebbef52e2fbbd4::t_2a4a509771ae63 1854
+test/controller/api/detector/export_import/export_detector_test.ts
+  s_ebbef52e2fbbd4::t_fc89058bcf37c1 268-270,272-279
+  s_ebbef52e2fbbd4::t_cd88dc553424bb 83-89,117,271
+  s_ebbef52e2fbbd4::t_4b02ee57398c24 267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "69038fb49b0aa8aa1976ca35ad5a0294956cde4e",
+  "prompts": {},
+  "sessions": {
+    "s_ebbef52e2fbbd4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2d10a7a-32c1-45ac-bd21-4cad90d48d95",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

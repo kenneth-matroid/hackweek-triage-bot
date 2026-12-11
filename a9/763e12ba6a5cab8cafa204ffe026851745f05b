@@ -1,0 +1,28 @@
+routes/src/api/detector/get_descendant_detectors.ts
+  s_5acdaa06dcc988::t_30b1e5d20311fd 1-65
+routes/src/web/index.js
+  s_5acdaa06dcc988::t_30b1e5d20311fd 748-752
+  s_5acdaa06dcc988::t_383522eded3323 747
+test/controller/index_test.js
+  s_5acdaa06dcc988::t_5dc45571203470 24
+  s_5acdaa06dcc988::t_30b1e5d20311fd 753-758
+test/controller/api/detector/get_descendant_detectors_test.ts
+  s_5acdaa06dcc988::t_1c555e85775497 1-194,196-199
+  s_5acdaa06dcc988::t_91abbe7d140b10 195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9763e12ba6a5cab8cafa204ffe026851745f05b",
+  "prompts": {},
+  "sessions": {
+    "s_5acdaa06dcc988": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b30f616-ddea-4983-bd9f-9f83fdeddbb8",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

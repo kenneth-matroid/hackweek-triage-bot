@@ -1,0 +1,69 @@
+node-task-scheduler/src/scheduler/workers/cleanup_transient_datasets.ts
+  s_e6a0303b6f9b56::t_137c98ee5405d6 1-34
+test/controller/api/detector/new_studio/create_network_dataset_test.ts
+  s_e6a0303b6f9b56::t_70bb4f06449eb4 19
+  s_e6a0303b6f9b56::t_532d9616ae40cd 117
+  s_e6a0303b6f9b56::t_3680f2e0c6597f 22
+  s_e6a0303b6f9b56::t_29b7fe38816cec 114-116,118-120
+routes/src/api/spatial_inspection/finalize.ts
+  s_e6a0303b6f9b56::t_ec03438465a9a1 141-142,147-148,260
+  s_e6a0303b6f9b56::t_886eaad0fa6684 246-251
+  s_e6a0303b6f9b56::t_6920cc1f116137 5
+node-task-scheduler/AGENTS.md
+  s_e6a0303b6f9b56::t_af37277fb4fb8c 24
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  s_e6a0303b6f9b56::t_63829fd7c9b8d3 12
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_e6a0303b6f9b56::t_7b73dcd4a75c99 773
+  s_e6a0303b6f9b56::t_72f5a7d24fd305 705-710
+  s_e6a0303b6f9b56::t_3680f2e0c6597f 35
+  s_e6a0303b6f9b56::t_532d9616ae40cd 751
+  s_e6a0303b6f9b56::t_350529ea68142f 747,754
+node-task-scheduler/src/scheduler/scheduler.ts
+  s_e6a0303b6f9b56::t_25edd17c15e2e5 25
+  s_e6a0303b6f9b56::t_a3ae4863b149f5 17
+  s_e6a0303b6f9b56::t_a2bacf3623ce82 170-172
+  s_e6a0303b6f9b56::t_3b46a0f827b94f 96-107
+  s_e6a0303b6f9b56::t_949fdcb4093958 210
+  s_e6a0303b6f9b56::t_05930a3e234372 95
+routes/src/api/detector/new_studio/utils.ts
+  s_e6a0303b6f9b56::t_caf6fc41a1daa1 108,114
+  s_e6a0303b6f9b56::t_1b15c626691522 143
+routes/src/api/detector/new_studio/create_network_dataset.ts
+  s_e6a0303b6f9b56::t_f1231fed9bee92 5-6
+  s_e6a0303b6f9b56::t_f3ecf9fb472a62 3-4,7,18,29
+types/schemas.ts
+  s_e6a0303b6f9b56::t_8b82ac78ed7b5e 1276
+models/src/NetworkDataset.ts
+  s_e6a0303b6f9b56::t_71e5fa60fc07ac 47
+  s_e6a0303b6f9b56::t_53f1c2214315b7 147-151
+  s_e6a0303b6f9b56::t_d4d6dfc318e495 185-186
+node-task-scheduler/test/cleanup-transient-datasets/cleanup_transient_datasets.test.ts
+  s_e6a0303b6f9b56::t_6bf28123f631d1 50-56
+  s_e6a0303b6f9b56::t_cb13b888a80e0b 19-20,22-23
+  s_e6a0303b6f9b56::t_b8122f1f3483fe 1-18,24-49,57-164
+  s_e6a0303b6f9b56::t_8777d87d512b30 21
+node-task-scheduler/src/scheduler/queues/cleanup_transient_datasets.ts
+  s_e6a0303b6f9b56::t_c83609d929a03f 1-16
+node-task-scheduler/src/scheduler/jobs/cleanup_transient_datasets/cleanup_transient_datasets.ts
+  s_e6a0303b6f9b56::t_ec03438465a9a1 20-21
+  s_e6a0303b6f9b56::t_2851d19f410b82 1-19,22-42
+scripts/mongoose_types/json_schemas/NetworkDataset.json
+  s_e6a0303b6f9b56::t_dbadbbe5bd93b3 115-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a0123db30ff9f896f6287c57616ebe2881bf76bf",
+  "prompts": {},
+  "sessions": {
+    "s_e6a0303b6f9b56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98093559-eff4-435b-a599-c8cce0124bb5",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

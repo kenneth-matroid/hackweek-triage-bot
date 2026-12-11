@@ -1,0 +1,20 @@
+test/system/pom/stream.py
+  s_4be44178f4abd6::t_c8520f0949b662 103,107,110
+  s_4be44178f4abd6::t_07a7128932aa7e 97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "d8f6a54099729095600bde1c57bbe0254fab7aeb",
+  "prompts": {},
+  "sessions": {
+    "s_4be44178f4abd6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d26df32b-0dca-455d-a942-fe14d982a6d5",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

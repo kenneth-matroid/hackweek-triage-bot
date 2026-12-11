@@ -1,0 +1,20 @@
+matroid-web/src/legacy-components/frontend/components/create_detector/__tests__/CreateDetectorForm.test.tsx
+  s_10b3efcc8c8cec::t_01fbb55712c102 591
+  s_10b3efcc8c8cec::t_dfd459279b683a 37-43,592-623
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "8c00893f64e3769b873d570644c15ceee7e914ce",
+  "prompts": {},
+  "sessions": {
+    "s_10b3efcc8c8cec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39637c0b-bb6e-484a-865f-f50107c4f781",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}

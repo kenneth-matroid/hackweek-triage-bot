@@ -1,0 +1,20 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_form/__tests__/NewStreamButtons.test.tsx
+  s_440c7dd0dfe90a::t_a898a924ab6b50 2-3,5-6,26-38
+  s_440c7dd0dfe90a::t_14db878c811d4e 39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1d2774b8de3c753e17ebcc20d4824c578d1ec676",
+  "prompts": {},
+  "sessions": {
+    "s_440c7dd0dfe90a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aab65dcb-019c-4707-966b-150ff41435c0",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

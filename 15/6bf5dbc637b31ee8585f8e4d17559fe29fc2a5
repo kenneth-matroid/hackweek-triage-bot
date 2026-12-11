@@ -1,0 +1,14 @@
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  h_1155c4d52f4430 817-818,824-826
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "156bf5dbc637b31ee8585f8e4d17559fe29fc2a5",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

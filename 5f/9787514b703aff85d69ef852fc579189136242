@@ -1,0 +1,19 @@
+test/controller/api/collections/add_results_to_class_test.js
+  s_75468af5a4567e::t_2e7134678af109 461-462,527-529
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f9787514b703aff85d69ef852fc579189136242",
+  "prompts": {},
+  "sessions": {
+    "s_75468af5a4567e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f32d612e-15f1-43ec-98ac-506bcf960235",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

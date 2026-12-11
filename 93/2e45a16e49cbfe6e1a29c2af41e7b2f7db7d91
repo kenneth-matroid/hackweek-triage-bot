@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  s_6f2830001d9765::t_79aa9e292f3dea 116
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateDatasetImageGrid.test.tsx
+  s_6f2830001d9765::t_34d5e650e41346 217,229-232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "932e45a16e49cbfe6e1a29c2af41e7b2f7db7d91",
+  "prompts": {},
+  "sessions": {
+    "s_6f2830001d9765": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68e892ec-b528-4292-8eff-eb66b51cfe2a",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+common/src/shared_constants.ts
+  s_1ff6c72c4724a2::t_0fcad1da0e4f68 189,312
+test/controller/lib/shared_utils_test.js
+  s_1ff6c72c4724a2::t_47e62268777cee 87,97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f0a96a160ae329b0916da58fd4f7a45e17b27f8",
+  "prompts": {},
+  "sessions": {
+    "s_1ff6c72c4724a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

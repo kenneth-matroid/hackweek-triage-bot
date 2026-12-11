@@ -1,0 +1,19 @@
+webpack.config.base.js
+  s_766d277841df4e::t_2032ae96ac0719 163-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "96194e2e04a9787a78baad850f42a8bb9e7165a1",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

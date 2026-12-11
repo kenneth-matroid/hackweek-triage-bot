@@ -1,0 +1,31 @@
+data-migration-service/test/migrations/network-backfill-labels-from-classes-for-failed.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,53
+data-migration-service/test/migrations/sync-network-output-classes-and-labels.test.ts
+  s_d53809c891c111::t_fa398c1a987dfd 7,38
+data-migration-service/test/migrations/labels-field-for-custom-detectors-v2.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,52
+data-migration-service/test/helpers/legacy_network.ts
+  s_d53809c891c111::t_f108c8f426924c 1-36
+data-migration-service/test/migrations/network-backfill-labels-from-existing-fields-for-failed.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,69,79,90,101,110,120,253,260,311,362,478
+data-migration-service/test/migrations/network-backfill-labels-from-existing-fields.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,52,61,71,81,89,99,221,227,277,321,435
+data-migration-service/test/migrations/network-backfill-labels-from-classes.test.ts
+  s_d53809c891c111::t_fd2f75f8c1a6c7 8,52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af27a0e38d838b153fa59211c3ad761210d2d694",
+  "prompts": {},
+  "sessions": {
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

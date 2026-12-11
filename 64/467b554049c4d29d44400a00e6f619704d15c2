@@ -1,0 +1,26 @@
+routes/src/api/user/update_user.js
+  s_212ef9e0b175a8::t_e1625f86f15135 351-354
+  s_212ef9e0b175a8::t_03be7a9056a182 334-341
+  s_212ef9e0b175a8::t_093bf27ed48d91 355
+test/controller/api/user/update_user_test.js
+  s_212ef9e0b175a8::t_6adce9d912c64e 594
+  s_212ef9e0b175a8::t_c7d06d46c83291 620
+  s_212ef9e0b175a8::t_5165a8fe13b40f 506
+  s_212ef9e0b175a8::t_d1b4d98df33204 590-593,595-619,621
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64467b554049c4d29d44400a00e6f619704d15c2",
+  "prompts": {},
+  "sessions": {
+    "s_212ef9e0b175a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3caf0c18-72df-4fc4-acdc-34c2e69bf57b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}

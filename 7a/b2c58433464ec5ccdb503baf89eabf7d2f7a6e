@@ -1,0 +1,14 @@
+routes/src/api/spatial_inspection/finalize.ts
+  h_1155c4d52f4430 234-238,241-253,294-297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "7ab2c58433464ec5ccdb503baf89eabf7d2f7a6e",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

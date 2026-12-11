@@ -1,0 +1,32 @@
+common/src/client/frontend_utils.ts
+  s_91034c9660716b::t_cc631d12a27648 39-43,645,647-649
+matroid-web/src/views/streams/components/task_form/ScheduleLabelSelect.tsx
+  s_91034c9660716b::t_cc631d12a27648 18,34,41-45
+matroid-web/src/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_91034c9660716b::t_0fdaa5ec0b84cc 47
+  s_91034c9660716b::t_cc631d12a27648 4-7,34-45,74,91-94
+common/src/client/region_areas.ts
+  s_91034c9660716b::t_0fdaa5ec0b84cc 152
+  s_91034c9660716b::t_cc631d12a27648 24,35-36
+matroid-web/src/components/PolygonSelectorTool.tsx
+  s_91034c9660716b::t_0fdaa5ec0b84cc 650-652
+  s_91034c9660716b::t_cc631d12a27648 27,250,494,548,620,745,837,959
+matroid-web/src/queries/monitorings/api.ts
+  s_91034c9660716b::t_cc631d12a27648 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5faecb1bed3c363cfb7a0f6c7331ec30dd3a70ba",
+  "prompts": {},
+  "sessions": {
+    "s_91034c9660716b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f913d670-03a0-46d0-be1c-f4cbefcf22fb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

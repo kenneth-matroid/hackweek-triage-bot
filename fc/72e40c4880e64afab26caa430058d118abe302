@@ -1,0 +1,20 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  h_1155c4d52f4430 134
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateTestingTab.tsx
+  h_1155c4d52f4430 31,126-150,152-184,186-200,202-222,224
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateDatasetImageGrid.test.tsx
+  h_1155c4d52f4430 193
+public/styles/site/_create_detector_form.scss
+  h_1155c4d52f4430 794
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "fc72e40c4880e64afab26caa430058d118abe302",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

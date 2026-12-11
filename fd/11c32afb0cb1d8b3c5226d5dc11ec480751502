@@ -1,0 +1,22 @@
+routes/src/api/detector/create_custom_detector.ts
+  s_d53809c891c111::t_3f2150e83d9b5c 171-174
+test/controller/api/detector/create_custom_detector_test.ts
+  s_d53809c891c111::t_64aa197d15646f 29,31-34,246-251
+  s_d53809c891c111::t_bba225c4dc9404 252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fd11c32afb0cb1d8b3c5226d5dc11ec480751502",
+  "prompts": {},
+  "sessions": {
+    "s_d53809c891c111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c9d352-4c6b-4f6a-b93d-83765e353f5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

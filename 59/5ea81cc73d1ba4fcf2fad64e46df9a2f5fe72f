@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamSettingsModalContainer.tsx
+  s_171f2597e37776::t_ecbdfee8d80280 2
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/StreamSettingsModal.test.tsx
+  s_171f2597e37776::t_df53602b44d3a3 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "595ea81cc73d1ba4fcf2fad64e46df9a2f5fe72f",
+  "prompts": {},
+  "sessions": {
+    "s_171f2597e37776": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e06d455f-a1e0-4256-a4bb-28d6259315cb",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+node-task-scheduler/test/cleanup/cleanup.test.ts
+  s_47aee6be799b1b::t_65fb7507a71c94 8,1050-1129
+  s_47aee6be799b1b::t_7bfdd239e93478 1130
+data-migration-service/src/migrations/20261119195737-cleanup-policy-decision-dependent.ts
+  s_47aee6be799b1b::t_791e103ad0e0bf 11,13-14,30-36,38-39,45-49
+  s_47aee6be799b1b::t_1a50156a3a3a1e 1-10,12,15-29,37,40-44
+data-migration-service/test/migrations/cleanup-policy-decision-dependent.test.ts
+  s_47aee6be799b1b::t_8d60dc5dc53963 2-6,8,10-19,21-44,48-78,80,82,88-90,92-106,108-112,124-126
+  s_47aee6be799b1b::t_1cda050945ac10 45-47
+  s_47aee6be799b1b::t_791e103ad0e0bf 1,7,9,20,79,81,83-87,91,107,113-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c8845fcf400535f55fefe1faec2a451a3a3353e",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

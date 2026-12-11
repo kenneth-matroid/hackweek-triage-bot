@@ -1,0 +1,21 @@
+routes/src/api/detector/dataset_finalization.ts
+  s_8c8400eac676c5::t_09cb6ea8df876c 22,78
+routes/src/utils/datasetSplitUtils.ts
+  s_8c8400eac676c5::t_f84512e3a19755 84-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "8f2cee8fc9599e783d459ded46e7f227c8af6979",
+  "prompts": {},
+  "sessions": {
+    "s_8c8400eac676c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5e5d4da-5c7d-4988-a42c-14f29ac1e905",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

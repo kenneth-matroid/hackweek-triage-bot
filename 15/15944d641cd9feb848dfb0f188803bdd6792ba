@@ -1,0 +1,20 @@
+matroid-web/src/legacy-components/frontend/components/shared/StreamClipDownloadModal.tsx
+  s_e7eb86a14e5a1d::t_5dbecb967d0516 166-168,172,179,183,190,192,199,201,214,359-364
+  s_e7eb86a14e5a1d::t_5e2ac7489c36a5 365
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "1515944d641cd9feb848dfb0f188803bdd6792ba",
+  "prompts": {},
+  "sessions": {
+    "s_e7eb86a14e5a1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9bcdd464-8122-4054-935b-aea85e01da5b",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

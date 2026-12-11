@@ -1,0 +1,43 @@
+routes/src/api/feed/detection/detection_notify.js
+  s_2d970a44f728b5::t_979500d157898c 159
+  s_2d970a44f728b5::t_26002aa8519695 167-168
+  s_2d970a44f728b5::t_7e0ae44dcf3587 197-198
+  s_2d970a44f728b5::t_d7d52e7b8b7c5b 31
+  s_2d970a44f728b5::t_e06c421a0290a7 139
+  s_2d970a44f728b5::t_c91c9fc738714e 105
+  s_2d970a44f728b5::t_48804e33117eaa 2
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_2d970a44f728b5::t_97383e00f3548c 279-286
+  s_2d970a44f728b5::t_6bf4a83845a2f8 594-595
+  s_2d970a44f728b5::t_9840d41fe54eab 51
+routes/src/api/feed/detection/helpers.js
+  s_2d970a44f728b5::t_0068cd667776a2 8-10,12
+test/controller/api/feed/detection/detection_notify_test.js
+  s_2d970a44f728b5::t_4c08876ae6058c 12-14
+  s_2d970a44f728b5::t_05137bddb40a5c 414
+  s_2d970a44f728b5::t_6533bd6a472230 417-418
+  s_2d970a44f728b5::t_fe063231757e9a 710,717,720
+  s_2d970a44f728b5::t_b3cac33caa0294 17
+  s_2d970a44f728b5::t_68d90ef631518c 460,503,549,566,614,675-678
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_2d970a44f728b5::t_d374f341fda56b 352,362-364,813,910,912,914-916
+  s_2d970a44f728b5::t_a00ef37d0dc05d 31
+test/controller/index_test.js
+  s_2d970a44f728b5::t_505696bb7f82f5 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "2a316a45394ded89aba94d78b040c7572710b0d7",
+  "prompts": {},
+  "sessions": {
+    "s_2d970a44f728b5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebccadd5-2d54-4039-9afa-43ced8dd5cf3",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

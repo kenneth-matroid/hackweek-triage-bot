@@ -1,0 +1,26 @@
+matroid-web/src/legacy-components/frontend/queries/monitorings/api.ts
+  s_f3dff73d6f7808::t_4ae77ae951226f 2,13-14,20
+common/src/client/region_areas.ts
+  s_f3dff73d6f7808::t_4ae77ae951226f 124-125,129-141,154
+common/src/client/region_areas.test.ts
+  s_f3dff73d6f7808::t_f2cd51427898b1 31-33,45,48-69,71-82
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringForm.tsx
+  s_f3dff73d6f7808::t_4ae77ae951226f 67
+  s_f3dff73d6f7808::t_8967924cc2e8fb 416-418
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2e598c26d01c28456d385cdc4b408a65a2de0db5",
+  "prompts": {},
+  "sessions": {
+    "s_f3dff73d6f7808": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df0d358f-d01c-472e-863a-8ce89b6d76d8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

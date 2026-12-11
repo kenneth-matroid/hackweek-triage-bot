@@ -1,0 +1,19 @@
+routes/src/api/spatial_inspection/finalize.ts
+  s_7113834f9369ba::t_4ce33339ee42d4 140-141,146-147,256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "40cdec3e31301cb74b0bfbc4eea41ac8608dba88",
+  "prompts": {},
+  "sessions": {
+    "s_7113834f9369ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc96d420-e607-463c-bf37-aec5ec41ddd8",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.github/actions/monthly_package_update/action.yml
+  h_1155c4d52f4430 65,67
+.yarnrc.yml
+  h_1155c4d52f4430 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e14910e66944fa8055fc48cabd4d2f18557f9e9c",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

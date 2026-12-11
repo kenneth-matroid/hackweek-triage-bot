@@ -1,0 +1,27 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/ViewerControls.test.js
+  s_766d277841df4e::t_e9cf5ab41cef2d 387
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/ViewerTimePicker.test.tsx
+  s_766d277841df4e::t_e9cf5ab41cef2d 84,86,92,94,108,112,116,130
+matroid-web/src/legacy-components/frontend/helpers/fullscreen.ts
+  s_766d277841df4e::t_e8863523ba2442 15-19
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_766d277841df4e::t_2d3c9e3bdbf24f 1556-1557,1560-1565,1567-1595,1597-1598,1601-1602,1606,1610,1612-1617,1619-1628,1630-1675,1677-1684,1687-1694,1696-1713,1716-1809,1814-1834,1837
+  s_766d277841df4e::t_f55beb60a11198 1838
+  s_766d277841df4e::t_f40ec4c3a1dfb7 3,76-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "c4fae2878a9b729de24acbcee4bf3003526e4855",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionGridDisplay.tsx
+  s_6f9d0b79b7f96d::t_ab90a6c3dc102a 484-497
+  s_6f9d0b79b7f96d::t_612e924c7687f6 109-112,136-137,339,347,349-350,368,418-429,432-433,435,449,482-483,636-645,654,656,689-691
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_6f9d0b79b7f96d::t_4de7d9ec08f157 2675-2695
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionGridView.tsx
+  s_6f9d0b79b7f96d::t_8403bf852fe903 148-149,202,416
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionViewContainer.test.tsx
+  s_6f9d0b79b7f96d::t_4de7d9ec08f157 170-179,210-215,217-223,225-239,243-246,250-252
+  s_6f9d0b79b7f96d::t_13f67f05063684 207-209,216,224,240-242,247-249,253-254
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplay.test.tsx
+  s_6f9d0b79b7f96d::t_4de7d9ec08f157 1058
+  s_6f9d0b79b7f96d::t_13f67f05063684 1036-1057,1059-1073
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_6f9d0b79b7f96d::t_c6936e46ba56d8 280-281,440,1053,1123,1949,2009
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionViewContainer.tsx
+  s_6f9d0b79b7f96d::t_c6936e46ba56d8 158,407-429
+  s_6f9d0b79b7f96d::t_1ae26ab5db3109 145
+  s_6f9d0b79b7f96d::t_8403bf852fe903 63,100,132,511,744
+  s_6f9d0b79b7f96d::t_b032a5a22bcf82 430-431
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ba88c9222b087e2a10ca98ce7c8932beb645f187",
+  "prompts": {},
+  "sessions": {
+    "s_6f9d0b79b7f96d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "879778cb-33bd-40a6-b9b9-f87191062430",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

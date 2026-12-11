@@ -1,0 +1,29 @@
+routes/src/public_api/monitorings/watch_monitoring.ts
+  s_47aee6be799b1b::t_a8efc047c3e0ea 160-194
+  s_47aee6be799b1b::t_abd7df367c25ea 295-299
+  s_47aee6be799b1b::t_2ba0011c06aafa 313-314
+test/controller/public_api/monitorings/watch_monitoring_test.ts
+  s_47aee6be799b1b::t_fb0f7a7b9f2972 80
+  s_47aee6be799b1b::t_beb4d172401509 104
+  s_47aee6be799b1b::t_6595b5735f42ed 7-16
+  s_47aee6be799b1b::t_4e299507e6e925 1-6,17-39,43-44,46-74,78-79,81-103,105-116
+  s_47aee6be799b1b::t_0892bd07755096 40-42
+  s_47aee6be799b1b::t_95a5492ecf0825 75-77
+  s_47aee6be799b1b::t_fb04dfbdcf657e 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a15a2df121c6d13246df3d43cd7d5dca3bf7f728",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}

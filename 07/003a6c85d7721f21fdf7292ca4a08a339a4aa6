@@ -1,0 +1,24 @@
+test/controller/public_api/redo_detector_test.ts
+  s_a367fdc464db8e::t_51743dcce7abc7 57-70,97,197-202,205-213
+  s_a367fdc464db8e::t_6da880b4c99728 203-204
+  s_a367fdc464db8e::t_7f84fdb8a91b99 214-215
+lib/src/detector/redo_detector.js
+  s_a367fdc464db8e::t_88d2aa0e09df15 53-56,58
+  s_a367fdc464db8e::t_5f85c02b78ccc3 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "07003a6c85d7721f21fdf7292ca4a08a339a4aa6",
+  "prompts": {},
+  "sessions": {
+    "s_a367fdc464db8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "027a967a-1f29-4387-b3a0-b62414f87a5b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/CreateMonitoringButton.test.tsx
+  s_085df0c271b08b::t_28afe7ba749945 111-117,120-127
+  s_085df0c271b08b::t_43af2dba8c6310 118-119
+matroid-web/src/legacy-components/frontend/views/streams/components/CreateMonitoringButton.tsx
+  s_085df0c271b08b::t_2c9e907c905677 39-40
+  s_085df0c271b08b::t_3e9b7d5350b0c7 41-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "5d92d9f580e22d3350ba0966ace5309754b89726",
+  "prompts": {},
+  "sessions": {
+    "s_085df0c271b08b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eab92527-be12-4385-84c4-18fd434355c3",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

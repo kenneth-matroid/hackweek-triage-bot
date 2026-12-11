@@ -1,0 +1,24 @@
+test/controller/api/detector/dataset_finalization_test.ts
+  s_1188026b967788::t_9b6b5e0d8a77a8 34-44
+  s_1188026b967788::t_67bcdd04f69f69 189,198-218,220-222,229-234,238-240,246-248
+  s_1188026b967788::t_bcb1f3561a9bb1 395-442
+  s_1188026b967788::t_adf32cfa3a93c7 148-171,176
+routes/src/api/detector/dataset_finalization.ts
+  s_1188026b967788::t_1655dd130f1832 14,18,50-64,91-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "92072333774e21d9c26c77225bdada7bccbf54c3",
+  "prompts": {},
+  "sessions": {
+    "s_1188026b967788": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d6fcce4-f5ce-43f8-ac47-9155472fdc5e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/retrainAccess.test.ts
+  s_2afea9510d05ef::t_6c042766bbbc12 52-69
+test/controller/lib/shared_utils_test.js
+  s_2afea9510d05ef::t_6c042766bbbc12 124-154
+matroid-web/src/legacy-components/frontend/components/detector_selector/PrivateDetectorsTable.jsx.js
+  s_2afea9510d05ef::t_8de36c26e3ab83 409-410
+common/src/shared_utils.ts
+  s_2afea9510d05ef::t_8de36c26e3ab83 421-422,424
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c5e22906eb063b467219b6e0abcea1b540f4d5b1",
+  "prompts": {},
+  "sessions": {
+    "s_2afea9510d05ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebf1f496-18d9-43cd-8a42-24bb564a8b49",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

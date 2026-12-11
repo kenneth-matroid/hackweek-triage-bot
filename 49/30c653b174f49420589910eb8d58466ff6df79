@@ -1,0 +1,430 @@
+types/permissions/AbilityDefinition.ts
+  s_1ff6c72c4724a2::t_4cfbad68e6f3c8 174
+data-migration-service/src/migrations/20261119005416-assembly-verification-feature.ts
+  s_1ff6c72c4724a2::t_744b197c484370 1-2,4,5-24,36-37,49-50,61-68
+  s_1ff6c72c4724a2::t_e44e853a32a33d 38-39,43-48,51-52,69-73
+data-migration-service/test/migrations/assembly-verification-feature.test.ts
+  s_1ff6c72c4724a2::t_744b197c484370 2-8,16-17,19,21,23-24,27-41,45,47-63,70,72-77,88-90
+  s_1ff6c72c4724a2::t_e44e853a32a33d 1,9,18,20,22,25-26,71,78-87
+common/src/rules/validate_rule_tree.test.ts
+  s_1ff6c72c4724a2::t_d424b18c847301 1-2,4-25,33-35,45-64,68-74,77-80,92,99-196,227-230,269-271,277-294
+  s_1ff6c72c4724a2::t_c67b2377ee3129 65-67,272-276
+  s_1ff6c72c4724a2::t_99c73a64c031e5 231-232,234,238-240
+  s_1ff6c72c4724a2::t_658d4679a7a73f 235-237
+  s_1ff6c72c4724a2::t_dee0cd3060ca45 207-226
+  s_1ff6c72c4724a2::t_2c1ac3e8561f43 233
+  s_1ff6c72c4724a2::t_433bc7de613eab 3,26-32,36-44,75-76,81-91,93-98
+common/src/rules/validate_rule_tree.ts
+  s_1ff6c72c4724a2::t_447dcfa66e15f8 81,87,94
+  s_1ff6c72c4724a2::t_3570e21746e7ff 10-11,13-15,24-26,27-28,38-42,44-46,48-65,67,69-80,82-86,88-93,95-96,114-131,133-138,140-154,162-164,172-178,179-191
+  s_1ff6c72c4724a2::t_a0d4c3d8fc179d 1-2,16-17,29-37,66,68,111,113,132,139,165
+  s_1ff6c72c4724a2::t_c4dc70b52fa534 18-23,97-110,112,155-158
+common/src/rules/limits.ts
+  s_1ff6c72c4724a2::t_b2e36ad4145216 1-4,7-8
+  s_1ff6c72c4724a2::t_c4dc70b52fa534 5-6
+types/rules.ts
+  s_1ff6c72c4724a2::t_1db8ea4860e226 1-2,4,11-29
+common/src/rules/evaluate_rule.test.ts
+  s_1ff6c72c4724a2::t_00690d0d11d72e 1-29,35-62,69-75,81-97,102-114,115-118,120-133,139-156
+  s_1ff6c72c4724a2::t_c67b2377ee3129 76-80,98-101,134-138
+  s_1ff6c72c4724a2::t_9a88c75fe73bb1 63-68
+common/src/rules/evaluate_rule.ts
+  s_1ff6c72c4724a2::t_8b6faa4c430122 24-32,34-37
+  s_1ff6c72c4724a2::t_0636c65c76fb78 50-51,53
+  s_1ff6c72c4724a2::t_d7ebe47254a4f2 1,3-9,11,13,20,22,42-43,46,48-49,54-58,60-67,69-70,75-97,99-102,104-117
+  s_1ff6c72c4724a2::t_c28fe2d7109850 2
+types/schemas.ts
+  s_1ff6c72c4724a2::t_405e4b9933c2c3 15,505-526
+  s_1ff6c72c4724a2::t_09688aabfcd806 504
+models/src/shared/test/fixtures.ts
+  s_1ff6c72c4724a2::t_405e4b9933c2c3 154-177
+models/src/Decision.ts
+  s_1ff6c72c4724a2::t_12d94160ca60d3 1-4,5-44,46,49-52
+models/src/Rule.ts
+  s_1ff6c72c4724a2::t_fc0f567c28f502 64-69
+  s_1ff6c72c4724a2::t_07883c691afcc5 2,63
+  s_1ff6c72c4724a2::t_bd50385dd31623 1,3-4,7-38,40-46,48-60,70-71,72,74-80,102-103,105-111,129-131
+  s_1ff6c72c4724a2::t_9e2652a7d9a11a 61-62
+  s_1ff6c72c4724a2::t_f2411ff8d55885 73
+models/src/Decision.test.ts
+  s_1ff6c72c4724a2::t_0b75e16676a871 1-2,3,5-7,9-11
+models/src/Rule.test.ts
+  s_1ff6c72c4724a2::t_b1c64b7d9967e1 77-80,94,166
+  s_1ff6c72c4724a2::t_b0b6ac13687e55 1-37,42-76,81-93,95-147,149,151-154,155-165,167-172,235-244
+  s_1ff6c72c4724a2::t_8aea25b54cfc0e 38-41
+  s_1ff6c72c4724a2::t_f2411ff8d55885 148,150
+models/src/FeedTask.test.ts
+  s_1ff6c72c4724a2::t_32cea0a4871b78 10,294-307,342,344,493-496,497-511,512
+  s_1ff6c72c4724a2::t_0bae693fcd3510 513
+  s_47aee6be799b1b::t_90c3b082a3e172 8,308-315,345,433-444
+  s_47aee6be799b1b::t_30a5f6734bd191 445
+models/src/FeedTask.ts
+  s_1ff6c72c4724a2::t_e66024181d6203 631
+  s_1ff6c72c4724a2::t_d0747a5668433a 12,194-197,620-630,632-633
+  s_1ff6c72c4724a2::t_7be31b4178707d 634
+  s_47aee6be799b1b::t_8980d5ef3eed56 6,743
+common/src/shared_constants.ts
+  s_1ff6c72c4724a2::t_0fcad1da0e4f68 189,312
+test/controller/lib/shared_utils_test.js
+  s_1ff6c72c4724a2::t_47e62268777cee 87,97
+test/controller/api/detector/feedtasks/get_feedtasks_test.ts
+  s_1ff6c72c4724a2::t_f0e9282bb003a3 27-28,34,61,104-119
+  s_1ff6c72c4724a2::t_0c9d57b616b067 120
+test/controller/api/feed/feedtask/get_monitorings_test.ts
+  s_1ff6c72c4724a2::t_c1800fb67f3fee 1-98
+routes/src/api/detector/feedtasks/get_feedtasks.ts
+  s_1ff6c72c4724a2::t_df0124797e7eb2 26
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_1ff6c72c4724a2::t_df0124797e7eb2 148,165-166
+lib/src/streams/update_monitoring_helper.js
+  s_1ff6c72c4724a2::t_c1b4b0ca556cdd 670-671,673,679-682
+  s_1ff6c72c4724a2::t_de04ef1e630f47 683-684
+  s_1ff6c72c4724a2::t_9b50d2268ee913 51-54,669,672,674-678,803-805
+  s_1ff6c72c4724a2::t_db33275c69e39c 806-807
+routes/src/public_api/update_monitoring.js
+  s_1ff6c72c4724a2::t_3c0a035344dbd7 255-256
+test/controller/api/feed/feedtask/update_monitoring_rules_test.ts
+  s_1ff6c72c4724a2::t_45c3d2784c79bd 17-19,88-91,212-217,314-317,383,396
+  s_1ff6c72c4724a2::t_497237d3896903 1-16,20-21,24-60,78-87,92-122,124-129,132-133,136-144,152-166,168-169,171-172,174-186,193-211,218-232,234-276,277-313,318-357,359-372,384-395,397-416,420-421,468-470,471-550,473-550
+  s_1ff6c72c4724a2::t_bd38c71e997d0c 61-77,123,130-131,134-135,145-151,373-380
+  s_1ff6c72c4724a2::t_9dd05c6896c29d 381-382
+  s_1ff6c72c4724a2::t_aaafe0245dfa79 22-23,167,170,173,187-192,233,417-471
+  s_1ff6c72c4724a2::t_482117557cd9fc 472
+  s_79bd1623dbec88::t_3fa5a7203a0821 358
+lib/src/streams/monitoring_rules.ts
+  s_1ff6c72c4724a2::t_45c3d2784c79bd 81-83
+  s_1ff6c72c4724a2::t_061f1cb3de254c 1-2,4-20,22,24,26,38-39,41-59,64,66-69,71-80,84-94,96-98,100-115,117-145,146,149,151-157,159-196,233-234,236
+  s_1ff6c72c4724a2::t_cc045f24898600 70,99,116
+  s_1ff6c72c4724a2::t_c50200391a3099 23
+  s_1ff6c72c4724a2::t_a9d004db51e502 3,21,25,27-28,31-37,40,60-63,65,95,148,150,158,197-232,235
+  s_47aee6be799b1b::t_ce2f892fc7a1e6 29-30
+  s_40aabb37b836b1::t_03c1f9686a824d 147
+types/type_utils.ts
+  s_1ff6c72c4724a2::t_4636a8c77ad326 11
+  s_1ff6c72c4724a2::t_0fcad1da0e4f68 137-143
+  s_1ff6c72c4724a2::t_ff8e09b29e9699 144
+  s_47aee6be799b1b::t_1752734fcc8662 178
+test/controller/public_api/update_monitoring_test.ts
+  s_1ff6c72c4724a2::t_62e1a9cef34a22 62-87,94-98,385-409
+  s_1ff6c72c4724a2::t_cbf1a5e7eb668a 8
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_1ff6c72c4724a2::t_cfd11a56dc70a0 81-92,157-163,413-424,426-434,443-444,447-448,454-477
+  s_1ff6c72c4724a2::t_51a22728158b26 478
+  s_1ff6c72c4724a2::t_1edd1bfcd53e88 20,453,496,537
+  s_1ff6c72c4724a2::t_d43a7a52272b2f 14-18,93-112,125-128,164,172,425,435-442,445-446,449-452,479-495,497-536,538-541
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_1ff6c72c4724a2::t_d415f9e1dad296 43-45,252,260,291-295,380
+  s_1ff6c72c4724a2::t_d40421dc7f6914 398-399
+  s_1ff6c72c4724a2::t_9fc5079c1a76cf 46-48,394,396,397
+  s_1ff6c72c4724a2::t_ff554f5c91a5db 352-361,363-379,381-393,395
+  s_1ff6c72c4724a2::t_1edd1bfcd53e88 17-18,362
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_47aee6be799b1b::t_2ceb910c182ea4 354-359,366,553
+  s_47aee6be799b1b::t_e621f9fc028409 25,346-353,360-365,367-426,431-465,476-483,508-517,530-531,540,552,555-556,1321-1388,1395-1423,1425-1427,1435-1453,1466-1469,1479-1481,1483-1523,1551-1552,1578-1586,1590-1622,1624-1633,1635-1637,1639-1641,1643-1652,1654-1662,1664
+  s_47aee6be799b1b::t_5277f2cb4ba891 427-430
+  s_47aee6be799b1b::t_10b2584aaa83a2 1454,1465,1587-1589,1623,1634,1638
+  s_47aee6be799b1b::t_ce2f892fc7a1e6 35,576,579-586,597,1424,1428-1434,1457-1464,1470-1477
+  s_47aee6be799b1b::t_5dae5836640f06 466-475,518,1389-1393,1455
+  s_47aee6be799b1b::t_c1c0a941fa57b5 1394,1456,1478
+  s_47aee6be799b1b::t_dc9fe9f6c1f774 36,577-578,598,1482,1524-1535,1553-1572,1576-1577
+  s_47aee6be799b1b::t_b3db269486d77f 1573-1575
+  s_47aee6be799b1b::t_49e339fa3e910e 26-28,1536-1539,1541-1543,1547-1550
+  s_47aee6be799b1b::t_5e4d02bbb6c832 1540,1544-1546
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_47aee6be799b1b::t_e3b09f94f9cb05 62,265-269,284,892
+  s_47aee6be799b1b::t_6e705004fbbc11 110
+  s_47aee6be799b1b::t_4284f297c611b5 63,79,309-316
+  s_47aee6be799b1b::t_3d479a3d8e6d5b 317-318
+routes/src/api/feed/handlers/rule_decisions.ts
+  s_47aee6be799b1b::t_3e5080088b1f0e 1-3,6,7-12,14,16-22,24,26-37,39-40,43-48,56-64,66-73,79-81,87-96,98-104,106,109-111,114-124,126-138,154-168,170-173,179-182,184-198,202-214,218-222
+  s_47aee6be799b1b::t_dcb227ed90c8d1 84,112
+  s_47aee6be799b1b::t_e3b09f94f9cb05 15
+  s_47aee6be799b1b::t_8f9227d50506da 41-42,65,97,105
+  s_47aee6be799b1b::t_5277f2cb4ba891 49-55,74-78,82-83,85-86,199-201,215-217
+  s_47aee6be799b1b::t_1bb204d35055b8 4-5,13,23,25,38,125,139-153,169,174-178,183
+test/controller/api/feed/process_clips_test.ts
+  s_47aee6be799b1b::t_18b8071a106634 12,64-78,85-86,240-249
+routes/src/public_api/temporal_task/process_clips.ts
+  s_47aee6be799b1b::t_e0d7bef29f4b2c 85
+  s_47aee6be799b1b::t_8980d5ef3eed56 190-191,197-200
+routes/src/api/feed/detection/delete_detection.ts
+  s_47aee6be799b1b::t_8980d5ef3eed56 18,61
+test/controller/api/feed/detection/delete_detection_test.ts
+  s_47aee6be799b1b::t_18b8071a106634 11,38-48,54-55,57,154-165
+  s_47aee6be799b1b::t_fdf84cab5f32ce 166
+node-task-scheduler/test/cleanup/cleanup.test.ts
+  s_47aee6be799b1b::t_65fb7507a71c94 8,1050-1129
+  s_47aee6be799b1b::t_7bfdd239e93478 1130
+  s_47aee6be799b1b::t_d0a4b58e4e2a50 1133,1137
+  s_47aee6be799b1b::t_9a658273b84e89 1131-1132,1134-1136,1138-1151,1153-1234,1235
+  s_47aee6be799b1b::t_b780110336615d 1152
+data-migration-service/src/migrations/20261119195737-cleanup-policy-decision-dependent.ts
+  s_47aee6be799b1b::t_791e103ad0e0bf 11,13-14,33-39,41-42,49-53
+  s_47aee6be799b1b::t_1a50156a3a3a1e 1-10,12,18-32,40,43-44,46-48
+  s_47aee6be799b1b::t_1302fdbd69aef1 15-17,45
+data-migration-service/test/migrations/cleanup-policy-decision-dependent.test.ts
+  s_47aee6be799b1b::t_8d60dc5dc53963 2,4-5,8,10-19,21-27,46-62,66-83,90-97,100-104,106,108,114-116,118-131,138,140-144,156-158
+  s_47aee6be799b1b::t_1cda050945ac10 63-65
+  s_47aee6be799b1b::t_791e103ad0e0bf 1,7,9,20,105,107,109-113,117,139,145-155
+  s_47aee6be799b1b::t_85d624264a22f7 3,6
+  s_47aee6be799b1b::t_651bf6b86d4614 28-45,84-89,98-99,132-134,135-137
+node-task-scheduler/src/scheduler/jobs/cleanup/cleanup.ts
+  s_47aee6be799b1b::t_8bf56309a080f4 5,142,146
+  s_47aee6be799b1b::t_4b6e32d201881d 141,143-145
+routes/src/public_api/monitorings/watch_monitoring.ts
+  s_47aee6be799b1b::t_a8efc047c3e0ea 160-194
+  s_47aee6be799b1b::t_abd7df367c25ea 295-299
+  s_47aee6be799b1b::t_2ba0011c06aafa 313-314
+test/controller/public_api/monitorings/watch_monitoring_test.ts
+  s_47aee6be799b1b::t_fb0f7a7b9f2972 80
+  s_47aee6be799b1b::t_beb4d172401509 104
+  s_47aee6be799b1b::t_6595b5735f42ed 7-16
+  s_47aee6be799b1b::t_4e299507e6e925 1-6,17-39,43-44,46-74,78-79,81-103,105-110,116,118-119,119
+  s_47aee6be799b1b::t_0892bd07755096 40-42
+  s_47aee6be799b1b::t_95a5492ecf0825 75-77
+  s_47aee6be799b1b::t_fb04dfbdcf657e 45
+  s_47aee6be799b1b::t_674bf5be63a7a9 111-118
+routes/src/public_api/streams/push_stream_image.js
+  s_47aee6be799b1b::t_e6aae652e2da6a 120
+routes/src/helpers/kafka_producer.ts
+  s_47aee6be799b1b::t_cf057a323a5492 1-3,17-19,21,23,27,28-31
+  s_47aee6be799b1b::t_7b55bb92275a1d 4-16,20,22,24-26
+test/controller/public_api/streams/push_stream_image_test.js
+  s_47aee6be799b1b::t_0d55d9f14f525d 352-353
+routes/src/api/feed/handlers/decision_delivery.ts
+  s_47aee6be799b1b::t_6b6acde5246499 111
+  s_47aee6be799b1b::t_2149a949788158 1-110,112-114,117-204
+  s_47aee6be799b1b::t_da7d298669750c 115-116
+test/controller/api/feed/handlers/decision_delivery_test.js
+  s_47aee6be799b1b::t_2018c5bf2543ad 1-104,106-123,125-172,174-179,180-230,232-281,286,294-299,303,311-327,316-327
+  s_47aee6be799b1b::t_6b6acde5246499 124,173,231
+  s_47aee6be799b1b::t_acce6df78d9c7f 105
+  s_47aee6be799b1b::t_6c8b030a38023b 282-285,287-302,304-310
+k8s/charts/matroid/templates/frontend/frontend-deploy.yaml
+  s_47aee6be799b1b::t_6552b22a56967f 68-69
+test/controller/helpers/kafka_producer_test.js
+  s_47aee6be799b1b::t_383cc472c8db71 1-4,10,12-13,15,17,20-23,47
+  s_47aee6be799b1b::t_3c2985162ca64d 5-9,12-18,20,22-46
+  s_79bd1623dbec88::t_72a64cd7f43352 19,21
+  s_79bd1623dbec88::t_7851b05bf1beca 11
+matroid-web/src/views/streams/components/task_form/rules/RuleGroup.tsx
+  s_47aee6be799b1b::t_d18f2c84264262 1-10,12-56,68-78,80-88,90-169
+  s_47aee6be799b1b::t_8a797b708a7e9e 11
+  s_47aee6be799b1b::t_94ad7417388b95 57
+  s_47aee6be799b1b::t_211828a6f61aa0 59-68,79,89
+  s_d89d4762e69b31::t_d59c5c138c567a 1-169
+matroid-web/src/views/streams/components/task_form/rules/rule_tree.ts
+  s_47aee6be799b1b::t_6b86f0933a71fc 17-18
+  s_47aee6be799b1b::t_bc633c9c4519e4 260-264,266-282
+  s_47aee6be799b1b::t_2cd2f05f8ae819 1-5,12-16,19-20,23-24,26-47,55-78,86-91,100-112,114-119,121-122,124-129,142-145,147-149,151,154-158,159,161-162,171-177,184-217,254-259,283-286,304-305,312-313,316,318-338
+  s_47aee6be799b1b::t_81340498ed2d5c 48-52,54,79-85,248-253
+  s_47aee6be799b1b::t_03d775761c489b 218,220-239,243-247
+  s_47aee6be799b1b::t_f1dfafceea0b1d 219
+  s_47aee6be799b1b::t_d09bd7b04e5c1d 240-242
+  s_47aee6be799b1b::t_63e276776cbb1a 6-11,130-134,140-141,146,152-153,178-183,287-303,306-311,314-315,317
+  s_47aee6be799b1b::t_ff77af5ab4f1e5 135-139
+  s_d89d4762e69b31::t_d59c5c138c567a 1-20,23-24,26-52,54-91,100-112,114-119,121-122,124-149,151-158,159,161-162,171-264,266-338
+  s_d834f807981865::t_587ae20256a976 120
+  s_d834f807981865::t_4fca0f3b1b6cfa 21-22,25,53,92-99,113,123,150,160,163-170,265
+matroid-web/src/views/streams/components/task_form/rules/RuleEditor.tsx
+  s_47aee6be799b1b::t_f74c03608462e6 1-6,13-19,22-37,39-46,48,50-53,60-61,72-82,84-119
+  s_47aee6be799b1b::t_63e276776cbb1a 7-12,47,49
+  s_47aee6be799b1b::t_211828a6f61aa0 54-59,83
+  s_504a9fcb447eef::t_b135187e4cfec5 20-21,38,62-71
+  s_d89d4762e69b31::t_d59c5c138c567a 1-119
+matroid-web/src/views/streams/components/task_form/rules/__tests__/RuleEditor.test.tsx
+  s_47aee6be799b1b::t_05960d85c5368f 1-2
+  s_47aee6be799b1b::t_1be4f64c6a6b7d 3-15,17-20,22-26,28-78,80-91,118-154,172
+  s_47aee6be799b1b::t_925c7747dbf6f3 79
+  s_47aee6be799b1b::t_c1e4c7cbf85ae0 103-107,111-117
+  s_47aee6be799b1b::t_d09bd7b04e5c1d 108-110
+  s_47aee6be799b1b::t_ff77af5ab4f1e5 92,95-97
+  s_47aee6be799b1b::t_210c5a5723b2ab 93-94,98-102
+  s_504a9fcb447eef::t_e662b12ec845b9 16,21,27,155-171
+  s_d89d4762e69b31::t_d59c5c138c567a 1-172
+matroid-web/src/views/streams/components/task_form/rules/__tests__/rule_tree.test.ts
+  s_47aee6be799b1b::t_e50fe3c6ddb99b 3-6,8-15,17,19-20,22-77,86,119-134,136-137,139-144,148-152,156-157,160,167-180,182-193,205-215,228-242,258-272
+  s_47aee6be799b1b::t_05960d85c5368f 1-2
+  s_47aee6be799b1b::t_c1e4c7cbf85ae0 18,216-224
+  s_47aee6be799b1b::t_6663e42778bcd1 225-227
+  s_47aee6be799b1b::t_707a281501754c 21,87,135
+  s_47aee6be799b1b::t_ff77af5ab4f1e5 7,16,145-147,153-155,158-159,161-166,243-255
+  s_47aee6be799b1b::t_978d30ca5605e8 256-257
+  s_d89d4762e69b31::t_d59c5c138c567a 1-77,86-89,121-137,139-180,182-193,205-272
+  s_d834f807981865::t_587ae20256a976 78-85,90-120,138,181,194-203
+  s_d834f807981865::t_8b209b23a585e3 204
+matroid-web/src/views/streams/components/task_form/rules/RuleCondition.tsx
+  s_47aee6be799b1b::t_069315e1f60ad2 1-4,6-7,9,14-18,21-42,44-62,72-76
+  s_47aee6be799b1b::t_6b86f0933a71fc 43
+  s_47aee6be799b1b::t_211828a6f61aa0 19-20
+  s_47aee6be799b1b::t_707a281501754c 63-71
+  s_504a9fcb447eef::t_a8a1034aa10eeb 8
+  s_d89d4762e69b31::t_d59c5c138c567a 1-4,6-9,14-76
+matroid-web/src/views/streams/components/task_form/__tests__/MonitoringForm.test.tsx
+  s_47aee6be799b1b::t_905e2f548a515c 123-125
+  s_47aee6be799b1b::t_1942caaf97aefa 978
+matroid-web/src/views/streams/components/task_form/rules/__tests__/MonitoringFormRules.test.tsx
+  s_47aee6be799b1b::t_62e9776723ea4a 105-107,227-231,346,544-546,557,559
+  s_47aee6be799b1b::t_05960d85c5368f 2
+  s_47aee6be799b1b::t_e802ef2f53215a 1,3-20,22-99,102-104,108-116,120-126,140-179,185-189,205-211,232-243,267-291,294-299,301,304,305,309-310,312-313,315-319,321-325,328-329,412-414,417-418,440,445,448-451,453-468,470-477,479-495,497,499-501,503-510,512-516,518-523,539-543,547-548,550-553,555-556,560,563-565,567-568,572-574,578-581,583,600-603,605-612
+  s_47aee6be799b1b::t_c1e4c7cbf85ae0 101,127-131,293,439-447
+  s_47aee6be799b1b::t_c91a89f0851d57 448-449
+  s_47aee6be799b1b::t_210c5a5723b2ab 403-412,415-416,419-422,424-437
+  s_47aee6be799b1b::t_1bbe929a5302fb 438
+  s_47aee6be799b1b::t_49060f93a09ee9 566,569-571,575,577,582,584-589,591-593,595-599
+  s_504a9fcb447eef::t_9ae8aeb434bc81 199
+  s_504a9fcb447eef::t_4a568717004fa6 117-119,180-184,190-191,200-204,300,302-303,306-308,311,314,320,326-327,402,423,452,469,478,496,498,502,511,517,524-538,549,554,558,561-562,576,578,590,594,604
+  s_504a9fcb447eef::t_e53efd6a1211b0 192-198
+  s_40aabb37b836b1::t_788ab5c3afa02f 132-139,340-343
+  s_40aabb37b836b1::t_cedfe30ec26c04 100,212-226,292,330-334,336-339,344-345,347-351,354-357,387-399
+  s_40aabb37b836b1::t_f25e1b246f106f 244-266,335,358-380,385
+  s_40aabb37b836b1::t_329d737d01b138 381-384,386
+  s_d89d4762e69b31::t_d59c5c138c567a 1-612
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_47aee6be799b1b::t_f753a9bbead0c2 15,48,53-55,123-129,134,136,138-141,234-235,513-517,552-557
+  s_47aee6be799b1b::t_d7cffe845a1f56 560-562
+  s_47aee6be799b1b::t_f1dfafceea0b1d 314
+  s_47aee6be799b1b::t_e1d3b14b0fc9ab 319
+  s_47aee6be799b1b::t_211828a6f61aa0 130-131,135,320
+  s_47aee6be799b1b::t_707a281501754c 312
+  s_47aee6be799b1b::t_42ff2187a40c39 233
+  s_504a9fcb447eef::t_e53efd6a1211b0 530,611
+  s_504a9fcb447eef::t_1add385ebaa4a4 56,60-62,91-93,95,97-98,142-178,392,432,442,444-452,459,521-523,534,539,547,558-559,576,612,617-618,660,664,670,675,691-692,701
+  s_40aabb37b836b1::t_3dc36cf8640254 132-133,137,596
+  s_40aabb37b836b1::t_af6a512b7fec1a 26
+matroid-web/src/views/streams/components/task_form/rules/rule_display.ts
+  s_504a9fcb447eef::t_6eb89b0b1e407f 1-33,40-179
+  s_504a9fcb447eef::t_a8a1034aa10eeb 34-39
+  s_d89d4762e69b31::t_d59c5c138c567a 1-179
+matroid-web/src/views/streams/components/task_form/rules/RuleChips.tsx
+  s_504a9fcb447eef::t_a8a1034aa10eeb 6
+  s_504a9fcb447eef::t_e53efd6a1211b0 178-181
+  s_504a9fcb447eef::t_1e660e04a65362 1-5,7-23,33-39,54-58,82-88,100-120,123-164,167-177,182-190
+  s_504a9fcb447eef::t_e8c67c8faba5fa 24-32,40-53,59-81,89-99,121-122,165-166
+  s_d89d4762e69b31::t_d59c5c138c567a 1-190
+matroid-web/src/views/streams/components/task_form/rules/__tests__/rule_display.test.ts
+  s_504a9fcb447eef::t_628f1d5bdcb12b 1-134,139-152,156-187,189-190,192-203,205-209
+  s_504a9fcb447eef::t_ddf9208fb3d178 204
+  s_504a9fcb447eef::t_e53efd6a1211b0 135-138,153-155,191
+  s_504a9fcb447eef::t_0dc4f423bc100d 188
+  s_d89d4762e69b31::t_d59c5c138c567a 1-209
+matroid-web/src/views/streams/components/task_form/rules/RuleTree.tsx
+  s_504a9fcb447eef::t_95b1445b870793 1-14,17-61,71-72
+  s_504a9fcb447eef::t_e8c67c8faba5fa 15-16,62-70
+  s_d89d4762e69b31::t_d59c5c138c567a 1-72
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_504a9fcb447eef::t_57800ddd1d782f 1389-1394,1397-1398,1404-1440,1442-1452,1454-1486,1487-1668,1670-1671,1673
+  s_504a9fcb447eef::t_3ffe93214f80cc 1669
+  s_504a9fcb447eef::t_73bcfabec478ca 1674-1675
+  s_504a9fcb447eef::t_768f27da9c9477 1441
+  s_504a9fcb447eef::t_f09a83cf2edb1f 1399-1403
+  s_504a9fcb447eef::t_9d6cb57cbe84f1 1395-1396
+  s_504a9fcb447eef::t_764079d74515df 1453
+  s_504a9fcb447eef::t_a3b54408cfe46d 1672
+matroid-web/src/views/streams/components/task_form/rules/__tests__/MonitoringRulesStep.test.tsx
+  s_504a9fcb447eef::t_e53efd6a1211b0 23-35,235-237,293-299
+  s_504a9fcb447eef::t_bd554e11f6b7f5 54-58,60,62-68,241
+  s_504a9fcb447eef::t_5e07406247642b 85,104-107
+  s_504a9fcb447eef::t_3074d57d48b898 1,3-15,17-22,36-53,59,61,69-84,101-103,108-144,148-157,178-179,180,181,183,189-234,191-234,238-240,242-270,242-260,282,284-286,290-292,292,300-303,304
+  s_504a9fcb447eef::t_4cf4cceed1840e 2,86-100,271-289,271-287,288-289
+  s_504a9fcb447eef::t_47b949d510f3dc 290-291
+  s_504a9fcb447eef::t_2881281e2c5a6c 158-190
+  s_d89d4762e69b31::t_d59c5c138c567a 1-144,148-157,158-190,191-303,191-260,271-287,288-303,304
+  s_79bd1623dbec88::t_20e70bc9845619 145-147
+matroid-web/src/views/streams/components/task_form/rules/MonitoringRulesStep.tsx
+  s_504a9fcb447eef::t_06736cd4c91a62 1-8,10-22,32-102,105-106,108-238,240-261,263-296
+  s_504a9fcb447eef::t_e53efd6a1211b0 262
+  s_504a9fcb447eef::t_15d622a888b7ae 23-31
+  s_504a9fcb447eef::t_47e57f2b37d525 104,107
+  s_504a9fcb447eef::t_bb73eb405502ed 239
+  s_504a9fcb447eef::t_81590deae13843 103
+  s_d89d4762e69b31::t_d59c5c138c567a 1-296
+matroid-web/src/views/streams/components/task_form/rules/RuleRow.tsx
+  s_504a9fcb447eef::t_e53efd6a1211b0 63-66
+  s_504a9fcb447eef::t_800dd787b01b1c 1-29,31-42,44-62,67-106
+  s_504a9fcb447eef::t_e8c67c8faba5fa 30-31
+  s_504a9fcb447eef::t_f2914e2dda6c6f 43
+  s_d89d4762e69b31::t_d59c5c138c567a 1-106
+test/controller/api/feed/feedtask/create_monitoring_rules_test.ts
+  s_40aabb37b836b1::t_39dd77f8181e8e 1-11,13-59,60-64,66,68-86,93-98,99-101,102-114,116-121,123-179,181-198,201-203,204-240
+  s_40aabb37b836b1::t_3f288da6c9cb75 199-200
+  s_40aabb37b836b1::t_4b844e7e7850cc 12
+  s_40aabb37b836b1::t_03c1f9686a824d 67,87-92,122,180
+  s_79bd1623dbec88::t_5749e4ed1c93a6 115
+  s_79bd1623dbec88::t_20e70bc9845619 65
+routes/src/public_api/monitor_feed.js
+  s_40aabb37b836b1::t_3dc36cf8640254 194-195
+routes/src/api/feed/feedtask/create_feed_detecting.js
+  s_40aabb37b836b1::t_3dc36cf8640254 127,170-173,290
+  s_40aabb37b836b1::t_3f288da6c9cb75 79-82
+lib/src/streams/create_monitoring_helper.js
+  s_40aabb37b836b1::t_af6a512b7fec1a 53-55
+  s_40aabb37b836b1::t_3dc36cf8640254 151,200-206,376
+  s_40aabb37b836b1::t_a894ad342d603a 52,377
+matroid-web/src/queries/monitorings/api.ts
+  s_40aabb37b836b1::t_3dc36cf8640254 117-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4930c653b174f49420589910eb8d58466ff6df79",
+  "prompts": {},
+  "sessions": {
+    "s_1ff6c72c4724a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_40aabb37b836b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2233a1a-85d0-40ce-b0e1-6c49d9361f09",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_504a9fcb447eef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3e414f9-531e-4079-aa48-7d524b4700e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_79bd1623dbec88": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "faf29969-968a-413a-9113-b75f97094bc7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_d834f807981865": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "defc5ea1-c9ef-46c3-89c8-666a513303e2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_d89d4762e69b31": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941998fd-6e9e-4dae-af6b-b1f81fd61692",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

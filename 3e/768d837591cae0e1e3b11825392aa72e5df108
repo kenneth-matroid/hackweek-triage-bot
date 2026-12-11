@@ -1,0 +1,38 @@
+test/controller/api/feed/camera_autocomplete_test.ts
+  s_64bb06062fbad9::t_02b8e4bf2080a6 1-5,7-10,12-50
+  s_64bb06062fbad9::t_916624b11d17e5 6,11
+test/controller/api/feed/feedtask/reports/average_by_time_test.js
+  s_64bb06062fbad9::t_63d7bf0f5db3d5 28
+test/controller/api/feed/feedtask/reports/monitoring_report_controller_test.js
+  s_64bb06062fbad9::t_72a80a1368408d 43-56
+  s_64bb06062fbad9::t_63d7bf0f5db3d5 17,30,36
+routes/src/api/feed/camera_autocomplete.js
+  s_64bb06062fbad9::t_856bcd93b7c336 9-11,17,23-27,36
+  s_64bb06062fbad9::t_2f188734dd4507 22
+test/controller/api/feed/feedtask/reports/helpers.js
+  s_64bb06062fbad9::t_63d7bf0f5db3d5 555,557,562-570,587-588
+  s_64bb06062fbad9::t_72a80a1368408d 552,558-561,591
+routes/src/api/feed/feedtask/monitoring_report.js
+  s_64bb06062fbad9::t_2f188734dd4507 54,70,72
+  s_64bb06062fbad9::t_e225d87dddb1a0 34
+  s_64bb06062fbad9::t_856bcd93b7c336 11,13,18-19,35-42,44-48,55-59,74-78
+  s_64bb06062fbad9::t_dbb4403e503bdc 53
+test/controller/api/feed/feedtask/reports/detections_by_time_test.js
+  s_64bb06062fbad9::t_63d7bf0f5db3d5 36,458
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e768d837591cae0e1e3b11825392aa72e5df108",
+  "prompts": {},
+  "sessions": {
+    "s_64bb06062fbad9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50e78379-04be-479f-809b-5ea119338bb5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

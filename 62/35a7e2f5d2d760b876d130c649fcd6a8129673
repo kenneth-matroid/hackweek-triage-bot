@@ -1,0 +1,21 @@
+data-migration-service/src/migrations/20260521230627-network-backfill-labels-from-existing-fields.ts
+  s_8ef9e8f793bd82::t_19e602f4d5913d 81
+data-migration-service/test/migrations/seed-detectors-dual-write-labels.test.ts
+  s_8ef9e8f793bd82::t_e65b03a6e4bf56 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6235a7e2f5d2d760b876d130c649fcd6a8129673",
+  "prompts": {},
+  "sessions": {
+    "s_8ef9e8f793bd82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4374629-615c-4886-bab5-b3ec92d53b38",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

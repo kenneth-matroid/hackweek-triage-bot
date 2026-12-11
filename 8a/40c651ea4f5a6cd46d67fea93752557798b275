@@ -1,0 +1,19 @@
+routes/src/api/spatial_inspection/train_support.ts
+  s_cd88f4d1fb4bea::t_c1c00aeaf10f2c 345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "8a40c651ea4f5a6cd46d67fea93752557798b275",
+  "prompts": {},
+  "sessions": {
+    "s_cd88f4d1fb4bea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a37f4e6b-3220-49d1-88bc-59a3522452fd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

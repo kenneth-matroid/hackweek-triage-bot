@@ -1,0 +1,29 @@
+public/styles/site/_streams.scss
+  s_7cdff8a2758bdd::t_07194b0cf6f10f 695-715,717-724,739
+  s_7cdff8a2758bdd::t_cb26cdb0f11235 796
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/DefaultImagePullField.tsx
+  s_7cdff8a2758bdd::t_b21e74ea0f2c77 77,85,94
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/StreamSettingsSections.tsx
+  s_7cdff8a2758bdd::t_07194b0cf6f10f 258-259,284,292,313-315,318,321,324,332,338,342,373,379,390-392,400,430,440,449,461,486,506,512
+  s_7cdff8a2758bdd::t_b21e74ea0f2c77 255-257
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_settings/SettingsField.tsx
+  s_7cdff8a2758bdd::t_07194b0cf6f10f 6,15,18
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/__snapshots__/StreamSettingsModal.test.tsx.snap
+  s_7cdff8a2758bdd::t_50afa4072925f3 33,38,123,150,153,234,261,693,698,864,891,951,953-954,956-960,962-979,981,984,986-987,989-990,992-1002,1005-1020
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e9a2dc49b94c97adde8cc33e901c326b21e328bc",
+  "prompts": {},
+  "sessions": {
+    "s_7cdff8a2758bdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "beb7fc92-d5d0-4b16-aaaf-c22f4bcc7aa6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

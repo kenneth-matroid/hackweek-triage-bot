@@ -1,0 +1,21 @@
+test/controller/helpers/kafka_producer_test.js
+  s_47aee6be799b1b::t_3c2985162ca64d 5-9,14,23-57
+routes/src/helpers/kafka_producer.ts
+  s_47aee6be799b1b::t_7b55bb92275a1d 4-16,20,22,24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "89602c0e2314f96832825c08c83b85ea8a7a4588",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

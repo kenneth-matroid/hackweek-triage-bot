@@ -1,0 +1,27 @@
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  s_7aa3cca39587a7::t_1714ced8fcdfbf 5-6,21-24,27-28,37,50
+routes/src/api/spatial_inspection/generate_label_projections.ts
+  s_7aa3cca39587a7::t_3182c555f1b92d 4-5,23,25
+routes/src/api/spatial_inspection/query.ts
+  s_7aa3cca39587a7::t_5e8f59c563d41b 75
+  s_7aa3cca39587a7::t_921c2aecbd0845 90-96
+  s_7aa3cca39587a7::t_590f85ed5f575c 3-4,7
+routes/src/api/spatial_inspection/spatial_engine.ts
+  s_7aa3cca39587a7::t_eb9942175946e5 1-281
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "c28b6178d52a2562468559b52b2e57bca5dbc9ac",
+  "prompts": {},
+  "sessions": {
+    "s_7aa3cca39587a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a97fd98-0c4b-4a84-be3f-0ce6d7cabf00",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+public/styles/site/streams_page/_stream_viewer.scss
+  s_f3dff73d6f7808::t_c399274c7314c7 701,762,794-795,823
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8d3964abda7720ef47ddd134ae13b43c11302b1c",
+  "prompts": {},
+  "sessions": {
+    "s_f3dff73d6f7808": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df0d358f-d01c-472e-863a-8ce89b6d76d8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

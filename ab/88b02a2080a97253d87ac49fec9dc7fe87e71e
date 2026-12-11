@@ -1,0 +1,19 @@
+common/src/rules/evaluate_rule.ts
+  s_277a0fa8083685::t_929f19bf363ad1 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab88b02a2080a97253d87ac49fec9dc7fe87e71e",
+  "prompts": {},
+  "sessions": {
+    "s_277a0fa8083685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "103cc5e5-8fa8-4064-98fe-a1d0e5cd793d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

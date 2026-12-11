@@ -1,0 +1,66 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateTestingTab.tsx
+  s_2fa947c9c241ec::t_bd15e438a4f5e0 112
+  s_131155639f7272::t_2afe357f41a8f4 1,111
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateMatchingDetectorCreateModal.tsx
+  s_2fa947c9c241ec::t_88e09fb8bbdc2f 29,135,138-156,218-221
+  s_2fa947c9c241ec::t_bba2f1a921c53f 432-435,437-438,452-453,463,465,469-470
+  s_2fa947c9c241ec::t_bd542535bb6386 9
+  s_2fa947c9c241ec::t_6538aa2b04814c 72,75-78,80-83,85-93,96-97,100-101,106-107
+  s_2fa947c9c241ec::t_3a9d2d4fd948e6 399,402-403
+  s_2fa947c9c241ec::t_c7e45ac7c383ec 109-134
+  s_2fa947c9c241ec::t_f770061b3ea6f9 397-398,436,439-448,456-457,473-474,500-502
+  s_2fa947c9c241ec::t_6d71726e45573c 222
+  s_2fa947c9c241ec::t_8d933aed53c8c7 28,30-32
+  s_2fa947c9c241ec::t_d56f7e4dd92f06 697-704
+  s_2fa947c9c241ec::t_64ddb797e4e36d 687
+  s_2fa947c9c241ec::t_88846091d8712c 79,84,95,98-99,268-273,293-295,306-308,312-313,315,329,334-335,337
+  s_2fa947c9c241ec::t_6f9a6381069c40 108,136-137,464
+  s_2fa947c9c241ec::t_6a92d88ea904bc 94,102-103
+  s_2fa947c9c241ec::t_16852a3d3333fd 104-105,499
+  s_2fa947c9c241ec::t_6a1da218a3c40e 73-74,678-680
+  s_2fa947c9c241ec::t_e8e64aa14a6cc6 51-54
+  s_2fa947c9c241ec::t_1d39afca8f6ec1 705-707
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateTestingTab.test.tsx
+  s_2fa947c9c241ec::t_f6a6f5a5ff4062 281
+  s_2fa947c9c241ec::t_fec2d67210f169 275,276-280,282-284,287-289,305,314
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateMatchingDetectorCreateModal.test.tsx
+  s_2fa947c9c241ec::t_021b2f836853fa 1039-1063,1066,1070-1148,1149
+  s_2fa947c9c241ec::t_f7deaa31541314 1064-1065
+  s_2fa947c9c241ec::t_3403b56c2fd909 758-759,769-770,772,774-860,862-872,888-889
+  s_2fa947c9c241ec::t_e9bf9a5d3a5ad9 994-995,1194,1196,1205,1341
+  s_2fa947c9c241ec::t_0ca41c28a7cafc 440-441,443,450,455,460-461,463,470,528-529,531,544,550-551,553,566,573,575,591,604,606,615,687-688,697
+  s_2fa947c9c241ec::t_e73134fdc4aa5a 48-55,58,65-67
+  s_2fa947c9c241ec::t_622a1d4e6436ba 56-57,61,64,88-91,169-170
+  s_2fa947c9c241ec::t_fec2d67210f169 337-339,344,348
+  s_2fa947c9c241ec::t_e21db27c9d5dca 645-646,728-729,731,739-751,890-909,921-976
+  s_2fa947c9c241ec::t_3bbf7ee22d8d11 311-326,345-347
+  s_2fa947c9c241ec::t_aa4c67a579d689 1150
+  s_2fa947c9c241ec::t_a56819da8a6509 910-920,1067-1069
+  s_2fa947c9c241ec::t_589ba2943510eb 861,873-887
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateDatasetImageGrid.tsx
+  s_2fa947c9c241ec::t_88e09fb8bbdc2f 17-20,62,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9f7dd39c2dad039caf3bba0d811972496063295c",
+  "prompts": {},
+  "sessions": {
+    "s_131155639f7272": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9414572b-a8f5-4dcc-a098-6b666d4a516b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_2fa947c9c241ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd877f69-78eb-475d-ac5d-e138c0e9cc78",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

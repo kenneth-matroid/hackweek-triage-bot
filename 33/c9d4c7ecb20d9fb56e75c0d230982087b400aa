@@ -1,0 +1,14 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/__tests__/StreamSettingsModal.test.tsx
+  h_1155c4d52f4430 283-285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "33c9d4c7ecb20d9fb56e75c0d230982087b400aa",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+matroid-web/src/templates/components/show_page/try_images/TryImages.jsx.js
+  s_bcb3178612016b::t_76529afecbc009 394-395
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3f631de734d3538a320e92414261cf7c8a1523d9",
+  "prompts": {},
+  "sessions": {
+    "s_bcb3178612016b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b00c00dc-5342-4a44-aff7-eff213286043",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

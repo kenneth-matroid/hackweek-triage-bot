@@ -1,0 +1,39 @@
+routes/src/api/detector/restrict_labels.js
+  s_cd3fd71e45ea05::t_4335094695e822 120
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringForm.tsx
+  s_cd3fd71e45ea05::t_4687283dcb8e69 210-211
+  s_cd3fd71e45ea05::t_adfed26b2c659c 18
+models/src/Video.ts
+  s_cd3fd71e45ea05::t_3e8764e26e8cc6 6,13
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_cd3fd71e45ea05::t_3e109c65b56808 1655
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.tsx
+  s_cd3fd71e45ea05::t_cd25004a29e31b 1508
+matroid-web/src/legacy-components/frontend/views/detector/components/compare_detectors/__tests__/CompareDetectorsHelpers.test.ts
+  s_cd3fd71e45ea05::t_b0312bf1e780b9 107,112-113,210-212
+matroid-web/src/templates/components/show_page/try_images/__tests__/ClassifiedImagesGrid.test.tsx
+  s_cd3fd71e45ea05::t_d454a397a892dc 109-112
+matroid-web/src/legacy-components/frontend/views/detector/components/compare_detectors/CompareDetectorsHelpers.ts
+  s_cd3fd71e45ea05::t_7c2e77c584c756 114-117
+routes/src/public_api/training/get_annotations.js
+  s_cd3fd71e45ea05::t_adfed26b2c659c 126
+  s_cd3fd71e45ea05::t_4335094695e822 200-201
+matroid-web/src/templates/components/show_page/try_images/__tests__/BaseClassifiedImageDisplay.test.tsx
+  s_cd3fd71e45ea05::t_f8b81e521fe32e 66-67,70,76,79,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "357093528444a04eba675ab8e6ff58ee3a879690",
+  "prompts": {},
+  "sessions": {
+    "s_cd3fd71e45ea05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8de30a4f-fd2e-4819-82ec-581951072c22",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

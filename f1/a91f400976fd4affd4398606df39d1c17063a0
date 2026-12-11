@@ -1,0 +1,43 @@
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_504a9fcb447eef::t_57800ddd1d782f 1389-1665,1667-1670
+  s_504a9fcb447eef::t_3ffe93214f80cc 1666
+  s_504a9fcb447eef::t_73bcfabec478ca 1671-1672
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_504a9fcb447eef::t_e53efd6a1211b0 527,608
+  s_504a9fcb447eef::t_1add385ebaa4a4 55,59-61,90-92,94,96-97,139-175,389,429,439,441-449,456,518-520,531,536,544,555-556,573,609,614-615,657,661,667,672,688-689,698
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/__tests__/MonitoringRulesStep.test.tsx
+  s_504a9fcb447eef::t_e53efd6a1211b0 23-35,203-205,240-246
+  s_504a9fcb447eef::t_bd554e11f6b7f5 16,54-58,60,62-68,209
+  s_504a9fcb447eef::t_5e07406247642b 85,89-92
+  s_504a9fcb447eef::t_3074d57d48b898 1-15,17-22,36-53,59,61,69-84,86-88,93-202,206-208,210-239,247-257
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/MonitoringRulesStep.tsx
+  s_504a9fcb447eef::t_06736cd4c91a62 1-95,97-250,252-285
+  s_504a9fcb447eef::t_e53efd6a1211b0 96,251
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleEditor.tsx
+  s_504a9fcb447eef::t_b135187e4cfec5 20-21,38,62-71
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/__tests__/RuleEditor.test.tsx
+  s_504a9fcb447eef::t_e662b12ec845b9 16,21,27,155-171
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/__tests__/MonitoringFormRules.test.tsx
+  s_504a9fcb447eef::t_9ae8aeb434bc81 190
+  s_504a9fcb447eef::t_4a568717004fa6 116-118,171-175,181-182,191-195,252,254-255,258-260,263,266,272,278-279,282,292,313,342,359,368,386,388,392,401,407,414-428,439,444,448,451-452,466,468,480,484,494
+  s_504a9fcb447eef::t_e53efd6a1211b0 183-189
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleRow.tsx
+  s_504a9fcb447eef::t_e53efd6a1211b0 66-69
+  s_504a9fcb447eef::t_800dd787b01b1c 1-65,70-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f1a91f400976fd4affd4398606df39d1c17063a0",
+  "prompts": {},
+  "sessions": {
+    "s_504a9fcb447eef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3e414f9-531e-4079-aa48-7d524b4700e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

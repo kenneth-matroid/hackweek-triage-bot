@@ -1,0 +1,38 @@
+types/schemas.ts
+  s_1ff6c72c4724a2::t_405e4b9933c2c3 15,505-526
+  s_1ff6c72c4724a2::t_09688aabfcd806 504
+models/src/shared/test/fixtures.ts
+  s_1ff6c72c4724a2::t_405e4b9933c2c3 154-177
+models/src/Decision.ts
+  s_1ff6c72c4724a2::t_12d94160ca60d3 1-57
+models/src/Rule.ts
+  s_1ff6c72c4724a2::t_fc0f567c28f502 64-69
+  s_1ff6c72c4724a2::t_07883c691afcc5 2,63
+  s_1ff6c72c4724a2::t_bd50385dd31623 1,3-60,70-102
+  s_1ff6c72c4724a2::t_9e2652a7d9a11a 61-62
+models/src/Decision.test.ts
+  s_1ff6c72c4724a2::t_0b75e16676a871 1-15,19-28,33-38,40-42
+  s_1ff6c72c4724a2::t_e66024181d6203 16-18,39
+  s_1ff6c72c4724a2::t_4a8a361e11ac90 29-32
+models/src/Rule.test.ts
+  s_1ff6c72c4724a2::t_b1c64b7d9967e1 77-80,94,174
+  s_1ff6c72c4724a2::t_b0b6ac13687e55 1-37,42-76,81-93,95-158,161-173,175-190
+  s_1ff6c72c4724a2::t_8aea25b54cfc0e 38-41
+  s_1ff6c72c4724a2::t_4a8a361e11ac90 159-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e7605e0bfbd9770753dd66b881d0b476b50971c4",
+  "prompts": {},
+  "sessions": {
+    "s_1ff6c72c4724a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+src/python/messages/collection_manager_messages.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 22
+src/python/video_detector/video_utils.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 187
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_d7bfb91841faa6::t_a335319459dd59 196,1147,1176-1183
+  s_d7bfb91841faa6::t_6211c9da4c7830 1184-1185
+routes/src/public_api/search_detectors.js
+  s_d7bfb91841faa6::t_030056af6160cc 43,283,287,311-312
+  s_d7bfb91841faa6::t_d95c65667dcbb3 313
+src/python/serving/processors/detect.py
+  s_d7bfb91841faa6::t_0118fec912d3d6 50-53
+routes/src/public_api/detector.js
+  s_d7bfb91841faa6::t_030056af6160cc 69
+common/src/shared_utils.ts
+  s_d7bfb91841faa6::t_d0d3887f5e6d92 414-416,595-596,772
+common/src/client/frontend_utils.ts
+  s_d7bfb91841faa6::t_3834b94b3a23d5 445-446
+test/controller/lib/shared_utils_test.js
+  s_d7bfb91841faa6::t_e00349183fa8d5 79-132,134-140
+  s_d7bfb91841faa6::t_221992810db44b 133
+src/python/messages/video_summary_messages.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 70
+lib/src/payment/calculate_cost.ts
+  s_d7bfb91841faa6::t_7f889fdb44afbe 80
+routes/src/detector/publish.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 303
+test/controller/api/detector/new_studio/create_detector_test.ts
+  s_d7bfb91841faa6::t_d4fbdc4032db24 215-229
+  s_d7bfb91841faa6::t_c76036f9c94547 214
+matroid-web/src/legacy-components/frontend/views/public_detectors/labels.ts
+  s_d7bfb91841faa6::t_7f889fdb44afbe 30,41
+scripts/serving_scripts/custom_models/spatial_detector.yaml
+  s_d7bfb91841faa6::t_3f7323f47a54a1 18
+matroid-web/src/legacy-components/frontend/views/collections/components/IndexInformationPanel.jsx.js
+  s_d7bfb91841faa6::t_d5f7878c5189c1 425
+routes/src/api/spatial_inspection/finalize.ts
+  s_d7bfb91841faa6::t_63752f35d23d62 20,114,238
+matroid-web/src/legacy-components/frontend/components/shared/AuditLogsTable.tsx
+  s_d7bfb91841faa6::t_7f889fdb44afbe 21
+matroid-web/src/legacy-components/frontend/components/studio_annotator/EditImage.tsx
+  s_d7bfb91841faa6::t_d5f7878c5189c1 603
+lib/src/collections/default_index_params.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 65-67
+matroid-web/src/legacy-components/frontend/views/detector/helpers/redux_helpers.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 40-41
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/user_log/TaskLog.jsx.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 190-191
+src/python/collection_detector/workers/base_bottleneck_worker.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 77
+test/python/serving/test_detector_types.py
+  s_d7bfb91841faa6::t_558e35d3a1c71c 1-31
+common/src/client/frontend_utils.test.ts
+  s_d7bfb91841faa6::t_b524210bc05fbf 90-101
+models/src/Network.ts
+  s_d7bfb91841faa6::t_7f889fdb44afbe 1336,1427,1531
+src/python/video_detector/proc_video.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 59-64,190
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_d7bfb91841faa6::t_030056af6160cc 27-29,472
+  s_d7bfb91841faa6::t_95bce8aec427e7 26
+src/python/video_detector/worker_classify.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 307-310
+routes/src/api/localizers/get_localizing_detectors.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 34
+src/python/serving/types.py
+  s_d7bfb91841faa6::t_9078a617bcd5ed 253,327,347,364
+common/src/shared_constants.ts
+  s_d7bfb91841faa6::t_9fd3b012bd56f2 69,107,156,179-181,186-190,204,210,215,221,231,237,243,270,275,286,297,302,304-306
+  s_d7bfb91841faa6::t_6fde84dc01f1ed 277-279
+  s_d7bfb91841faa6::t_52c9e76bb91c38 276
+matroid-web/src/legacy-components/frontend/helpers/detector.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 12-15
+lib/src/detector/helpers/FeedbackGroup.js
+  s_d7bfb91841faa6::t_7f889fdb44afbe 41
+scripts/mongoose_types/json_schemas/CustomDetectorOption.json
+  s_d7bfb91841faa6::t_c42f04b032cf07 31
+src/python/mongo_types/custom_detector_option.py
+  s_d7bfb91841faa6::t_42d2998cdac04d 49,95-96
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_d7bfb91841faa6::t_8c2a8d03662cff 115-120,127-132,146,148,828,1004-1026
+scripts/mongoose_types/json_schemas/Network.json
+  s_9aea71939a2fde::t_d5ade457adc324 52
+src/python/mongo_types/network.py
+  s_9aea71939a2fde::t_eb851cf7449bb0 1012,1054-1055
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "966060ddce79117f5c1ae3991fbfe804b7ca3c67",
+  "prompts": {},
+  "sessions": {
+    "s_9aea71939a2fde": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49d409c4-a121-4f4f-aeff-b0e9215443c6",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

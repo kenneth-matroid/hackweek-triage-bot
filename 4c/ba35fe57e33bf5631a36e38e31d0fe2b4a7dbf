@@ -1,0 +1,22 @@
+lib/src/detector/redo_detector.ts
+  s_7b39f188b1c8a0::t_318b39e71bbcab 1-61,63-66,69-103
+  s_7b39f188b1c8a0::t_def2df34b077fa 62,67-68
+routes/src/public_api/training/redo_detector.ts
+  s_7b39f188b1c8a0::t_6c48d2ad81b900 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "4cba35fe57e33bf5631a36e38e31d0fe2b4a7dbf",
+  "prompts": {},
+  "sessions": {
+    "s_7b39f188b1c8a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "938f5a59-e7f4-42ef-94e9-cf298f105e6b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

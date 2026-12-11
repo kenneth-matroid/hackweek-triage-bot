@@ -1,0 +1,27 @@
+test/controller/public_api/monitorings/watch_monitoring_test.ts
+  s_47aee6be799b1b::t_0892bd07755096 40-42
+  s_47aee6be799b1b::t_6595b5735f42ed 7-16
+  s_47aee6be799b1b::t_4e299507e6e925 1-6,17-39,43-73,77-101,103-114
+  s_47aee6be799b1b::t_95a5492ecf0825 74-76
+  s_47aee6be799b1b::t_beb4d172401509 102
+routes/src/public_api/monitorings/watch_monitoring.ts
+  s_47aee6be799b1b::t_a8efc047c3e0ea 160-194
+  s_47aee6be799b1b::t_abd7df367c25ea 295-299
+  s_47aee6be799b1b::t_2ba0011c06aafa 313-314
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "195b5b47c8e3110b006d032244696ba9c7fdd277",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

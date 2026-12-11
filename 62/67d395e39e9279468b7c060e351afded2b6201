@@ -1,0 +1,19 @@
+routes/src/api/feed/feedtask/get_monitorings.js
+  s_6161b963756e08::t_cb80d5b9fcbfee 32,39-40,202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6267d395e39e9279468b7c060e351afded2b6201",
+  "prompts": {},
+  "sessions": {
+    "s_6161b963756e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b8f1682-c73f-48ac-a70d-c77d82ab68a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

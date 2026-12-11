@@ -1,0 +1,16 @@
+matroid-web/src/legacy-components/frontend/components/create_detector/CreateDetectorForm.tsx
+  h_37c5f2042cd5f7 648-651,748-760
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/useSpatialTest.ts
+  h_37c5f2042cd5f7 294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "3609c6f642769ba63632ae96572042adedceea5f",
+  "prompts": {},
+  "humans": {
+    "h_37c5f2042cd5f7": {
+      "author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}

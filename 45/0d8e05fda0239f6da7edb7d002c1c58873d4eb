@@ -1,0 +1,26 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/FinalizeSpatialModal.test.tsx
+  s_79b87f1500f859::t_624b2f00a8a7d4 5,174-196,217
+test/controller/api/detector/get_descendant_detectors_test.ts
+  s_79b87f1500f859::t_624b2f00a8a7d4 129-141,166-168,332-335,338-354
+  s_79b87f1500f859::t_42caa4feebc4d1 355
+routes/src/api/detector/get_descendant_detectors.ts
+  s_79b87f1500f859::t_c2854e1bc3e35a 34-35,95
+matroid-web/src/legacy-components/frontend/views/new_studio/FinalizeSpatialModal.tsx
+  s_79b87f1500f859::t_f8a87f7c4dc61c 212-213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "450d8e05fda0239f6da7edb7d002c1c58873d4eb",
+  "prompts": {},
+  "sessions": {
+    "s_79b87f1500f859": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61b19e8f-94eb-4a5d-9fd2-21d3896956be",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

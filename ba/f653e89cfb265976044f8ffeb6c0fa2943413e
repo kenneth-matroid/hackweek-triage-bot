@@ -1,0 +1,19 @@
+yarn.lock
+  s_b77746743291af::t_9ecb9d9301757c 11562-11563,11566,18964-18965,18969
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "baf653e89cfb265976044f8ffeb6c0fa2943413e",
+  "prompts": {},
+  "sessions": {
+    "s_b77746743291af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02ea8118-9c2c-47bc-9ca4-26d526f11396",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

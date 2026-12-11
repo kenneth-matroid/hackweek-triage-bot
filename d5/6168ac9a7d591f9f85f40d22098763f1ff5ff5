@@ -1,0 +1,47 @@
+routes/src/api/detector/new_studio/start_training.ts
+  s_2cf1bfcb344207::t_2d0b92ec5de159 110
+  s_2cf1bfcb344207::t_6991e9070cd7f2 3
+routes/src/api/detector/import_detector.ts
+  s_2cf1bfcb344207::t_9315888a3adc27 608-609,611,617,623
+  s_2cf1bfcb344207::t_952f5d09f1a89b 35
+  s_2cf1bfcb344207::t_dbb99ddeb2f3a8 592-593
+  s_2cf1bfcb344207::t_1fa544250c483b 26
+lib/src/detector/network_validations.ts
+  s_2cf1bfcb344207::t_e247d877f5d1f7 15,72
+lib/src/detector/network_validations.test.ts
+  s_2cf1bfcb344207::t_9f15a85ab56ee4 3,36-37,87-88,131-134,137-139,142-144,147-150,152-155,157-160,162-164,166,168-172,174-177,179-182,184-187,189-191
+routes/src/api/detector/notify.js
+  s_2cf1bfcb344207::t_c8c9c293eabfd0 21
+  s_2cf1bfcb344207::t_6e74cd0528fb6f 256
+test/controller/api/detector/new_studio/start_training_test.ts
+  s_2cf1bfcb344207::t_a605df10ebfa16 520
+test/controller/api/detector/export_import/import_detector_test.ts
+  s_2cf1bfcb344207::t_94cf957799e154 21
+  s_2cf1bfcb344207::t_f683b70aaeb938 714,726
+models/src/Network.ts
+  s_961a1fb343212d::t_542e297ab77395 95,137,139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d56168ac9a7d591f9f85f40d22098763f1ff5ff5",
+  "prompts": {},
+  "sessions": {
+    "s_2cf1bfcb344207": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7bf98a79-eba0-401e-858c-c2801d2a562d",
+        "model": "grok-4.7"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_961a1fb343212d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f91e4fa-47ee-443f-95b2-4611136649fe",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

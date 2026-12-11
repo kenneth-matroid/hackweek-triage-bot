@@ -1,0 +1,56 @@
+routes/src/web/index.js
+  s_57940afb274849::t_a2608505242246 12-14,774
+routes/src/web/studio.js
+  s_57940afb274849::t_a2608505242246 251
+test/controller/api/detector/inference_context_test.js
+  s_57940afb274849::t_3a6d779f51301a 49,62-64,120-125
+  s_57940afb274849::t_2eab6c0e9510a8 126-127
+matroid-web/src/views/detector/components/detector_info/useDetectorActions.ts
+  s_57940afb274849::t_a2608505242246 39-41,47,52,66,75-78,127-132
+routes/src/api/detector/detector_information.js
+  s_57940afb274849::t_a2608505242246 32-33,41,43-44,114-118
+  s_57940afb274849::t_1b0fc1ca23ebf6 31
+test/controller/helpers/detector_transfer/export_access_test.ts
+  s_57940afb274849::t_c89d3dc59ddd6b 1-52,57-77
+  s_57940afb274849::t_6d84a7a210ceca 53-56
+matroid-web/src/views/detector/components/detector_info/__tests__/DetectorInfoHeader.test.tsx
+  s_57940afb274849::t_8da46eacff2d87 76,79-82,88,163,165-166,168-169,176-183
+  s_57940afb274849::t_ca8796192a3f6c 184-185
+test/controller/api/detector/detector_information_test.js
+  s_57940afb274849::t_3a6d779f51301a 219-224,228,271-284
+  s_57940afb274849::t_cda13165678ff8 285
+matroid-web/src/views/new_studio/__tests__/NewStudioHeader.test.tsx
+  s_57940afb274849::t_8da46eacff2d87 330-351
+matroid-web/src/queries/detectors/api.ts
+  s_57940afb274849::t_a2608505242246 195
+matroid-web/src/views/new_studio/NewStudioHeader.tsx
+  s_57940afb274849::t_a2608505242246 162
+matroid-web/src/views/detector/components/detector_info/__tests__/useDetectorActions.test.tsx
+  s_57940afb274849::t_8da46eacff2d87 8-9,35,266-274,279,283-286,292-306,313-315
+test/controller/index_test.js
+  s_57940afb274849::t_3a6d779f51301a 3211-3214,3220-3222,3234,3241-3250,3253-3272,3275,3285
+routes/src/helpers/detector_transfer/export_access.ts
+  s_57940afb274849::t_15885af26f7b53 1-36
+routes/src/api/detector/inference_context.ts
+  s_57940afb274849::t_a2608505242246 20,39,48,78
+test/routes/test/test-dataset.js
+  s_57940afb274849::t_3a6d779f51301a 61-64
+routes/src/public_api/index.js
+  s_57940afb274849::t_a2608505242246 1179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2c691d1a55f403c8f565944b1341c50396ff7334",
+  "prompts": {},
+  "sessions": {
+    "s_57940afb274849": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4416d1ca-efbc-4cde-9f2f-9bdd43eb1324",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

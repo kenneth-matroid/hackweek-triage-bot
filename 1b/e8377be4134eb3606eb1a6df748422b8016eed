@@ -1,0 +1,46 @@
+templates/views/admin/matroid-live.pug
+  s_ecdfe1c5e1059f::t_c75ddc6d567798 12-13
+public/js/logo_animation.js
+  s_ecdfe1c5e1059f::t_421a0ec90fbec7 12
+  s_ecdfe1c5e1059f::t_b91e0e4e521662 17-19,21,23-27,30,32,34,36-39,43-45,48,50-52
+  s_ecdfe1c5e1059f::t_046e72ab324c97 31
+  s_ecdfe1c5e1059f::t_7f0c8f71e25016 54-55,57-62,64-69
+  s_ecdfe1c5e1059f::t_776f25bb18e7c3 2-7,9-11,13
+  s_ecdfe1c5e1059f::t_a6f039c62fb7e5 41,49
+matroid-web/src/legacy-components/templates/react/components/helpers/selection_helpers.js
+  s_ecdfe1c5e1059f::t_8e544235103f6c 14-17,26-29,36-38,43
+public/js/qa_notes.js
+  s_ecdfe1c5e1059f::t_2f4d83829cb4f6 235-238
+  s_ecdfe1c5e1059f::t_3c6650c139666f 7-31
+  s_ecdfe1c5e1059f::t_311d7be670b8bb 33
+  s_ecdfe1c5e1059f::t_4438d573185492 34
+  s_ecdfe1c5e1059f::t_156211e7dd9f68 204-205,207,210-213
+public/js/csrf.js
+  s_ecdfe1c5e1059f::t_fb5556d8c5f4d4 1-4,6-32,36-52,54-55
+public/js/api_docs.js
+  s_ecdfe1c5e1059f::t_6bd5cf1c49355f 1,3,5
+  s_ecdfe1c5e1059f::t_7c1725bcc7e666 2,4,6-25,31-37,40,44,48-49,51,53-58,66-71,73-75,77-81
+public/js/error_handling.js
+  s_ecdfe1c5e1059f::t_cd8b8bf2cc755c 7-10,12-22
+  s_ecdfe1c5e1059f::t_d0903e1a9a25a8 31-32,34,39
+  s_ecdfe1c5e1059f::t_86f1945256d186 11
+public/js/error_page.js
+  s_ecdfe1c5e1059f::t_1afa587dbf15f9 2,4,6-16
+  s_ecdfe1c5e1059f::t_581d2c40226b52 1,3,5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.10",
+  "base_commit_sha": "1be8377be4134eb3606eb1a6df748422b8016eed",
+  "prompts": {},
+  "sessions": {
+    "s_ecdfe1c5e1059f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1644683c-fb83-46d6-9751-3f9b37aa89e1",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/__tests__/retrainAccess.test.ts
+  s_2afea9510d05ef::t_411ea9b3d48648 70
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_2afea9510d05ef::t_411ea9b3d48648 18-21,404
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_2afea9510d05ef::t_411ea9b3d48648 891-894
+routes/src/api/detector/new_studio/copy_detector.ts
+  s_2afea9510d05ef::t_411ea9b3d48648 105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5ce0f574a6e33f5ed2d3d780dc7b53e05b6ae261",
+  "prompts": {},
+  "sessions": {
+    "s_2afea9510d05ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebf1f496-18d9-43cd-8a42-24bb564a8b49",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

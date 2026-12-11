@@ -1,0 +1,24 @@
+routes/src/api/spatial_inspection/train_support.ts
+  s_3b7166d641b285::t_5a8c820d453449 20
+routes/src/api/spatial_inspection/finalize.ts
+  s_3b7166d641b285::t_cd632a1c5cab65 65
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioTrainButton.tsx
+  s_3b7166d641b285::t_a0ec9dcd31b064 23,29
+  s_3b7166d641b285::t_19c7762fb20212 15,189,406
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "37e55afa0f967a5c5eaf3e7204c00d36a8bb0b2b",
+  "prompts": {},
+  "sessions": {
+    "s_3b7166d641b285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71308850-8977-4fbb-890a-d5330a63f329",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

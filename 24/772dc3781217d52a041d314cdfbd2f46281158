@@ -1,0 +1,26 @@
+matroid-web/src/legacy-components/templates/react/components/feeds/FeedRegistrationForm.tsx
+  s_171f2597e37776::t_6e46f99f7810c8 246,248
+  s_171f2597e37776::t_5ea96df33d6876 317
+  s_171f2597e37776::t_1b2eb94ef46168 344
+  s_171f2597e37776::t_fbde608a70e7e8 300,304
+  s_171f2597e37776::t_ea0c3da163b9e4 278,280
+  s_171f2597e37776::t_67f5106c3e297c 1799
+matroid-web/src/legacy-components/frontend/views/streams/redux/camera.js
+  s_171f2597e37776::t_19be1dfd758423 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "24772dc3781217d52a041d314cdfbd2f46281158",
+  "prompts": {},
+  "sessions": {
+    "s_171f2597e37776": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e06d455f-a1e0-4256-a4bb-28d6259315cb",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

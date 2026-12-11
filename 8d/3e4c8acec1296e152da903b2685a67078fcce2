@@ -1,0 +1,21 @@
+test/controller/api/detector/new_studio/save_dataset_image_test.ts
+  s_c055492a26692f::t_74d67c55838a88 353,362,371,381
+routes/src/api/detector/new_studio/dataset_utils.ts
+  s_c055492a26692f::t_8fefd88ab02cb6 220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "8d3e4c8acec1296e152da903b2685a67078fcce2",
+  "prompts": {},
+  "sessions": {
+    "s_c055492a26692f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fe2abf5-e33d-4e4b-9515-64e8a71c33fc",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

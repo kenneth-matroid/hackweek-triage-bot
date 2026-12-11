@@ -1,0 +1,36 @@
+lib/src/controller_utils.js
+  s_81d04a8e8720a0::t_52db757b31f1e0 1329
+  s_81d04a8e8720a0::t_04ffe46631d9c2 122-135
+  s_81d04a8e8720a0::t_b07ba91e24ee9b 1256
+routes/src/middleware/index.js
+  s_81d04a8e8720a0::t_3c4a8c8aa245e1 283
+  s_81d04a8e8720a0::t_cfcdb0d7a46f26 58
+routes/src/api/admin/set_proxy_user.js
+  s_81d04a8e8720a0::t_996e5cd50947a6 17
+test/controller/api/admin/clear_proxy_user_test.ts
+  s_81d04a8e8720a0::t_06196342fc0d5e 59
+  s_81d04a8e8720a0::t_cf98600ba742cf 79,84,87-93,101-103
+test/controller/middleware/set_proxy_user_middleware_test.ts
+  s_81d04a8e8720a0::t_6d7b680fd0bb38 119,124,128-134,141
+  s_81d04a8e8720a0::t_aa51a24f564840 144,149,153-159,166
+  s_81d04a8e8720a0::t_bbe340b2d18aa7 82-86,103-107
+routes/src/api/admin/clear_proxy_user.ts
+  s_81d04a8e8720a0::t_f388c16edb72cb 12-15
+  s_81d04a8e8720a0::t_d150c482323bc9 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "a4e8a68cccb987566395327f8491f843d72e37d8",
+  "prompts": {},
+  "sessions": {
+    "s_81d04a8e8720a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16507f12-7f6b-4d22-8d56-435b288529c8",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

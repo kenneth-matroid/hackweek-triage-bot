@@ -1,0 +1,24 @@
+routes/src/api/feed/feedtask/replace_detector.js
+  s_47b587f9ca2e38::t_ff2b3f35a17437 285-288,301,306-309,314
+routes/src/public_api/update_monitoring.js
+  s_47b587f9ca2e38::t_ff2b3f35a17437 87
+test/controller/api/feed/feedtask/replace_detector_test.js
+  s_47b587f9ca2e38::t_501c83094e565b 227-246,331,333,349,686-706
+  s_47b587f9ca2e38::t_583f7f78f88b7e 707-708
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b13c1583d742e00a15124ae58ce0c23a3136982",
+  "prompts": {},
+  "sessions": {
+    "s_47b587f9ca2e38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3b0dfe4-25fc-48be-8dbd-611129ff0b55",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

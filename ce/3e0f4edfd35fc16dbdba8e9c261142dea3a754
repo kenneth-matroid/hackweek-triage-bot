@@ -1,0 +1,19 @@
+matroid-web/src/templates/components/feeds/FeedRegistrationForm.tsx
+  s_538e15617c63ba::t_108910b5330e74 712
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ce3e0f4edfd35fc16dbdba8e9c261142dea3a754",
+  "prompts": {},
+  "sessions": {
+    "s_538e15617c63ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1bc8a13-e455-497d-9a45-4f1749cef1b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

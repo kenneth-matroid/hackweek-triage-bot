@@ -1,0 +1,23 @@
+test/controller/api/detector/new_studio/start_training_test.ts
+  s_3b7166d641b285::t_290c04233106ff 710-711,958-961,968,974-977,982-985,988-997,1058,1066
+routes/src/api/spatial_inspection/train_support.ts
+  s_3b7166d641b285::t_5c303354e400e5 334-340
+  s_3b7166d641b285::t_451b4c137a6037 178-180
+  s_3b7166d641b285::t_729959e8428f09 20-24,131-152,166,168-177,181-183,185,188-196,240,244,303,322,324-328,333,343-351,372
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "79b543175627efa754aca3a2929b2eaec35f7016",
+  "prompts": {},
+  "sessions": {
+    "s_3b7166d641b285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71308850-8977-4fbb-890a-d5330a63f329",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

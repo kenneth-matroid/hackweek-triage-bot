@@ -1,0 +1,19 @@
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_d834f807981865::t_774bb284732ee2 1855-1857,1907,1909-1910
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6494b890910553706e4a13a0aceb1cceab6d095e",
+  "prompts": {},
+  "sessions": {
+    "s_d834f807981865": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "defc5ea1-c9ef-46c3-89c8-666a513303e2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

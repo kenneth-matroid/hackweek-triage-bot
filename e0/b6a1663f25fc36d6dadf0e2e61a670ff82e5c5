@@ -1,0 +1,19 @@
+models/src/User.test.ts
+  s_11951123f17f93::t_0b74a2c612c706 175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "e0b6a1663f25fc36d6dadf0e2e61a670ff82e5c5",
+  "prompts": {},
+  "sessions": {
+    "s_11951123f17f93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea4f8bbe-0df5-438c-b0b1-0a963d69ec01",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

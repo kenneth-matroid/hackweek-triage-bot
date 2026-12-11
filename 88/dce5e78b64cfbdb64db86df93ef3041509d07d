@@ -1,0 +1,20 @@
+test/controller/helpers/kafka_producer_test.js
+  s_79bd1623dbec88::t_72a64cd7f43352 19,21
+  s_79bd1623dbec88::t_7851b05bf1beca 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "88dce5e78b64cfbdb64db86df93ef3041509d07d",
+  "prompts": {},
+  "sessions": {
+    "s_79bd1623dbec88": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "faf29969-968a-413a-9113-b75f97094bc7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}

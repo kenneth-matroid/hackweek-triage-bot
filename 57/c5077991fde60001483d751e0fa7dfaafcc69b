@@ -1,0 +1,32 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateTestingTab.tsx
+  s_7113834f9369ba::t_69482459b9846e 2
+  s_7113834f9369ba::t_1b184197291e74 113
+  s_7113834f9369ba::t_f67c3d832cdbe4 31-32
+  s_7113834f9369ba::t_85d45e4e0e36a2 128-133
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/useSpatialTest.ts
+  s_7113834f9369ba::t_c741e03fbad459 74
+  s_7113834f9369ba::t_2621ba4e9f28ea 46-50
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/PointCloudViewer.tsx
+  s_7113834f9369ba::t_5bb04ebf49c820 3-4
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateTestingTab.test.tsx
+  s_7113834f9369ba::t_000733ff3a6405 400
+  s_7113834f9369ba::t_2b4b0ab7669416 355-357
+  s_7113834f9369ba::t_c4ee9297de4fd6 376,380
+  s_7113834f9369ba::t_7da99eab12a4e4 302-304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "57c5077991fde60001483d751e0fa7dfaafcc69b",
+  "prompts": {},
+  "sessions": {
+    "s_7113834f9369ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc96d420-e607-463c-bf37-aec5ec41ddd8",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

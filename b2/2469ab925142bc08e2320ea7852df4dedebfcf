@@ -1,0 +1,24 @@
+models/src/Decision.test.ts
+  s_1ff6c72c4724a2::t_9f8def92647395 29-35
+models/src/Rule.ts
+  s_1ff6c72c4724a2::t_f2411ff8d55885 73
+models/src/Rule.test.ts
+  s_1ff6c72c4724a2::t_f2411ff8d55885 148,150
+  s_1ff6c72c4724a2::t_3c9b8994f9c33d 156-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b22469ab925142bc08e2320ea7852df4dedebfcf",
+  "prompts": {},
+  "sessions": {
+    "s_1ff6c72c4724a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+test/controller/lib/streams/create_monitoring_helper_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 97-100,106-109,120-123
+  s_b086d5ac9cc6c9::t_1b60a774190b6d 130
+test/controller/api/feed/feedtask/replace_detector_test.js
+  s_b086d5ac9cc6c9::t_b3097055154558 58,68,96
+test/controller/api/detector/get_feedback_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 80-84,122-124,131-133,140-142
+  s_b086d5ac9cc6c9::t_6d1b22de2b7349 91
+test/controller/public_api/localize_test.js
+  s_b086d5ac9cc6c9::t_8343aec34f5e13 17
+  s_b086d5ac9cc6c9::t_9c1b22cab26dd8 6-9
+test/controller/lib/detector/helpers/FeedbackGroup_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 452-455
+test/controller/api/video/upload_video_clip_test.ts
+  s_b086d5ac9cc6c9::t_1b60a774190b6d 47
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 35-38
+test/controller/api/detector/get_related_detectors_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 43-48,54-59,66-68,76-81,88-90
+  s_b086d5ac9cc6c9::t_a8e72bf2004dc7 101-106
+test/controller/public_api/classify_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 46-49
+test/controller/public_api/networks_test.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 10-12
+  s_b086d5ac9cc6c9::t_d40fe5e0da69bb 41,53,65,83
+models/src/shared/test/fixtures.ts
+  s_b086d5ac9cc6c9::t_2efefdf05bb18f 745-748,753-755
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 749-752
+test/controller/public_api/dummy_data.js
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 6-8
+  s_b086d5ac9cc6c9::t_d40fe5e0da69bb 41,53,65,77,90,101
+test/controller/api/evaluation/create_evaluation_test.ts
+  s_b086d5ac9cc6c9::t_1b60a774190b6d 70,76,82,96
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 108-111,129-132
+test/controller/api/detector/new_studio/train_from_feedback_test.ts
+  s_b086d5ac9cc6c9::t_d0050ffe579bc6 99,109,118
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 75-78
+test/controller/api/user/delete_user_test_data.js
+  s_b086d5ac9cc6c9::t_0733695dbdc2e6 279-287
+test/controller/public_api/classify_video_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 84-87,99-102,114-117
+test/controller/matroid-live/detector_stats_test.js
+  s_b086d5ac9cc6c9::t_abc1f6635255a7 58,70,80,92,104,114,124
+models/src/Video.test.ts
+  s_b086d5ac9cc6c9::t_26cf6bef32629a 53-57,59,66,72
+test/controller/api/classes/dummy_data.js
+  s_b086d5ac9cc6c9::t_5209d5564c4084 316-319,328,337-340
+test/controller/api/feed/detection/helpers_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 285-288
+test/controller/public_api/search_detectors_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 118-121,223-226,388-392,408-411,427-430,461-464,579-583,598-602,621-625,646-651,667-670
+  s_b086d5ac9cc6c9::t_6d1b22de2b7349 88,103,180,243,263,281,446
+  s_b086d5ac9cc6c9::t_d55706370a80e5 815-817,1241-1243,1269-1271,1297-1299,1337-1339,1377-1379,1418-1420,1486-1488,1524-1526,1574-1576,1588-1590,1627-1629
+test/controller/lib/streams/re_request_monitoring_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 52-55
+test/controller/public_api/detectors/get_feedback_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 188-191,199-202,215-218,230-233,246-249,262-271,598-600,630-633
+test/controller/api/detector/public_detectors_test.js
+  s_b086d5ac9cc6c9::t_6d1b22de2b7349 111,123
+test/controller/public_api/delete_detector_test.js
+  s_b086d5ac9cc6c9::t_62e457787482f2 66,75
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 53-56
+test/controller/api/detector/detector_information_test.js
+  s_b086d5ac9cc6c9::t_6d1b22de2b7349 25
+test/controller/lib/client/frontend_utils_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 114-117
+test/controller/public_api/detectors/add_feedback_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 82-85,91-93
+test/controller/detector/create_detector_test.js
+  s_b086d5ac9cc6c9::t_67da807c900b7d 1289-1293,1299,1324
+test/controller/api/detector/colors/update_label_colors_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 24-27
+test/controller/api/detector/colors/get_label_colors_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 29-32,43-46
+test/controller/api/feed/feedtask/update_monitoring_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 78-81
+models/src/DefaultFeedIndex.test.ts
+  s_b086d5ac9cc6c9::t_f849b51a93be62 1,13,19
+test/controller/api/feed/feedtask/reports/helpers.js
+  s_b086d5ac9cc6c9::t_299827e6553654 26,34
+  s_b086d5ac9cc6c9::t_f20725847f4e7d 11-13
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_b086d5ac9cc6c9::t_d0050ffe579bc6 116,181,241
+test/controller/api/localizers/create_localizer_test.ts
+  s_b086d5ac9cc6c9::t_d0050ffe579bc6 58,68,77,87
+test/controller/api/feedback/save_detection_feedback_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 90-93
+test/controller/api/feed/feedtask/batch/batch_create_streams_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 77-80,89-92
+test/controller/api/feedback/save_classification_feedback_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 53-56
+test/controller/matroid-live/recent_detectors_test.js
+  s_b086d5ac9cc6c9::t_8a762d94e871c7 86
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_b086d5ac9cc6c9::t_4d2c86dd508d50 97,177
+test/controller/lib/streams/default_monitorings_test.js
+  s_b086d5ac9cc6c9::t_eee8227b97c10d 4-7
+  s_b086d5ac9cc6c9::t_4c3f82b62ec600 32
+test/controller/detector/publish_detector_test.js
+  s_b086d5ac9cc6c9::t_f22254bd3aeecd 44-49,111,139,155,171,192
+test/controller/public_api/detectors/add_feedback_image_test.js
+  s_b086d5ac9cc6c9::t_d55706370a80e5 52-55,68-71,84-86
+test/controller/public_api/update_monitoring_test.ts
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 48-51
+test/controller/gallery/save_results_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 30-35
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 192-195,208-211,263-266,360-363
+test/controller/video/video_classify_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 68-71,85-88
+test/controller/api/detector/delete_detector_test.js
+  s_b086d5ac9cc6c9::t_29cfd717a7ef29 118,200,211
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 129-132,166-169,187-190
+test/controller/api/feed/download_monitorings_test.js
+  s_b086d5ac9cc6c9::t_0733695dbdc2e6 12-15,82-85,89-90
+test/controller/api/feed/dummy_data.js
+  s_b086d5ac9cc6c9::t_8f610484d0ce6d 945-948,955
+test/controller/api/detector/new_studio/start_training_test.ts
+  s_b086d5ac9cc6c9::t_4d2c86dd508d50 313
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_b086d5ac9cc6c9::t_1b60a774190b6d 29,39,46,57,74
+test/controller/lib/controller_utils_test.js
+  s_b086d5ac9cc6c9::t_aa20c7b2aad845 145-147
+  s_b086d5ac9cc6c9::t_ef76e4c88d8025 30-31,102,1955-1959
+  s_b086d5ac9cc6c9::t_919f3f7b47ad22 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "71647a48345ca32aec22bccb099d1c59a7395b41",
+  "prompts": {},
+  "sessions": {
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

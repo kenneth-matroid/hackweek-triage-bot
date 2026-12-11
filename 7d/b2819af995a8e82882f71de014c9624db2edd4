@@ -1,0 +1,23 @@
+test/system/utils/classify_selenium.py
+  s_0f9786eb30eab7::t_d62f5011d16d2a 265
+test/system/utils/utils.py
+  s_0f9786eb30eab7::t_2bf1621dcf6e13 471-472,481
+  s_0f9786eb30eab7::t_467a63305f909e 817-820
+  s_0f9786eb30eab7::t_f0e7c8bfd0f054 839-847,849
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "7db2819af995a8e82882f71de014c9624db2edd4",
+  "prompts": {},
+  "sessions": {
+    "s_0f9786eb30eab7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3382090-507b-4789-ad89-9215775d3d7b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

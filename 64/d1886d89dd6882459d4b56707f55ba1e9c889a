@@ -1,0 +1,22 @@
+test/system/utils/monitor_stream_selenium.py
+  s_942ad4133af3e1::t_f8f385ac4bc42e 238-240
+test/system/pom/streams_dashboard.py
+  s_942ad4133af3e1::t_9486a6d9c5d467 264-265,267-268,270
+  s_942ad4133af3e1::t_436f516635d81f 299-320
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "64d1886d89dd6882459d4b56707f55ba1e9c889a",
+  "prompts": {},
+  "sessions": {
+    "s_942ad4133af3e1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3fdcd38a-c5ea-45ce-89a9-74b8ac1c204e",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

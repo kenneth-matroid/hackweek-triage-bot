@@ -1,0 +1,20 @@
+test/routes/util.js
+  s_44f89a1ab2ebda::t_7890c74fbf2839 501
+  s_44f89a1ab2ebda::t_ba765b7d8a0d60 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.8",
+  "base_commit_sha": "263ecf4839b029fed96d53580a3b88f11031ca13",
+  "prompts": {},
+  "sessions": {
+    "s_44f89a1ab2ebda": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f03a097-212c-4ff8-86ec-6958c0c34b9b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

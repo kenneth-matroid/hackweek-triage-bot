@@ -1,0 +1,23 @@
+matroid-web/src/legacy-components/frontend/components/VideoPlayer.tsx
+  s_766d277841df4e::t_167087952ffa63 132-135
+matroid-web/src/legacy-components/frontend/hooks/useHlsPlayer.ts
+  s_766d277841df4e::t_153c01fa12ba80 236-242,246,249-260
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/RecordingPlayerPair.test.tsx
+  s_766d277841df4e::t_6d5f4061191abe 97-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "05070f6dbb6abb2d2e6141f470a99d31a07ec92c",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

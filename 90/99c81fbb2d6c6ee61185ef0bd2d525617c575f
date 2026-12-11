@@ -1,0 +1,37 @@
+routes/src/api/detector/get_descendant_detectors.ts
+  s_5acdaa06dcc988::t_30b1e5d20311fd 1-65
+routes/src/web/index.js
+  s_5acdaa06dcc988::t_30b1e5d20311fd 723-724,726-727
+  s_5acdaa06dcc988::t_383522eded3323 722
+  s_3b7166d641b285::t_8185638730ed63 725
+test/controller/index_test.js
+  s_5acdaa06dcc988::t_30b1e5d20311fd 723-728
+  s_3b7166d641b285::t_8185638730ed63 24
+test/controller/api/detector/get_descendant_detectors_test.ts
+  s_5acdaa06dcc988::t_1c555e85775497 1-194,196-199
+  s_5acdaa06dcc988::t_91abbe7d140b10 195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9099c81fbb2d6c6ee61185ef0bd2d525617c575f",
+  "prompts": {},
+  "sessions": {
+    "s_3b7166d641b285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71308850-8977-4fbb-890a-d5330a63f329",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_5acdaa06dcc988": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b30f616-ddea-4983-bd9f-9f83fdeddbb8",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

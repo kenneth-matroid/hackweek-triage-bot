@@ -1,0 +1,14 @@
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_analyze_view/components/PredictedBBoxExample.tsx
+  h_1155c4d52f4430 107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ceae56aba6b0494bed2b5c4bec4ac2ff2e9d5ccd",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

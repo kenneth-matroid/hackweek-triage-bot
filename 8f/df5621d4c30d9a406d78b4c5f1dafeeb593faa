@@ -1,0 +1,23 @@
+src/python/feed_detector/feed_detector.py
+  s_6439e93ebf23b3::t_ccb47bc1748e4d 382-384
+  s_6439e93ebf23b3::t_c88e415f43751b 444-445
+test/python/feed_detector/test_feed_detector.py
+  s_6439e93ebf23b3::t_cf597013258a9f 893-895
+  s_6439e93ebf23b3::t_5aa96ed1958f07 850-892,896-922
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "8fdf5621d4c30d9a406d78b4c5f1dafeeb593faa",
+  "prompts": {},
+  "sessions": {
+    "s_6439e93ebf23b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "775abfa1-520d-49cd-be12-cfcf4454d510",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

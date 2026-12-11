@@ -1,0 +1,21 @@
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_c2f4dd37bf43c2::t_cf884d06d48f45 74,77
+matroid-web/src/legacy-components/frontend/components/feedback/FeedbackEditor.tsx
+  s_c2f4dd37bf43c2::t_ac400ffc6ef6bf 410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "1759ae2ec1ba52b1e6e9f8840c7d204274f5565d",
+  "prompts": {},
+  "sessions": {
+    "s_c2f4dd37bf43c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2844b48-0d67-4e2f-9e08-061aaba05f70",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

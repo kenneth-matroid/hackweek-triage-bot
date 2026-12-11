@@ -1,0 +1,55 @@
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_48ccf31870c29c::t_ac4d87e90164ce 741-765,769-770
+  s_48ccf31870c29c::t_eb00afa04c8561 704
+  s_48ccf31870c29c::t_456989901b1a2f 817
+routes/src/api/detector/new_studio/create_network_dataset.ts
+  s_48ccf31870c29c::t_039741ad3c32fc 5,14
+test/controller/index_test.js
+  s_48ccf31870c29c::t_69874582c92f20 193
+routes/src/api/spatial_inspection/finalize.ts
+  s_48ccf31870c29c::t_6c9926bab281eb 186-194
+  s_48ccf31870c29c::t_a61bdce02abe25 251-254
+  s_48ccf31870c29c::t_d9e1e7627523c6 140-141,146-147,266
+routes/src/api/detector/new_studio/utils.ts
+  s_48ccf31870c29c::t_b180b20ae83133 108,114
+  s_48ccf31870c29c::t_e95a25e95b78a2 142
+test/controller/api/detector/new_studio/create_network_dataset_test.ts
+  s_48ccf31870c29c::t_57a0c6480e3506 133-135
+test/controller/api/detector/new_studio/delete_network_dataset_test.ts
+  s_48ccf31870c29c::t_d33068c9d8fe59 84-89,91
+  s_48ccf31870c29c::t_f88d7884450140 227,241-246
+  s_48ccf31870c29c::t_bb3d4c228ecc70 212
+  s_48ccf31870c29c::t_e391e4f5200e1a 47-66,69-73
+  s_bb1aa0b1804237::t_561c580a2ed59e 74,247-255
+routes/src/web/studio.js
+  s_48ccf31870c29c::t_029df24a01a417 259
+matroid-web/src/legacy-components/frontend/queries/datasets/api.ts
+  s_48ccf31870c29c::t_c48281e4ba00a5 127-129
+test/controller/api/spatial_inspection/draft_dataset_authz_test.ts
+  s_48ccf31870c29c::t_4ad7fa61a2ba67 1-43,45-119
+  s_48ccf31870c29c::t_74c9253fc74004 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "1c4dce5443b12c9d62abe709f55d3bbfa48b8af4",
+  "prompts": {},
+  "sessions": {
+    "s_48ccf31870c29c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e06c323-9124-4310-b68f-0ab502d0fc22",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_bb1aa0b1804237": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8466747-770f-467d-b5a9-472fe148cc24",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

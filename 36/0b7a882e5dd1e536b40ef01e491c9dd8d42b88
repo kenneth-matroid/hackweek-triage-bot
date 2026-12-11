@@ -1,0 +1,21 @@
+test/python/serving/test_spatial_detector.py
+  s_b086d5ac9cc6c9::t_6aed71636d58bf 89-92,95-102
+test/python/messages/test_evaluation_messages.py
+  s_b086d5ac9cc6c9::t_6aed71636d58bf 11-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "360b7a882e5dd1e536b40ef01e491c9dd8d42b88",
+  "prompts": {},
+  "sessions": {
+    "s_b086d5ac9cc6c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60105da5-3fa3-4bba-9e8e-3f2f60643fe1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

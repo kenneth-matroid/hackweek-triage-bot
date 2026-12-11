@@ -1,0 +1,24 @@
+test/controller/api/detector/new_studio/update_labels_test.ts
+  s_364658baca5b84::t_fcb29353d7ade6 344-351
+  s_364658baca5b84::t_12116a51d16160 671-710
+routes/src/api/detector/new_studio/update_labels.ts
+  s_364658baca5b84::t_3abdd8d306a784 182
+  s_364658baca5b84::t_ebf87160702d68 195-207
+  s_364658baca5b84::t_6d4ef53a5708c8 233-234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "257d249a76336143d88a6ed9ec898986056f8a9e",
+  "prompts": {},
+  "sessions": {
+    "s_364658baca5b84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3347e4a0-c78c-4454-966c-be83ed486e0b",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

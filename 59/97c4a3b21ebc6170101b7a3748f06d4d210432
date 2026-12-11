@@ -1,0 +1,23 @@
+scripts/in_a_box/Makefile.base
+  s_61ba0ae525fd1e::t_b2d3280a014078 411-415
+docker-compose.onprem.yaml
+  s_61ba0ae525fd1e::t_b2d3280a014078 212-214
+scripts/in_a_box/Makefile.ubuntu
+  s_61ba0ae525fd1e::t_b2d3280a014078 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5997c4a3b21ebc6170101b7a3748f06d4d210432",
+  "prompts": {},
+  "sessions": {
+    "s_61ba0ae525fd1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ddeb5cf1-0481-4588-a2ce-b112d4a1458a",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

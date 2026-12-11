@@ -1,0 +1,14 @@
+lib/src/streams/update_monitoring_helper.js
+  h_1155c4d52f4430 418-420
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb399212bdaaed6501eb569f0e7f42133adc5f99",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

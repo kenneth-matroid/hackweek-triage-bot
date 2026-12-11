@@ -1,0 +1,28 @@
+matroid-web/src/legacy-components/frontend/components/create_detector/fields/LabelInput.tsx
+  s_f087b00358196e::t_af3e614f9e9585 72
+  s_f087b00358196e::t_628579d43c06bd 7-8
+matroid-web/src/legacy-components/frontend/components/create_detector/fields/labelValidation.ts
+  s_f087b00358196e::t_b9baad8ee3a505 1-59
+matroid-web/src/legacy-components/frontend/components/create_detector/__tests__/labelValidation.test.ts
+  s_f087b00358196e::t_aa26444f102e76 1-32,37-38,43-53,59-67
+  s_f087b00358196e::t_c7a6df371b793f 33-36,39-42
+  s_f087b00358196e::t_174d122ae74fd9 54-58
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/NewLabelInput.tsx
+  s_f087b00358196e::t_862401168c2b71 4-5,14,34-35,38-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "6c7974cf9e274f0da281a708bfa59464d5406045",
+  "prompts": {},
+  "sessions": {
+    "s_f087b00358196e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f106be24-ad62-476c-9b88-dbada89641d6",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth-matroid <kenneth@matroid.com>"
+    }
+  }
+}

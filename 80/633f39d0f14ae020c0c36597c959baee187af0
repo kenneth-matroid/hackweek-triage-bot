@@ -1,0 +1,45 @@
+routes/src/api/detector/new_studio/save_dataset_image.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 6,67
+routes/src/api/detector/new_studio/dataset_utils.ts
+  s_7113834f9369ba::t_736b5f090d510d 219-221,227-238,241-243,247
+  s_7113834f9369ba::t_70f38e2b5de9f0 833
+routes/src/api/detector/new_studio/remove_image.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 3,26
+routes/src/public_api/dataset/update_dataset_images.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 205,222
+routes/src/api/detector/new_studio/update_dataset_images.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 3,30
+routes/src/api/detector/new_studio/image_tags/update_image_tags.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 4,50
+routes/src/api/detector/new_studio/add_to_dataset.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 8,229
+test/controller/api/detector/new_studio/save_dataset_image_test.ts
+  s_7113834f9369ba::t_b4b5d5ee128af7 8-11
+  s_7113834f9369ba::t_dc6a0afe9e82ea 349-394
+routes/src/api/detector/new_studio/update_labels.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 5,152
+routes/src/api/detector/new_studio/bulk_remove_images.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 12,98
+routes/src/api/detector/new_studio/classify_and_save.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 20,344
+routes/src/api/detector/new_studio/bulk_update_image_status.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 11,113
+routes/src/api/detector/new_studio/update_dataset_image.ts
+  s_7113834f9369ba::t_70f38e2b5de9f0 2,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "80633f39d0f14ae020c0c36597c959baee187af0",
+  "prompts": {},
+  "sessions": {
+    "s_7113834f9369ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc96d420-e607-463c-bf37-aec5ec41ddd8",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

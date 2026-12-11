@@ -1,0 +1,33 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionGridView.tsx
+  s_47aee6be799b1b::t_bfea230cbb219d 420
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplay.test.tsx
+  s_47aee6be799b1b::t_a02d2463323464 955-957
+  s_47aee6be799b1b::t_5b334b13fe7bf8 924-954,958-1032
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DecisionTile.test.tsx
+  s_47aee6be799b1b::t_a02d2463323464 39-53,75-78
+  s_47aee6be799b1b::t_6fa768989155ed 1-38,54-74,79-91
+matroid-web/src/helpers/decision_display.ts
+  s_47aee6be799b1b::t_4299ad74a0cfc9 1-56
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DecisionTile.tsx
+  s_47aee6be799b1b::t_5795aab354544c 1-155
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionGridDisplay.tsx
+  s_47aee6be799b1b::t_6874f6798857a5 59-60,63-64,437,462,560-586,614,620,718-721,724,744-746
+  s_47aee6be799b1b::t_a02d2463323464 65-67
+  s_47aee6be799b1b::t_1c1645a57a0368 10-12,56-58,62,144-145,325,353,379-380,382-383,400-401
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b0008ae8faceff0c3e66541e65c076d92bb7a90",
+  "prompts": {},
+  "sessions": {
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

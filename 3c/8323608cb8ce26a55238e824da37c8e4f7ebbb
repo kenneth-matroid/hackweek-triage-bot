@@ -1,0 +1,21 @@
+routes/src/api/detector/new_studio/dataset_utils.ts
+  s_b896625b6b8002::t_61e046d5f95b02 284-325
+  s_b896625b6b8002::t_c68ce5d64b4263 283
+  s_b896625b6b8002::t_d786bdb73aec86 326
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3c8323608cb8ce26a55238e824da37c8e4f7ebbb",
+  "prompts": {},
+  "sessions": {
+    "s_b896625b6b8002": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9086c622-e11b-4536-b57a-f5a3e0925f52",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

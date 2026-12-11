@@ -1,0 +1,20 @@
+src/docker/Dockerfile.web
+  s_a53d18e7fe4e8e::t_07b6cbb3f44e88 26-28
+  s_a53d18e7fe4e8e::t_a9a1d03543beab 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "4e1a191dcd424abedadb16737ec6abc93bb65ab0",
+  "prompts": {},
+  "sessions": {
+    "s_a53d18e7fe4e8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "549b4881-3fe0-4f8c-90b5-c0eb039abea6",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

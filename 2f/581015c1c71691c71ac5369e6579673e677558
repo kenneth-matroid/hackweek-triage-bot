@@ -1,0 +1,32 @@
+node-task-scheduler/src/scheduler/workers/cleanup_draft_datasets.ts
+  s_76b924923d233c::t_a7a162dfe64698 1-32
+node-task-scheduler/src/scheduler/jobs/cleanup_draft_datasets/cleanup_draft_datasets.ts
+  s_76b924923d233c::t_a7a162dfe64698 1-10,13-59
+  s_76b924923d233c::t_ff23b78e933262 11-12
+node-task-scheduler/src/scheduler/queues/cleanup_draft_datasets.ts
+  s_76b924923d233c::t_a7a162dfe64698 1-16
+node-task-scheduler/test/cleanup-draft-datasets/cleanup_draft_datasets.test.ts
+  s_76b924923d233c::t_6278edd2d771db 83-87
+  s_76b924923d233c::t_46af7c33dfaffc 26-27,29-32,34-42
+  s_76b924923d233c::t_710c2c70650ad8 1-25,28,33,43-82,88-173
+node-task-scheduler/AGENTS.md
+  s_76b924923d233c::t_2d25399eeb23eb 24
+node-task-scheduler/src/scheduler/scheduler.ts
+  s_76b924923d233c::t_2d25399eeb23eb 17,25,95-107,170-172,210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2f581015c1c71691c71ac5369e6579673e677558",
+  "prompts": {},
+  "sessions": {
+    "s_76b924923d233c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "044b72ac-2e56-4a28-9348-913f6047b36d",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

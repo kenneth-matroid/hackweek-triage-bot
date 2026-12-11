@@ -1,0 +1,47 @@
+matroid-web/src/legacy-components/frontend/components/shared/classified_image_overlay/__tests__/overlay_helpers.test.ts
+  s_84676a9d1e5afe::t_fc56509def0ec6 5-7,9,118-126,128-155,160-162,166
+  s_84676a9d1e5afe::t_2fe187ff40a40a 127,163-165
+  s_84676a9d1e5afe::t_f5539dbf1c73fb 156-159
+  s_84676a9d1e5afe::t_0cece2c98f918e 167
+test/controller/gallery/classify_test.js
+  s_84676a9d1e5afe::t_e5fa1d4878c400 1156-1221
+matroid-web/src/templates/components/show_page/try_images/__tests__/try_images_helpers.test.tsx
+  s_84676a9d1e5afe::t_059bf7227609ca 1-13,15-36
+  s_84676a9d1e5afe::t_6408556b51a865 14
+routes/src/gallery/postprocess_classify_grpc.ts
+  s_84676a9d1e5afe::t_e5e96631e3c7be 17-20,48,324-328,420,436-439,600-608
+  s_84676a9d1e5afe::t_238042e5d2c6db 609
+test/controller/gallery/save_results_test.js
+  s_84676a9d1e5afe::t_2fe187ff40a40a 439-447,454,463-466,468
+  s_84676a9d1e5afe::t_50deb239901e35 449-453,456-461
+  s_84676a9d1e5afe::t_9b61f8eb7a1975 11
+  s_84676a9d1e5afe::t_493483d85c8967 417-438,448,455,462,467,469
+matroid-web/src/templates/components/show_page/try_images/try_images_helpers.js
+  s_84676a9d1e5afe::t_331533d6da1466 222-224,254
+routes/src/gallery/save_results.js
+  s_84676a9d1e5afe::t_e04ee829348125 2,11,83,93-96,101-109
+  s_84676a9d1e5afe::t_a4481bdce74b4a 110-111
+test/controller/matroid-live/recent_image_classifications_test.js
+  s_84676a9d1e5afe::t_cdc45502c2dd91 10,196-227,235,237-238,241,487-501
+  s_84676a9d1e5afe::t_51ddd8539ba53f 502
+routes/src/api/detector/recent_image_classifications.js
+  s_84676a9d1e5afe::t_db6a9d5056caa0 9,85,164-167,224,226-227,241-242
+matroid-web/src/legacy-components/frontend/components/shared/classified_image_overlay/overlay_helpers.ts
+  s_84676a9d1e5afe::t_4f4e2bc1b70c33 6,37-41,47,54-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "16b50ded77a3a0d76a9f7ac40cc89e6939df1ad0",
+  "prompts": {},
+  "sessions": {
+    "s_84676a9d1e5afe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "388a88bc-bf95-49cd-9608-237599fac6fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

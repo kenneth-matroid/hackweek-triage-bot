@@ -1,0 +1,21 @@
+matroid-web/src/templates/components/feeds/StreamFPSSelectorWithoutLabel.tsx
+  s_64e4eef83ce216::t_2e8a4724038046 169-178,189,197
+matroid-web/src/templates/components/feeds/__tests__/StreamFPSSelectorWithoutLabel.test.tsx
+  s_64e4eef83ce216::t_2e8a4724038046 314-335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eee340a1d1b448e656a62fc75786dc42342e3495",
+  "prompts": {},
+  "sessions": {
+    "s_64e4eef83ce216": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55e1018-7462-4e2e-bb44-db808ad8d4e9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

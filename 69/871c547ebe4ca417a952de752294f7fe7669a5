@@ -1,0 +1,24 @@
+data-migration-service/src/migrations/20260827222421-network-dataset-own-draft-policies.ts
+  s_48ccf31870c29c::t_2c7bcdd2dfdff8 21,23-24,44-50,52-53,60-64
+  s_48ccf31870c29c::t_7da9eab0a2e274 1-13,15-20,22,25-43,51,54-59
+  s_48ccf31870c29c::t_759ff712872cf8 14
+data-migration-service/test/migrations/network-dataset-own-draft-policies.test.ts
+  s_48ccf31870c29c::t_0a434982421984 2-8,10-11,13,15-32,34,36,38,44-71,73-86,88-92,104-106
+  s_48ccf31870c29c::t_2c7bcdd2dfdff8 1,9,12,14,33,35,37,39-43,72,87,93-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "69871c547ebe4ca417a952de752294f7fe7669a5",
+  "prompts": {},
+  "sessions": {
+    "s_48ccf31870c29c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e06c323-9124-4310-b68f-0ab502d0fc22",
+        "model": "claude-fable-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

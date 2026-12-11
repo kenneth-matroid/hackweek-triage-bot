@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/new_studio_images_tab/annotator/__tests__/NewStudioAnnotator.test.tsx
+  s_ac0a8b595b8c98::t_e8f6826924e994 1078-1082
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab6b43d39ea60065fc2d0ec0c487562ce290a267",
+  "prompts": {},
+  "sessions": {
+    "s_ac0a8b595b8c98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e009f58-a0e5-4926-8470-49781cfaa531",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+routes/src/api/detector/inference_context.ts
+  s_b2ea83fdb9f598::t_55e9b828fa2178 67
+matroid-web/src/legacy-components/frontend/views/detector/components/show_page/auto_mask/AutoMaskVideoUploadAndPlayer.tsx
+  s_b2ea83fdb9f598::t_93fd10dab73787 111
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorRetrainButton.tsx
+  s_b2ea83fdb9f598::t_a861e69532efde 40
+  s_b2ea83fdb9f598::t_9253d503293a53 50-51
+  s_b2ea83fdb9f598::t_15f866b28b7913 28-29,31
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorActionModals.tsx
+  s_b2ea83fdb9f598::t_5647d2cb29ec6e 80
+matroid-web/src/legacy-components/frontend/components/shared/DropzoneText.tsx
+  s_b2ea83fdb9f598::t_ee4c35e4f6a93d 9-13,18
+  s_b2ea83fdb9f598::t_df88ff82be4f52 37
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/TryImages.jsx.js
+  s_b2ea83fdb9f598::t_86fdb71cb39205 231
+  s_b2ea83fdb9f598::t_7f9a79dd31d581 20
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/ImageInput.jsx.js
+  s_b2ea83fdb9f598::t_8f331548f973e6 84
+lib/src/notifications/notification_factory.js
+  s_b2ea83fdb9f598::t_cd0e4f5afcb317 258
+matroid-web/src/legacy-components/frontend/queries/detectors/api.ts
+  s_b2ea83fdb9f598::t_9bec448362045d 132-135
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/try_images_helpers.js
+  s_b2ea83fdb9f598::t_4c9c3e2f88d790 78-87
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/__tests__/__snapshots__/ImageInput.test.js.snap
+  s_b2ea83fdb9f598::t_95eb8e3772442a 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "037471c730b2c7b729a2bbed13412d1f08d3ab6c",
+  "prompts": {},
+  "sessions": {
+    "s_b2ea83fdb9f598": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "beceeeed-73ba-44a3-87a3-4740b744aa72",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

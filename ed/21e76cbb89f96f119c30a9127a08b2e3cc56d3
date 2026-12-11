@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioHeader.test.tsx
+  s_9aea71939a2fde::t_4829b671a02793 323-327,354-358,385-389
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "ed21e76cbb89f96f119c30a9127a08b2e3cc56d3",
+  "prompts": {},
+  "sessions": {
+    "s_9aea71939a2fde": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49d409c4-a121-4f4f-aeff-b0e9215443c6",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

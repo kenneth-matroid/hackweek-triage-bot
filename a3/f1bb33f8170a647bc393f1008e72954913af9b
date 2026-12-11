@@ -1,0 +1,22 @@
+.claude/skills/analyze-ci-failure/SKILL.md
+  s_87b1b1a5775a4a::t_093e16f36f6464 22
+  s_87b1b1a5775a4a::t_a6d33b07fb1006 196-216,227-229
+  s_87b1b1a5775a4a::t_1376418a1ee26d 37
+  s_87b1b1a5775a4a::t_34fc1fab9434e1 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "a3f1bb33f8170a647bc393f1008e72954913af9b",
+  "prompts": {},
+  "sessions": {
+    "s_87b1b1a5775a4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "858d5b1a-c828-4185-8155-5b4c1c7333ad",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

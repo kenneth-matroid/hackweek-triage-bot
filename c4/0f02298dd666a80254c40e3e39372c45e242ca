@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamsPage.jsx.js
+  s_171f2597e37776::t_22c3db225d5f76 265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "c40f02298dd666a80254c40e3e39372c45e242ca",
+  "prompts": {},
+  "sessions": {
+    "s_171f2597e37776": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e06d455f-a1e0-4256-a4bb-28d6259315cb",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.yarnrc.yml
+  s_e1c3ed914a418d::t_1b1c28e3df592f 13-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "238d44422f5c1b94e8706a1fa0088b884a71cde9",
+  "prompts": {},
+  "sessions": {
+    "s_e1c3ed914a418d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-areview-support-label-specific-focus-areas-for-s-2-b3699e34a4eb3a74",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

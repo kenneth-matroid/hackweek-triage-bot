@@ -1,0 +1,30 @@
+test/system/pom/streams_dashboard.py
+  s_c3a0329f0f5f06::t_b2fa2e2e5afd35 30
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_form/NewStreamButtons.tsx
+  s_c3a0329f0f5f06::t_a130f3a6ab9a28 17
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamsList.jsx.js
+  s_c3a0329f0f5f06::t_a2e325824e58a9 10
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_form/NewStreamForm.tsx
+  s_c3a0329f0f5f06::t_a8224bc2863839 61
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_form/__tests__/NewStreamButtons.test.tsx
+  s_c3a0329f0f5f06::t_c512605ff93ca7 85
+  s_c3a0329f0f5f06::t_4b171d2b7ceca0 103,122
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_form/__tests__/__snapshots__/NewStreamButtons.test.tsx.snap
+  s_c3a0329f0f5f06::t_0d1bd5de640cb1 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "0cced888fdbdb24cc62659972c38ece8cb15acf4",
+  "prompts": {},
+  "sessions": {
+    "s_c3a0329f0f5f06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2bed800a-66ba-4f56-801d-9975669e459f",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

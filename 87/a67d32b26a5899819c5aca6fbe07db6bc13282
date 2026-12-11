@@ -1,0 +1,14 @@
+.github/workflows/rotate-frontend-triage-on-run.yaml
+  h_1155c4d52f4430 98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87a67d32b26a5899819c5aca6fbe07db6bc13282",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

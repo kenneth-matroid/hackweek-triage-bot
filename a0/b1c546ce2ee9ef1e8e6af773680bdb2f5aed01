@@ -1,0 +1,58 @@
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioTrainButton.tsx
+  s_d7bfb91841faa6::t_3b2d5bac118882 16-17,155-167,170-174,311
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioContext.ts
+  s_d7bfb91841faa6::t_1f1dd196c6b624 33-35
+matroid-web/src/legacy-components/frontend/components/detector_selector/PrivateDetectorsTable.jsx.js
+  s_d7bfb91841faa6::t_db1adff3df397d 408
+  s_d7bfb91841faa6::t_6fde84dc01f1ed 409-410
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDetectorProvider.tsx
+  s_d7bfb91841faa6::t_1f1dd196c6b624 5-10,40-43,73-76
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioHeader.tsx
+  s_d7bfb91841faa6::t_51f34550cc1cab 45,193-195
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/utils.tsx
+  s_d7bfb91841faa6::t_f77653d4528126 237-245
+matroid-web/src/legacy-components/frontend/components/detector_selector/__tests__/PrivateDetectorsTable.test.js
+  s_d7bfb91841faa6::t_6fde84dc01f1ed 607,609
+  s_d7bfb91841faa6::t_0d428ab4c00bba 604-606,608,610-636
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/__tests__/TemplateTestingTab.test.tsx
+  s_d7bfb91841faa6::t_7f054dde9be457 31,33,389-394
+  s_d7bfb91841faa6::t_4d37c289c1a54e 395-396
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/AdvancedDetectorSettingsModal.test.tsx
+  s_d7bfb91841faa6::t_bb5a16116dd1b2 140-143,145-157,162,164-166,168
+  s_d7bfb91841faa6::t_77d813cf0e642d 138-139,144,161,163,167,169-171
+  s_d7bfb91841faa6::t_6fde84dc01f1ed 158-160
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/__tests__/useDetectorTabs.test.tsx
+  s_d7bfb91841faa6::t_d4cec858be842b 137-147
+matroid-web/src/legacy-components/frontend/views/new_studio/AdvancedDetectorSettingsModal.tsx
+  s_d7bfb91841faa6::t_8884e72b2ca2db 99-100,104-106
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioHeader.test.tsx
+  s_d7bfb91841faa6::t_77d813cf0e642d 2-7,356-375
+  s_d7bfb91841faa6::t_426c94ccf7ac20 376-377
+matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioTrainButton.test.tsx
+  s_d7bfb91841faa6::t_6fde84dc01f1ed 610-611
+  s_d7bfb91841faa6::t_f77653d4528126 3-7,572-609,612
+  s_d7bfb91841faa6::t_73b684215d2478 613-614
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/detector_info_tab_view/useDetectorTabs.tsx
+  s_d7bfb91841faa6::t_a558283eea6ca6 117-121
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioDatasetProvider.tsx
+  s_d7bfb91841faa6::t_1f1dd196c6b624 674-676
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/TemplateTestingTab.tsx
+  s_d7bfb91841faa6::t_a92c54a1ecaaf2 196-197
+  s_d7bfb91841faa6::t_ab0bb168eff997 29,195,227
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a0b1c546ce2ee9ef1e8e6af773680bdb2f5aed01",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

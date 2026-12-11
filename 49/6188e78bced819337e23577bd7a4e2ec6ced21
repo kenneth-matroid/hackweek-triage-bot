@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringFilterOptions.tsx
+  s_64f4c4400e42f0::t_d51d888ec8eb55 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "496188e78bced819337e23577bd7a4e2ec6ced21",
+  "prompts": {},
+  "sessions": {
+    "s_64f4c4400e42f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d212ecd-ab8b-42a5-9994-f49a7e1ff034",
+        "model": "unknown"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

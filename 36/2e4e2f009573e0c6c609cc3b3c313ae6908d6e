@@ -1,0 +1,35 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringDetectorSelection.tsx
+  s_48c1570d7e66e8::t_b848fecc7e2cad 101,104
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/MonitoringStreamSelection.tsx
+  s_48c1570d7e66e8::t_6824d6cead938d 73-74,76,78
+public/styles/site/streams_page/_create_monitoring_form.scss
+  s_e2cd485cbf6ff3::t_69bc264441252e 459,473
+  s_48c1570d7e66e8::t_b0e32265c080f6 526
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/DetectorSelect.tsx
+  s_48c1570d7e66e8::t_5f3889faf8e169 22,34
+  s_48c1570d7e66e8::t_6592e5432f7222 152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.11",
+  "base_commit_sha": "362e4e2f009573e0c6c609cc3b3c313ae6908d6e",
+  "prompts": {},
+  "sessions": {
+    "s_48c1570d7e66e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e50fc472-a404-4cc2-988d-7ab6f2fcb7a9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    },
+    "s_e2cd485cbf6ff3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c91ca7ff-973e-4bf7-8dc2-d00e8b1a60bf",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

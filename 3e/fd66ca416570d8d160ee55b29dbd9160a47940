@@ -1,0 +1,23 @@
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_30bacc76e4c09d::t_58a76c8f3150a5 873
+  s_30bacc76e4c09d::t_71d5494e24b350 434,460-462,479
+test/controller/api/feed/handlers/feed_detection_event_test.js
+  s_30bacc76e4c09d::t_36b7379e38dd1f 852
+  s_30bacc76e4c09d::t_ed9b104b0233a2 833,1141,1143,1152,1156,1162,1165-1166,1172,1176,1182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "3efd66ca416570d8d160ee55b29dbd9160a47940",
+  "prompts": {},
+  "sessions": {
+    "s_30bacc76e4c09d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "78668dd0-10ff-4f19-8158-3d2b22ba3a3f",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

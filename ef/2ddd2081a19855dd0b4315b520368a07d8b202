@@ -1,0 +1,24 @@
+lib/src/streams/focus_area_labels.ts
+  s_f3dff73d6f7808::t_4189e9a42ec0e5 2-3,35-36,42,87,94,106
+types/type_utils.ts
+  s_f3dff73d6f7808::t_4189e9a42ec0e5 10,120
+types/schemas.ts
+  s_f3dff73d6f7808::t_4189e9a42ec0e5 525-526,528-529,532-533
+  s_f3dff73d6f7808::t_aa32be5930847d 534
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ef2ddd2081a19855dd0b4315b520368a07d8b202",
+  "prompts": {},
+  "sessions": {
+    "s_f3dff73d6f7808": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df0d358f-d01c-472e-863a-8ce89b6d76d8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

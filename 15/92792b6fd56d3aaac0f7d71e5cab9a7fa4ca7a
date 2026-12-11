@@ -1,0 +1,41 @@
+src/python/serving/python_backend_models/spatial_common.py
+  s_d7bfb91841faa6::t_cdc90366d2831c 102,104,139,141-145
+test/python/serving/test_spatial_common.py
+  s_d7bfb91841faa6::t_9284a25b4083a1 3,5,9-10,143-150,156-180
+  s_d7bfb91841faa6::t_4e5dfcc2b40622 151-155
+matroid-web/src/legacy-components/frontend/views/detector/components/custom_detector_create_modal/useSpatialTest.ts
+  s_d7bfb91841faa6::t_55038c12bc4dfc 8
+  s_d7bfb91841faa6::t_f23e210d203c96 269-270,274
+common/src/shared_constants.ts
+  s_d7bfb91841faa6::t_cdc90366d2831c 364-365
+routes/src/api/spatial_inspection/generate_point_cloud.ts
+  s_d7bfb91841faa6::t_cdc90366d2831c 8,15
+test/python/serving/test_spatial_reconstruction_engine.py
+  s_d7bfb91841faa6::t_f23e210d203c96 130-134
+  s_d7bfb91841faa6::t_4e5dfcc2b40622 135
+test/controller/api/spatial_inspection/spatial_inspection_test.ts
+  s_d7bfb91841faa6::t_1a1299e008a9c5 35,117-136,157-162,164,937-946,950-972
+  s_d7bfb91841faa6::t_ac94a02d2806c4 34,947-949
+  s_d7bfb91841faa6::t_e18891ff690f6f 973
+routes/src/api/spatial_inspection/utils.ts
+  s_d7bfb91841faa6::t_b6617d910acb00 9,23,25-26,46-51,54
+  s_d7bfb91841faa6::t_7ba64011e9ea66 52
+src/python/serving/python_backend_models/spatial_reconstruction_engine.py
+  s_d7bfb91841faa6::t_84984535d4564b 28,71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "1592792b6fd56d3aaac0f7d71e5cab9a7fa4ca7a",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

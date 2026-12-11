@@ -1,0 +1,36 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/MultiFocusAreaToggleButton.tsx
+  s_e5426f0b236845::t_2fe7a5fb5764e3 1-92
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/__tests__/MultiFocusAreaToggleButton.test.tsx
+  s_e5426f0b236845::t_9109aabd5852be 1-33,35-98
+  s_e5426f0b236845::t_449e49ef9be9dc 34
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/focus_area/FocusAreaToggleButton.tsx
+  s_e5426f0b236845::t_3ab75853bfa983 2,7,21,42,54,79-87
+public/styles/site/_variables.scss
+  s_68166bc563dcde::t_f11ee699448f52 21
+public/styles/site/streams_page/_detections_slider.scss
+  s_68166bc563dcde::t_804e8cf7b1110c 1003,1007
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b59b8651ee8f5e879062e569e68488d198508403",
+  "prompts": {},
+  "sessions": {
+    "s_68166bc563dcde": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b54c3835-a463-412c-a5e7-b03d963c521d",
+        "model": "claude-opus-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_e5426f0b236845": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f26081f5-e4fc-4e60-af81-2ac911aaa118",
+        "model": "grok-4.6"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

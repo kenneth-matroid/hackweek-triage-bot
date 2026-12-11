@@ -1,0 +1,68 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamsPage.jsx.js
+  s_766d277841df4e::t_c24eed228ce50c 31,35-41,173,245,288-289
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/PictureSettings.tsx
+  s_766d277841df4e::t_ca3d5634656483 5-6,74
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/ViewerDatePicker.jsx.js
+  s_766d277841df4e::t_ca3d5634656483 5,30
+matroid-web/src/legacy-components/frontend/views/streams/components/LivePlayer.tsx
+  s_766d277841df4e::t_3c1f15410060ed 57-63,65-68
+matroid-web/src/legacy-components/frontend/helpers/fullscreen.ts
+  s_766d277841df4e::t_bb7362749f7b62 23
+  s_766d277841df4e::t_48d269e7d76a06 15-17
+  s_766d277841df4e::t_2788413d4621ac 18-22
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewer.jsx.js
+  s_766d277841df4e::t_526e6c2175002e 522-528
+  s_766d277841df4e::t_c24eed228ce50c 76,106-108,199,205,213-218,344,737-748,751,760-764,979,1489-1495,1583,1586,1636
+webpack.config.base.js
+  s_766d277841df4e::t_2032ae96ac0719 163,167-168
+  s_766d277841df4e::t_48d269e7d76a06 164-166
+matroid-web/src/legacy-components/frontend/hooks/useHlsPlayer.ts
+  s_766d277841df4e::t_1601b04f9d0b69 283-286
+  s_766d277841df4e::t_4f6a83e19af0c0 59-60
+  s_766d277841df4e::t_2788413d4621ac 58,62-65,101-103,148-149,162-166,174,196-199,203,214-217
+  s_766d277841df4e::t_48d269e7d76a06 98-100,210-212,293-294
+  s_766d277841df4e::t_c24eed228ce50c 44,93,107,113-115,117-118
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/ViewerTimePicker.tsx
+  s_766d277841df4e::t_ca3d5634656483 6-7,36
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayerPair.tsx
+  s_766d277841df4e::t_c24eed228ce50c 23,53,101
+public/styles/site/streams_page/_stream_viewer.scss
+  s_766d277841df4e::t_8eb3f4b430f367 12-14,25-28
+  s_766d277841df4e::t_ab5de8f29fc061 29-30
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/StreamViewer.test.js
+  s_766d277841df4e::t_c24eed228ce50c 417,423-440,1326-1375
+matroid-web/src/legacy-components/frontend/views/streams/components/StreamOverview.jsx.js
+  s_766d277841df4e::t_c24eed228ce50c 795,829,831-834,1099-1108,1276,1661,1765
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/__tests__/RecordingPlayerPair.test.tsx
+  s_766d277841df4e::t_c24eed228ce50c 37
+  s_766d277841df4e::t_1601b04f9d0b69 260-309
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/ViewerControls.tsx
+  s_766d277841df4e::t_ca3d5634656483 21,332
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/StreamViewerContainer.tsx
+  s_766d277841df4e::t_74e1402743d089 57-58,62-67
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_766d277841df4e::t_c24eed228ce50c 2424-2435,2453-2470
+matroid-web/src/legacy-components/frontend/components/VideoPlayer.tsx
+  s_766d277841df4e::t_c24eed228ce50c 55,90,110
+  s_766d277841df4e::t_48d269e7d76a06 139-140
+matroid-web/src/legacy-components/frontend/views/streams/components/stream_viewer/RecordingPlayer.tsx
+  s_766d277841df4e::t_519355257d4df1 98-102
+  s_766d277841df4e::t_c24eed228ce50c 23,45,113
+  s_766d277841df4e::t_48d269e7d76a06 103-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "2a1b345c4755ac927b43606f064e60bcc0f647f2",
+  "prompts": {},
+  "sessions": {
+    "s_766d277841df4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "704b702c-1890-476a-929c-ee67592b1fb9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

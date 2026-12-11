@@ -1,0 +1,25 @@
+test/controller/index_test.js
+  s_df3aca089c19d9::t_a9331cf060a046 23
+matroid-web/src/legacy-components/frontend/views/matroid-live/components/ActivityDashboardRouter.jsx.js
+  s_df3aca089c19d9::t_7acf92560103d2 216
+routes/src/public_api/monitorings/bulk_update_monitorings.ts
+  s_df3aca089c19d9::t_8cc2b3a3eb4baf 136
+routes/src/public_api/streams/batch/batch_create_streams.ts
+  s_df3aca089c19d9::t_8cc2b3a3eb4baf 141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.1",
+  "base_commit_sha": "be0e363f86271d112cc264d3345b337455e2eca9",
+  "prompts": {},
+  "sessions": {
+    "s_df3aca089c19d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dcc0c847-2b00-43c0-bec3-571f10923c1f",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

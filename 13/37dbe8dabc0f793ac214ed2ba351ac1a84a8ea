@@ -1,0 +1,312 @@
+scripts/in_a_box/releases/1.207.0/update_1_207_0.pyx
+  s_daf4efdc272258::t_7ca6312d2faade 1-86
+package.json
+  s_daf4efdc272258::t_7ca6312d2faade 546-548
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 55,85,247,399,937,1039,1053,1064,1889,1939-1941,2014-2015,2330,2358,2360-2362,2430,2735-2737
+src/python/collection_detector/proc_evaluation.py
+  s_daf4efdc272258::t_7ca6312d2faade 42-45,59
+src/python/matroid_utils/eval_payload.py
+  s_daf4efdc272258::t_7ca6312d2faade 27,43,68-70
+matroid-web/src/legacy-components/frontend/views/detector/components/detector_info/DetectorActionModals.tsx
+  s_daf4efdc272258::t_bb6a43b465e8a5 9-10
+  s_daf4efdc272258::t_106c8db4cab7fc 11
+  s_daf4efdc272258::t_114dd3969ae7f0 91-94,96-105,108-111,113-120
+  s_daf4efdc272258::t_1649affce64b3b 44-47,49-51,54-68
+test/python/retrain/test_coco_metrics.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-60
+src/python/training/framework/core/config/render.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-32
+common/src/s3_utils.test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 15,17,23,65,334-466
+mtrd/static_install_run.sh
+  s_daf4efdc272258::t_7ca6312d2faade 34,42
+matroid-web/src/legacy-components/templates/react/components/studio/StudioBody.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 395-396
+src/python/scheduler/training_slave.py
+  s_daf4efdc272258::t_7ca6312d2faade 20,511,669,766
+test/system/utils/check_allowed_console_errors_test.py
+  s_daf4efdc272258::t_7ca6312d2faade 133-183
+test/controller/public_api/dataset/assign_splits_test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 153-190,242,250,258-259,269,470-575,753-784
+  s_daf4efdc272258::t_4080744adf1e0f 785
+scripts/in_a_box/releases/1.207.0/upgrade.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-16
+scripts/github_actions/write_environment_file.sh
+  s_daf4efdc272258::t_7ca6312d2faade 208
+src/python/matroid_utils/gpu_utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 307-314
+routes/src/gallery/classify.js
+  s_daf4efdc272258::t_7ca6312d2faade 41-43
+k8s/helmfiles/helmfile.yaml
+  s_daf4efdc272258::t_7ca6312d2faade 59,77,83
+.github/actions/run_test/action.yml
+  s_daf4efdc272258::t_7ca6312d2faade 97-99,223-224,296,419,423-429,434-440
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/ErrorModal.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 2,9-13,15-17
+src/python/serving/dali_models/utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-59
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/reports/__tests__/helpers.test.js
+  s_daf4efdc272258::t_7ca6312d2faade 1-25
+test/system/utils/check_allowed_console_errors.py
+  s_daf4efdc272258::t_7ca6312d2faade 17-20,30-34,72-73
+src/python/scheduler/serving_slave.py
+  s_daf4efdc272258::t_7ca6312d2faade 26-29,228,300
+src/python/scheduler/evaluation_slave.py
+  s_daf4efdc272258::t_7ca6312d2faade 10,82
+routes/src/utils/datasetSplitUtils.ts
+  s_daf4efdc272258::t_7ca6312d2faade 57,63,69-81,83,85
+matroid-web/src/legacy-components/frontend/helpers/detection_render_download.ts
+  s_daf4efdc272258::t_7ca6312d2faade 4-5,18-22,26,46
+routes/src/api/detector/new_studio/dataset_utils.ts
+  s_daf4efdc272258::t_7ca6312d2faade 124,135-161,370-375,382-385,388-390,394-398,400-401,403-430,794
+src/python/serving/triton_backend.py
+  s_daf4efdc272258::t_7ca6312d2faade 45,133-134,137
+lib/src/detector/import_utils.ts
+  s_daf4efdc272258::t_7ca6312d2faade 6,8,10-17,28-81,104-106,114-119,169,223,228-231,233-237,240-241,245
+common/src/s3_utils.ts
+  s_daf4efdc272258::t_7ca6312d2faade 20,24-32,39-41,44,84,89,97,104,112,120-123,133,145-149,161-163,166,176-180,189,199,201,208-209,212,221-222,227,249,258-264,292,298,307-310,321-323,326,329-332,336,351,355,357,359,365-368,375-380,383-387,396,401,433-437,448-458,467-471,486,491,500-503,530-533,537-549,557-560,574-576,592-595,604,611,616,622-625,634,674,685,703,721-725,737-801,803-810,815-817,858-862,880-881,883,896-898,912,919-920,930,939-942,949,999,1063,1093-1100,1164-1165,1167,1341
+common/src/child_process_utils.ts
+  s_daf4efdc272258::t_7ca6312d2faade 1-22,26,33,39,41,50-51
+src/python/matroid_utils/mock_triton/triton_executor.py
+  s_daf4efdc272258::t_7ca6312d2faade 6,9-10,14-21,23,26-31,34,38,40-43,321,337,409,449,489-525,639-642,686,812,1011
+public/js/error_handling.js
+  s_daf4efdc272258::t_7ca6312d2faade 9
+src/python/serving/triton_config_utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-43
+src/python/serving/serving_model.py
+  s_daf4efdc272258::t_7ca6312d2faade 1120,1136,1149,1177-1182
+src/python/training/framework/configs/models/sample_model.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-3
+src/python/serving/torch_models/utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 6-11,27-29
+releases/release_scripts/1.207.0/prerestart.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-4
+test/controller/api/detector/new_studio/copy_detector_test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 541-546,548
+k8s/helmfiles/config/loki/values.yaml.gotmpl
+  s_daf4efdc272258::t_7ca6312d2faade 73-78,83-88,96-99,123-130,143-155
+  s_daf4efdc272258::t_a615c84db211ea 156
+src/python/collection_detector/eval_results.py
+  s_daf4efdc272258::t_7ca6312d2faade 63,146,162,173
+test/system/conftest.py
+  s_daf4efdc272258::t_7ca6312d2faade 1086-1087
+test/system/pom/detector.py
+  s_daf4efdc272258::t_7ca6312d2faade 153,156,180-183
+test/integration/serving/test_serving_detector_tooling.py
+  s_daf4efdc272258::t_7ca6312d2faade 7,31-38,100-105
+k8s/charts/grafana-dashboards/dashboards/api_dashboard.json
+  s_daf4efdc272258::t_7ca6312d2faade 67,88,199,221,332,439,606,715
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/prediction_sidebar_helpers.ts
+  s_daf4efdc272258::t_7ca6312d2faade 350-388,401-402,417,439-445
+  s_daf4efdc272258::t_ae74167107c18d 349
+routes/src/api/detector/new_studio/copy_detector.ts
+  s_daf4efdc272258::t_7ca6312d2faade 97-100
+src/python/recorder/stream_transform.py
+  s_daf4efdc272258::t_7ca6312d2faade 7,91
+matroid-web/src/legacy-components/frontend/components/shared/__tests__/DetectionImageDownloadModal.test.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 174-227
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionView.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 73,82,221,266,304-306,772-779,811,819-826,936-937,966-968,996-997,1501,1709-1710,1713-1720,1764
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/reports/helpers.js
+  s_daf4efdc272258::t_7ca6312d2faade 79
+matroid-web/src/legacy-components/templates/react/components/studio/ReportImageModal.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 3-5,28-32,34-55,57-71,73-85,87-97,99-104
+routes/src/index.js
+  s_daf4efdc272258::t_7ca6312d2faade 50
+src/python/retrain/retrain_utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 712-714,725-727,765-766,802-804,807-834
+test/controller/api/detector/new_studio/add_to_dataset_test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 161-169,183-187,202-208,210-216,340-398
+test/python/training/framework/test_config_loader.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-370
+common/src/shared_constants.ts
+  s_daf4efdc272258::t_7ca6312d2faade 270
+lib/src/detector/import_utils.test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 11-20,35,178,180,502-509,552-558,568-612
+  s_daf4efdc272258::t_d826874c5de12a 613-614
+scripts/in_a_box/Makefile.ubuntu
+  s_daf4efdc272258::t_7ca6312d2faade 3,32
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/insights/MonitoringInsightsControls.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 34,40,54-56
+routes/src/detector/import_detections_from_monitoring_helper.ts
+  s_daf4efdc272258::t_7ca6312d2faade 9,140
+src/python/serving/nodes/base.py
+  s_daf4efdc272258::t_7ca6312d2faade 4,83,86
+src/python/serving/dali_models/__init__.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-2
+matroid-web/src/legacy-components/frontend/components/detector_selector/PrivateDetectorsTable.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 52
+routes/src/api/detector/import_detector_finish.ts
+  s_daf4efdc272258::t_7ca6312d2faade 12,24,50,73-75
+src/python/training/framework/configs/trainings/sample_training.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-19
+k8s/Makefile.base
+  s_daf4efdc272258::t_7ca6312d2faade 35-36,48,81,535
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 897-977
+matroid-web/src/legacy-components/frontend/components/shared/ToggleOverlayVisibilityButton.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 13,26,44
+routes/src/api/detector/new_studio/add_to_dataset.ts
+  s_daf4efdc272258::t_7ca6312d2faade 14,44-45,51-52,54-55
+src/docker/py3-requirements.worker
+  s_daf4efdc272258::t_7ca6312d2faade 71,160
+src/python/matroid_utils/constants.py
+  s_daf4efdc272258::t_7ca6312d2faade 95-98
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/prediction_sidebar_helpers.test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 9,11,848-918
+matroid-web/src/legacy-components/frontend/components/shared/MatroidModal.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 1-16
+scripts/in_a_box/releases/1.207.0/ubuntu_siteconstants.js
+  s_daf4efdc272258::t_7ca6312d2faade 1-100
+src/python/serving/processors/image_responses_utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 33,319-321
+matroid-web/src/legacy-components/templates/react/components/setup_page/BuildDetectorDisplay.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 5-7,120-124,126-128
+public/styles/site/show_page/_composite.scss
+  s_daf4efdc272258::t_7ca6312d2faade 128-131
+src/python/training/framework/core/config/loader.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-107
+releases/release_scripts/1.207.0/postrestart.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-4
+src/docker/py3-requirements-pinned.worker
+  s_daf4efdc272258::t_7ca6312d2faade 53-55,230,351-352,359-360,475,529-534,537-538,547-550,553-554,557-558,610-611,626,658,777,859,1012
+src/docker/Makefile.python
+  s_daf4efdc272258::t_7ca6312d2faade 5,13
+routes/src/public_api/dataset/assign_splits.ts
+  s_daf4efdc272258::t_7ca6312d2faade 155-156,158,163-166,170,172-182,185-190,203,219,228,237,255-256,260,283,295,302,393,410,446-448,450-452,469,476,483,494-517,527-539,541-546,548-561,563-568,571-578,580-582,584-587
+k8s/helmfiles/config/prometheus-operator/values.yaml.gotmpl
+  s_daf4efdc272258::t_7ca6312d2faade 76-78
+src/python/bottlenecker/bottlenecker.py
+  s_daf4efdc272258::t_7ca6312d2faade 19,400,402
+lib/src/render/image_overlay_renderer.test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 12,92,106,121,133,145,171,183-357,413-445
+  s_daf4efdc272258::t_a9c4af8bd7d8df 446-448
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 955,958-959,962,966-981,983,985-987,989-990,994-1023
+  s_daf4efdc272258::t_a0dc29604bc377 1024
+test/integration/serving/test_serving_triton.py
+  s_daf4efdc272258::t_7ca6312d2faade 11-13,16-21,23-29,31-39,46,54-55,59-62,64,91-95,248,367,1124
+matroid-web/src/legacy-components/templates/react/components/setup_page/CreateSubsetModal.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 5-7,82-86,88-91
+routes/src/api/detector/background/import_detector_background.ts
+  s_daf4efdc272258::t_7ca6312d2faade 1-2,5-7,17-20,32-34,39-40,42-50,53,59-61,70-72
+src/python/serving/augment.py
+  s_daf4efdc272258::t_7ca6312d2faade 62,1174
+test/python/training/framework/test_config_render.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-54
+releases/release_scripts/1.207.0/prehelmfile.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-17
+test/system/utils/browser_console_logs.py
+  s_daf4efdc272258::t_7ca6312d2faade 288-289
+test/python/training/framework/conftest.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-35
+test/integration/serving/test_serving_inference.py
+  s_daf4efdc272258::t_7ca6312d2faade 1548-1556,2217-2220,2281-2282,2430-2431
+mtrd/bin/mtrd-kube-admin
+  s_daf4efdc272258::t_7ca6312d2faade 1-304
+src/python/serving/dali_models/model.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-129
+src/python/video_summary/localizer_task.py
+  s_daf4efdc272258::t_7ca6312d2faade 10,78
+scripts/profiling/test_dali_dynamic_batch_cuda_bug.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-281
+k8s/charts/matroid/Chart.yaml
+  s_daf4efdc272258::t_7ca6312d2faade 2,5
+src/python/training/framework/core/config/schema.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-91
+matroid-web/src/legacy-components/frontend/components/shared/DetectionImageDownloadModal.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 24-25,62,92-97,133,250-264,271
+src/docker/generate_pinned_package_versions.sh
+  s_daf4efdc272258::t_7ca6312d2faade 74-85
+src/python/training/framework/configs/datasets/sample_dataset.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-4
+lib/src/render/image_overlay_renderer.ts
+  s_daf4efdc272258::t_7ca6312d2faade 5-14,17-18,29-30,40,118-152,154-217,235-241,329,339,344-350,373
+.github/workflows/callable-run-matrix-test.yaml
+  s_daf4efdc272258::t_7ca6312d2faade 188-189,191-201,228-244
+scripts/in_a_box/releases/1.207.0/update_1_207_0.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-75
+src/python/training/modules/triton_eval_module.py
+  s_daf4efdc272258::t_7ca6312d2faade 24,62
+k8s/scripts/lib/oidc-common.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-59
+releases/release_scripts/1.207.0/postsync.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-12
+test/controller/api/detector/export_import/import_detector_test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 745-899
+routes/src/api/detector/import_detector.ts
+  s_daf4efdc272258::t_7ca6312d2faade 43-44,55,289,448-456
+test/system/utils/browser_console_logs_test.py
+  s_daf4efdc272258::t_7ca6312d2faade 137,145-148
+matroid-web/src/legacy-components/templates/react/components/setup_page/__tests__/CreateSubsetModal.test.js
+  s_daf4efdc272258::t_7ca6312d2faade 18-22,31,34
+src/python/serving/custom_model/tooling/session/custom_detector_utils.py
+  s_daf4efdc272258::t_7ca6312d2faade 14,243
+test/system/run_selenium.sh
+  s_daf4efdc272258::t_7ca6312d2faade 213,216-226
+models/src/shared/constants.ts
+  s_daf4efdc272258::t_7ca6312d2faade 18-20
+.husky/pre-commit
+  s_daf4efdc272258::t_7ca6312d2faade 41-55
+src/python/training/framework/rendered_configs/sample_training.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-18
+k8s/scripts/setup_oidc.sh
+  s_daf4efdc272258::t_7ca6312d2faade 4-6,13-14,16,26-28,46,82-83,99-101
+matroid-web/src/legacy-components/frontend/views/new_studio/NewStudioHeader.tsx
+  s_daf4efdc272258::t_7ca6312d2faade 32,348-351,353-360
+test/controller/lib/streams/import_detections_from_monitoring_helper_test.js
+  s_daf4efdc272258::t_7ca6312d2faade 39-41,320-325
+  s_daf4efdc272258::t_5de70cf153200b 326
+src/docker/Dockerfile.worker
+  s_daf4efdc272258::t_7ca6312d2faade 85,177
+test/integration/serving/test_serving_inference_internals.py
+  s_daf4efdc272258::t_7ca6312d2faade 3,5-9,156-158,161-162,164,167-170,172-179,181,183-185
+routes/src/api/feed/detection/render_detection_image.ts
+  s_daf4efdc272258::t_7ca6312d2faade 12-14,38-43,96,123,163,315-364,376-381,398-401,403,457,567
+src/docker/finish_triton_build.sh
+  s_daf4efdc272258::t_7ca6312d2faade 11,24,60
+releases/release_scripts/1.207.0/presync.sh
+  s_daf4efdc272258::t_7ca6312d2faade 1-12
+test/controller/api/feed/detection/render_detection_image_test.ts
+  s_daf4efdc272258::t_7ca6312d2faade 88-110,185-193,206,211-212,218,470-517
+  s_daf4efdc272258::t_bfe00b205c11cd 518
+scripts/circle_ci/cci_commands/run_selenium_test.sh
+  s_daf4efdc272258::t_7ca6312d2faade 73
+test/python/training/framework/test_config_schema.py
+  s_daf4efdc272258::t_7ca6312d2faade 1-69
+public/styles/site/_publish.scss
+  s_daf4efdc272258::t_7ca6312d2faade 1-2,4,11,16,58,73
+src/python/training/modules/detection_eval_module.py
+  s_daf4efdc272258::t_7ca6312d2faade 20,38-41,166
+src/python/serving/processors/common.py
+  s_daf4efdc272258::t_7ca6312d2faade 3,5-7,9-20,22-24,26-28,31,38,44-91,96-99,107-110,648,650,664-665,667-694,870,1015-1016
+test/system/utils/console_error_allowlist.py
+  s_daf4efdc272258::t_7ca6312d2faade 38-39,41-42,53-55
+matroid-web/src/legacy-components/templates/react/components/show_page/sliding_detector/SlidingThresholds.jsx.js
+  s_daf4efdc272258::t_7ca6312d2faade 68-71,101-104
+common/src/s3_v3_utils.ts
+  s_daf4efdc272258::t_7ca6312d2faade 14-17,33,53-54,128-129,220,246,249-251,261-264,299-300,445,487,539,545,613
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/__snapshots__/DetectionView.test.tsx.snap
+  s_daf4efdc272258::t_7365d2fed58ff8 362,652,822
+matroid-web/src/legacy-components/templates/react/components/setup_page/__tests__/__snapshots__/CreateSubsetModal.test.js.snap
+  s_daf4efdc272258::t_7ad1ece8c5d8db 4-47,49,52-58,61,63-70,74,76-81,84,87-88,91-92,94,97-113,116,118-121,123-136,138-141,143-165
+matroid-web/src/legacy-components/templates/react/components/show_page/try_images/__tests__/__snapshots__/ErrorModal.test.js.snap
+  s_daf4efdc272258::t_93964a6231bf83 4-7,9-11,14-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "1337dbe8dabc0f793ac214ed2ba351ac1a84a8ea",
+  "prompts": {},
+  "sessions": {
+    "s_daf4efdc272258": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2af215ca-6024-48a1-a6d5-577cf1a2ef51",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Louis Leng <louis@matroid.com>"
+    }
+  }
+}

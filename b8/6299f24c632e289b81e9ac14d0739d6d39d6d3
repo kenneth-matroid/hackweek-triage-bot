@@ -1,0 +1,34 @@
+matroid-web/src/views/detector/components/detector_info/useDetectorActions.ts
+  s_57940afb274849::t_1484d3eb1eef62 77-78
+  s_57940afb274849::t_86136f70427ba4 40-42,70-74,81,83-84
+test/controller/api/detector/export_import/export_detector_test.ts
+  s_57940afb274849::t_31521148f1d762 13,24-29,245-291
+matroid-web/src/views/detector/components/detector_info/__tests__/useDetectorActions.test.tsx
+  s_57940afb274849::t_31521148f1d762 269,273,280,304-307,309-311,313-317
+  s_57940afb274849::t_1484d3eb1eef62 308,312
+  s_57940afb274849::t_10b1c470565c9a 318-319
+routes/src/api/detector/export_detector.ts
+  s_57940afb274849::t_86136f70427ba4 15-17,21-22,43-51
+  s_57940afb274849::t_cc652ce55fadd7 52
+test/controller/api/detector/new_studio/get_dataset_test.ts
+  s_57940afb274849::t_31521148f1d762 22,469-480,821,1770,1788-1827
+  s_57940afb274849::t_1790a79c9be5a1 1828-1829
+routes/src/api/detector/new_studio/get_dataset.ts
+  s_57940afb274849::t_86136f70427ba4 5,80-88,115-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b86299f24c632e289b81e9ac14d0739d6d39d6d3",
+  "prompts": {},
+  "sessions": {
+    "s_57940afb274849": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4416d1ca-efbc-4cde-9f2f-9bdd43eb1324",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

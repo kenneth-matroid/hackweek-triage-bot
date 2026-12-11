@@ -1,0 +1,26 @@
+models/src/NetworkDataset.ts
+  s_d7bfb91841faa6::t_384be4bf881b7d 55-59
+routes/src/api/spatial_inspection/utils.ts
+  s_d7bfb91841faa6::t_384be4bf881b7d 4-6,30
+  s_d7bfb91841faa6::t_da7d4986afe1ff 3
+routes/src/api/spatial_inspection/finalize.ts
+  s_d7bfb91841faa6::t_384be4bf881b7d 133
+routes/src/api/spatial_inspection/train_support.ts
+  s_d7bfb91841faa6::t_384be4bf881b7d 4,13-15,35,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "8451d7fa0ae4d0117330e178408bd772685961d2",
+  "prompts": {},
+  "sessions": {
+    "s_d7bfb91841faa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea9050ac-7dea-4162-b911-906710f8f616",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

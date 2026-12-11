@@ -1,0 +1,19 @@
+models/src/Rule.ts
+  s_49303c153780ec::t_29971cd2d96a64 81-82,105,117,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "67b4c8b9bdb901551e0ff5eafb099f1daf54a1c5",
+  "prompts": {},
+  "sessions": {
+    "s_49303c153780ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b3e3285-5d84-4675-b0dd-c631026cdb38",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

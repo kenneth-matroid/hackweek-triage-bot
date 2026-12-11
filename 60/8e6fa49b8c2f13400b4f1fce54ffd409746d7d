@@ -1,0 +1,16 @@
+matroid-web/src/views/new_studio/new_studio_images_tab/NewStudioItemWithCustomActions.tsx
+  h_1155c4d52f4430 204
+public/styles/site/new_studio/_new_studio.scss
+  h_1155c4d52f4430 258
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "608e6fa49b8c2f13400b4f1fce54ffd409746d7d",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

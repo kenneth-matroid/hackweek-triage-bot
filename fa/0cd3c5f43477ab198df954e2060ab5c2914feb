@@ -1,0 +1,27 @@
+src/python/scheduler/board_server.py
+  s_83a3c552b9b5b2::t_4d89d38ba13104 42,597
+src/python/scheduler/imageset_slave.py
+  s_83a3c552b9b5b2::t_849f6c0540f2fe 15,103
+src/python/scheduler/feed_slave.py
+  s_83a3c552b9b5b2::t_2067d48b71129c 19,116
+src/python/scheduler/videoset_slave.py
+  s_83a3c552b9b5b2::t_2067d48b71129c 15,104
+src/python/serving/python_backend_models/clip_classify_template.py
+  s_83a3c552b9b5b2::t_2067d48b71129c 3,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "fa0cd3c5f43477ab198df954e2060ab5c2914feb",
+  "prompts": {},
+  "sessions": {
+    "s_83a3c552b9b5b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49cc16b9-fc73-48a2-9b49-f577c176b7fe",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.gitattributes
+  h_1155c4d52f4430 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "804189a5067c460b93c250a46ff4f00b8689024e",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
