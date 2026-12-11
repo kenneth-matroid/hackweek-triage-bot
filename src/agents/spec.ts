@@ -72,7 +72,7 @@ export const specPrompt = (prior: TriageResult) => `
      - changes: one entry per file the fix changes, with what changes and why. You listed
        ${JSON.stringify(prior.fix_files ?? [])} as the files a fix would change. Your pick may need a different list.
        Every file must be a .js, .ts, .jsx or .tsx file under routes/src, matroid-web/src, common/src, lib/src,
-       models/src or types/src, or the bot drops the spec.
+       models/src or types/src, or a .js, .ts, .jsx, .tsx, .scss or .css file under public, or the bot drops the spec.
      - tests: ${
        prior.verified
          ? `leave out ${prior.repro_test}, the bot adds it.`

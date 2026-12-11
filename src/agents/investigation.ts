@@ -72,11 +72,14 @@ export function repoPath(root: string, path: string): string | undefined {
   return rel === '.' || rel.startsWith('../') || rel === '..' || isAbsolute(rel) ? undefined : rel;
 }
 
-// Frontend source the bot will attempt. A fix touching anything else is rejected.
+// Frontend source the bot will attempt: code under each workspace's src, and code and stylesheets under public.
+// A fix touching anything else is rejected.
 export function isFrontendPath(path: string) {
+  const p = path.replace(/^\.\//, '');
   return (
     !path.split('/').includes('..') &&
-    /^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(path.replace(/^\.\//, ''))
+    (/^(routes|matroid-web|common|lib|models|types)\/src\/.+\.(js|ts|jsx|tsx)$/.test(p) ||
+      /^public\/.+\.(js|ts|jsx|tsx|scss|css)$/.test(p))
   );
 }
 
@@ -319,7 +322,7 @@ export class InvestigationAgent extends Agent {
 
   First work out which files a fix would change and list them in fix_files, relative to the repository root.
   The bot only handles fixes to .js, .ts, .jsx and .tsx files under routes/src, matroid-web/src, common/src,
-  lib/src, models/src and types/src.
+  lib/src, models/src and types/src, and to .js, .ts, .jsx, .tsx, .scss and .css files under public.
 
   Then pick one verdict:
 ${verdictSection(!!browser)}

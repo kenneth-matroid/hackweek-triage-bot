@@ -24,6 +24,9 @@ test('isFrontendPath and isReproPath', () => {
     'lib/src/a.jsx',
     'models/src/a.ts',
     'types/src/a.ts',
+    'public/styles/site/_account.scss',
+    './public/js/csrf.js',
+    'public/on_prem_cdn_files/fonts.css',
   ])
     assert.ok(isFrontendPath(p), p);
   for (const p of [
@@ -33,6 +36,8 @@ test('isFrontendPath and isReproPath', () => {
     'src/a.ts',
     'test/controller/a.ts',
     '../routes/src/a.ts',
+    'public/images/a.png',
+    'public/../routes/dist/a.js',
   ])
     assert.ok(!isFrontendPath(p), p);
   assert.ok(isReproPath('test/controller/api/a.ts'));
