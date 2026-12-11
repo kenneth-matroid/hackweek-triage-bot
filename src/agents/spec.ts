@@ -9,7 +9,7 @@ import { agentEnv, confineTo, repoPath } from './investigation.ts';
 const TIMEOUT_MS = 10 * 60_000;
 
 // An object schema whose keys are all required strings.
-const strings = (...keys: string[]) => ({
+export const strings = (...keys: string[]) => ({
   type: 'object',
   properties: Object.fromEntries(keys.map((k) => [k, { type: 'string' }])),
   required: keys,

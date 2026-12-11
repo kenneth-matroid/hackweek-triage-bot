@@ -1,12 +1,24 @@
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { promisify } from 'node:util';
 import {
   CANT_REPRO,
   ERROR,
   ESCALATE,
+  type getAgent,
+  IMPLEMENTATION_FAILED,
+  IMPLEMENTING,
+  implementedComment,
+  implementFailedComment,
   MISSING,
   mediaErrorComment,
   NOT_IN_CODE,
+  PR_OPENED,
   REJECTED,
   REJECTED_MESSAGE,
   SPECCING,
@@ -19,11 +31,13 @@ import {
   VERIFIED,
 } from './agent.ts';
 import type { GitHub } from './github.ts';
-import { pollOnce } from './github.ts';
+import { commitFix, pollOnce } from './github.ts';
 import { log } from './log.ts';
 import { MediaError } from './media.ts';
 import { capture, decide, inBrowser, notInCode, quiet, result, specced, verified } from './testing.ts';
-import type { TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
+import type { ImplementFn, ImplementResult, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
+
+const run = promisify(execFile);
 
 log.silent = true;
 
@@ -51,6 +65,13 @@ function fakeOctokit(issues: object[]) {
       createComment: rec('createComment'),
       removeLabel,
     },
+    repos: { get: async () => ({ data: { default_branch: 'master' } }) },
+    pulls: {
+      create: async (args: { head: string; base: string; draft: boolean }) => {
+        calls.push(['createPull', 1, `${args.head} into ${args.base}${args.draft ? ', draft' : ''}`]);
+        return { data: { html_url: 'https://github.com/matroid/matroid/pull/9' } };
+      },
+    },
   };
   const paginate = async (fn: string) => (fn === 'list' ? issues : [{ user: { login: 'u' }, body: 'more' }]);
   return { calls, rest, octokit: { rest, paginate } as unknown as GitHub };
@@ -63,17 +84,30 @@ const update = async () => ({ dir: '/clone', sha: 'abc' });
 const worktree: WorktreeFn = async (n) => ({ dir: `/wt-${n}`, remove: async () => {} });
 // A Spec agent that adds no spec, so a Verified issue goes to Speccing and back.
 const noSpec: TriageFn = async (...args) => args[5] as TriageResult;
-// The fake getAgent: the Spec agent for Verified, the triage function for To Triage.
-const agents =
-  (triageFn: TriageFn, specFn: TriageFn = noSpec) =>
-  (state: string) => ({ askAgent: state === VERIFIED ? specFn : triageFn });
+// An Implementer that stops, so an issue that reaches To Implement ends in Implementation Failed.
+const blocked: ImplementResult = {
+  status: 'blocked',
+  blocked_reason: 'the plan cannot work',
+  problems: [],
+  checks: [],
+  found: [],
+  paths: [],
+  gitDir: '/nowhere',
+};
+const stops: ImplementFn = async () => blocked;
+// The fake getAgent: the Spec agent for Verified, the Implementer for To Implement, the triage function for To Triage.
+const agents = (triageFn: TriageFn, specFn: TriageFn = noSpec, implementFn: ImplementFn = stops) =>
+  ((state: string) => ({
+    askAgent: state === VERIFIED ? specFn : state === TO_IMPLEMENT ? implementFn : triageFn,
+  })) as typeof getAgent;
 const poll = (
   fake: ReturnType<typeof fakeOctokit>,
   triageFn: TriageFn,
   updateFn: UpdateFn = update,
   worktreeFn: WorktreeFn = worktree,
   specFn: TriageFn = noSpec,
-) => pollOnce(fake.octokit, updateFn, worktreeFn, quiet, agents(triageFn, specFn));
+  implementFn: ImplementFn = stops,
+) => pollOnce(fake.octokit, updateFn, worktreeFn, quiet, agents(triageFn, specFn, implementFn));
 const claim = (n: number): Call[] => [
   ['removeLabel', n, TO_TRIAGE],
   ['addLabels', n, TRIAGING],
@@ -131,6 +165,11 @@ const cases: [string, TriageFn, Call[], TriageFn?][] = [
       comment(1, specComment(specced, 'abc')),
       ['removeLabel', 1, SPECCING],
       ['addLabels', 1, TO_IMPLEMENT],
+      ['removeLabel', 1, TO_IMPLEMENT],
+      ['addLabels', 1, IMPLEMENTING],
+      comment(1, implementFailedComment(blocked)),
+      ['removeLabel', 1, IMPLEMENTING],
+      ['addLabels', 1, IMPLEMENTATION_FAILED],
     ],
     async () => specced,
   ],
@@ -203,7 +242,7 @@ test('the triage step end message carries the run usage', async () => {
     update,
     worktree,
     () => logger,
-    () => ({ askAgent: async () => result({ usage: '[m, 1 input tokens, 2 output tokens]' }) }),
+    agents(async () => result({ usage: '[m, 1 input tokens, 2 output tokens]' })),
   );
   assert.ok(lines.some((l) => l.message === 'end triage [m, 1 input tokens, 2 output tokens]'));
   assert.ok(lines.some((l) => l.message === 'end fetch comments'));
@@ -427,4 +466,236 @@ test('NO_WRITES triages an issue once per process', async () => {
   } finally {
     delete process.env.NO_WRITES;
   }
+});
+
+// A repo like a matroid worktree: hooks in .husky, which the agent could write, and core.hooksPath pointing there. Each
+// hook leaves a marker if it runs. Pushes to the matroid URL go to a local bare repo instead of GitHub.
+async function hookedRepo() {
+  const dir = await mkdtemp(join(tmpdir(), 'triage-commit-'));
+  const bare = join(dir, 'remote.git');
+  const wt = join(dir, 'wt');
+  await mkdir(join(wt, '.husky'), { recursive: true });
+  const git = (...args: string[]) => run('git', ['-C', wt, ...args]);
+  await run('git', ['init', '-q', '--bare', bare]);
+  await git('init', '-q');
+  await git('config', 'user.email', 't@example.com');
+  await git('config', 'user.name', 't');
+  await writeFile(join(wt, 'a.js'), '1');
+  await writeFile(join(wt, 'b.js'), '1');
+  await git('add', '.');
+  await git('commit', '-qm', 'init');
+  for (const hook of ['pre-commit', 'commit-msg', 'pre-push'])
+    await writeFile(join(wt, '.husky', hook), `#!/bin/sh\ntouch "${dir}/${hook}-ran"\n`, { mode: 0o755 });
+  await git('config', 'core.hooksPath', '.husky');
+  await git('config', `url.${bare}.insteadOf`, 'https://github.com/matroid/matroid.git');
+  await writeFile(join(wt, 'a.js'), '2');
+  await writeFile(join(wt, 'b.js'), '2');
+  await writeFile(join(wt, 'new.test.js'), 't');
+  return { dir, wt, bare, gitDir: join(wt, '.git'), git };
+}
+const ranHooks = (dir: string) =>
+  ['pre-commit', 'commit-msg', 'pre-push'].filter((h) => existsSync(join(dir, `${h}-ran`)));
+
+test('commitFix commits only the given paths, with no hook', async () => {
+  const repo = await hookedRepo();
+  await commitFix(repo.gitDir, repo.wt, ['a.js', 'new.test.js'], 'Fix it\n\nFixes #1');
+  assert.deepEqual(ranHooks(repo.dir), []);
+  const { stdout: files } = await repo.git('show', '--name-only', '--format=%an <%ae>%n%s', 'HEAD');
+  assert.equal(files.trim(), 'TriageBot <triagebot@users.noreply.github.com>\nFix it\n\na.js\nnew.test.js');
+  // b.js was changed but not checked, so it stays out of the commit.
+  assert.equal((await repo.git('status', '--porcelain', '--untracked-files=no')).stdout, ' M b.js\n');
+});
+
+const fixedIt: ImplementResult = {
+  status: 'done',
+  pr_title: 'Show the last row',
+  pr_body: 'Loops to length.',
+  problems: [],
+  checks: ['`a.test.js` passes'],
+  found: [],
+  paths: ['a.js', 'new.test.js'],
+  gitDir: '',
+};
+// The label and comment calls of an issue that is triaged, specced and handed to the Implementer.
+const toImplement = (n: number): Call[] => [
+  comment(n, toComment(verified, VERIFIED, 'abc')),
+  ...finish(n, VERIFIED),
+  ['removeLabel', n, VERIFIED],
+  ['addLabels', n, SPECCING],
+  comment(n, specComment(specced, 'abc')),
+  ['removeLabel', n, SPECCING],
+  ['addLabels', n, TO_IMPLEMENT],
+  ['removeLabel', n, TO_IMPLEMENT],
+  ['addLabels', n, IMPLEMENTING],
+];
+
+test('a fix that passes every check is committed, pushed and opened as a draft PR', async () => {
+  const repo = await hookedRepo();
+  const impl = { ...fixedIt, gitDir: repo.gitDir };
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const env = { GITHUB_PAT: process.env.GITHUB_PAT, GIT_TERMINAL_PROMPT: process.env.GIT_TERMINAL_PROMPT };
+  process.env.GITHUB_PAT = 'test-token';
+  process.env.GIT_TERMINAL_PROMPT = '0';
+  try {
+    const worktreeFn: WorktreeFn = async () => ({ dir: repo.wt, remove: async () => {} });
+    await poll(
+      fake,
+      async () => verified,
+      update,
+      worktreeFn,
+      async () => specced,
+      async () => impl,
+    );
+  } finally {
+    Object.assign(process.env, env);
+    for (const [k, v] of Object.entries(env)) if (v === undefined) delete process.env[k];
+  }
+  assert.deepEqual(fake.calls, [
+    ...claim(1),
+    ...toImplement(1),
+    ['createPull', 1, 'triagebot/issue-1-abc into master, draft'],
+    comment(1, implementedComment(impl, 'https://github.com/matroid/matroid/pull/9')),
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, PR_OPENED],
+  ]);
+  assert.deepEqual(ranHooks(repo.dir), []);
+  const { stdout } = await run('git', [
+    '--git-dir',
+    repo.bare,
+    'show',
+    '--name-only',
+    '--format=%s%n%b',
+    'triagebot/issue-1-abc',
+  ]);
+  assert.equal(stdout.replace(/\n+/g, '\n').trim(), 'Show the last row\nFixes #1\na.js\nnew.test.js');
+});
+
+test('NO_WRITES commits but only logs the push and the PR', async () => {
+  const repo = await hookedRepo();
+  const { lines, logger } = capture();
+  const fake = fakeOctokit([{ number: 300, title: 't', body: null, html_url: 'u' }]);
+  process.env.NO_WRITES = '1';
+  try {
+    const worktreeFn: WorktreeFn = async () => ({ dir: repo.wt, remove: async () => {} });
+    const impl = { ...fixedIt, gitDir: repo.gitDir };
+    await pollOnce(
+      fake.octokit,
+      update,
+      worktreeFn,
+      () => logger,
+      agents(
+        async () => verified,
+        async () => specced,
+        async () => impl,
+      ),
+    );
+  } finally {
+    delete process.env.NO_WRITES;
+  }
+  assert.deepEqual(fake.calls, []);
+  const would = lines.filter((l) => String(l.message).startsWith('NO_WRITES:')).map((l) => l.message);
+  assert.deepEqual(would.slice(-5), [
+    'NO_WRITES: would push triagebot/issue-300-abc',
+    'NO_WRITES: would create pull request',
+    'NO_WRITES: would comment',
+    'NO_WRITES: would remove label TriageBot: Implementing',
+    'NO_WRITES: would add label TriageBot: PR Opened',
+  ]);
+  assert.equal((await repo.git('log', '-1', '--format=%s')).stdout.trim(), 'Show the last row');
+  assert.equal((await run('git', ['--git-dir', repo.bare, 'branch'])).stdout, '');
+});
+
+test('a fix that fails a check is not pushed and goes to Implementation Failed', async () => {
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const impl = { ...fixedIt, problems: ['a.test.js did not pass in a bare run after the last edit'] };
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktree,
+    async () => specced,
+    async () => impl,
+  );
+  assert.deepEqual(fake.calls, [
+    ...claim(1),
+    ...toImplement(1),
+    comment(1, implementFailedComment(impl)),
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, IMPLEMENTATION_FAILED],
+  ]);
+});
+
+test('an Implementer that throws goes to Error with no PR', async () => {
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const boom = async () => {
+    throw new Error('boom');
+  };
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktree,
+    async () => specced,
+    boom,
+  );
+  assert.deepEqual(fake.calls, [
+    ...claim(1),
+    ...toImplement(1),
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, ERROR],
+  ]);
+});
+
+test('a fix that passed every check but could not be committed says so on the issue and goes to Error', async () => {
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const worktreeFn: WorktreeFn = async () => ({ dir: tmpdir(), remove: async () => {} });
+  // Done, but the git dir does not exist, so the commit fails.
+  await poll(
+    fake,
+    async () => verified,
+    update,
+    worktreeFn,
+    async () => specced,
+    async () => ({ ...fixedIt, gitDir: '/nowhere' }),
+  );
+  const last = fake.calls.slice(-3);
+  assert.deepEqual(fake.calls.slice(0, -3), [...claim(1), ...toImplement(1)]);
+  assert.equal(last[0][0], 'createComment');
+  assert.ok(
+    String(last[0][2]).startsWith(
+      'TriageBot implemented the fix plan above and every check held, but it could not open the PR: ',
+    ),
+  );
+  assert.ok(String(last[0][2]).includes('`triagebot/issue-1-abc`'));
+  assert.deepEqual(last.slice(1), [
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, ERROR],
+  ]);
+});
+
+test('the Implementer gets the plan just posted, the same worktree and URL, before the worktree goes', async () => {
+  const events: string[] = [];
+  const worktreeFn: WorktreeFn = async () => ({
+    dir: '/wt',
+    url: 'https://wt',
+    remove: async () => void events.push('remove'),
+  });
+  const implementFn: ImplementFn = async (dir, issue, sha, _logger, url) => {
+    const last = issue.comments.at(-1);
+    events.push(`implement ${dir} ${sha} ${url} ${last?.author} ${last?.body === specComment(specced, 'abc')}`);
+    return blocked;
+  };
+  await poll(
+    fakeOctokit([{ number: 1 }]),
+    async () => verified,
+    update,
+    worktreeFn,
+    async () => specced,
+    implementFn,
+  );
+  assert.deepEqual(events, ['implement /wt abc https://wt TriageBot true', 'remove']);
+  // No usable spec, no Implementer.
+  events.length = 0;
+  await poll(fakeOctokit([{ number: 1 }]), async () => verified, update, worktreeFn, noSpec, implementFn);
+  assert.deepEqual(events, ['remove']);
 });

@@ -5,9 +5,15 @@ import {
   ERROR,
   ESCALATE,
   getNextState,
+  IMPLEMENTATION_FAILED,
+  IMPLEMENTING,
+  implementedComment,
+  implementFailedComment,
   MISSING,
   mediaErrorComment,
   NOT_IN_CODE,
+  PR_OPENED,
+  prBody,
   REJECTED,
   REJECTED_MESSAGE,
   SPECCING,
@@ -19,9 +25,10 @@ import {
   toComment,
   VERIFIED,
 } from './agent.ts';
+import { parsePlan } from './agents/implementer.ts';
 import { MEDIA_ERROR_START } from './media.ts';
 import { decide, inBrowser, notInCode, result, specced, verified } from './testing.ts';
-import type { TriageResult } from './types.ts';
+import type { ImplementResult, TriageResult } from './types.ts';
 
 test('getNextState', () => {
   const table: [string, TriageResult | undefined, string][] = [
@@ -59,10 +66,137 @@ test('getNextState', () => {
       { ...specced, spec: { ...specced.spec, changes: [{ file: 'k8s/x.yaml', note: 'n' }] } as TriageResult['spec'] },
       VERIFIED,
     ],
-    [TO_IMPLEMENT, specced, ERROR],
+    [TO_IMPLEMENT, undefined, IMPLEMENTING],
+    [IMPLEMENTING, specced, ERROR],
   ];
   for (const [current, r, next] of table)
     assert.equal(getNextState(current, r), next, `${current} ${JSON.stringify(r)}`);
+});
+
+const implemented: ImplementResult = {
+  status: 'done',
+  pr_title: 'Show the last row, see #12',
+  pr_body: 'Loops to length. Thanks @kenneth. Fixes #77',
+  problems: [],
+  checks: ["`matroid-web/src/a.test.ts`, which failed on the plan's commit, passes"],
+  found: ['changed `matroid-web/src/c.js`, which the plan does not list'],
+  deviations: [{ plan_item: 'Changes', what_changed: 'also touched c.js', why: 'it has the same loop' }],
+  paths: ['matroid-web/src/a.js'],
+  gitDir: '/g',
+};
+
+test('getNextState after the Implementer', () => {
+  assert.equal(getNextState(IMPLEMENTING, implemented), PR_OPENED);
+  assert.equal(getNextState(IMPLEMENTING, { ...implemented, problems: ['x failed'] }), IMPLEMENTATION_FAILED);
+  assert.equal(getNextState(IMPLEMENTING, { ...implemented, status: 'blocked' }), IMPLEMENTATION_FAILED);
+  assert.equal(getNextState(IMPLEMENTING, undefined), ERROR);
+  assert.equal(getNextState(TRIAGING, implemented), ERROR);
+  assert.equal(getNextState(SPECCING, implemented), ERROR);
+});
+
+test('prBody fixes the issue, lists the checks and deviations, and links nothing else', () => {
+  const { title, body } = prBody(implemented, { number: 5, title: 'Last row missing' });
+  assert.equal(title, 'Show the last row, see #\u200d12');
+  assert.match(body, /^Loops to length\. Thanks @\u200dkenneth\. Fixes #\u200d77\n\nFixes #5\n/);
+  assert.equal(body.match(/#\d/g)?.length, 1);
+  assert.ok(
+    body.includes("### Checked by the bot\n- `matroid-web/src/a.test.ts`, which failed on the plan's commit, passes"),
+  );
+  assert.ok(body.includes('- Changes: also touched c.js Why: it has the same loop'));
+  assert.ok(body.includes('- Found by the bot: changed `matroid-web/src/c.js`, which the plan does not list'));
+  assert.equal(
+    prBody({ ...implemented, pr_title: ' ' }, { number: 5, title: 'Last row missing' }).title,
+    'Last row missing',
+  );
+});
+
+test('implementedComment and implementFailedComment', () => {
+  const done = implementedComment(implemented, 'https://github.com/matroid/matroid/pull/9');
+  assert.ok(done.startsWith('TriageBot implemented the fix plan above in https://github.com/matroid/matroid/pull/9.'));
+  assert.ok(done.includes('Deviations from the plan:\n- Changes: also touched c.js'));
+  assert.ok(implementedComment(implemented, undefined).includes('in a draft PR.'));
+  const failed = implementFailedComment({
+    ...implemented,
+    status: 'blocked',
+    blocked_reason: 'see #3',
+    problems: ['a.test.ts did not pass'],
+  });
+  assert.ok(failed.includes('The agent stopped: see #\u200d3'));
+  assert.ok(failed.includes('What failed:\n- a.test.ts did not pass'));
+  assert.ok(
+    implementFailedComment({ ...implemented, deviations: [], found: [] }).includes(
+      'Deviations from the plan so far:\nNone.',
+    ),
+  );
+});
+
+test('parsePlan reads back what specComment writes', () => {
+  const sha = 'a'.repeat(40);
+  const plan = parsePlan([{ body: specComment(specced, sha) }]);
+  assert.deepEqual(
+    { ...plan, text: undefined },
+    {
+      text: undefined,
+      commit: sha,
+      reproTest: 'matroid-web/src/a.test.ts',
+      changes: ['matroid-web/src/a.js'],
+      tests: ['matroid-web/src/b.test.ts'],
+      cases: 1,
+      evidence: undefined,
+    },
+  );
+  // The joiner specComment adds is gone, and the design notes are not part of the plan.
+  assert.ok(plan?.text.includes('ask @kenneth'));
+  assert.ok(!plan?.text.includes('DESIGN_NOTES') && !plan?.text.includes('smallest diff picked'));
+  // Browser-verified, with no verified unit test: no repro test, and the evidence to check is gone.
+  const browser = parsePlan([
+    {
+      body: specComment(
+        { ...specced, ...inBrowser, spec: specced.spec, browser_evidence: 'TypeError:\n  x is undefined' },
+        sha,
+      ),
+    },
+  ]);
+  assert.equal(browser?.reproTest, undefined);
+  assert.equal(browser?.evidence, 'TypeError:\n  x is undefined');
+  // No Playwright cases, and a step numbered inside a case does not count as one.
+  const none = { ...specced, spec: { ...specced.spec, playwright: [] } } as TriageResult;
+  assert.equal(parsePlan([{ body: specComment(none, sha) }])?.cases, 0);
+  const steps = {
+    ...specced,
+    spec: { ...specced.spec, playwright: [{ title: 't', steps: '1. a\n2. b', expected: 'e' }] },
+  };
+  assert.equal(parsePlan([{ body: specComment(steps as TriageResult, sha) }])?.cases, 1);
+});
+
+test('parsePlan reads the plan block, not tags or headings in model text', () => {
+  const sha = 'd'.repeat(40);
+  // The design notes quote the opening tag, or both tags.
+  for (const notes of ['see <GENERATED_PLAN>', '<GENERATED_PLAN>\nCommit: x\nRepro test: none\n</GENERATED_PLAN>'])
+    assert.equal(parsePlan([{ body: specComment({ ...specced, design_notes: notes }, sha) }])?.commit, sha);
+  // The goal holds a heading and a path.
+  const goal = {
+    ...specced,
+    spec: { ...specced.spec, goal: 'x\n### Tests\n- `lib/src/z.test.ts`: y' },
+  } as TriageResult;
+  assert.deepEqual(parsePlan([{ body: specComment(goal, sha) }])?.tests, ['matroid-web/src/b.test.ts']);
+});
+
+test('parsePlan takes the last complete block and ignores look-alikes', () => {
+  const sha = 'b'.repeat(40);
+  const first = specComment(specced, 'c'.repeat(40));
+  const second = specComment(specced, sha);
+  assert.equal(parsePlan([{ body: first }, { body: second }])?.commit, sha);
+  assert.equal(parsePlan([{ body: first }, { body: '<GENERATED_PLAN>\nCommit: dead\n' }])?.commit, 'c'.repeat(40));
+  assert.equal(parsePlan([{ body: 'no plan' }]), undefined);
+  // A path in a note, or Commit text later in the block, is not read as part of the plan.
+  const noted = {
+    ...specced,
+    spec: { ...specced.spec, changes: [{ file: 'matroid-web/src/a.js', note: 'see `lib/src/x.ts`:\nCommit: 123' }] },
+  } as TriageResult;
+  const plan = parsePlan([{ body: specComment(noted, sha) }]);
+  assert.deepEqual(plan?.changes, ['matroid-web/src/a.js']);
+  assert.equal(plan?.commit, sha);
 });
 
 test('toComment writes the comment for each outcome', () => {

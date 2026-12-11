@@ -175,6 +175,41 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
 });
 
+test('confineTo denies a test run that is not bare, and no other command', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'confine-'));
+  const hook = confineTo(root);
+  const signal = new AbortController().signal;
+  const denied = async (command: string) => {
+    const tool_input = { command };
+    const out = await hook({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input } as never, undefined, {
+      signal,
+    });
+    return 'hookSpecificOutput' in out && out.hookSpecificOutput?.hookEventName === 'PreToolUse'
+      ? out.hookSpecificOutput.permissionDecision === 'deny'
+      : false;
+  };
+  const table: [string, boolean][] = [
+    ['yarn jest matroid-web/src/a/__tests__/A.test.tsx', false],
+    ['yarn workspace @matroid/common test src/a.test.ts', false],
+    ['yarn test-controller-one-ts routes/src/a.test.ts', false],
+    ['  yarn jest matroid-web/src/a.test.tsx  ', false],
+    ['yarn jest matroid-web/src/a.test.tsx 2>&1 | tail -30', true],
+    ['yarn jest matroid-web/src/a.test.tsx > out.txt', true],
+    ['timeout 60 yarn jest matroid-web/src/a.test.tsx', true],
+    ['cd matroid-web && yarn jest src/a.test.tsx', true],
+    ['yarn jest a.test.tsx; rm -rf x', true],
+    ['yarn jest a.test.tsx b.test.tsx', true],
+    ['yarn jest a.test.tsx --testNamePattern x', true],
+    ['yarn jest', true],
+    ['yarn workspace @matroid/routes test a.test.ts', true],
+    ['npx jest matroid-web/src/a.test.tsx', true],
+    ['git log --oneline -8 -- matroid-web/src/a.tsx', false],
+    ['grep -rn tool-tip matroid-web/src | head', false],
+    [`node -p "require('antd/package.json').version"`, false],
+  ];
+  for (const [command, deny] of table) assert.equal(await denied(command), deny, command);
+});
+
 test('agentEnv passes only the allowlisted variables', () => {
   const env = agentEnv({
     PATH: '/bin',

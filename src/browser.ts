@@ -1,7 +1,9 @@
-import { writeFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { HookCallback, McpStdioServerConfig, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
+import type { Logger } from 'winston';
+import { LOG_DIR, step } from './log.ts';
 import type { BrowserCall } from './types.ts';
 
 // The Playwright tools the agent may call. Left out: evaluate and run_code_unsafe (code in the page), file_upload
@@ -101,6 +103,27 @@ export async function playwrightServer(url: string, dir: string, outDir: string)
       outDir,
     ],
   };
+}
+
+// Signs in to the stack at url and returns its origin, the Playwright MCP server signed in there and a close function
+// that deletes the session file. Undefined when there is no QA account. The session file and the server config go in
+// a temp dir outside the worktree, and the MCP output beside the issue log.
+// ponytail: InvestigationAgent still does these steps inline. Move it to this once its query call has a test.
+export async function openBrowser(url: string, issue: number, logger: Logger) {
+  const account = qaAccount();
+  if (!account) return void logger.warn('no QA account in PLAYWRIGHT_EMAIL and PLAYWRIGHT_PASS, so no browser');
+  const origin = new URL(url).origin;
+  const dir = await mkdtemp(join(tmpdir(), 'triage-browser-'));
+  const close = () => rm(dir, { recursive: true, force: true });
+  try {
+    await step(logger, 'sign in to the stack', () => login(origin, dir, account));
+    const outDir = join(LOG_DIR, String(issue));
+    await mkdir(outDir, { recursive: true });
+    return { origin, server: await playwrightServer(origin, dir, outDir), close };
+  } catch (err) {
+    await close();
+    throw err;
+  }
 }
 
 const deny = (reason: string) => ({

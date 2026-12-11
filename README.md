@@ -1,6 +1,6 @@
 # triage-bot
 
-The bot triages matroid/matroid issues labelled `TriageBot: To Triage`. For each one it brings up a worktree of matroid with its own frontend stack, asks a Claude agent to find the root cause, checks the agent's reproduction itself, and moves the issue to an outcome label with a comment. `CLAUDE.md` describes how it works.
+The bot triages matroid/matroid issues labelled `TriageBot: To Triage`. For each one it brings up a worktree of matroid with its own frontend stack, asks a Claude agent to find the root cause, checks the agent's reproduction itself, and moves the issue to an outcome label with a comment. For a reproduced bug it then writes a fix plan, has a second agent implement it in the same worktree, checks that work itself and opens a draft pull request that fixes the issue. `CLAUDE.md` describes how it works.
 
 | Label                                     | When                                                                      |
 | ----------------------------------------- | ------------------------------------------------------------------------- |
@@ -27,7 +27,7 @@ A Verified issue then goes to a second agent that specs out the fix. The issue c
 
 | Variable                              | Needed for          | Notes                                                                                                                                                                                                                 |
 | ------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GITHUB_PAT`                          | the bot             | reads issues and attachments, writes labels and comments. Never passed to the agent.                                                                                                                                  |
+| `GITHUB_PAT`                          | the bot             | reads issues and attachments, writes labels and comments, pushes `triagebot/issue-<n>-<sha7>` branches and opens pull requests. Never passed to the agent.                                                            |
 | `ANTHROPIC_API_KEY`                   | the agent           | or a Claude login on the machine                                                                                                                                                                                      |
 | `PLAYWRIGHT_EMAIL`, `PLAYWRIGHT_PASS` | the agent's browser | a QA account on the local stack, without MFA. Read by the bot only and stripped from the agent's environment. They can also go in `~/.config/playwright-qa.env` (below). Without them the agent runs with no browser. |
 | `MATROID_MAIN_REPO`                   | optional            | the matroid checkout whose stack is running, default `~/matroid`                                                                                                                                                      |
@@ -60,7 +60,7 @@ The stack is shared, so the agent is told to only look or create objects named `
 
 ## Running
 
-- `yarn start` runs the bot. It writes labels and comments to matroid/matroid, so do not start it to check a change.
+- `yarn start` runs the bot. It writes labels and comments to matroid/matroid and pushes branches and opens pull requests there, so do not start it to check a change.
 - `NO_WRITES=1 yarn start` runs it without writing to GitHub. It still runs the agent, which costs money, and still brings up a stack per issue.
 - `yarn agent <worktree dir> <issue.json> [state] [stack url]` runs the agent on test data and never touches GitHub. Pass a stack URL (`https://wt-<slug>.<DNS_NAME>.test`) to give it a browser. The agent writes tests in the directory, so pass a worktree you can throw away.
 - `yarn test`, `yarn typecheck` and `yarn lint` check a change.
