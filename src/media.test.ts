@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectMedia, findMedia, interleave, MediaError, mergeText, signPlaylist } from './media.ts';
+import {
+  collectMedia,
+  findMedia,
+  interleave,
+  MEDIA_ERROR_START,
+  MediaError,
+  mergeText,
+  signPlaylist,
+} from './media.ts';
 import { quiet } from './testing.ts';
 import type { Media } from './types.ts';
 
@@ -114,6 +122,15 @@ test('collectMedia retries each attachment once, then throws a MediaError naming
     ]);
     assert.deepEqual(fetched, [API_URL, API_URL, LOOM_URL, LOOM_URL]); // the YouTube link is only logged
     assert.equal((await collectMedia({ ...issue, body: 'no media', comments: [] }, 'token', quiet(), 0)).size, 0);
+    // The bot's own media error comment lists the link that failed. It is not read as media again.
+    fetched.length = 0;
+    const retried = {
+      ...issue,
+      body: 'replaced',
+      comments: [{ body: `${MEDIA_ERROR_START}.\n\n- ${IMG}: over 200 MB` }],
+    };
+    assert.equal((await collectMedia(retried, 'token', quiet(), 0)).size, 0);
+    assert.deepEqual(fetched, []);
   } finally {
     globalThis.fetch = realFetch;
   }
