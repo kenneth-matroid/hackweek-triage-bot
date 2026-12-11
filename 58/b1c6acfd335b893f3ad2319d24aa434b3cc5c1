@@ -7,6 +7,7 @@ src/agents/investigation.ts
   s_b582de095bbc75::t_47292df4d8ca5d 3,156-157,179-183,327-328,398,439-440,445-447,449-450
 CLAUDE.md
   s_b582de095bbc75::t_19d4eed6354dd5 17,19,25
+  s_b582de095bbc75::t_1cde1f6796b1d3 21
 ---
 {
   "schema_version": "authorship/3.0.0",
