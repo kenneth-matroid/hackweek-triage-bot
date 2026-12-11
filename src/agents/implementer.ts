@@ -203,7 +203,8 @@ export function verifyBrowserCases(
   if (plan.evidence) {
     const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
     const text = flat(plan.evidence);
-    if (after.some((c) => !c.isError && flat(c.output).includes(text)))
+    // Any result counts, errors too: the evidence can be a hover or click that another element blocked.
+    if (after.some((c) => flat(c.output).includes(text)))
       out.problems.push('the browser evidence of the bug still shows after the last edit');
     else {
       out.checks.push('the browser evidence of the bug no longer shows');

@@ -188,6 +188,26 @@ test('verifyBrowserCases: cases walked after the last edit, and the evidence gon
   assert.equal(still.proof, false);
 });
 
+test('verifyBrowserCases: a blocked click that still fails after the fix is not gone', () => {
+  const evidence = 'locator.click: <div class="overlay"> intercepts pointer events';
+  const click: At<BrowserCall> = {
+    tool: 'mcp__playwright__browser_click',
+    input: { ref: 'e5' },
+    output: `Error: ${evidence}`,
+    isError: true,
+    at: 4,
+  };
+  const out = verifyBrowserCases(
+    [navigate(origin, 3), click],
+    [edit('matroid-web/src/a.js', 2)],
+    origin,
+    { ...plan, evidence },
+    passedCase,
+  );
+  assert.deepEqual(out.problems, ['the browser evidence of the bug still shows after the last edit']);
+  assert.equal(out.proof, false);
+});
+
 test('verifyBrowserCases: no browser, no page after the last edit, or a case missing or failed', () => {
   const e = [edit('matroid-web/src/a.js', 2)];
   assert.deepEqual(verifyBrowserCases([], e, undefined, plan, passedCase).problems, [
