@@ -1,0 +1,21 @@
+matroid-web/src/templates/components/account/ApiDisplay.tsx
+  s_6d28a669fae54f::t_536a23df2d4c56 2,74-78
+matroid-web/src/templates/components/account/__tests__/ApiDisplayTooltip.test.tsx
+  s_6d28a669fae54f::t_d91f07c502d8d3 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6961d350162d4956a31e0d01791cd6cbec2de3c",
+  "prompts": {},
+  "sessions": {
+    "s_6d28a669fae54f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "549be312-e62c-46a2-9cd4-4194e569306a",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
