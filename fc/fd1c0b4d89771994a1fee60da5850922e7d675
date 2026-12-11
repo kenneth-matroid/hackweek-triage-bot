@@ -1,0 +1,23 @@
+src/agents/investigation.ts
+  s_d9e560c1cb5273::t_af2776f45fafcf 64-65
+src/agents/investigation.test.ts
+  s_d9e560c1cb5273::t_af2776f45fafcf 180,186-191
+CLAUDE.md
+  s_d9e560c1cb5273::t_af2776f45fafcf 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fcfd1c0b4d89771994a1fee60da5850922e7d675",
+  "prompts": {},
+  "sessions": {
+    "s_d9e560c1cb5273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b3589af-bab3-4f62-b789-c116a9d401a6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
