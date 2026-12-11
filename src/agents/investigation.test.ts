@@ -177,12 +177,18 @@ test('agentEnv passes only the allowlisted variables', () => {
     PATH: '/bin',
     HOME: '/h',
     ANTHROPIC_API_KEY: 'k',
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1',
     GITHUB_PAT: 'p',
     GITHUB_TOKEN: 'g',
     AWS_SECRET_ACCESS_KEY: 'a',
     MATROID_CLIENT_SECRET: 'm',
   });
-  assert.deepEqual(env, { PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k' });
+  assert.deepEqual(env, {
+    PATH: '/bin',
+    HOME: '/h',
+    ANTHROPIC_API_KEY: 'k',
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1',
+  });
 });
 
 test('the prompt lists every verdict in order, with every confidence under root_cause', () => {

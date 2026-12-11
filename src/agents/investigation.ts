@@ -61,6 +61,8 @@ const AGENT_ENV = [
   'ANTHROPIC_BASE_URL',
   'CLAUDE_CODE_OAUTH_TOKEN',
   'CLAUDE_CONFIG_DIR',
+  // Set to 1 or true in the bot's environment to run both agents without Claude's auto memory.
+  'CLAUDE_CODE_DISABLE_AUTO_MEMORY',
 ];
 
 export function agentEnv(from: NodeJS.ProcessEnv): Record<string, string> {
