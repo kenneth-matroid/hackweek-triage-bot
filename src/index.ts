@@ -1,5 +1,7 @@
+import { execFile } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { CLONE_DIR, pollOnce, updateClone, writesOff } from './github.ts';
+import { promisify } from 'node:util';
+import { CLONE_DIR, GH_MIN, ghTooOld, pollOnce, updateClone, writesOff } from './github.ts';
 import { log, step } from './log.ts';
 import { prepareDeps, worktrees } from './worktree.ts';
 
@@ -9,6 +11,12 @@ if (import.meta.main) {
   const token = process.env.GITHUB_PAT;
   if (!token) {
     log.error('Set GITHUB_PAT');
+    process.exit(1);
+  }
+  // gh opens the PRs, with their screenshots. Without it, or too old, the bot would fail only after a full Implementer run.
+  const gh = await promisify(execFile)('gh', ['--version']).catch(() => ({ stdout: '' }));
+  if (ghTooOld(gh.stdout)) {
+    log.error(`Install gh ${GH_MIN.join('.')} or later (found: ${gh.stdout.split('\n')[0] || 'none'})`);
     process.exit(1);
   }
   const { Octokit } = await import('octokit');

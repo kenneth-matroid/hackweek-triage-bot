@@ -3,7 +3,7 @@ import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { HookCallback, McpStdioServerConfig, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
-import { LOG_DIR, step } from './log.ts';
+import { step } from './log.ts';
 import type { BrowserCall } from './types.ts';
 
 // The Playwright tools the agent may call. Left out: evaluate and run_code_unsafe (code in the page), file_upload
@@ -105,9 +105,12 @@ export async function playwrightServer(url: string, dir: string, outDir: string)
   };
 }
 
+// The Implementer's screenshots, which go in its PR, and the rest of the MCP output. Gitignored.
+export const ARTIFACT_DIR = join(import.meta.dirname, '..', 'playwright_artifacts');
+
 // Signs in to the stack at url and returns its origin, the Playwright MCP server signed in there and a close function
 // that deletes the session file. Undefined when there is no QA account. The session file and the server config go in
-// a temp dir outside the worktree, and the MCP output beside the issue log.
+// a temp dir outside the worktree, and the MCP output in ARTIFACT_DIR/<issue>.
 // ponytail: InvestigationAgent still does these steps inline. Move it to this once its query call has a test.
 export async function openBrowser(url: string, issue: number, logger: Logger) {
   const account = qaAccount();
@@ -117,9 +120,9 @@ export async function openBrowser(url: string, issue: number, logger: Logger) {
   const close = () => rm(dir, { recursive: true, force: true });
   try {
     await step(logger, 'sign in to the stack', () => login(origin, dir, account));
-    const outDir = join(LOG_DIR, String(issue));
+    const outDir = join(ARTIFACT_DIR, String(issue));
     await mkdir(outDir, { recursive: true });
-    return { origin, server: await playwrightServer(origin, dir, outDir), close };
+    return { origin, outDir, server: await playwrightServer(origin, dir, outDir), close };
   } catch (err) {
     await close();
     throw err;

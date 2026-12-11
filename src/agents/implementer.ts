@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { readFile, realpath } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Logger } from 'winston';
 import { BROWSER_TOOLS, confineBrowser, openBrowser } from '../browser.ts';
@@ -77,7 +77,7 @@ export function parsePlan(comments: { body: string }[]): Plan | undefined {
       reproTest: repro[1],
       changes: paths(section('Changes')),
       tests: paths(section('Tests')),
-      cases: (section('Playwright cases').match(/^\d+\. /gm) ?? []).length,
+      cases: [...section('Playwright cases').matchAll(/^\d+\. (.*)$/gm)].map((m) => m[1].trim()),
       evidence,
     };
   }
@@ -169,19 +169,31 @@ export function verifyFix(
   return out;
 }
 
+// The file a browser_take_screenshot result saved, by base name, or none for an error result. The name comes from the
+// server's "save it as" line, never from the agent, and must look like the server's own, so it is safe to attach to
+// the PR from the output dir.
+export function savedShot(c: BrowserCall): string[] {
+  if (c.isError) return [];
+  const name = basename(c.output.match(/save it as (\S+)/)?.[1] ?? '');
+  return /^page-[\w.-]+\.(png|jpeg|webp)$/.test(name) ? [name] : [];
+}
+
 // Decides from the agent's own browser calls whether it walked the plan's cases on the fixed code: a page of the
 // worktree origin loaded after the last edit, every case is reported as passed, and the evidence that showed the bug
 // is in no browser result after the last edit. ponytail: the cases themselves rest on the agent's word, and an absent
-// string only shows the agent did not see the bug, not that it looked where the bug was.
+// string only shows the agent did not see the bug, not that it looked where the bug was. A case's screenshot counts only
+// if a screenshot result after the last edit saved it; a missing one is a deviation, not a failure.
 export function verifyBrowserCases(
   calls: At<BrowserCall>[],
   edits: Edit[],
   origin: string | undefined,
   plan: Plan,
   reported: ImplementVerdict['playwright'] = [],
-): Check {
-  const out: Check = { problems: [], checks: [], proof: false, found: [] };
-  if (!plan.cases && !plan.evidence) return out;
+): Check & { screenshots: Record<number, string> } {
+  const out = { problems: [], checks: [], proof: false, found: [], screenshots: {} } as Check & {
+    screenshots: Record<number, string>;
+  };
+  if (!plan.cases.length && !plan.evidence) return out;
   if (!origin) return { ...out, problems: ['the plan has browser checks, but the agent had no browser'] };
   const lastEdit = Math.max(-1, ...edits.map((e) => e.at));
   const after = calls.filter((c) => c.at > lastEdit);
@@ -194,11 +206,15 @@ export function verifyBrowserCases(
     }
   });
   if (!loaded) return { ...out, problems: [`no page of ${origin} loaded after the last edit`] };
-  for (let i = 1; i <= plan.cases; i++) {
+  const shots = new Set(after.flatMap((c) => (c.tool.endsWith('browser_take_screenshot') ? savedShot(c) : [])));
+  for (let i = 1; i <= plan.cases.length; i++) {
     const c = reported.find((r) => r.case === i);
     if (!c) out.problems.push(`Playwright case ${i} was not reported`);
     else if (!c.passed) out.problems.push(`Playwright case ${i} failed: ${c.observed}`);
     else out.checks.push(`Playwright case ${i} walked after the last edit; the agent reports it passed`);
+    const shot = c?.screenshot && basename(c.screenshot);
+    if (shot && shots.has(shot)) out.screenshots[i] = shot;
+    else out.found.push(`Playwright case ${i} has no screenshot taken after the last edit`);
   }
   if (plan.evidence) {
     const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -254,7 +270,12 @@ const IMPLEMENT_SCHEMA = {
       type: 'array',
       items: {
         type: 'object',
-        properties: { case: { type: 'integer' }, passed: { type: 'boolean' }, observed: { type: 'string' } },
+        properties: {
+          case: { type: 'integer' },
+          passed: { type: 'boolean' },
+          observed: { type: 'string' },
+          screenshot: { type: 'string' },
+        },
         required: ['case', 'passed', 'observed'],
         additionalProperties: false,
       },
@@ -271,7 +292,10 @@ const browserPrompt = (origin: string, issue: number) => `
   worktree, so it shows your changes once webpack has rebuilt them. After your last code change, walk each Playwright
   case with the mcp__playwright__browser_* tools. If a page still shows the old behavior, wait a few seconds and reload.
 ${browserRules(origin, issue)}
-  - Put one entry per case in playwright: its number, whether the page showed what Expected says, and what you saw.
+  - Once a case's page shows what Expected says, take one browser_take_screenshot of the viewport, without filename.
+    These screenshots go in the PR, so take them after your last code change.
+  - Put one entry per case in playwright: its number, whether the page showed what Expected says, what you saw, and
+    in screenshot the file name the screenshot result says it saved.
 `;
 
 const implementPrompt = (
@@ -304,7 +328,7 @@ ${origin ? browserPrompt(origin, issue.number) : '  - You have no browser. Retur
   - If the plan cannot work, stop and return status "blocked" with the reason in blocked_reason. Do not drift from
     it to make something pass.
   - When done, return status "done", pr_title (under 70 characters) and pr_body: what changed and why, for a reviewer,
-    without issue numbers.
+    without issue numbers, images or a testing section. The bot adds the tests and screenshots.
 
   <plan>
   ${plan.text}
@@ -459,13 +483,24 @@ export class ImplementerAgent extends Agent<ImplementResult> {
         const paths = [
           ...new Set([...changed.map(([, p]) => p), ...(plan.reproTest && reproHash ? [plan.reproTest] : [])]),
         ];
+        const outDir = browser?.outDir ?? '';
+        const testing = plan.cases.length
+          ? {
+              dir: outDir,
+              cases: plan.cases.map((title, i) => {
+                const file = seen.screenshots[i + 1];
+                return { title, file: file && outDir && existsSync(join(outDir, file)) ? file : undefined };
+              }),
+            }
+          : undefined;
         const result: ImplementResult = {
           ...raw,
           status: raw.status === 'done' ? 'done' : 'blocked',
           tests_run: testsRun,
           problems,
           checks: [...fix.checks, ...seen.checks],
-          found: [...planDeviations(plan, changed), ...(fix.found ?? [])],
+          found: [...planDeviations(plan, changed), ...(fix.found ?? []), ...seen.found],
+          testing,
           paths,
           gitDir,
           usage: runUsage(msg.modelUsage),

@@ -10,6 +10,7 @@ import {
   changedLines,
   isTestPath,
   planDeviations,
+  savedShot,
   treeCheck,
   verifyBrowserCases,
   verifyFix,
@@ -22,7 +23,7 @@ const plan: Plan = {
   reproTest: 'matroid-web/src/a.test.ts',
   changes: ['matroid-web/src/a.js'],
   tests: ['matroid-web/src/b.test.ts'],
-  cases: 1,
+  cases: ['Last row shows'],
 };
 const jest = (path: string, ok: boolean, at: number, output?: string): At<Run> => ({
   command: `yarn jest ${path}`,
@@ -167,6 +168,44 @@ const snapshot = (output: string, at: number): At<BrowserCall> => ({
   at,
 });
 const origin = 'https://wt-triage-1.x.test';
+const shot = (name: string, at: number, isError = false): At<BrowserCall> => ({
+  tool: 'mcp__playwright__browser_take_screenshot',
+  input: {},
+  output: `### Ran Playwright code\n// Screenshot viewport and save it as ../playwright_artifacts/1/${name}`,
+  isError,
+  at,
+});
+
+test('savedShot takes the file name from the server, and only one shaped like its own', () => {
+  assert.deepEqual(savedShot(shot('page-2026-12-11T22-08-01-123Z.png', 1)), ['page-2026-12-11T22-08-01-123Z.png']);
+  assert.deepEqual(savedShot(shot('page-1.png', 1, true)), []);
+  assert.deepEqual(savedShot(shot('.env', 1)), []);
+  assert.deepEqual(savedShot(snapshot('save it as page-1.png', 1)), ['page-1.png']);
+});
+
+test('verifyBrowserCases: a case keeps only a screenshot the server saved after the last edit', () => {
+  const e = [edit('matroid-web/src/a.js', 2)];
+  const walk = (calls: At<BrowserCall>[], screenshot?: string) =>
+    verifyBrowserCases([navigate(origin, 3), ...calls], e, origin, plan, [{ ...passedCase[0], screenshot }]);
+  const ok = walk([shot('page-2.png', 4)], './page-2.png');
+  assert.deepEqual(ok.screenshots, { 1: 'page-2.png' });
+  assert.deepEqual(ok.found, []);
+  const none = 'Playwright case 1 has no screenshot taken after the last edit';
+  // Before the last edit, an error result, a name only the agent gave, or none at all.
+  for (const out of [
+    walk([], 'page-1.png'),
+    verifyBrowserCases([shot('page-1.png', 1), navigate(origin, 3)], e, origin, plan, [
+      { ...passedCase[0], screenshot: 'page-1.png' },
+    ]),
+    walk([shot('page-2.png', 4, true)], 'page-2.png'),
+    walk([shot('page-2.png', 4)], 'page-3.png'),
+    walk([shot('page-2.png', 4)]),
+  ]) {
+    assert.deepEqual(out.screenshots, {});
+    assert.deepEqual(out.found, [none]);
+    assert.deepEqual(out.problems, []);
+  }
+});
 const passedCase = [{ case: 1, passed: true, observed: 'Row 3 shows' }];
 
 test('verifyBrowserCases: cases walked after the last edit, and the evidence gone', () => {
@@ -231,11 +270,12 @@ test('verifyBrowserCases: no browser, no page after the last edit, or a case mis
   // Cases without evidence are walked, not proof.
   assert.equal(verifyBrowserCases([navigate(origin, 3)], e, origin, plan, passedCase).proof, false);
   // A plan with no browser checks asks for none.
-  assert.deepEqual(verifyBrowserCases([], e, undefined, { ...plan, cases: 0 }, []), {
+  assert.deepEqual(verifyBrowserCases([], e, undefined, { ...plan, cases: [] }, []), {
     problems: [],
     checks: [],
     proof: false,
     found: [],
+    screenshots: {},
   });
 });
 

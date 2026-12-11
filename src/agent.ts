@@ -149,7 +149,26 @@ export function specOutsideComment({ spec }: TriageResult): string {
 }
 
 // Model text in a PR must not close or link other issues either, so every # before a digit gets a zero-width joiner.
-const noRefs = (text: string) => quiet(text).replace(/#(?=\d)/g, '#\u200d');
+// Its images are broken the same way: the PR's images are the bot's own, and one in model text could name a local
+// file for gh pr create to upload.
+const noRefs = (text: string) =>
+  quiet(text)
+    .replace(/#(?=\d)/g, '#\u200d')
+    .replaceAll('![', '!\u200d[');
+
+// The PR's Testing table: each plan case and the screenshot the bot accepted for it, as a path relative to the body
+// file, which gh pr create --attach uploads and rewrites. Titles are model text, so a | or line break cannot end the
+// cell. Empty when the plan has no cases.
+function testing(r: ImplementResult): string {
+  if (!r.testing?.cases.length) return '';
+  const rows = r.testing.cases.map(({ title, file }, i) => {
+    const cell = noRefs(`${i + 1}. ${title}`)
+      .replace(/\s+/g, ' ')
+      .replaceAll('|', '\\|');
+    return `| ${cell} | ${file ? `![case ${i + 1}](./${file})` : 'No screenshot'} |`;
+  });
+  return `\n### Testing\n| Test Case | Screenshot |\n| --- | --- |\n${rows.join('\n')}\n`;
+}
 
 // The deviations, the agent's and those the bot found itself, as a Markdown list.
 function deviations(r: ImplementResult): string {
@@ -168,7 +187,7 @@ export function prBody(r: ImplementResult, issue: { number: number; title: strin
   const body = `${noRefs(r.pr_body?.trim() || 'No description from the agent.')}
 
 Fixes #${issue.number}
-
+${testing(r)}
 ### Checked by the bot
 ${list(r.checks)}
 

@@ -83,8 +83,8 @@ export type Plan = {
   reproTest?: string;
   changes: string[];
   tests: string[];
-  // How many Playwright cases the plan has.
-  cases: number;
+  // The titles of the plan's Playwright cases, in order.
+  cases: string[];
   // Browser text that showed the bug and must be gone after the fix, when the bot verified it.
   evidence?: string;
 };
@@ -96,7 +96,8 @@ export type ImplementVerdict = {
   pr_body?: string;
   // The test files the agent ran after its last edit, relative to the repository root.
   tests_run?: string[];
-  playwright?: { case: number; passed: boolean; observed: string }[];
+  // screenshot is the file name a browser_take_screenshot result gave, after the case passed.
+  playwright?: { case: number; passed: boolean; observed: string; screenshot?: string }[];
   deviations?: { plan_item: string; what_changed: string; why: string }[];
 };
 // What an implement function returns: the agent's verdict and the bot's own checks of its work. The work may be pushed
@@ -112,6 +113,9 @@ export type ImplementResult = ImplementVerdict & {
   paths: string[];
   // The worktree's git dir, read before the agent ran.
   gitDir: string;
+  // The plan's cases for the PR's Testing table, each with the screenshot the bot accepted, a file name in dir. Unset
+  // when the plan has no cases.
+  testing?: { dir: string; cases: { title: string; file?: string }[] };
   usage?: string;
 };
 export type ImplementFn = (

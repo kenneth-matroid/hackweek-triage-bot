@@ -110,6 +110,29 @@ test('prBody fixes the issue, lists the checks and deviations, and links nothing
   );
 });
 
+test('prBody puts each case and its screenshot in a Testing table', () => {
+  const testing = {
+    dir: '/shots',
+    cases: [{ title: 'Happy path', file: 'page-1.png' }, { title: 'Empty | string,\n see #3' }],
+  };
+  const { body } = prBody({ ...implemented, testing }, { number: 5, title: 't' });
+  assert.ok(
+    body.includes(`Fixes #5
+
+### Testing
+| Test Case | Screenshot |
+| --- | --- |
+| 1. Happy path | ![case 1](./page-1.png) |
+| 2. Empty \\| string, see #\u200d3 | No screenshot |
+
+### Checked by the bot`),
+  );
+  // No cases, no section. An image in model text is broken, so gh uploads only the bot's own.
+  const plain = prBody({ ...implemented, pr_body: 'see ![x](./secret.png)' }, { number: 5, title: 't' }).body;
+  assert.ok(!plain.includes('### Testing'));
+  assert.ok(plain.startsWith('see !\u200d[x](./secret.png)'));
+});
+
 test('implementedComment and implementFailedComment', () => {
   const done = implementedComment(implemented, 'https://github.com/matroid/matroid/pull/9');
   assert.ok(done.startsWith('TriageBot implemented the fix plan above in https://github.com/matroid/matroid/pull/9.'));
@@ -141,7 +164,7 @@ test('parsePlan reads back what specComment writes', () => {
       reproTest: 'matroid-web/src/a.test.ts',
       changes: ['matroid-web/src/a.js'],
       tests: ['matroid-web/src/b.test.ts'],
-      cases: 1,
+      cases: ['Last row shows'],
       evidence: undefined,
     },
   );
@@ -161,12 +184,12 @@ test('parsePlan reads back what specComment writes', () => {
   assert.equal(browser?.evidence, 'TypeError:\n  x is undefined');
   // No Playwright cases, and a step numbered inside a case does not count as one.
   const none = { ...specced, spec: { ...specced.spec, playwright: [] } } as TriageResult;
-  assert.equal(parsePlan([{ body: specComment(none, sha) }])?.cases, 0);
+  assert.deepEqual(parsePlan([{ body: specComment(none, sha) }])?.cases, []);
   const steps = {
     ...specced,
     spec: { ...specced.spec, playwright: [{ title: 't', steps: '1. a\n2. b', expected: 'e' }] },
   };
-  assert.equal(parsePlan([{ body: specComment(steps as TriageResult, sha) }])?.cases, 1);
+  assert.deepEqual(parsePlan([{ body: specComment(steps as TriageResult, sha) }])?.cases, ['t']);
 });
 
 test('parsePlan reads the plan block, not tags or headings in model text', () => {
