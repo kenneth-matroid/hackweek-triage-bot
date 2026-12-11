@@ -171,7 +171,7 @@ const origin = 'https://wt-triage-1.x.test';
 const shot = (name: string, at: number, isError = false): At<BrowserCall> => ({
   tool: 'mcp__playwright__browser_take_screenshot',
   input: {},
-  output: `### Ran Playwright code\n// Screenshot viewport and save it as ../playwright_artifacts/1/${name}`,
+  output: `### Result\n- [Screenshot of viewport](../playwright_artifacts/1/${name})\n### Ran Playwright code\nawait page.screenshot()`,
   isError,
   at,
 });
@@ -180,7 +180,7 @@ test('savedShot takes the file name from the server, and only one shaped like it
   assert.deepEqual(savedShot(shot('page-2026-12-11T22-08-01-123Z.png', 1)), ['page-2026-12-11T22-08-01-123Z.png']);
   assert.deepEqual(savedShot(shot('page-1.png', 1, true)), []);
   assert.deepEqual(savedShot(shot('.env', 1)), []);
-  assert.deepEqual(savedShot(snapshot('save it as page-1.png', 1)), ['page-1.png']);
+  assert.deepEqual(savedShot(snapshot('save it as page-1.png', 1)), []);
 });
 
 test('verifyBrowserCases: a case keeps only a screenshot the server saved after the last edit', () => {

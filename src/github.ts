@@ -168,7 +168,7 @@ async function openPullRequest(
     }),
   );
   let url: string | undefined;
-  const shots = impl.testing?.cases.flatMap((c) => c.file ?? []) ?? [];
+  const shots = [...new Set(impl.testing?.cases.flatMap((c) => c.file ?? []))];
   const shotDir = impl.testing?.dir || join(ARTIFACT_DIR, String(issue.number));
   await write(logger, 'create pull request', { head: branch, base, title, body, screenshots: shots }, async () => {
     url = await createPullRequest(logger, { head: branch, base, title, body }, shotDir, shots);

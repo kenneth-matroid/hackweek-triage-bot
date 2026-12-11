@@ -621,7 +621,7 @@ test('a fix that passes every check is committed, pushed and opened as a draft P
 
 test('a PR that opens with a failed screenshot upload is still PR Opened', async () => {
   const repo = await hookedRepo();
-  const impl = { ...fixedIt, gitDir: repo.gitDir };
+  const impl = { ...fixedIt, gitDir: repo.gitDir, testing: { dir: repo.dir, cases: [] } };
   const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
   const gh = await fakeGh();
   const env = { GIT_TERMINAL_PROMPT: process.env.GIT_TERMINAL_PROMPT, PATH: process.env.PATH, GH_FAKE_FAIL: undefined };

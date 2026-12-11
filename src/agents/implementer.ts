@@ -5,7 +5,7 @@ import { readFile, realpath } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Logger } from 'winston';
-import { BROWSER_TOOLS, confineBrowser, openBrowser } from '../browser.ts';
+import { ARTIFACT_DIR, BROWSER_TOOLS, confineBrowser, openBrowser } from '../browser.ts';
 import { logModelBlocks, runUsage } from '../log.ts';
 import type { BrowserCall, ImplementResult, ImplementVerdict, Issue, Plan, Run } from '../types.ts';
 import { Agent } from '../types.ts';
@@ -170,11 +170,12 @@ export function verifyFix(
 }
 
 // The file a browser_take_screenshot result saved, by base name, or none for an error result. The name comes from the
-// server's "save it as" line, never from the agent, and must look like the server's own, so it is safe to attach to
-// the PR from the output dir.
+// server's file link, "- [Screenshot of viewport](<path>)", the first line of its Result section whatever the codegen
+// setting, never from the agent. It must look like the server's own, so it is safe to attach to the PR from the output
+// dir.
 export function savedShot(c: BrowserCall): string[] {
   if (c.isError) return [];
-  const name = basename(c.output.match(/save it as (\S+)/)?.[1] ?? '');
+  const name = basename(c.output.match(/^- \[Screenshot of [^\]\n]*\]\(([^)\s]+)\)/m)?.[1] ?? '');
   return /^page-[\w.-]+\.(png|jpeg|webp)$/.test(name) ? [name] : [];
 }
 
@@ -388,7 +389,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
     const edits: Edit[] = [];
     const calls = new Map<string, { tool: string; input: Record<string, unknown>; at: number }>();
     let at = 0;
-    const browser = url ? await openBrowser(url, issue.number, logger) : undefined;
+    const browser = url ? await openBrowser(url, issue.number, logger, ARTIFACT_DIR) : undefined;
     const abortController = new AbortController();
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
     try {
