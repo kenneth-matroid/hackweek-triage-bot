@@ -95,18 +95,6 @@ export async function commitFix(gitDir: string, dir: string, paths: string[], me
   await git('commit', '--no-verify', '-m', message);
 }
 
-// gh pr create --attach, which uploads the PR's screenshots, came in gh 2.99.0. index.ts checks this at startup.
-export const GH_MIN = [2, 99, 0];
-export const ghTooOld = (version: string) => {
-  const v = version
-    .match(/(\d+)\.(\d+)\.(\d+)/)
-    ?.slice(1)
-    .map(Number);
-  if (!v) return true;
-  const i = v.findIndex((n, j) => n !== GH_MIN[j]);
-  return i >= 0 && v[i] < GH_MIN[i];
-};
-
 // Opens the draft PR with gh, which uploads each screenshot the body references and rewrites its path to a private
 // user-attachments URL. There is no REST endpoint for that. The body file sits beside the screenshots, since gh reads
 // its paths relative to it, and each is attached by the same ./ path the body uses. gh gets the token in GH_TOKEN and

@@ -149,8 +149,8 @@ export function specOutsideComment({ spec }: TriageResult): string {
 }
 
 // Model text in a PR must not close or link other issues either, so every # before a digit gets a zero-width joiner.
-// Its images are broken the same way: the PR's images are the bot's own, and one in model text could name a local
-// file for gh pr create to upload.
+// Its images are broken the same way, so the PR's only images are the bot's. gh uploads only the files it is given
+// with --attach, so an image in model text would only show as a broken link.
 const noRefs = (text: string) =>
   quiet(text)
     .replace(/#(?=\d)/g, '#\u200d')

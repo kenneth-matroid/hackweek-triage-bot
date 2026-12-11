@@ -191,8 +191,12 @@ export function verifyBrowserCases(
   plan: Plan,
   reported: ImplementVerdict['playwright'] = [],
 ): Check & { screenshots: Record<number, string> } {
-  const out = { problems: [], checks: [], proof: false, found: [], screenshots: {} } as Check & {
-    screenshots: Record<number, string>;
+  const out: Check & { screenshots: Record<number, string> } = {
+    problems: [],
+    checks: [],
+    proof: false,
+    found: [],
+    screenshots: {},
   };
   if (!plan.cases.length && !plan.evidence) return out;
   if (!origin) return { ...out, problems: ['the plan has browser checks, but the agent had no browser'] };
@@ -212,10 +216,12 @@ export function verifyBrowserCases(
     const c = reported.find((r) => r.case === i);
     if (!c) out.problems.push(`Playwright case ${i} was not reported`);
     else if (!c.passed) out.problems.push(`Playwright case ${i} failed: ${c.observed}`);
-    else out.checks.push(`Playwright case ${i} walked after the last edit; the agent reports it passed`);
-    const shot = c?.screenshot && basename(c.screenshot);
-    if (shot && shots.has(shot)) out.screenshots[i] = shot;
-    else out.found.push(`Playwright case ${i} has no screenshot taken after the last edit`);
+    else {
+      out.checks.push(`Playwright case ${i} walked after the last edit; the agent reports it passed`);
+      const shot = c.screenshot && basename(c.screenshot);
+      if (shot && shots.has(shot)) out.screenshots[i] = shot;
+      else out.found.push(`Playwright case ${i} has no screenshot taken after the last edit`);
+    }
   }
   if (plan.evidence) {
     const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -490,7 +496,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
               dir: outDir,
               cases: plan.cases.map((title, i) => {
                 const file = seen.screenshots[i + 1];
-                return { title, file: file && outDir && existsSync(join(outDir, file)) ? file : undefined };
+                return { title, file: file && existsSync(join(outDir, file)) ? file : undefined };
               }),
             }
           : undefined;

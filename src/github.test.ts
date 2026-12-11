@@ -31,7 +31,7 @@ import {
   VERIFIED,
 } from './agent.ts';
 import type { GitHub } from './github.ts';
-import { commitFix, ghTooOld, pollOnce } from './github.ts';
+import { commitFix, pollOnce } from './github.ts';
 import { log } from './log.ts';
 import { MediaError } from './media.ts';
 import { capture, decide, inBrowser, notInCode, quiet, result, specced, verified } from './testing.ts';
@@ -505,14 +505,6 @@ echo https://github.com/matroid/matroid/pull/9
   const read = (f: string) => readFile(join(dir, f), 'utf8').catch(() => '');
   return { dir, read };
 }
-
-test('ghTooOld', () => {
-  assert.equal(ghTooOld('gh version 2.87.0 (2026-02-18)'), true);
-  assert.equal(ghTooOld('gh version 2.99.0 (2026-10-01)'), false);
-  assert.equal(ghTooOld('gh version 2.107.0 (2026-12-10)'), false);
-  assert.equal(ghTooOld('gh version 3.0.0'), false);
-  assert.equal(ghTooOld(''), true);
-});
 
 const ranHooks = (dir: string) =>
   ['pre-commit', 'commit-msg', 'pre-push'].filter((h) => existsSync(join(dir, `${h}-ran`)));
