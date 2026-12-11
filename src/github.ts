@@ -75,6 +75,8 @@ const BOT_GIT = [
   '-c',
   'core.hooksPath=/dev/null',
   '-c',
+  'commit.gpgsign=false',
+  '-c',
   'user.name=TriageBot',
   '-c',
   'user.email=triagebot@users.noreply.github.com',
@@ -106,12 +108,13 @@ async function openPullRequest(
   await step(logger, 'commit', () => commitFix(impl.gitDir, dir, impl.paths, `${title}\n\nFixes #${issue.number}`));
   const branch = `triagebot/issue-${issue.number}-${sha.slice(0, 7)}`;
   const target = `https://github.com/${OWNER}/${REPO}.git`;
+  // Read before the push, so a failed read cannot leave a branch with no PR.
+  const base = (await octokit.rest.repos.get({ owner: OWNER, repo: REPO })).data.default_branch;
   await write(logger, `push ${branch}`, { branch }, () =>
     run('git', [`--git-dir=${impl.gitDir}`, ...BOT_GIT, 'push', target, `HEAD:refs/heads/${branch}`], {
       env: gitEnv(process.env.GITHUB_PAT ?? ''),
     }),
   );
-  const base = (await octokit.rest.repos.get({ owner: OWNER, repo: REPO })).data.default_branch;
   let url: string | undefined;
   await write(logger, 'create pull request', { head: branch, base, title, body }, async () => {
     const pr = { owner: OWNER, repo: REPO, head: branch, base, title, body, draft: true };

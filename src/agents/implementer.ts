@@ -79,7 +79,7 @@ export function parsePlan(comments: { body: string }[]): Plan | undefined {
 
 // A test file: under a test directory or named .test or .spec. The agent may write these besides the plan's changes.
 export const isTestPath = (path: string) =>
-  /(^|\/)(test|tests|__tests__)\//.test(path) || /\.(test|spec)\.(js|ts|jsx|tsx)$/.test(path);
+  /(^|\/)(test|tests|__tests__)\/.+\.(js|ts|jsx|tsx)$/.test(path) || /\.(test|spec)\.(js|ts|jsx|tsx)$/.test(path);
 
 // What the agent may write: frontend source or a test. The stack serves the worktree outside the sandbox, so confineTo
 // enforces this as the agent writes, and treeCheck again on the tree afterwards.
@@ -91,12 +91,16 @@ const passed = (r: Run | undefined) =>
   !!r && !r.isError && TEST_PASS.test(r.output) && !TEST_FAILURE.test(r.output) && !SETUP_FAILURE.test(r.output);
 const failedInATest = (r: Run) => r.isError && TEST_FAILURE.test(r.output) && !SETUP_FAILURE.test(r.output);
 
-type Check = { problems: string[]; checks: string[]; proof: boolean };
+// found holds what differs from the plan without failing the work, such as a plan test that could not run.
+type Check = { problems: string[]; checks: string[]; proof: boolean; found?: string[] };
 
 // Decides from the agent's own test runs whether its fix makes the tests pass. Only bare runs after the agent's last
 // edit count, since a later edit can break a test that passed. The verified repro test must be the one from hand-off
-// and pass. A test the plan names that did not exist at hand-off must also have failed in a test before the agent's
-// first edit to a non-test file, so it shows the bug and not only the fix. proof is set when one of the two held.
+// and pass. With no verified repro test, a test the plan names that git does not track is the new test the agent
+// writes: it must have failed in a test before the agent's first edit to a non-test file, with no edit to it after
+// that failure, so it shows the bug and not only the fix. proof is set when one of the two held. Every plan test is
+// read from the runs, not from what the agent says it ran: one that fails in a test is a problem, one that did not run
+// or failed in setup is a deviation. A test the agent says it ran must pass.
 export function verifyFix(
   runs: At<Run>[],
   edits: Edit[],
@@ -104,7 +108,7 @@ export function verifyFix(
   testsRun: string[],
   { reproChanged, newTests }: { reproChanged: boolean; newTests: string[] },
 ): Check {
-  const out: Check = { problems: [], checks: [], proof: false };
+  const out: Check = { problems: [], checks: [], proof: false, found: [] };
   const lastEdit = Math.max(-1, ...edits.map((e) => e.at));
   const firstFix = Math.min(Infinity, ...edits.filter((e) => !isTestPath(e.file)).map((e) => e.at));
   const after = runs.filter((r) => r.at > lastEdit);
@@ -121,15 +125,31 @@ export function verifyFix(
   }
   for (const test of newTests) {
     done.add(test);
-    const before = runs.filter((r) => r.at < firstFix);
-    const failedFirst = !!lastBareRun(before, test) && failedInATest(lastBareRun(before, test) as Run);
-    if (!failedFirst) out.problems.push(`${test} is new and did not fail in a test before the fix`);
+    const failure = lastBareRun(
+      runs.filter((r) => r.at < firstFix),
+      test,
+    );
+    if (!failure || !failedInATest(failure))
+      out.problems.push(`${test} is new and did not fail in a test before the fix`);
+    else if (edits.some((e) => e.file === test && e.at > failure.at))
+      out.problems.push(`${test} was changed after it failed, so its failure may not be the one it checks now`);
     else if (!passed(lastBareRun(after, test)))
       out.problems.push(`${test} did not pass in a bare run after the last edit`);
     else {
       out.checks.push(`\`${test}\` is new, failed before the fix and passes after it`);
       out.proof = true;
     }
+  }
+  for (const test of plan.tests) {
+    if (done.has(test)) continue;
+    done.add(test);
+    const last = lastBareRun(after, test);
+    if (passed(last)) out.checks.push(`\`${test}\` passes`);
+    else if (last && failedInATest(last)) out.problems.push(`${test} fails after the last edit`);
+    else
+      out.found?.push(
+        `\`${test}\`, which the plan lists, ${last ? 'failed in setup' : 'was not run'} after the last edit`,
+      );
   }
   for (const test of testsRun) {
     if (done.has(test)) continue;
@@ -199,18 +219,15 @@ export const treeCheck = (changed: [string, string][]) =>
     .filter(([, p]) => !canWrite(p))
     .map(([, p]) => `the agent changed ${p}, outside the frontend source and tests`);
 
-// Where the work differs from the plan, from the tree and the test runs, so the deviations do not rest on the agent's
-// own report.
-export function planDeviations(plan: Plan, changed: [string, string][], testsRun: string[]): string[] {
+// Where the tree differs from the plan, so the deviations do not rest on the agent's own report. verifyFix adds the
+// plan tests that did not run.
+export function planDeviations(plan: Plan, changed: [string, string][]): string[] {
   const paths = changed.map(([, p]) => p);
   return [
     ...paths
       .filter((p) => !isTestPath(p) && !plan.changes.includes(p))
       .map((p) => `changed \`${p}\`, which the plan does not list`),
     ...plan.changes.filter((p) => !paths.includes(p)).map((p) => `did not change \`${p}\`, which the plan lists`),
-    ...plan.tests
-      .filter((t) => !testsRun.includes(t))
-      .map((t) => `did not run \`${t}\` after the last edit, which the plan lists`),
     ...changed.filter(([s, p]) => s !== '??' && isTestPath(p)).map(([, p]) => `changed the existing test \`${p}\``),
   ];
 }
@@ -335,17 +352,32 @@ export class ImplementerAgent extends Agent<ImplementResult> {
         )
       ).stdout;
     const before = await status();
-    const reproHash = plan.reproTest ? await sha256(join(root, plan.reproTest)) : '';
-    // A test the plan names that is not there yet is one the agent has to write, so it must fail before the fix.
-    const newTests = plan.tests.filter((t) => !existsSync(join(root, t)));
+    // Files git does not track at hand-off, such as the investigation's tests, stay ?? in both snapshots, so a change to
+    // one only shows in its hash.
+    const untracked = new Map<string, string>();
+    for (const [code, p] of changedLines('', before)) if (code === '??') untracked.set(p, await sha256(join(root, p)));
+    const reproHash = plan.reproTest
+      ? (untracked.get(plan.reproTest) ?? (await sha256(join(root, plan.reproTest))))
+      : '';
+    // With no verified repro test, a plan test git does not track is the one the agent writes, so it must fail first.
+    const tracked = plan.tests.length
+      ? (
+          await run('git', [`--git-dir=${gitDir}`, `--work-tree=${root}`, 'ls-files', '--', ...plan.tests], {
+            cwd: root,
+          })
+        ).stdout
+          .split('\n')
+          .filter(Boolean)
+      : [];
+    const newTests = plan.reproTest ? [] : plan.tests.filter((t) => !tracked.includes(t));
     const runs: At<Run>[] = [];
     const browserCalls: At<BrowserCall>[] = [];
     const edits: Edit[] = [];
     const calls = new Map<string, { tool: string; input: Record<string, unknown>; at: number }>();
     let at = 0;
+    const browser = url ? await openBrowser(url, issue.number, logger) : undefined;
     const abortController = new AbortController();
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
-    const browser = url ? await openBrowser(url, issue.number, logger) : undefined;
     try {
       for await (const msg of query({
         prompt: implementPrompt(plan, issue, browser?.origin),
@@ -422,6 +454,8 @@ export class ImplementerAgent extends Agent<ImplementResult> {
         const raw = (msg.structured_output ?? {}) as ImplementVerdict;
         const testsRun = (raw.tests_run ?? []).flatMap((t) => repoPath(root, t) ?? []);
         const changed = changedLines(before, await status());
+        for (const [p, hash] of untracked)
+          if (!changed.some(([, c]) => c === p) && (await sha256(join(root, p))) !== hash) changed.push(['??', p]);
         const fix = verifyFix(runs, edits, plan, testsRun, {
           reproChanged: !!plan.reproTest && (await sha256(join(root, plan.reproTest))) !== reproHash,
           newTests,
@@ -431,7 +465,8 @@ export class ImplementerAgent extends Agent<ImplementResult> {
         if (!changed.some(([, p]) => !isTestPath(p))) problems.push('the agent changed no source file');
         // Fail closed: something has to show the bug is gone, not only that nothing else broke.
         if (!fix.proof && !seen.proof) problems.push('nothing shows the fix works: no reproduction passes or is gone');
-        // The repro test is untracked from the investigation, so it is in both snapshots, and it goes in the commit.
+        // The repro test is untracked from the investigation and unchanged, so it is in neither list, and it goes in the
+        // commit.
         const paths = [
           ...new Set([...changed.map(([, p]) => p), ...(plan.reproTest && reproHash ? [plan.reproTest] : [])]),
         ];
@@ -441,7 +476,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
           tests_run: testsRun,
           problems,
           checks: [...fix.checks, ...seen.checks],
-          found: planDeviations(plan, changed, testsRun),
+          found: [...planDeviations(plan, changed), ...(fix.found ?? [])],
           paths,
           gitDir,
           usage: runUsage(msg.modelUsage),

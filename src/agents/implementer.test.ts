@@ -80,6 +80,37 @@ test('verifyFix: a new test must fail before the first fix and pass after the la
   assert.equal(late.proof, false);
 });
 
+test('verifyFix: a new test changed after the failure it counts does not count', () => {
+  const noRepro = { ...plan, reproTest: undefined };
+  const t = 'matroid-web/src/b.test.ts';
+  // It failed, then was loosened before the fix.
+  const edits = [edit(t, 1), edit(t, 2.5), edit('matroid-web/src/a.js', 3)];
+  const out = verifyFix([jest(t, false, 2), jest(t, true, 4)], edits, noRepro, [t], { ...fixed, newTests: [t] });
+  assert.deepEqual(out.problems, [
+    'matroid-web/src/b.test.ts was changed after it failed, so its failure may not be the one it checks now',
+  ]);
+  assert.equal(out.proof, false);
+});
+
+test('verifyFix: plan tests are read from the runs, not from tests_run', () => {
+  const e = [edit('matroid-web/src/a.js', 2)];
+  const repro = jest(plan.reproTest as string, true, 3);
+  const t = 'matroid-web/src/b.test.ts';
+  // It fails, and the agent left it out of tests_run.
+  assert.deepEqual(verifyFix([repro, jest(t, false, 4)], e, plan, [], fixed).problems, [
+    `${t} fails after the last edit`,
+  ]);
+  // It never ran, or failed in setup: a deviation, not a failure.
+  assert.deepEqual(verifyFix([repro], e, plan, [], fixed).found, [
+    `\`${t}\`, which the plan lists, was not run after the last edit`,
+  ]);
+  const setup = jest(t, false, 4, 'Test suite failed to run');
+  const out = verifyFix([repro, setup], e, plan, [], fixed);
+  assert.deepEqual(out.problems, []);
+  assert.deepEqual(out.found, [`\`${t}\`, which the plan lists, failed in setup after the last edit`]);
+  assert.deepEqual(verifyFix([repro, jest(t, true, 4)], e, plan, [], fixed).checks.at(-1), `\`${t}\` passes`);
+});
+
 test('verifyFix: every test the agent says it ran must pass after the last edit', () => {
   const runs = [jest(plan.reproTest as string, true, 3), jest('matroid-web/src/c.test.ts', false, 4)];
   const out = verifyFix(runs, [edit('matroid-web/src/a.js', 2)], plan, ['matroid-web/src/c.test.ts'], fixed);
@@ -180,11 +211,10 @@ test('changedLines, treeCheck and planDeviations', () => {
   const changed = changedLines(before, after);
   assert.deepEqual(changed[0], [' M', 'matroid-web/src/a.js']);
   assert.deepEqual(treeCheck(changed), ['the agent changed package.json, outside the frontend source and tests']);
-  assert.deepEqual(planDeviations({ ...plan, changes: ['matroid-web/src/a.js', 'lib/src/d.ts'] }, changed, []), [
+  assert.deepEqual(planDeviations({ ...plan, changes: ['matroid-web/src/a.js', 'lib/src/d.ts'] }, changed), [
     'changed `matroid-web/src/c.js`, which the plan does not list',
     'changed `package.json`, which the plan does not list',
     'did not change `lib/src/d.ts`, which the plan lists',
-    'did not run `matroid-web/src/b.test.ts` after the last edit, which the plan lists',
     'changed the existing test `matroid-web/src/old.test.ts`',
   ]);
 });
@@ -192,7 +222,8 @@ test('changedLines, treeCheck and planDeviations', () => {
 test('isTestPath and canWrite', () => {
   for (const p of ['test/controller/a.js', 'matroid-web/src/__tests__/a.js', 'lib/src/a.spec.ts', 'x/a.test.tsx'])
     assert.ok(isTestPath(p), p);
-  for (const p of ['matroid-web/src/a.js', 'package.json', 'matroid-web/src/testing.ts']) assert.ok(!isTestPath(p), p);
+  for (const p of ['matroid-web/src/a.js', 'package.json', 'matroid-web/src/testing.ts', 'test/system/run.sh'])
+    assert.ok(!isTestPath(p), p);
   assert.ok(canWrite('matroid-web/src/a.js') && canWrite('test/controller/a.js'));
   assert.ok(!canWrite('package.json') && !canWrite('.husky/pre-commit') && !canWrite('matroid-web/src/a.scss'));
 });
