@@ -1,0 +1,22 @@
+src/browser.test.ts
+  s_b582de095bbc75::t_47292df4d8ca5d 31-38
+src/browser.ts
+  s_b582de095bbc75::t_47292df4d8ca5d 138-139,141,157-159
+  s_b582de095bbc75::t_42bd08185035f5 140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ab7d5420c1f21daad059ba6123b91cb7eed28b28",
+  "prompts": {},
+  "sessions": {
+    "s_b582de095bbc75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aacf1ce5-d6fd-4794-b491-86b531a32f7c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+src/worktree.ts
+  s_b582de095bbc75::t_47292df4d8ca5d 4,72-74,77-78
+  s_b582de095bbc75::t_42bd08185035f5 75-76
+src/agents/investigation.test.ts
+  s_b582de095bbc75::t_6481d63f67cad8 140-141,170
+src/agents/investigation.ts
+  s_b582de095bbc75::t_47292df4d8ca5d 3,156-157,179-183,327-328,398,439-440,445-447,449-450
+CLAUDE.md
+  s_b582de095bbc75::t_19d4eed6354dd5 17,19,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "58b1c6acfd335b893f3ad2319d24aa434b3cc5c1",
+  "prompts": {},
+  "sessions": {
+    "s_b582de095bbc75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aacf1ce5-d6fd-4794-b491-86b531a32f7c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
