@@ -179,9 +179,25 @@ async function realpathExisting(path: string): Promise<string> {
   }
 }
 
+// A test run the bot can count: one of TEST_COMMANDS and one path, with nothing before or after it. Built from
+// TEST_COMMANDS, so adding a command stays a one-line change. The path class leaves out whitespace and every shell
+// metacharacter. lastBareRun still decides which runs count; this only tells apart runs that never can.
+export const BARE_TEST = new RegExp(
+  `^(${TEST_COMMANDS.map((c) => c.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')}) [\\w@./+-]+$`,
+);
+// A command that runs tests, or mentions a runner. A plain grep for "jest" is caught too; the Grep tool covers that.
+const RUNS_TESTS = /\bjest\b|\bmocha\b|\btest-controller|\byarn( workspace \S+)? test\b/;
+const NOT_BARE =
+  'Run a test as one of these commands with one test path and nothing else: `yarn jest <path>`, ' +
+  '`yarn workspace @matroid/<common|lib|models> test <path>`, `yarn test-controller-one-ts <path>`. No pipe, ' +
+  'redirect, cd, timeout, flag or second command. The bot reads the exit status of that exact command and ignores ' +
+  'any other run.';
+
 // Denies any Read, Grep, Glob, Write or Edit that reaches outside the worktree, and any Write or Edit into node_modules,
 // whose files are hardlinks into the clone, or .git. With canWrite, a Write or Edit must also pass it, given the path
-// relative to the worktree root. allowedTools alone approves every path.
+// relative to the worktree root. allowedTools alone approves every path. The SDK approves any sandboxed Bash command
+// whatever allowedTools says, so the agent can run any command in the sandbox; this denies only a test run that is not
+// bare (BARE_TEST), which the bot would throw away.
 export function confineTo(root: string, canWrite?: (path: string) => boolean): HookCallback {
   const deny = (reason: string) => ({
     hookSpecificOutput: {
@@ -194,7 +210,11 @@ export function confineTo(root: string, canWrite?: (path: string) => boolean): H
     typeof glob === 'string' && (isAbsolute(glob) || glob.split(/[\\/]/).includes('..'));
   return async (hookInput) => {
     const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
-    if (tool_name === 'Bash') return {}; // the sandbox confines commands
+    // TODO: consider hiding test results aside from result if context becomes an issue
+    if (tool_name === 'Bash') {
+      const command = String((tool_input as { command?: unknown } | undefined)?.command ?? '').trim();
+      return RUNS_TESTS.test(command) && !BARE_TEST.test(command) ? deny(NOT_BARE) : {};
+    }
     const input = (tool_input ?? {}) as { file_path?: unknown; path?: unknown; glob?: unknown; pattern?: unknown };
     // Grep's pattern is a regex, so only Glob's pattern and Grep's glob filter are checked as paths.
     if (escapes(input.glob) || (tool_name === 'Glob' && escapes(input.pattern)))
@@ -302,7 +322,7 @@ ${verdictSection(!!browser)}
   - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
   - routes/src: yarn test-controller-one-ts <path from the repository root>
   Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
-  redirect. The bot reads the exit status of that exact command and ignores any other run. It counts only if it fails
+  redirect. Any other way of running a test is denied. The bot reads the exit status of that exact command and ignores any other run. It counts only if it fails
   on an assertion: a failure in test setup (a hook, a timeout, a missing module) does not count. Put its path in
   repro_test.
 ${browser ? browserPrompt(browser, issue.number) : ''}

@@ -294,7 +294,7 @@ ${
     - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
     - routes/src: yarn test-controller-one-ts <path from the repository root>
     Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
-    redirect. The bot reads the exit status of that exact command and ignores any other run.
+    redirect. Any other way of running a test is denied. The bot reads the exit status of that exact command and ignores any other run.
   - After your last change to any file, run ${plan.reproTest ? `${plan.reproTest}, ` : ''}every test you wrote and every
     test under Tests once more. The bot counts only runs after your last edit. Put each test file you ran then in
     tests_run.
