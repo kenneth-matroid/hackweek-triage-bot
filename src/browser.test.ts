@@ -28,6 +28,14 @@ test('verifyBrowserRepro needs the evidence in a browser result after a page of 
   assert.equal(verifyBrowserRepro([nav, yaml], origin, 'TypeError: x is\nundefined').verified, true);
   const typed = call('type', { ref: 'e1', text: evidence });
   assert.equal(verifyBrowserRepro([nav, typed, call('snapshot', {}, evidence)], origin, evidence).verified, false);
+  // Typed text with quotes or a line break, which JSON would escape, and text nested in a form's fields.
+  for (const text of ['triagebot-1 says "hello" there', 'line one\nline two here']) {
+    const calls = [nav, call('type', { ref: 'e1', text }), call('snapshot', {}, `- textbox: ${text}`)];
+    assert.equal(verifyBrowserRepro(calls, origin, text).verified, false);
+  }
+  const form = call('fill_form', { fields: [{ name: 'Name', value: 'triagebot-1 detector' }] });
+  const shown = call('snapshot', {}, '- textbox: triagebot-1 detector');
+  assert.equal(verifyBrowserRepro([nav, form, shown], origin, 'triagebot-1 detector').verified, false);
 });
 
 test('verifyBrowserRepro counts a hover or click that another element blocked', () => {
