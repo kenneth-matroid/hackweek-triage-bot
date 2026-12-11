@@ -1,0 +1,21 @@
+matroid-web/src/templates/components/account/__tests__/accountTooltipStyles.test.ts
+  s_e33b14ed9ecddf::t_145bdbb99de386 1-80
+public/styles/site/_account.scss
+  s_e33b14ed9ecddf::t_cd28c38e20c05d 88-89,110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5a2b581a270b7621368ae5b28e2333cbb72c2cc",
+  "prompts": {},
+  "sessions": {
+    "s_e33b14ed9ecddf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1c46411-7fbc-4e52-a5b1-9941f803d155",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
