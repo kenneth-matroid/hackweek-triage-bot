@@ -26,6 +26,7 @@ import {
   VERIFIED,
 } from './agent.ts';
 import { parsePlan } from './agents/implementer.ts';
+import { MEDIA_ERROR_START } from './media.ts';
 import { decide, inBrowser, notInCode, result, specced, verified } from './testing.ts';
 import type { ImplementResult, TriageResult } from './types.ts';
 
@@ -308,6 +309,7 @@ test('mediaErrorComment lists each failure and the media the bot can read', () =
     { url: 'https://github.com/user-attachments/assets/x', reason: 'HTTP 404 from @someone' },
   ]);
   assert.match(body, /^TriageBot could not read some of the media on this issue/);
+  assert.ok(body.startsWith(MEDIA_ERROR_START)); // what collectMedia skips the comment by
   assert.ok(body.includes('- https://github.com/user-attachments/assets/x: HTTP 404 from @\u200dsomeone'));
   for (const kind of [
     'images attached',

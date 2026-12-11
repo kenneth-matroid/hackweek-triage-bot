@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { appendFile, cp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { appendFile, cp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -69,6 +69,13 @@ export function worktrees(clone: string, token: string): WorktreeFn {
       if (!existsSync(join(dir, 'node_modules', '.bin'))) throw new Error('hardlinking node_modules failed');
       await rm(join(dir, 'node_modules', '>'), { force: true });
       await symlink('../', join(dir, 'node_modules', '>'));
+      // A workspace keeps the versions that differ from the root's in its own node_modules (common has msw 2, the root
+      // msw 1), so without these a test loads the wrong one.
+      for (const ws of await readdir(clone)) {
+        if (ws === 'node_modules' || !existsSync(join(clone, ws, 'node_modules')) || !existsSync(join(dir, ws)))
+          continue;
+        await run('cp', ['-al', join(clone, ws, 'node_modules'), join(dir, ws, 'node_modules')], opts);
+      }
       // Copies get a new mtime, so tsc --build sees dist as newer than the sources git just wrote and does not rebuild
       // routes in a nodemon restart loop.
       for (const ws of WORKSPACES) {

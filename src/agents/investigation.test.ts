@@ -137,6 +137,8 @@ test('treeProblem only accepts a newly added test', () => {
   );
   assert.match(treeProblem(before, before, 'matroid-web/src/old.test.ts'), /not a file the agent added/);
   assert.equal(treeProblem(before, before, undefined), '');
+  // What the browser check goes by: without a test to look for, only a changed file is a problem.
+  assert.match(treeProblem(before, `${before} M matroid-web/src/a.ts\n`, undefined), /changed existing files/);
 });
 
 test('confineTo keeps tools inside the worktree and out of node_modules', async () => {
@@ -165,6 +167,7 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   await mkdir(join(root, 'node_modules', 'jest'), { recursive: true });
   assert.equal(await denied('Write', { file_path: join(root, 'src/__tests__/new.test.ts') }), false); // a new file in a new folder
   assert.equal(await denied('Write', { file_path: join(root, 'node_modules/jest/index.js') }), true);
+  assert.equal(await denied('Write', { file_path: join(root, 'common/node_modules/msw/index.js') }), true); // a workspace's
   assert.equal(await denied('Write', { file_path: join(root, '.git') }), true);
   assert.equal(await denied('Write', { file_path: '/tmp/x.test.ts' }), true);
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
@@ -212,12 +215,18 @@ test('agentEnv passes only the allowlisted variables', () => {
     PATH: '/bin',
     HOME: '/h',
     ANTHROPIC_API_KEY: 'k',
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1',
     GITHUB_PAT: 'p',
     GITHUB_TOKEN: 'g',
     AWS_SECRET_ACCESS_KEY: 'a',
     MATROID_CLIENT_SECRET: 'm',
   });
-  assert.deepEqual(env, { PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k' });
+  assert.deepEqual(env, {
+    PATH: '/bin',
+    HOME: '/h',
+    ANTHROPIC_API_KEY: 'k',
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1',
+  });
 });
 
 test('the prompt lists every verdict in order, with every confidence under root_cause', () => {

@@ -14,7 +14,7 @@ import {
   verifyBrowserCases,
   verifyFix,
 } from './implementer.ts';
-import { confineTo } from './investigation.ts';
+import { confineTo, sandbox } from './investigation.ts';
 
 const plan: Plan = {
   text: 'plan',
@@ -298,6 +298,9 @@ test('confineTo with canWrite denies Write and Edit outside it, and Edit into no
   assert.equal(await denied('Edit', 'package.json'), true);
   assert.equal(await denied('Write', '.husky/pre-commit'), true);
   assert.equal(await denied('Edit', 'node_modules/jest/index.js'), true);
+  // A workspace's node_modules is a hardlink into the clone too, and this path passes canWrite.
+  assert.ok(canWrite('matroid-web/node_modules/x/__tests__/a.js'));
+  assert.equal(await denied('Edit', 'matroid-web/node_modules/x/__tests__/a.js'), true);
   // Without canWrite, as for the Investigation agent, only node_modules and .git are off limits.
   const open = confineTo(root);
   const out = await open(
@@ -310,4 +313,16 @@ test('confineTo with canWrite denies Write and Edit outside it, and Edit into no
     { signal },
   );
   assert.deepEqual(out, {});
+});
+
+test('sandbox denies writes to every node_modules and .git', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'sandbox-'));
+  await mkdir(join(root, 'node_modules'));
+  await mkdir(join(root, 'matroid-web', 'node_modules'), { recursive: true });
+  await mkdir(join(root, 'lib'));
+  assert.deepEqual(sandbox(root).filesystem.denyWrite.sort(), [
+    join(root, '.git'),
+    join(root, 'matroid-web', 'node_modules'),
+    join(root, 'node_modules'),
+  ]);
 });

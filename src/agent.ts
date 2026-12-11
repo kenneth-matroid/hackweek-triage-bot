@@ -5,6 +5,7 @@ import { ImplementerAgent } from './agents/implementer.ts';
 import { InvestigationAgent, isFrontendPath } from './agents/investigation.ts';
 import { SpecAgent } from './agents/spec.ts';
 import { issueLogger } from './log.ts';
+import { MEDIA_ERROR_START } from './media.ts';
 import type { Agent, FileNote, ImplementResult, Issue, TriageResult, VerdictName } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
@@ -216,7 +217,7 @@ If the branch \`${branch}\` was pushed, delete it before relabeling this issue, 
 
 // The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.
 export function mediaErrorComment(failures: { url: string; reason: string }[]): string {
-  return `TriageBot could not read some of the media on this issue, so it did not triage it.
+  return `${MEDIA_ERROR_START}, so it did not triage it.
 
 ${failures.map((f) => `- ${f.url}: ${quiet(f.reason)}`).join('\n')}
 

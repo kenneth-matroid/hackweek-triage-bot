@@ -158,6 +158,10 @@ export function confineBrowser(origin: string): HookCallback {
 // Playwright's words, in a failed hover or click, for an element that sits on top of the target.
 const INTERCEPTS = 'intercepts pointer events';
 
+// Every string in a tool input, however deeply nested.
+const strings = (value: unknown): string[] =>
+  typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
+
 // Decides from the agent's own browser calls whether it reproduced the bug: a page of the worktree origin loaded,
 // and a later browser result that is not an error holds browser_evidence word for word. The agent's claim is not
 // enough. ponytail: this proves the agent saw that text on this commit, not that the text is the bug.
@@ -173,7 +177,9 @@ export function verifyBrowserRepro(
   const text = flat(evidence ?? '');
   if (text.length < 8) return { verified: false, reason: 'no browser evidence of at least 8 characters' };
   // Text the agent typed would show up in later snapshots, and results repeat the URL it opened, so neither counts.
-  if (calls.some((c) => flat(JSON.stringify(c.input)).includes(text)))
+  // The input's string values are compared, not its JSON, which escapes quotes and line breaks and so would let typed
+  // text with either through.
+  if (calls.some((c) => strings(c.input).some((s) => flat(s).includes(text))))
     return { verified: false, reason: 'the browser evidence is text the agent sent to the browser' };
   const loaded = calls.findIndex((c) => {
     if (c.isError || !c.tool.endsWith('browser_navigate')) return false;
