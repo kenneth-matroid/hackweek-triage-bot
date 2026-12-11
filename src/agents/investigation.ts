@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, realpath, rm } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -155,8 +155,8 @@ async function realpathExisting(path: string): Promise<string> {
   }
 }
 
-// Denies any Read, Grep, Glob or Write that reaches outside the worktree, and any Write into node_modules, whose
-// files are hardlinks into the clone. allowedTools alone approves every path.
+// Denies any Read, Grep, Glob or Write that reaches outside the worktree, and any Write into a node_modules at any
+// depth, whose files are hardlinks into the clone. allowedTools alone approves every path.
 export function confineTo(root: string): HookCallback {
   const deny = (reason: string) => ({
     hookSpecificOutput: {
@@ -178,10 +178,11 @@ export function confineTo(root: string): HookCallback {
     if (target === undefined) return {};
     const rel = relative(root, await realpathExisting(resolve(root, String(target))));
     if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
-    const top = rel.split(/[\\/]/)[0];
-    // node_modules is hardlinked into the clone. .git decides which git config the bot's own git commands read.
-    if (tool_name === 'Write' && (top === 'node_modules' || top === '.git'))
-      return deny(`${top} is not the agent's to write`);
+    const parts = rel.split(/[\\/]/);
+    // Every node_modules, the root's and each workspace's, is hardlinked into the clone. .git decides which git config
+    // the bot's own git commands read.
+    const kept = parts.includes('node_modules') ? 'node_modules' : parts[0] === '.git' ? '.git' : '';
+    if (tool_name === 'Write' && kept) return deny(`${kept} is not the agent's to write`);
     return {};
   };
 }
@@ -325,6 +326,8 @@ ${
         )
       ).stdout;
     const before = await status();
+    // The root node_modules and each workspace's own, all hardlinked into the clone.
+    const nodeModules = ['.', ...(await readdir(root))].map((d) => join(root, d, 'node_modules')).filter(existsSync);
     const runs: Run[] = [];
     const browserCalls: BrowserCall[] = [];
     // The Bash and browser calls the agent made, by tool use id, until their results come back.
@@ -394,7 +397,7 @@ ${
                 dirname(dirname(process.execPath)),
                 join(homedir(), '.npm-global'),
               ],
-              denyWrite: [join(root, 'node_modules'), join(root, '.git')],
+              denyWrite: [...nodeModules, join(root, '.git')],
             },
           },
           hooks: {
@@ -435,15 +438,18 @@ ${
           fix_files: raw.fix_files?.map((f) => repoPath(root, f) ?? f),
         };
         const repro: Repro = verifyRepro(runs, verdict.repro_test);
-        const problem = treeProblem(before, await status(), verdict.repro_test);
+        const after = await status();
+        const problem = treeProblem(before, after, verdict.repro_test);
         if (repro.verified && problem) Object.assign(repro, { verified: false, reason: problem });
         // The worktree is removed after triage, so the test text goes into the result and the issue log.
         const testPath = verdict.repro_test && join(root, verdict.repro_test);
         if (testPath && existsSync(testPath)) repro.testSource = (await readFile(testPath, 'utf8')).slice(0, 8000);
-        // A tree problem also voids the browser check: the agent changed code the stack may serve.
+        // A changed file also voids the browser check: the agent changed code the stack may serve. A repro_test the
+        // agent did not add changes nothing the stack serves, so it only voids the unit test.
+        const changed = treeProblem(before, after, undefined);
         const browserRepro = browser
-          ? problem
-            ? { verified: false, reason: problem }
+          ? changed
+            ? { verified: false, reason: changed }
             : verifyBrowserRepro(browserCalls, browser, verdict.browser_evidence)
           : undefined;
         logger.info('repro check', {

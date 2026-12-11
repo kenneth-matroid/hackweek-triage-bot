@@ -171,6 +171,10 @@ async function loomVideo(url: string, dir: string, max: number) {
   return frames(join(dir, 'loom.mp4'), join(dir, 'frames'), max, 'Loom video');
 }
 
+// How mediaErrorComment starts. That comment lists each failed link, so collectMedia skips it: read as media, the
+// link would fail every later triage, also once the reporter has replaced the attachment.
+export const MEDIA_ERROR_START = 'TriageBot could not read some of the media on this issue';
+
 // Thrown when any attachment in the issue could not be read. handleIssue posts the failures and the media the bot
 // supports, and the issue goes to Error without the agent running.
 export class MediaError extends Error {
@@ -190,7 +194,8 @@ export class MediaError extends Error {
 // goes wrong, it throws a MediaError once it has tried them all.
 export async function collectMedia(issue: Issue, token: string, logger: Logger, retryDelayMs = 2000): Promise<Media> {
   const media: Media = new Map();
-  const { media: urls, skipped } = findMedia([issue.body, ...issue.comments.map((c) => c.body)]);
+  const comments = issue.comments.map((c) => c.body).filter((b) => !b.startsWith(MEDIA_ERROR_START));
+  const { media: urls, skipped } = findMedia([issue.body, ...comments]);
   for (const url of skipped) logger.info('media: skipped a video link the bot cannot fetch', { url });
   if (!urls.length) return media;
   const failures: { url: string; reason: string }[] = [];
