@@ -32,7 +32,7 @@ import { Agent, CONFIDENCES, VERDICTS } from '../types.ts';
 const TIMEOUT_MS = 30 * 60_000;
 
 // The only commands the agent may run. Each takes the test file to run.
-const TEST_COMMANDS = [
+export const TEST_COMMANDS = [
   'yarn jest',
   'yarn workspace @matroid/common test',
   'yarn workspace @matroid/lib test',
@@ -42,7 +42,7 @@ const TEST_COMMANDS = [
 
 // ponytail: the sandbox cannot reach Mongo yet, so controller tests fail in their setup, verifyRepro rejects that,
 // and routes/src issues end in Escalate. Point this at a bridge the sandbox can reach once one works.
-const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
+export const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
 
 // The only variables the agent gets. Its test commands inherit them and can print them, so the rest of the bot's
 // environment (GitHub, AWS, CircleCI, Docker Hub, matroid client secrets) stays out. The Anthropic ones run the agent
@@ -89,20 +89,25 @@ export function isReproPath(path: string) {
 }
 
 // A failure in test setup says nothing about the bug, so it never counts as a reproduction.
-const SETUP_FAILURE =
+export const SETUP_FAILURE =
   /Test suite failed to run|"(before|after) (all|each)" hook|Timeout of \d+ms exceeded|Exceeded timeout of \d+ ?ms|Cannot find module|SyntaxError/;
 // jest prints "Tests: 1 failed", mocha prints "1 failing".
-const TEST_FAILURE = /Tests:\s+\d+ failed|\b\d+ failing\b/;
+export const TEST_FAILURE = /Tests:\s+\d+ failed|\b\d+ failing\b/;
 
 // Decides from the agent's own test runs whether it reproduced the bug: the last run of its test must have failed,
 // and failed in a test, not in setup. The model's claim of high confidence is not enough.
+// The last run of the test at path, by one of TEST_COMMANDS with nothing before or after it. A wrapper or a pipe
+// (timeout, | tail) changes the exit status the bot reads, so such a run never counts.
+export function lastBareRun<R extends Run>(runs: R[], path: string): R | undefined {
+  // Workspace commands take the path relative to the workspace, such as src/a.test.ts for common/src/a.test.ts.
+  const names = [path.replace(/^\.\//, ''), path.replace(/^\.\//, '').split('/').slice(1).join('/')];
+  return runs.findLast((r) => TEST_COMMANDS.some((c) => names.some((n) => r.command.trim() === `${c} ${n}`)));
+}
+
 export function verifyRepro(runs: Run[], reproTest: string | undefined): Repro {
   if (!reproTest || !isReproPath(reproTest))
     return { verified: false, reason: 'no reproduction test in the frontend source or controller tests' };
-  // Workspace commands take the path relative to the workspace, such as src/a.test.ts for common/src/a.test.ts.
-  const names = [reproTest.replace(/^\.\//, ''), reproTest.replace(/^\.\//, '').split('/').slice(1).join('/')];
-  // Only the bare command counts: a wrapper or a pipe (timeout, | tail) changes the exit status the bot reads.
-  const run = runs.findLast((r) => TEST_COMMANDS.some((c) => names.some((n) => r.command.trim() === `${c} ${n}`)));
+  const run = lastBareRun(runs, reproTest);
   if (!run) return { verified: false, reason: `the bot found no bare test command run of ${reproTest}` };
   const failure = run.output.slice(-1500);
   if (!run.isError) return { verified: false, reason: `${reproTest} passed`, failure };
@@ -142,6 +147,26 @@ const VERDICT_SCHEMA = {
   additionalProperties: false,
 };
 
+// The SDK sandbox for the agent's test commands in the worktree at root.
+export const sandbox = (root: string) => ({
+  enabled: true,
+  allowUnsandboxedCommands: false,
+  filesystem: {
+    denyRead: ['/'],
+    allowRead: [
+      root,
+      '/usr',
+      '/bin',
+      '/lib',
+      '/lib64',
+      '/etc',
+      dirname(dirname(process.execPath)),
+      join(homedir(), '.npm-global'),
+    ],
+    denyWrite: [join(root, 'node_modules'), join(root, '.git')],
+  },
+});
+
 // Resolves links in the longest part of the path that exists, so a file Write is about to create is checked too.
 async function realpathExisting(path: string): Promise<string> {
   try {
@@ -153,9 +178,10 @@ async function realpathExisting(path: string): Promise<string> {
   }
 }
 
-// Denies any Read, Grep, Glob or Write that reaches outside the worktree, and any Write into node_modules, whose
-// files are hardlinks into the clone. allowedTools alone approves every path.
-export function confineTo(root: string): HookCallback {
+// Denies any Read, Grep, Glob, Write or Edit that reaches outside the worktree, and any Write or Edit into node_modules,
+// whose files are hardlinks into the clone, or .git. With canWrite, a Write or Edit must also pass it, given the path
+// relative to the worktree root. allowedTools alone approves every path.
+export function confineTo(root: string, canWrite?: (path: string) => boolean): HookCallback {
   const deny = (reason: string) => ({
     hookSpecificOutput: {
       hookEventName: 'PreToolUse' as const,
@@ -178,8 +204,9 @@ export function confineTo(root: string): HookCallback {
     if (rel.startsWith('..') || isAbsolute(rel)) return deny('path is outside the repository');
     const top = rel.split(/[\\/]/)[0];
     // node_modules is hardlinked into the clone. .git decides which git config the bot's own git commands read.
-    if (tool_name === 'Write' && (top === 'node_modules' || top === '.git'))
-      return deny(`${top} is not the agent's to write`);
+    if (tool_name !== 'Write' && tool_name !== 'Edit') return {};
+    if (top === 'node_modules' || top === '.git') return deny(`${top} is not the agent's to write`);
+    if (canWrite && !canWrite(rel)) return deny(`${rel} is not a file you may change`);
     return {};
   };
 }
@@ -377,24 +404,7 @@ ${
           // The sandbox confines the test commands: no network, writes only in the worktree outside node_modules, reads
           // only the worktree and what the shell, Node and yarn need. Needs bubblewrap and socat on Linux, or every run fails.
           // ponytail: the Node and yarn paths are this machine's; move them to config if the bot runs elsewhere.
-          sandbox: {
-            enabled: true,
-            allowUnsandboxedCommands: false,
-            filesystem: {
-              denyRead: ['/'],
-              allowRead: [
-                root,
-                '/usr',
-                '/bin',
-                '/lib',
-                '/lib64',
-                '/etc',
-                dirname(dirname(process.execPath)),
-                join(homedir(), '.npm-global'),
-              ],
-              denyWrite: [join(root, 'node_modules'), join(root, '.git')],
-            },
-          },
+          sandbox: sandbox(root),
           hooks: {
             PreToolUse: [
               { hooks: [confineTo(root)], onFailure: 'block' },

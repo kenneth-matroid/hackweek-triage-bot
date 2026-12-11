@@ -8,7 +8,12 @@ import type { Logger } from 'winston';
 import {
   getAgent,
   getNextState,
+  IMPLEMENTING,
+  implementedComment,
+  implementFailedComment,
   mediaErrorComment,
+  PR_OPENED,
+  prBody,
   SPECCING,
   specComment,
   specOutsideComment,
@@ -21,7 +26,7 @@ import {
 import type { MakeLogger } from './log.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import { MediaError } from './media.ts';
-import type { Agent, Issue, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
+import type { ImplementFn, ImplementResult, Issue, TriageFn, TriageResult, UpdateFn, WorktreeFn } from './types.ts';
 import { gitEnv } from './worktree.ts';
 
 const run = promisify(execFile);
@@ -64,15 +69,69 @@ export async function updateClone(token: string) {
   return { dir, sha: stdout.trim() };
 }
 
+// The bot's identity for its commits, with hooks off. matroid's core.hooksPath is .husky, in the tree the agent wrote,
+// so a hook would run the agent's code outside the sandbox with GITHUB_PAT in the environment.
+const BOT_GIT = [
+  '-c',
+  'core.hooksPath=/dev/null',
+  '-c',
+  'user.name=TriageBot',
+  '-c',
+  'user.email=triagebot@users.noreply.github.com',
+];
+
+// Commits paths, relative to dir, on the worktree's detached HEAD, with the git dir the bot read before the agent ran,
+// never the worktree's .git file. Only the paths the bot checked are staged. No branch is made, so removing the
+// worktree leaves nothing behind.
+export async function commitFix(gitDir: string, dir: string, paths: string[], message: string) {
+  const git = (...args: string[]) =>
+    run('git', [`--git-dir=${gitDir}`, `--work-tree=${dir}`, ...BOT_GIT, ...args], { cwd: dir });
+  await git('add', '--', ...paths);
+  await git('commit', '--no-verify', '-m', message);
+}
+
+// Commits the checked work, pushes it to a new branch and opens a draft PR that fixes the issue. The push names the
+// HTTPS URL, not origin: ~/matroid's origin is SSH, which ignores the token header and would push with this machine's
+// key. There is no force push, so a branch left from an earlier run fails the push. Returns the PR's URL, or undefined
+// with writes off.
+async function openPullRequest(
+  octokit: GitHub,
+  logger: Logger,
+  issue: GitHubIssue,
+  sha: string,
+  dir: string,
+  impl: ImplementResult,
+) {
+  const { title, body } = prBody(impl, issue);
+  await step(logger, 'commit', () => commitFix(impl.gitDir, dir, impl.paths, `${title}\n\nFixes #${issue.number}`));
+  const branch = `triagebot/issue-${issue.number}-${sha.slice(0, 7)}`;
+  const target = `https://github.com/${OWNER}/${REPO}.git`;
+  await write(logger, `push ${branch}`, { branch }, () =>
+    run('git', [`--git-dir=${impl.gitDir}`, ...BOT_GIT, 'push', target, `HEAD:refs/heads/${branch}`], {
+      env: gitEnv(process.env.GITHUB_PAT ?? ''),
+    }),
+  );
+  const base = (await octokit.rest.repos.get({ owner: OWNER, repo: REPO })).data.default_branch;
+  let url: string | undefined;
+  await write(logger, 'create pull request', { head: branch, base, title, body }, async () => {
+    const pr = { owner: OWNER, repo: REPO, head: branch, base, title, body, draft: true };
+    url = (await octokit.rest.pulls.create(pr)).data.html_url;
+  });
+  return url;
+}
+
 // Moves one issue from To Triage through Triaging to its outcome, as getNextState decides. An issue carries
 // one TriageBot label at a time. Removing To Triage is the claim, so an issue is handled at most once even if
 // a later write fails. A Verified issue then goes through Speccing: the Spec agent picks up the investigation's
-// session, and the issue ends in To Implement with a spec comment, or back in Verified without one. Both agents work
+// session, and the issue ends in To Implement with a spec comment, or back in Verified without one. To Implement is
+// claimed into Implementing at once: the Implementer reads the plan just rendered and works in the same worktree, and
+// the issue ends in PR Opened with a draft PR, or in Implementation Failed with nothing pushed. All three agents work
 // in one worktree of the issue's own, removed when the issue is done.
 export async function handleIssue(
   octokit: GitHub,
   triageFn: TriageFn,
   specFn: TriageFn,
+  implementFn: ImplementFn,
   worktreeFn: WorktreeFn,
   { issue, sha }: { issue: GitHubIssue; sha: string },
   makeLogger: MakeLogger = issueLogger,
@@ -102,6 +161,8 @@ export async function handleIssue(
     let outcome: string;
     // Set once triage has a result: runs the Spec agent on it, in the same worktree.
     let runSpec: (() => Promise<TriageResult>) | undefined;
+    // Runs the Implementer on the issue with the plan comment added, posted or not, so NO_WRITES takes the same path.
+    let runImplement: ((plan: string) => Promise<ImplementResult>) | undefined;
     try {
       await addLabel(getNextState(TO_TRIAGE));
       const comments = await step(logger, 'fetch comments', () =>
@@ -131,6 +192,14 @@ export async function handleIssue(
         next,
       });
       runSpec = () => specFn(wt.dir, data, sha, logger, wt.url, result);
+      runImplement = (plan) =>
+        implementFn(
+          wt.dir,
+          { ...data, comments: [...data.comments, { author: 'TriageBot', body: plan }] },
+          sha,
+          logger,
+          wt.url,
+        );
       const body = result ? toComment(result, next, sha) : '';
       // GitHub rejects comments over 65536 characters.
       if (body) await comment(body.slice(0, 65000));
@@ -146,6 +215,7 @@ export async function handleIssue(
     // The spec step. The reproduction is verified and its comment is posted, so nothing that fails from here on moves
     // the issue to Error: it goes back to Verified, with no spec.
     let next = VERIFIED;
+    let plan = '';
     try {
       // The claim is inside the try, so a failed Speccing label also ends in Verified, not in no label.
       await move(VERIFIED, getNextState(VERIFIED));
@@ -158,11 +228,37 @@ export async function handleIssue(
       });
       const body = next === TO_IMPLEMENT ? specComment(specced, sha) : specOutsideComment(specced);
       if (body) await comment(body.slice(0, 65000));
+      if (next === TO_IMPLEMENT) plan = body;
     } catch (err) {
       logger.error('spec failed', { error: message(err) });
       next = VERIFIED;
     }
     await move(SPECCING, next);
+    if (next !== TO_IMPLEMENT || !runImplement || !worktree) return;
+    // The implement step. The plan is posted. Nothing is pushed unless every check of the bot held.
+    const dir = worktree.dir;
+    const implement = runImplement;
+    let done: string;
+    try {
+      await move(TO_IMPLEMENT, getNextState(TO_IMPLEMENT));
+      const impl = await step(
+        logger,
+        'implement',
+        () => implement(plan),
+        (r) => r?.usage,
+      );
+      done = getNextState(IMPLEMENTING, impl);
+      logger.info('implement result', { status: impl.status, problems: impl.problems, paths: impl.paths, next: done });
+      // Once the PR is open the issue is PR Opened, even if this comment fails.
+      if (done === PR_OPENED) {
+        const url = await openPullRequest(octokit, logger, issue, sha, dir, impl);
+        await comment(implementedComment(impl, url).slice(0, 65000)).catch(() => {});
+      } else await comment(implementFailedComment(impl).slice(0, 65000)).catch(() => {});
+    } catch (err) {
+      logger.error('implement failed', { error: message(err) });
+      done = getNextState(IMPLEMENTING);
+    }
+    await move(IMPLEMENTING, done);
   } finally {
     if (worktree) await step(logger, 'remove worktree', worktree.remove).catch(() => {});
     logger.end();
@@ -176,7 +272,7 @@ export async function pollOnce(
   updateFn: UpdateFn,
   worktreeFn: WorktreeFn,
   makeLogger: MakeLogger = issueLogger,
-  getAgentFn: (state: string) => Agent = getAgent,
+  getAgentFn: typeof getAgent = getAgent,
 ) {
   try {
     await step(log, 'poll', async () => {
@@ -184,6 +280,8 @@ export async function pollOnce(
       const triageFn: TriageFn = (...args) => agent.askAgent(...args);
       const specAgent = getAgentFn(VERIFIED);
       const specFn: TriageFn = (...args) => specAgent.askAgent(...args);
+      const implementer = getAgentFn(TO_IMPLEMENT);
+      const implementFn: ImplementFn = (...args) => implementer.askAgent(...args);
       const { sha } = await step(log, 'update clone', updateFn);
       const issues = await step(log, 'list issues', () =>
         octokit.paginate(octokit.rest.issues.listForRepo, {
@@ -201,7 +299,7 @@ export async function pollOnce(
         }
         try {
           await step(log, `handle #${issue.number}`, () =>
-            handleIssue(octokit, triageFn, specFn, worktreeFn, { issue, sha }, makeLogger),
+            handleIssue(octokit, triageFn, specFn, implementFn, worktreeFn, { issue, sha }, makeLogger),
           );
         } catch {
           // step logged it. The next issue still runs.

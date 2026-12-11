@@ -74,8 +74,56 @@ export type WorktreeFn = (
   issue: number,
   sha: string,
 ) => Promise<{ dir: string; url?: string; remove: () => Promise<void> }>;
-// The base class every agent extends. pollOnce gets one for a state from getAgent and calls askAgent.
-export abstract class Agent {
+// The fix plan from the last complete <GENERATED_PLAN> block in an issue's comments, as specComment writes it.
+// text is the block the implementing agent reads; the rest is what the bot checks the work against.
+export type Plan = {
+  text: string;
+  commit: string;
+  // The verified failing test, or undefined when the plan says none.
+  reproTest?: string;
+  changes: string[];
+  tests: string[];
+  // How many Playwright cases the plan has.
+  cases: number;
+  // Browser text that showed the bug and must be gone after the fix, when the bot verified it.
+  evidence?: string;
+};
+// The implementing agent's raw structured output.
+export type ImplementVerdict = {
+  status: 'done' | 'blocked';
+  blocked_reason?: string;
+  pr_title?: string;
+  pr_body?: string;
+  // The test files the agent ran after its last edit, relative to the repository root.
+  tests_run?: string[];
+  playwright?: { case: number; passed: boolean; observed: string }[];
+  deviations?: { plan_item: string; what_changed: string; why: string }[];
+};
+// What an implement function returns: the agent's verdict and the bot's own checks of its work. The work may be pushed
+// only when status is done and problems is empty.
+export type ImplementResult = ImplementVerdict & {
+  // The bot's checks that failed.
+  problems: string[];
+  // The bot's checks that held, for the PR body.
+  checks: string[];
+  // Where the bot found the work differs from the plan, next to the agent's own deviations.
+  found: string[];
+  // The paths to commit, relative to the worktree root.
+  paths: string[];
+  // The worktree's git dir, read before the agent ran.
+  gitDir: string;
+  usage?: string;
+};
+export type ImplementFn = (
+  dir: string,
+  issue: Issue,
+  sha: string,
+  logger: Logger,
+  url?: string,
+) => Promise<ImplementResult>;
+// The base class every agent extends. pollOnce gets one for a state from getAgent and calls askAgent. R is what the
+// agent returns: a triage result for the Investigation and Spec agents, an implement result for the Implementer.
+export abstract class Agent<R = TriageResult> {
   abstract askAgent(
     dir: string,
     issue: Issue,
@@ -83,5 +131,5 @@ export abstract class Agent {
     logger: Logger,
     url?: string,
     prior?: TriageResult,
-  ): Promise<TriageResult>;
+  ): Promise<R>;
 }

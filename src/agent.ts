@@ -1,10 +1,11 @@
 import { execFile } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
+import { ImplementerAgent } from './agents/implementer.ts';
 import { InvestigationAgent, isFrontendPath } from './agents/investigation.ts';
 import { SpecAgent } from './agents/spec.ts';
 import { issueLogger } from './log.ts';
-import type { Agent, FileNote, Issue, TriageResult, VerdictName } from './types.ts';
+import type { Agent, FileNote, ImplementResult, Issue, TriageResult, VerdictName } from './types.ts';
 
 export const TO_TRIAGE = 'TriageBot: To Triage';
 export const TRIAGING = 'TriageBot: Triaging';
@@ -14,6 +15,9 @@ export const MISSING = 'TriageBot: Missing information on Issue';
 export const VERIFIED = 'TriageBot: Verified';
 export const SPECCING = 'TriageBot: Speccing';
 export const TO_IMPLEMENT = 'TriageBot: To Implement';
+export const IMPLEMENTING = 'TriageBot: Implementing';
+export const PR_OPENED = 'TriageBot: PR Opened';
+export const IMPLEMENTATION_FAILED = 'TriageBot: Implementation Failed';
 export const REJECTED = 'TriageBot: Rejected';
 export const NOT_IN_CODE = 'TriageBot: can not find issue in code';
 export const CANT_REPRO = "TriageBot: can't repro";
@@ -26,10 +30,18 @@ export const REJECTED_MESSAGE =
 // its failing unit test or its browser reproduction; any other root cause is can't repro. Escalate is for decisions
 // only a person can make. Verified is claimed into Speccing, as To Triage is into Triaging. Speccing goes to To
 // Implement when the Spec agent returned a usable spec, and back to Verified when it did not: the reproduction still
-// holds. No result, an unusable one or any other current state goes to Error.
-export function getNextState(currentState: string, result?: TriageResult): string {
+// holds. To Implement is claimed into Implementing, which goes to PR Opened when the Implementer finished and every
+// check of the bot held, and to Implementation Failed when not. No result, an unusable one or any other current state
+// goes to Error.
+export function getNextState(currentState: string, result?: TriageResult | ImplementResult): string {
   if (currentState === TO_TRIAGE) return TRIAGING;
   if (currentState === VERIFIED) return SPECCING;
+  if (currentState === TO_IMPLEMENT) return IMPLEMENTING;
+  if (currentState === IMPLEMENTING) {
+    if (!result || !('problems' in result)) return ERROR;
+    return result.status === 'done' && !result.problems.length ? PR_OPENED : IMPLEMENTATION_FAILED;
+  }
+  if (result && 'problems' in result) return ERROR;
   if (currentState === SPECCING) return result && usableSpec(result) ? TO_IMPLEMENT : VERIFIED;
   if (currentState !== TRIAGING || !result) return ERROR;
   if (result.fix_files?.some((f) => !isFrontendPath(f))) return REJECTED;
@@ -135,6 +147,65 @@ export function specOutsideComment({ spec }: TriageResult): string {
   return `TriageBot did not write a fix plan. The fix it would spec changes files outside the frontend source, so a person has to take it from here:\n\n${outside.map((f) => `- \`${f}\``).join('\n')}`;
 }
 
+// Model text in a PR must not close or link other issues either, so every # before a digit gets a zero-width joiner.
+const noRefs = (text: string) => quiet(text).replace(/#(?=\d)/g, '#\u200d');
+
+// The deviations, the agent's and those the bot found itself, as a Markdown list.
+function deviations(r: ImplementResult): string {
+  const own = (r.deviations ?? []).map(
+    (d) => `- ${noRefs(d.plan_item.trim())}: ${noRefs(d.what_changed.trim())} Why: ${noRefs(d.why.trim())}`,
+  );
+  const found = r.found.map((f) => `- Found by the bot: ${f}`);
+  return [...own, ...found].join('\n') || 'None.';
+}
+const list = (items: string[]) => items.map((i) => `- ${i}`).join('\n') || 'None.';
+
+// The title and body of the draft PR for a fix that passed every check. Fixes # links it to the issue and closes the
+// issue on merge.
+export function prBody(r: ImplementResult, issue: { number: number; title: string }) {
+  const title = noRefs((r.pr_title?.trim() || issue.title).slice(0, 200));
+  const body = `${noRefs(r.pr_body?.trim() || 'No description from the agent.')}
+
+Fixes #${issue.number}
+
+### Checked by the bot
+${list(r.checks)}
+
+### Deviations from the plan
+${deviations(r)}
+
+Opened by TriageBot from the fix plan on the issue. The Playwright results are what the agent reported; the bot only
+checked that the cases were walked after the last edit and that the bug's evidence no longer shows.`;
+  return { title, body };
+}
+
+// The comment on the issue once its draft PR is open, or would be with writes off.
+export function implementedComment(r: ImplementResult, prUrl: string | undefined): string {
+  return `TriageBot implemented the fix plan above in ${prUrl ?? 'a draft PR'}.
+
+Checked by the bot:
+${list(r.checks)}
+
+Deviations from the plan:
+${deviations(r)}`;
+}
+
+// The comment for an issue whose implementation did not pass. Nothing was pushed.
+export function implementFailedComment(r: ImplementResult): string {
+  const stopped =
+    r.status === 'blocked' ? `The agent stopped: ${noRefs(r.blocked_reason?.trim() || 'no reason given')}\n\n` : '';
+  return `TriageBot could not implement the fix plan above, so it opened no PR. A person has to take it from here.
+
+${stopped}What failed:
+${list(r.problems.map(noRefs))}
+
+What held:
+${list(r.checks)}
+
+Deviations from the plan so far:
+${deviations(r)}`;
+}
+
 // The comment for an issue whose media the bot could not read. The issue goes to Error and the agent does not run.
 export function mediaErrorComment(failures: { url: string; reason: string }[]): string {
   return `TriageBot could not read some of the media on this issue, so it did not triage it.
@@ -149,10 +220,14 @@ TriageBot can read:
 It cannot read private Looms. Links to YouTube, Vimeo or Google Drive are ignored. Fix or replace the media above, then relabel this issue "${TO_TRIAGE}" to triage it again.`;
 }
 
-// The agent that handles issues in each state.
+// The agent that handles issues in each state. The Implementer returns another result type, so it has its own overload.
 const AGENTS: Record<string, Agent> = { [TO_TRIAGE]: new InvestigationAgent(), [VERIFIED]: new SpecAgent() };
+const IMPLEMENTER = new ImplementerAgent();
 
-export function getAgent(state: string): Agent {
+export function getAgent(state: typeof TO_IMPLEMENT): Agent<ImplementResult>;
+export function getAgent(state: string): Agent;
+export function getAgent(state: string): Agent | Agent<ImplementResult> {
+  if (state === TO_IMPLEMENT) return IMPLEMENTER;
   const agent = AGENTS[state];
   if (!agent) throw new Error(`no agent for state ${state}`);
   return agent;
@@ -162,7 +237,9 @@ export function getAgent(state: string): Agent {
 // (comments may be left out) and the log goes to stdout and logs/<issue number>.log. The agent writes tests and
 // runs them in dir, so pass a worktree with node_modules that you can throw away, never the bot's clone.
 // Pass the worktree's stack URL (https://wt-<slug>.<DNS_NAME>.test) to give the agent a browser. A To Triage result
-// that would be Verified also goes through the Spec agent, as in the bot, and logs a second result.
+// that would be Verified also goes through the Spec agent, as in the bot, and logs a second result, and one with a usable
+// spec goes on to the Implementer with the plan it would post. To Implement runs only the Implementer, on an issue.json
+// whose comments hold a plan. The Implementer edits dir; nothing is committed or pushed.
 // Usage: node src/agent.ts <worktree dir> <issue.json> [state, default To Triage] [stack url]
 if (import.meta.main) {
   const [dir, file, state = TO_TRIAGE, url] = process.argv.slice(2);
@@ -174,11 +251,21 @@ if (import.meta.main) {
   const sha = (await promisify(execFile)('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim();
   const logger = issueLogger(issue.number);
   try {
-    const result = await getAgent(state).askAgent(dir, issue, sha, logger, url);
-    logger.info('result', result);
-    if (state === TO_TRIAGE && getNextState(TRIAGING, result) === VERIFIED) {
-      const specced = await getAgent(VERIFIED).askAgent(dir, issue, sha, logger, url, result);
-      logger.info('result', { ...specced, next: getNextState(SPECCING, specced) });
+    let toImplement = state === TO_IMPLEMENT ? issue : undefined;
+    if (!toImplement) {
+      const result = await getAgent(state).askAgent(dir, issue, sha, logger, url);
+      logger.info('result', result);
+      if (state === TO_TRIAGE && getNextState(TRIAGING, result) === VERIFIED) {
+        const specced = await getAgent(VERIFIED).askAgent(dir, issue, sha, logger, url, result);
+        const next = getNextState(SPECCING, specced);
+        logger.info('result', { ...specced, next });
+        const plan = { author: 'TriageBot', body: specComment(specced, sha) };
+        if (next === TO_IMPLEMENT) toImplement = { ...issue, comments: [...issue.comments, plan] };
+      }
+    }
+    if (toImplement) {
+      const done = await getAgent(TO_IMPLEMENT).askAgent(dir, toImplement, sha, logger, url);
+      logger.info('result', { ...done, next: getNextState(IMPLEMENTING, done) });
     }
   } finally {
     logger.end();
