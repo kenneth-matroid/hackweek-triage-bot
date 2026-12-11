@@ -231,8 +231,9 @@ const browserPrompt = (url: string, issue: number) => `
   - If a page load fails right after a blocked one, retry it once.
   - Put the steps you took in browser_steps. Put in browser_evidence one string copied exactly from a browser result
     that shows the bug and would not be there if it were fixed, such as a console error, a failed request line or
-    the wrong text on the page. Never use text you typed. A bug that shows only visually, with no text to quote, does
-    not count as reproduced in the browser.
+    the wrong text on the page. Never use text you typed. When browser_hover or browser_click fails because another
+    element covers the target, copy the error's "... intercepts pointer events" line. No other error result counts. A
+    bug that shows only visually, with no text to quote, does not count as reproduced in the browser.
 `;
 
 // Root causes an issue. Asks an agent, confined to the worktree at dir, for a verdict, then checks its reproduction

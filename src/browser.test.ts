@@ -30,6 +30,26 @@ test('verifyBrowserRepro needs the evidence in a browser result after a page of 
   assert.equal(verifyBrowserRepro([nav, typed, call('snapshot', {}, evidence)], origin, evidence).verified, false);
 });
 
+test('verifyBrowserRepro counts a hover or click that another element blocked', () => {
+  const evidence =
+    '<div class="account-tooltip">You can…</div> from <div class="info-bar">…</div> subtree intercepts pointer events';
+  const nav = call('navigate', { url: `${origin}/account` }, 'Page URL: ...');
+  const output = `Error: locator.hover: Timeout 5000ms exceeded.\n  - ${evidence}\n  - retrying hover action`;
+  const hover = call('hover', { target: '#endpoint-form input' }, output, true);
+  assert.equal(verifyBrowserRepro([nav, hover], origin, evidence).verified, true);
+  assert.equal(
+    verifyBrowserRepro([nav, { ...hover, tool: hover.tool.replace('hover', 'click') }], origin, evidence).verified,
+    true,
+  );
+  // Any other part of the error, or the same error from another tool, is still not evidence.
+  assert.equal(verifyBrowserRepro([nav, hover], origin, 'Timeout 5000ms exceeded').verified, false);
+  assert.equal(
+    verifyBrowserRepro([nav, { ...hover, tool: 'mcp__playwright__browser_evaluate' }], origin, evidence).verified,
+    false,
+  );
+  assert.equal(verifyBrowserRepro([hover, nav], origin, evidence).verified, false);
+});
+
 test('confineBrowser keeps the browser on the worktree origin', async () => {
   const hook = confineBrowser(origin);
   const decide = async (tool: string, input: object) => {

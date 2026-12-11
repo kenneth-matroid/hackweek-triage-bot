@@ -132,9 +132,14 @@ export function confineBrowser(origin: string): HookCallback {
   };
 }
 
+// Playwright's words, in a failed hover or click, for an element that sits on top of the target.
+const INTERCEPTS = 'intercepts pointer events';
+
 // Decides from the agent's own browser calls whether it reproduced the bug: a page of the worktree origin loaded,
 // and a later browser result that is not an error holds browser_evidence word for word. The agent's claim is not
 // enough. ponytail: this proves the agent saw that text on this commit, not that the text is the bug.
+// One kind of error result counts: a hover or click that failed because another element "intercepts pointer events".
+// An element that blocks another shows up nowhere else, and the evidence must quote that phrase.
 export function verifyBrowserRepro(
   calls: BrowserCall[],
   origin: string,
@@ -156,7 +161,8 @@ export function verifyBrowserRepro(
     }
   });
   if (loaded < 0) return { verified: false, reason: `no page of ${origin} loaded` };
-  if (!calls.slice(loaded + 1).some((c) => !c.isError && flat(c.output).includes(text)))
+  const blocked = (c: BrowserCall) => /browser_(hover|click)$/.test(c.tool) && text.includes(INTERCEPTS);
+  if (!calls.slice(loaded + 1).some((c) => (!c.isError || blocked(c)) && flat(c.output).includes(text)))
     return { verified: false, reason: 'the browser evidence is not in any browser result after the page loaded' };
   return { verified: true, reason: 'the browser showed the evidence on this commit' };
 }
