@@ -11,6 +11,7 @@ import {
   isTestPath,
   planDeviations,
   savedShot,
+  savedVideo,
   treeCheck,
   verifyBrowserCases,
   verifyFix,
@@ -189,7 +190,8 @@ test('verifyBrowserCases: a case keeps only a screenshot the server saved after 
     verifyBrowserCases([navigate(origin, 3), ...calls], e, origin, plan, [{ ...passedCase[0], screenshot }]);
   const ok = walk([shot('page-2.png', 4)], './page-2.png');
   assert.deepEqual(ok.screenshots, { 1: 'page-2.png' });
-  assert.deepEqual(ok.found, []);
+  const shotFound = (found: string[]) => found.filter((f) => f.includes('screenshot'));
+  assert.deepEqual(shotFound(ok.found), []);
   const none = 'Playwright case 1 has no screenshot taken after the last edit';
   // Before the last edit, an error result, a name only the agent gave, or none at all.
   for (const out of [
@@ -202,11 +204,60 @@ test('verifyBrowserCases: a case keeps only a screenshot the server saved after 
     walk([shot('page-2.png', 4)]),
   ]) {
     assert.deepEqual(out.screenshots, {});
-    assert.deepEqual(out.found, [none]);
+    assert.deepEqual(shotFound(out.found), [none]);
     assert.deepEqual(out.problems, []);
   }
 });
 const passedCase = [{ case: 1, passed: true, observed: 'Row 3 shows' }];
+
+const videoCall = (tool: string, at: number, output: string, isError = false): At<BrowserCall> => ({
+  tool: `mcp__playwright__browser_${tool}`,
+  input: {},
+  output,
+  isError,
+  at,
+});
+const startVideo = (at: number, isError = false) =>
+  videoCall('start_video', at, '### Result\nVideo recording started.', isError);
+const stopVideo = (name: string, at: number) =>
+  videoCall('stop_video', at, `### Result\n- [Video](../playwright_artifacts/1/${name})`);
+
+test('savedVideo takes the file name from the server, and only one shaped like its own', () => {
+  assert.deepEqual(savedVideo(stopVideo('video-2026-12-11T23-56-30-417Z.webm', 1)), [
+    'video-2026-12-11T23-56-30-417Z.webm',
+  ]);
+  assert.deepEqual(savedVideo(stopVideo('.env', 1)), []);
+  assert.deepEqual(savedVideo(videoCall('stop_video', 1, 'No videos were recorded.')), []);
+});
+
+test('verifyBrowserCases: the video counts only if it was started and stopped after the last edit', () => {
+  const e = [edit('matroid-web/src/a.js', 2)];
+  const check = (calls: At<BrowserCall>[]) =>
+    verifyBrowserCases([navigate(origin, 3), ...calls], e, origin, plan, passedCase);
+  const none = 'no video of the Playwright cases was recorded after the last edit';
+  const ok = check([startVideo(4), stopVideo('video-1.webm', 5)]);
+  assert.equal(ok.video, 'video-1.webm');
+  assert.ok(!ok.found.includes(none));
+  // Started before the last edit, so it shows the unfixed code too.
+  const early = verifyBrowserCases(
+    [startVideo(1), navigate(origin, 3), stopVideo('video-1.webm', 5)],
+    e,
+    origin,
+    plan,
+    passedCase,
+  );
+  // A start that failed, a stop with no start, or no video at all.
+  for (const out of [
+    early,
+    check([startVideo(4, true), stopVideo('video-1.webm', 5)]),
+    check([stopVideo('video-1.webm', 5)]),
+    check([]),
+  ]) {
+    assert.equal(out.video, undefined);
+    assert.ok(out.found.includes(none));
+    assert.deepEqual(out.problems, []);
+  }
+});
 
 test('verifyBrowserCases: cases walked after the last edit, and the evidence gone', () => {
   const p = { ...plan, evidence: 'TypeError: x is\n undefined' };

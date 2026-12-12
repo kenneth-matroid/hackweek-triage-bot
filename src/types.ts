@@ -113,9 +113,10 @@ export type ImplementResult = ImplementVerdict & {
   paths: string[];
   // The worktree's git dir, read before the agent ran.
   gitDir: string;
-  // The plan's cases for the PR's Testing table, each with the screenshot the bot accepted, a file name in dir. Unset
-  // when the plan has no cases.
-  testing?: { dir: string; cases: { title: string; file?: string }[] };
+  // The plan's cases for the PR's Testing table, each with the screenshot the bot accepted, a file name in dir, and the
+  // video of the cases: its file name in dir, or its size in MB when it was too big to attach. Unset when the plan has
+  // no cases.
+  testing?: { dir: string; cases: { title: string; file?: string }[]; video?: string; videoTooBigMb?: number };
   usage?: string;
 };
 export type ImplementFn = (

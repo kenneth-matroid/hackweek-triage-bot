@@ -547,7 +547,12 @@ test('a fix that passes every check is committed, pushed and opened as a draft P
   const shots = join(repo.dir, 'shots');
   await mkdir(shots);
   await writeFile(join(shots, 'page-1.png'), 'png');
-  const testing = { dir: shots, cases: [{ title: 'Last row shows', file: 'page-1.png' }, { title: 'Empty' }] };
+  await writeFile(join(shots, 'video-1.webm'), 'webm');
+  const testing = {
+    dir: shots,
+    cases: [{ title: 'Last row shows', file: 'page-1.png' }, { title: 'Empty' }],
+    video: 'video-1.webm',
+  };
   const impl = { ...fixedIt, gitDir: repo.gitDir, testing };
   const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
   const gh = await fakeGh();
@@ -601,9 +606,11 @@ test('a fix that passes every check is committed, pushed and opened as a draft P
     '--title=Show the last row',
     '--body-file=body.md',
     '--attach=./page-1.png',
+    '--attach=./video-1.webm',
   ]);
   // The body references the screenshot by the path it is attached with, relative to the body file.
-  assert.equal(await gh.read('attached'), './page-1.png\n');
+  assert.equal(await gh.read('attached'), './page-1.png\n./video-1.webm\n');
+  assert.ok((await gh.read('body.md')).includes('![Playwright run](./video-1.webm)'));
   assert.ok(
     (await gh.read('body.md')).includes(
       '| 1. Last row shows | ![case 1](./page-1.png) |\n| 2. Empty | No screenshot |',

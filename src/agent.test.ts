@@ -127,6 +127,21 @@ test('prBody puts each case and its screenshot in a Testing table', () => {
 
 ### Checked by the bot`),
   );
+  // The video on its own line under the table, or why it is left out.
+  const withVideo = prBody(
+    { ...implemented, testing: { ...testing, video: 'video-1.webm' } },
+    { number: 5, title: 't' },
+  );
+  assert.ok(
+    withVideo.body.includes('| No screenshot |\n\n![Playwright run](./video-1.webm)\n\n### Checked by the bot'),
+  );
+  const tooBig = prBody({ ...implemented, testing: { ...testing, videoTooBigMb: 12.3 } }, { number: 5, title: 't' });
+  assert.ok(
+    tooBig.body.includes(
+      "\nThe video of the Playwright cases was 12.3 MB, over GitHub's 10 MB limit, so it is not attached.\n",
+    ),
+  );
+  assert.ok(!tooBig.body.includes('.webm'));
   // No cases, no section. An image in model text is broken, so gh uploads only the bot's own.
   const plain = prBody({ ...implemented, pr_body: 'see ![x](./secret.png)' }, { number: 5, title: 't' }).body;
   assert.ok(!plain.includes('### Testing'));

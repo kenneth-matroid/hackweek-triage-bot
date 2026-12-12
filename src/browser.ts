@@ -7,7 +7,8 @@ import { LOG_DIR, step } from './log.ts';
 import type { BrowserCall } from './types.ts';
 
 // The Playwright tools the agent may call. Left out: evaluate and run_code_unsafe (code in the page), file_upload
-// (reads the machine's files) and the recording and tracing tools (the trace holds the session cookie).
+// (reads the machine's files) and the recording and tracing tools (the trace holds the session cookie). The Implementer
+// also gets VIDEO_TOOLS.
 export const BROWSER_TOOLS = [
   'navigate',
   'navigate_back',
@@ -28,6 +29,9 @@ export const BROWSER_TOOLS = [
   'close',
   'handle_dialog',
 ].map((t) => `mcp__playwright__browser_${t}`);
+
+// The video tools, for the Implementer's video of its Playwright cases. A video holds only what the page shows.
+export const VIDEO_TOOLS = ['start_video', 'video_chapter', 'stop_video'].map((t) => `mcp__playwright__browser_${t}`);
 
 // The app loads resumable.js from cdnjs. Blocking it adds console errors the agent could take for the bug.
 const CDN = 'https://cdnjs.cloudflare.com';
@@ -99,6 +103,9 @@ export async function playwrightServer(url: string, dir: string, outDir: string)
       `${new URL(url).origin};${CDN}`,
       '--storage-state',
       join(dir, STATE),
+      // For VIDEO_TOOLS. It also enables tracing and other devtools tools, which confineBrowser denies.
+      '--caps',
+      'devtools',
       '--output-dir',
       outDir,
     ],
@@ -140,11 +147,11 @@ const deny = (reason: string) => ({
 // Keeps the browser on the worktree stack. The browser runs in the MCP server, outside the Bash sandbox, so this
 // hook is what stops it opening another origin or a file:// URL. The origin must match exactly: a prefix would let
 // wt-triage-1 reach wt-triage-12. Any filename argument is denied, so the server writes only into its output dir.
-export function confineBrowser(origin: string): HookCallback {
+export function confineBrowser(origin: string, tools = BROWSER_TOOLS): HookCallback {
   return async (hookInput) => {
     const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
     if (!tool_name.startsWith('mcp__')) return {};
-    if (!BROWSER_TOOLS.includes(tool_name)) return deny(`${tool_name} is not allowed`);
+    if (!tools.includes(tool_name)) return deny(`${tool_name} is not allowed`);
     const input = (tool_input ?? {}) as { url?: unknown; filename?: unknown };
     if (input.filename !== undefined) return deny('leave out filename; output is saved for you');
     if (input.url !== undefined) {

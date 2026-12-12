@@ -156,8 +156,8 @@ const noRefs = (text: string) =>
     .replace(/#(?=\d)/g, '#\u200d')
     .replaceAll('![', '!\u200d[');
 
-// The PR's Testing table: each plan case and the screenshot the bot accepted for it, as a path relative to the body
-// file, which gh pr create --attach uploads and rewrites. Titles are model text, so a | or line break cannot end the
+// The PR's Testing table: each plan case and the screenshot the bot accepted for it, then the video of the cases or why
+// it is left out. Each file is a path relative to the body file, which gh pr create --attach uploads and rewrites. Titles are model text, so a | or line break cannot end the
 // cell. Empty when the plan has no cases.
 function testing(r: ImplementResult): string {
   if (!r.testing?.cases.length) return '';
@@ -167,7 +167,14 @@ function testing(r: ImplementResult): string {
       .replaceAll('|', '\\|');
     return `| ${cell} | ${file ? `![case ${i + 1}](./${file})` : 'No screenshot'} |`;
   });
-  return `\n### Testing\n| Test Case | Screenshot |\n| --- | --- |\n${rows.join('\n')}\n`;
+  const { video, videoTooBigMb } = r.testing;
+  // On its own line, so GitHub shows the uploaded video as a player.
+  const end = video
+    ? `\n![Playwright run](./${video})\n`
+    : videoTooBigMb
+      ? `\nThe video of the Playwright cases was ${videoTooBigMb} MB, over GitHub's 10 MB limit, so it is not attached.\n`
+      : '';
+  return `\n### Testing\n| Test Case | Screenshot |\n| --- | --- |\n${rows.join('\n')}\n${end}`;
 }
 
 // The deviations, the agent's and those the bot found itself, as a Markdown list.
