@@ -1,0 +1,19 @@
+matroid-web/src/views/new_studio/new_studio_images_tab/annotator/__tests__/NewStudioAnnotatorTileListener.triagebot-21807.test.tsx
+  s_fcdd7064ab3f35::t_cf6999e2ef121a 1-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f6ac691eced5dd6ffca4ca0206e8915e3feee91d",
+  "prompts": {},
+  "sessions": {
+    "s_fcdd7064ab3f35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39c99c96-b942-4037-b4cf-7c0e2f7c40eb",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
