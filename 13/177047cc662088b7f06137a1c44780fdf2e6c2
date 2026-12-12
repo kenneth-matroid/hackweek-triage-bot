@@ -1,0 +1,16 @@
+matroid-web/src/templates/components/account/__tests__/accountTooltipStyles.test.ts
+  h_1155c4d52f4430 1-35
+public/styles/site/_account.scss
+  h_1155c4d52f4430 88-89,110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "13177047cc662088b7f06137a1c44780fdf2e6c2",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
