@@ -1,0 +1,21 @@
+lib/src/streams/monitoring_rules.ts
+  s_9483aa7b5dcff5::t_f3636db4600ac7 42-43,45,49,54-60
+routes/src/api/feed/handlers/rule_decisions.ts
+  s_9483aa7b5dcff5::t_b182a9ae563b13 11,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bf43eefa2167aed382a6d47bf849b650b366051c",
+  "prompts": {},
+  "sessions": {
+    "s_9483aa7b5dcff5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77470cda-1387-42fc-8475-0de49ecb036f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
