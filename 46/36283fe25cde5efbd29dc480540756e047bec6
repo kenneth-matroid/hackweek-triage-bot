@@ -1,0 +1,26 @@
+types/type_utils.ts
+  s_9483aa7b5dcff5::t_92cf0ad83d963f 144
+  s_9483aa7b5dcff5::t_71db0459df3844 11,137-143
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_9483aa7b5dcff5::t_71db0459df3844 128
+lib/src/streams/create_monitoring_helper.js
+  s_9483aa7b5dcff5::t_abf1346a66a337 53,201,203,376
+lib/src/streams/monitoring_rules.ts
+  s_9483aa7b5dcff5::t_71db0459df3844 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4636283fe25cde5efbd29dc480540756e047bec6",
+  "prompts": {},
+  "sessions": {
+    "s_9483aa7b5dcff5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77470cda-1387-42fc-8475-0de49ecb036f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
