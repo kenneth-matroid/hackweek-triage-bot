@@ -1,0 +1,19 @@
+.githooks/pre-commit
+  s_cff924511196b1::t_dccd320fd24e8d 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5c2782f34111ffb825bde0d1e792dbc1f2d925f1",
+  "prompts": {},
+  "sessions": {
+    "s_cff924511196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8022707d-45f0-4e76-834f-8d285dd1634c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

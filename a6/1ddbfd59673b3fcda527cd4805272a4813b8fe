@@ -1,0 +1,50 @@
+src/github.ts
+  s_0b3892e49df47b::t_f211ce58971962 3,28,98-100,105-125,132-147,171,173
+  s_0b3892e49df47b::t_2ecd7730f4c0bf 101-104,126-131
+  s_0b3892e49df47b::t_4d61f21e2f043f 172,174
+CLAUDE.md
+  s_0b3892e49df47b::t_d20a66e02f8f91 36
+  s_0b3892e49df47b::t_0625f1385941b4 7,26,30
+src/agents/implementer.ts
+  s_0b3892e49df47b::t_0a77b0480989fa 5,80,172-180,184-185,192-196,209-210,215-217,273-278,295-298,331,486-495,502-503
+src/index.ts
+  s_0b3892e49df47b::t_4d61f21e2f043f 1,3-4,16-19
+  s_0b3892e49df47b::t_74f15e2fed8425 20-21
+src/agents/implementer.test.ts
+  s_0b3892e49df47b::t_e3f1e2a5fd4c42 171-208
+  s_0b3892e49df47b::t_042624d128f1c0 26,273,278
+  s_0b3892e49df47b::t_eac1bb13b471ec 13
+src/types.ts
+  s_0b3892e49df47b::t_81d5f504c2d372 86-87,99-100,116-118
+src/browser.ts
+  s_0b3892e49df47b::t_36005acdc5da95 6
+  s_0b3892e49df47b::t_81d5f504c2d372 108-110,113,123,125
+src/github.test.ts
+  s_0b3892e49df47b::t_48ff3e468358c8 4,34,490-516,553,555-559,561-566,569,601-614,620-649
+  s_0b3892e49df47b::t_2ecd7730f4c0bf 615-619
+src/agent.ts
+  s_0b3892e49df47b::t_a6aaf72a09a190 159-164,168-171,190
+  s_0b3892e49df47b::t_2ecd7730f4c0bf 154-157,165-167
+  s_0b3892e49df47b::t_e72bbf66362381 152-153
+  s_0b3892e49df47b::t_4c4f144b6fa8e2 158
+src/agent.test.ts
+  s_0b3892e49df47b::t_e3f1e2a5fd4c42 113-135,167,187,192
+.gitignore
+  s_0b3892e49df47b::t_81d5f504c2d372 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a61ddbfd59673b3fcda527cd4805272a4813b8fe",
+  "prompts": {},
+  "sessions": {
+    "s_0b3892e49df47b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e16d3cec-1c72-4b4d-99c4-d3500737df4d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

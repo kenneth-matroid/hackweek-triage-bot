@@ -1,0 +1,40 @@
+eval/fixture/matroid-web/src/cart.js
+  s_0be47ac85bc939::t_fef159324f8663 1-16
+eval/fixture/jest.mjs
+  s_0be47ac85bc939::t_416769645a29b3 1-8
+CLAUDE.md
+  s_0be47ac85bc939::t_075ce719c388c5 25
+  s_0be47ac85bc939::t_96be1aea443928 9
+eval/run.ts
+  s_0be47ac85bc939::t_b030fc382b0c42 1-63
+eval/fixture/matroid-web/src/coupons.js
+  s_0be47ac85bc939::t_f3d436547c311f 1-5
+eval/fixture/matroid-web/src/cart.spec.js
+  s_0be47ac85bc939::t_329dbeb53b68b5 1-7
+eval/fixture/matroid-python/thumbnail.py
+  s_0be47ac85bc939::t_619a1f86f6ff65 1-7
+eval/fixture/package.json
+  s_0be47ac85bc939::t_6d72c2473f086c 1-7
+src/clone.test.ts
+  s_0be47ac85bc939::t_7b9c37b41e6be7 1-53
+package.json
+  s_0be47ac85bc939::t_16b890baca881a 8
+eval/fixture/README.md
+  s_0be47ac85bc939::t_60ca2ba07016ba 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08dd364f96114bf788a1767d5c2113e430b7ca8c",
+  "prompts": {},
+  "sessions": {
+    "s_0be47ac85bc939": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc55c6d0-4b5b-497c-9165-eb8a7bed4139",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

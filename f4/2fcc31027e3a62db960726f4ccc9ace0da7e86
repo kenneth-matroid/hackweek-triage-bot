@@ -1,0 +1,19 @@
+README.md
+  s_cff924511196b1::t_631663383c2665 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f42fcc31027e3a62db960726f4ccc9ace0da7e86",
+  "prompts": {},
+  "sessions": {
+    "s_cff924511196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8022707d-45f0-4e76-834f-8d285dd1634c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

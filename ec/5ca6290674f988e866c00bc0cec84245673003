@@ -1,0 +1,51 @@
+src/github.ts
+  s_88fa08974ec238::t_0379d1f4fc2985 97
+CLAUDE.md
+  s_88fa08974ec238::t_f841174ba40bff 7
+  s_88fa08974ec238::t_bd9381f58134e3 9
+  s_88fa08974ec238::t_7591f3c79203f6 15
+  s_88fa08974ec238::t_007dc98bde95c0 17
+  s_88fa08974ec238::t_eb82e7e0e371ae 21
+  s_88fa08974ec238::t_bcb669932e12ed 23-25
+  s_88fa08974ec238::t_8ebe8c5bfc807f 31
+src/agents/investigation.ts
+  s_88fa08974ec238::t_2348065e8c8e27 214-215
+  s_88fa08974ec238::t_137882dad8f0fc 7-12,188,191,223,279,281-290,306,310,343,389,392,407
+  s_88fa08974ec238::t_56b86f9abd085d 208,275-276,300-305,307-309,340-342,344-345,351,354-356,360,365-369,387-388,390-391,393,398,400,402
+  s_88fa08974ec238::t_de6e5bbd54a266 3-4,14-15,18,21-22,97,99-102,154-172,174-176,178,181-182,189-190,198-207,209-212,220-222
+src/index.test.ts
+  s_88fa08974ec238::t_13f4811b34a479 118-122,323-326,329-332,513-515
+  s_88fa08974ec238::t_34331189ffba3b 10,16,25,30,82-89,117,123-131,140,181-190,314-319,322,327-328,333-336,471-512,516-531
+  s_88fa08974ec238::t_34cf886b379469 532
+package.json
+  s_88fa08974ec238::t_d586f64a1f932d 16,18
+src/browser.ts
+  s_88fa08974ec238::t_fcb5fa92015a77 1-161
+src/agent.ts
+  s_88fa08974ec238::t_0379d1f4fc2985 15-16,23-24,31,34-35,49-52,54-68,70-72,103-104,106,108,115
+src/types.ts
+  s_88fa08974ec238::t_a1ebb9cbbd5aae 12,14-17,24-26,32-36,40-41,44-47,50
+src/log.ts
+  s_88fa08974ec238::t_debe067ba1b2ac 7
+src/worktree.ts
+  s_88fa08974ec238::t_fe0d685d3203ef 64,80-82,86-91,93,99,110
+  s_88fa08974ec238::t_13f4811b34a479 94-98
+yarn.lock
+  s_88fa08974ec238::t_c65cf142605d90 373-380,629-640
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec5ca6290674f988e866c00bc0cec84245673003",
+  "prompts": {},
+  "sessions": {
+    "s_88fa08974ec238": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9bc79f81-2519-40f9-81ff-a6b87d0493fd",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

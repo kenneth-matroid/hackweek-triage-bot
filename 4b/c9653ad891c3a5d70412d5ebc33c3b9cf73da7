@@ -1,0 +1,60 @@
+src/github.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 7-8,10-11,26-39,67-70,72-74,78-80,82-99,101-107,111-114,119-125,128-130,154-160,163-166,168-170
+src/log.test.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-66
+CLAUDE.md
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 7-8,11,15,19-21,27-31
+src/types.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 2-8,27-29
+src/index.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 2,9,11,16
+src/agents/investigation.ts
+  s_8b4f0d8ff1ce02::t_09e245729c77cc 33-47,263-268
+  s_8b4f0d8ff1ce02::t_ebdbd1e3c7025c 173
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 7,9-12,63-66,75-76,83-84,92-95,138-146,152-153,160-161,167-168,174-178,186-187,206-213,217-241,245-252,260,279-281,290-299,309-311,316-319,338-343
+src/media.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-296
+src/log.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 3,26-31,46-47,49-54,61-65,67-74,80-90
+src/agents/investigation.test.ts
+  s_8b4f0d8ff1ce02::t_8c928cc8d861fe 172-173,183-184
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-6,16-171
+  s_8b4f0d8ff1ce02::t_09e245729c77cc 7-15,174-182
+src/agent.test.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-82
+src/worktree.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 34-36,38,85-89
+biome.json
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-7
+src/media.test.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-160
+src/testing.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-35
+.githooks/pre-commit
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-17
+src/github.test.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 1-282
+package.json
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 9-12,20
+src/agent.ts
+  s_8b4f0d8ff1ce02::t_2bd6440ceaa2c7 16-17,46-48,57-68
+  s_8b4f0d8ff1ce02::t_a78638cc750b6b 69-70
+yarn.lock
+  s_8b4f0d8ff1ce02::t_de779d7f02281d 59-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4bc9653ad891c3a5d70412d5ebc33c3b9cf73da7",
+  "prompts": {},
+  "sessions": {
+    "s_8b4f0d8ff1ce02": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "029e9f1b-cddf-4691-9777-de5d147a81f0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

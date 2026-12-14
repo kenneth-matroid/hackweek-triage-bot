@@ -1,0 +1,27 @@
+.githooks/pre-commit
+  s_cff924511196b1::t_9608c1c2c07573 1-16
+biome.json
+  s_cff924511196b1::t_b64b3b2f9988f8 1,7
+  s_cff924511196b1::t_662f10e25a8f66 2-6
+package.json
+  s_cff924511196b1::t_8078a79469a016 9-12
+  s_cff924511196b1::t_b64b3b2f9988f8 20
+yarn.lock
+  s_cff924511196b1::t_e31d8d8bed29e6 59-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8bb6be4ebf6b9ce917e949cbab38f41b27237041",
+  "prompts": {},
+  "sessions": {
+    "s_cff924511196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8022707d-45f0-4e76-834f-8d285dd1634c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

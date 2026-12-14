@@ -1,0 +1,19 @@
+CLAUDE.md
+  s_d9e560c1cb5273::t_91d58d34002c1f 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a24e791141087734dce7e01aa138e01e739832b8",
+  "prompts": {},
+  "sessions": {
+    "s_d9e560c1cb5273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b3589af-bab3-4f62-b789-c116a9d401a6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
