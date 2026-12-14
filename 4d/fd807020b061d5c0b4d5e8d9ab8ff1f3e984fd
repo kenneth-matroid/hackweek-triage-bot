@@ -1,0 +1,22 @@
+routes/src/api/feed/handlers/decision_delivery.ts
+  s_9483aa7b5dcff5::t_ba9d51c53c0602 8
+  s_9483aa7b5dcff5::t_0b4ec675acae47 95
+  s_9483aa7b5dcff5::t_b7ebd7f8a66a09 40
+  s_9483aa7b5dcff5::t_58ccdb4529978d 71-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4dfd807020b061d5c0b4d5e8d9ab8ff1f3e984fd",
+  "prompts": {},
+  "sessions": {
+    "s_9483aa7b5dcff5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77470cda-1387-42fc-8475-0de49ecb036f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
