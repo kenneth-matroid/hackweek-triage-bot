@@ -1,0 +1,35 @@
+common/src/shared_constants.ts
+  s_fcbc1a1ee17fc8::t_ca7af53bc1a305 189,312
+test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
+  s_fcbc1a1ee17fc8::t_0fb3c7dbc2f98d 457-458
+  s_fcbc1a1ee17fc8::t_42096e4736f78a 456,459-510
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_fcbc1a1ee17fc8::t_8ea5ca16a5988a 188-199
+  s_fcbc1a1ee17fc8::t_9629b4405290d5 19,45,185-187,200-217,316-322,380-399,408,418-426,432-436,447-453
+lib/src/streams/monitoring_rules.ts
+  s_fcbc1a1ee17fc8::t_870c0ae1dfa784 24-33,39-40,47-49,51,56
+  s_fcbc1a1ee17fc8::t_fcf1e2c2666a4e 71,103-104,144-145,153,156,158,162,164-165,169,179,185,188,193,195,203,211-212,229-230,233-238
+test/controller/api/feed/feedtask/update_monitoring_rules_test.ts
+  s_fcbc1a1ee17fc8::t_3d9060b605e30d 15
+  s_fcbc1a1ee17fc8::t_a9c5c08cc000bb 436-465
+test/controller/lib/shared_utils_test.js
+  s_fcbc1a1ee17fc8::t_3d9060b605e30d 97
+lib/src/streams/update_monitoring_helper.js
+  s_fcbc1a1ee17fc8::t_55559769f70c62 52,135-151,804-808
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ed38a3719cccabf18760752f4b7909fb3ec6c904",
+  "prompts": {},
+  "sessions": {
+    "s_fcbc1a1ee17fc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dc767f2-2e91-4f2e-9d0d-efea92a68db9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
