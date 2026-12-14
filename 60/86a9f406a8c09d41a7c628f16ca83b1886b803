@@ -1,0 +1,24 @@
+node-task-scheduler/test/cleanup/cleanup.test.ts
+  s_4d8bccde6ef037::t_d2f0d9c0df67f4 1115-1117
+  s_4d8bccde6ef037::t_f776871497d093 1052-1061,1072-1075,1086,1098-1114,1119-1120
+data-migration-service/test/migrations/cleanup-policy-decision-dependent.test.ts
+  s_4d8bccde6ef037::t_7b1db8dda60369 28,30,34-39,46,81-82,85,95,122,129
+data-migration-service/src/migrations/20261119195737-cleanup-policy-decision-dependent.ts
+  s_4d8bccde6ef037::t_4d9311e6c8900f 3,15,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6086a9f406a8c09d41a7c628f16ca83b1886b803",
+  "prompts": {},
+  "sessions": {
+    "s_4d8bccde6ef037": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c60f48a4-851a-46eb-bf9a-0a9403517aef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
