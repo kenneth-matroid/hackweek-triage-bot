@@ -4,6 +4,8 @@ common/src/rules/validate_rule_tree.test.ts
   s_277a0fa8083685::t_b9ad0ff499ee98 197,241-250,256,260,267-268
   s_277a0fa8083685::t_bc932594caf6ee 251-255
   s_277a0fa8083685::t_03dcc53f98925a 198-206
+test/controller/public_api/monitorings/watch_monitoring_test.ts
+  s_47aee6be799b1b::t_674bf5be63a7a9 111-119
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -15,6 +17,14 @@ common/src/rules/validate_rule_tree.test.ts
       "agent_id": {
         "tool": "claude",
         "id": "103cc5e5-8fa8-4064-98fe-a1d0e5cd793d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
         "model": "claude-fable-5-2"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
