@@ -114,6 +114,13 @@ routes/src/api/feed/handlers/rule_decisions.ts
   s_47aee6be799b1b::t_dcb227ed90c8d1 66,94
   s_47aee6be799b1b::t_8f9227d50506da 79
   s_47aee6be799b1b::t_5277f2cb4ba891 56-60,64-65,67-68,192-194
+routes/src/api/feed/handlers/decision_delivery.ts
+  s_47aee6be799b1b::t_6b6acde5246499 111
+  s_47aee6be799b1b::t_2149a949788158 1-110,112-114,116-203
+  s_47aee6be799b1b::t_4284f297c611b5 115
+test/controller/api/feed/handlers/decision_delivery_test.js
+  s_47aee6be799b1b::t_2018c5bf2543ad 1-123,125-172,174-241,243-316
+  s_47aee6be799b1b::t_6b6acde5246499 124,173,242
 ---
 {
   "schema_version": "authorship/3.0.0",

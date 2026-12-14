@@ -4,6 +4,15 @@ routes/src/api/feed/feedtask/duplicate_monitorings.ts
 test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
   s_1ff6c72c4724a2::t_1edd1bfcd53e88 20,453,551,592
   s_1ff6c72c4724a2::t_d43a7a52272b2f 14-18,93-112,125-128,164,172,425,435-442,445-446,449-452,534-550,552-591,593-596
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleTree.tsx
+  s_504a9fcb447eef::t_e8c67c8faba5fa 15-16,62-70
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleChips.tsx
+  s_504a9fcb447eef::t_e8c67c8faba5fa 24-32,40-53,59-81,89-99,121-122,165-166
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleRow.tsx
+  s_504a9fcb447eef::t_e8c67c8faba5fa 30-31
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/__tests__/MonitoringRulesStep.test.tsx
+  s_504a9fcb447eef::t_4cf4cceed1840e 2,86-100,254-272
+  s_504a9fcb447eef::t_47b949d510f3dc 273-274
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -16,6 +25,14 @@ test/controller/api/feed/feedtask/duplicate_monitorings_test.ts
         "tool": "claude",
         "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
         "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_504a9fcb447eef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3e414f9-531e-4079-aa48-7d524b4700e2",
+        "model": "claude-opus-5-5"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
     }

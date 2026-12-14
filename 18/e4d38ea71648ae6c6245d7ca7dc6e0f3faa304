@@ -3,6 +3,10 @@ models/src/Rule.test.ts
 models/src/Rule.ts
   s_3c5e10758ca082::t_2fd10addae97fc 83-102,113-116,118-126
   s_3c5e10758ca082::t_2cf686f1784525 128-129
+test/controller/helpers/kafka_producer_test.js
+  s_47aee6be799b1b::t_3c2985162ca64d 5-9,14,23-57
+routes/src/helpers/kafka_producer.ts
+  s_47aee6be799b1b::t_7b55bb92275a1d 4-16,20,22,24-26
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -14,6 +18,14 @@ models/src/Rule.ts
       "agent_id": {
         "tool": "claude",
         "id": "e83b80b0-aa9a-4885-8b90-482edb958236",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_47aee6be799b1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "941baeee-3c8b-4458-85bd-139421304799",
         "model": "claude-fable-5-2"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"

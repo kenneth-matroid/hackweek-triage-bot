@@ -6,6 +6,22 @@ common/src/rules/evaluate_rule.ts
   s_1ff6c72c4724a2::t_0636c65c76fb78 50-51,53
   s_1ff6c72c4724a2::t_d7ebe47254a4f2 1,3-9,11,13,20,22,42-43,46,48-49,54-58,60-67,69-70,75-97,99-102,104-117
   s_1ff6c72c4724a2::t_c28fe2d7109850 2
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleCondition.tsx
+  s_504a9fcb447eef::t_a8a1034aa10eeb 8
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/rule_display.ts
+  s_504a9fcb447eef::t_6eb89b0b1e407f 1-33,40-179
+  s_504a9fcb447eef::t_a8a1034aa10eeb 34-39
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleChips.tsx
+  s_504a9fcb447eef::t_a8a1034aa10eeb 6
+  s_504a9fcb447eef::t_e53efd6a1211b0 154-157
+  s_504a9fcb447eef::t_1e660e04a65362 1-5,7-153,158-166
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/__tests__/rule_display.test.ts
+  s_504a9fcb447eef::t_628f1d5bdcb12b 1-134,139-152,156-187,189-190,192-203,205-209
+  s_504a9fcb447eef::t_ddf9208fb3d178 204
+  s_504a9fcb447eef::t_e53efd6a1211b0 135-138,153-155,191
+  s_504a9fcb447eef::t_0dc4f423bc100d 188
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/RuleTree.tsx
+  s_504a9fcb447eef::t_95b1445b870793 1-66
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -18,6 +34,14 @@ common/src/rules/evaluate_rule.ts
         "tool": "claude",
         "id": "b22296b2-c2d6-4be9-9c94-30194470eeee",
         "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_504a9fcb447eef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3e414f9-531e-4079-aa48-7d524b4700e2",
+        "model": "claude-opus-5-5"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
     }

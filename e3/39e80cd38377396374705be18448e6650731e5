@@ -1,5 +1,9 @@
 test/controller/api/feed/handlers/feed_detection_event_test.js
   s_47aee6be799b1b::t_10b2584aaa83a2 1454,1465,1587-1589,1623,1634,1638
+matroid-web/src/views/streams/components/task_form/MonitoringForm.tsx
+  s_47aee6be799b1b::t_42ff2187a40c39 212
+matroid-web/src/legacy-components/frontend/views/streams/components/task_form/rules/__tests__/MonitoringFormRules.test.tsx
+  s_47aee6be799b1b::t_49060f93a09ee9 405,408-410,414,416,420,422-435
 ---
 {
   "schema_version": "authorship/3.0.0",
