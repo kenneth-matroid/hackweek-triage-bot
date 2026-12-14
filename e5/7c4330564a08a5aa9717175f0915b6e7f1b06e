@@ -1,0 +1,23 @@
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_9483aa7b5dcff5::t_b04194962cfea2 658,736-739,882
+routes/src/api/feed/handlers/rule_decisions.ts
+  s_9483aa7b5dcff5::t_7a540edc66fb13 14-15,19,47,87,151
+types/frontend_schemas.ts
+  s_9483aa7b5dcff5::t_fd74521a565634 3,125-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e57c4330564a08a5aa9717175f0915b6e7f1b06e",
+  "prompts": {},
+  "sessions": {
+    "s_9483aa7b5dcff5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77470cda-1387-42fc-8475-0de49ecb036f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
