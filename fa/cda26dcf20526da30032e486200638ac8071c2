@@ -1,0 +1,19 @@
+routes/src/api/feed/handlers/rule_decisions.ts
+  s_faa3f7874bffba::t_0a14d4ffc4095c 129-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "facda26dcf20526da30032e486200638ac8071c2",
+  "prompts": {},
+  "sessions": {
+    "s_faa3f7874bffba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e4c6e4a-4c4b-4f20-aa7b-f4b38cd535a3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
