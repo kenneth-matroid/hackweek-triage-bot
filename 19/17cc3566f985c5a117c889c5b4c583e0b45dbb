@@ -1,0 +1,19 @@
+routes/src/api/feed/handlers/feed_detection_event.js
+  s_9483aa7b5dcff5::t_84823397f88184 263-266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1917cc3566f985c5a117c889c5b4c583e0b45dbb",
+  "prompts": {},
+  "sessions": {
+    "s_9483aa7b5dcff5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77470cda-1387-42fc-8475-0de49ecb036f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
