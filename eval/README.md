@@ -49,4 +49,6 @@ to the report which step broke: reproduction, spec or implementation.
 `cases.json` holds each case's issue, fix PR, full parent and fix commits, the kept test names per file and notes on
 what was kept and why. The kept test files are in `tests/<issue>/` under their matroid paths, outside any worktree, so
 the agent cannot read them. A test is kept when it fails on an assertion at the parent and passes at the fix. A test
-that fails because a name it imports does not exist yet, or rests on markup details, is dropped.
+that fails because a name it imports does not exist yet is dropped. A test may rest on class names and test ids only
+when the product already has them at the parent, so a correct fix has no reason to add them; if a kept test rests on one
+the fix added, the whole case is dropped and flagged. `notes` records that check for each case.

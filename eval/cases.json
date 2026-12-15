@@ -15,7 +15,7 @@
         ]
       }
     ],
-    "notes": "Kept all 3 tests that fail at the parent: one asserts the wrong label name, two crash inside the component (localeCompare of undefined), which is the bug. They read rows through test ids and class names that already exist at the parent."
+    "notes": "Kept all 3 tests that fail at the parent: one asserts the wrong label name, two crash inside the component (localeCompare of undefined), which is the bug. They read rows through test ids and class names that already exist at the parent. Markup check: grid-label-<key>-toggle (DetectionGridMonitoringMenu.tsx builds grid-label-${child.key}, MonitoringLabelRangeRow.tsx adds -toggle) and both row classes exist in the product at the parent."
   },
   {
     "issueNumber": 20969,
@@ -31,7 +31,7 @@
         ]
       }
     ],
-    "notes": "Kept the 1 FeedbackEditor test that fails on an assertion (measured size null). Dropped useMeasuredRef.test.tsx whole: it imports the hook the fix added, so it cannot load at the parent."
+    "notes": "Kept the 1 FeedbackEditor test that fails on an assertion (measured size null). Dropped useMeasuredRef.test.tsx whole: it imports the hook the fix added, so it cannot load at the parent. Markup check: the kept test reads the props a mocked editor got, no class name or test id."
   },
   {
     "issueNumber": 21119,
@@ -57,7 +57,7 @@
         ]
       }
     ],
-    "notes": "Kept all 3 tests that fail at the parent, all on assertions. Two check that the label options render outside a scrolling container (popup container), so a fix that stops the clipping another way could fail them."
+    "notes": "Kept all 3 tests that fail at the parent, all on assertions. Two check that the label options render outside a scrolling container (popup container), so a fix that stops the clipping another way could fail them. Markup check: the mapping inputs come from LabelMapping.tsx at the parent. antd renders .ant-select-dropdown and .ant-select-content there: the tests got past not.toBeNull() and a mouseDown on the element before failing."
   },
   {
     "issueNumber": 21407,
@@ -85,7 +85,7 @@
         "names": ["<DetectionView /> tracker detections ignores hotkeys typed into a text field"]
       }
     ],
-    "notes": "Kept 4 tests that fail on assertions: the hotkey still fires in a text field or under a modal. Dropped the 4 addHotkeyListener tests in overlays.test.ts: the helper does not exist at the parent (not a function). The modal tests detect an open modal by the antd .ant-modal-wrap class, so a fix that detects modals another way could fail them."
+    "notes": "Kept 4 tests that fail on assertions: the hotkey still fires in a text field or under a modal. Dropped the 4 addHotkeyListener tests in overlays.test.ts: the helper does not exist at the parent (not a function). The modal tests detect an open modal by the antd .ant-modal-wrap class, so a fix that detects modals another way could fail them. Markup check: overlays.ts at the parent already selects .ant-modal-wrap, and studio-toolbar is in the product. The modal and text-field elements are ones the tests render themselves."
   },
   {
     "issueNumber": 21464,
@@ -107,6 +107,6 @@
         ]
       }
     ],
-    "notes": "Kept both tests that fail at the parent, both on assertions about which boxes each monitoring keeps."
+    "notes": "Kept both tests that fail at the parent, both on assertions about which boxes each monitoring keeps. Markup check: image-overlay-bbox is in Bbox.tsx and BoundingBoxOverlay.tsx at the parent."
   }
 ]
