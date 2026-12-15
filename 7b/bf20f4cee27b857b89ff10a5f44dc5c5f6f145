@@ -1,0 +1,27 @@
+matroid-web/src/views/streams/components/feed_tasks/focus_area/FocusAreaOverlay.tsx
+  s_d508cc8c0a118b::t_6e5f458420d6ee 124,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7bbf20f4cee27b857b89ff10a5f44dc5c5f6f145",
+  "prompts": {},
+  "sessions": {
+    "s_7f8e7ab448c52a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a85c2a63-1122-4ed4-bdb1-4d34f51dd9e6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_d508cc8c0a118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef140027-6d6c-4f4a-8690-e780b921656a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

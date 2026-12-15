@@ -16,6 +16,14 @@ src/python/detector/detector.py
         "model": "claude-opus-5-5"
       },
       "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_317826c1ef86ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1a476a6-7c1d-4289-8fa5-c4b3aceca440",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
     }
   }
 }
