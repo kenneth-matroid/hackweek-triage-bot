@@ -1,0 +1,19 @@
+routes/src/api/feed/feedtask/duplicate_monitorings.ts
+  s_240f892f394cd0::t_261bdf15892e33 17-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69233e0d79cb73438511d330ee324ec3bf753b0a",
+  "prompts": {},
+  "sessions": {
+    "s_240f892f394cd0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eed025e4-aa1c-4839-a847-0e9d5a7c1c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

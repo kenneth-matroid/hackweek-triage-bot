@@ -1,0 +1,19 @@
+test/python/detector/test_detector.py
+  s_317826c1ef86ea::t_cccee324b7bebb 1057
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd670de58ababfc9725aed861336a5c8857bf35e",
+  "prompts": {},
+  "sessions": {
+    "s_317826c1ef86ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1a476a6-7c1d-4289-8fa5-c4b3aceca440",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
