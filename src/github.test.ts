@@ -31,7 +31,7 @@ import {
   VERIFIED,
 } from './agent.ts';
 import type { GitHub } from './github.ts';
-import { commitFix, pollOnce } from './github.ts';
+import { commitFix, handleIssue, pollOnce } from './github.ts';
 import { log } from './log.ts';
 import { MediaError } from './media.ts';
 import { capture, decide, inBrowser, notInCode, quiet, result, specced, verified } from './testing.ts';
@@ -776,4 +776,50 @@ test('the Implementer gets the plan just posted, the same worktree and URL, befo
   events.length = 0;
   await poll(fakeOctokit([{ number: 1 }]), async () => verified, update, worktreeFn, noSpec, implementFn);
   assert.deepEqual(events, ['remove']);
+});
+
+// The eval passes an octokit whose paginate returns nothing, so the agent sees the issue without its comments.
+test('handleIssue returns the label the issue ends in', async () => {
+  const fake = fakeOctokit([]);
+  const noComments = { rest: fake.rest, paginate: async () => [] } as unknown as GitHub;
+  const issue = { number: 7, title: 't', body: 'b', html_url: 'u' };
+  const rejected = result({ verdict: 'backend', fix_files: ['k8s/x.yaml'] });
+  const table: [TriageFn, TriageFn, string][] = [
+    [async () => rejected, noSpec, REJECTED],
+    [async () => verified, noSpec, VERIFIED],
+    [async () => verified, async () => specced, IMPLEMENTATION_FAILED],
+  ];
+  for (const [triageFn, specFn, label] of table) {
+    let comments: unknown;
+    const seen: TriageFn = async (...args) => {
+      comments = args[1].comments;
+      return triageFn(...args);
+    };
+    const end = await handleIssue(noComments, seen, specFn, stops, worktree, { issue, sha: 'abc' }, quiet);
+    assert.equal(end, label);
+    assert.deepEqual(comments, []);
+  }
+});
+
+test('handleIssue returns PR Opened for a fix committed with writes off', async () => {
+  const repo = await hookedRepo();
+  const fake = fakeOctokit([]);
+  const worktreeFn: WorktreeFn = async () => ({ dir: repo.wt, remove: async () => {} });
+  const impl: ImplementFn = async () => ({ ...fixedIt, gitDir: repo.gitDir });
+  const issue = { number: 301, title: 't', body: null, html_url: 'u' };
+  process.env.NO_WRITES = '1';
+  try {
+    const end = await handleIssue(
+      fake.octokit,
+      async () => verified,
+      async () => specced,
+      impl,
+      worktreeFn,
+      { issue, sha: 'abc' },
+      quiet,
+    );
+    assert.equal(end, PR_OPENED);
+  } finally {
+    delete process.env.NO_WRITES;
+  }
 });

@@ -57,17 +57,16 @@ async function write(logger: Logger, name: string, details: object, fn: () => Pr
 // only, so a restart triages the same issues again. Persist it if NO_WRITES runs get long.
 const handledWithoutWrites = new Set<number>();
 
-// Brings the persistent clone up to the remote default branch and returns its path and commit.
-export async function updateClone(token: string) {
-  const dir = CLONE_DIR;
+// Brings a shallow clone, the bot's persistent one by default, to ref (the remote default branch by default, or a
+// commit) and returns its path and commit.
+export async function updateClone(token: string, dir = CLONE_DIR, ref = 'HEAD') {
   const env = gitEnv(token);
   const git = (...args: string[]) => run('git', ['-C', dir, ...args], { env });
   if (!existsSync(join(dir, '.git'))) {
     await run('git', ['clone', '--depth=1', `https://github.com/${OWNER}/${REPO}.git`, dir], { env });
-  } else {
-    await git('fetch', '--depth=1', 'origin', 'HEAD');
-    await git('reset', '--hard', 'FETCH_HEAD');
   }
+  await git('fetch', '--depth=1', 'origin', ref);
+  await git('reset', '--hard', 'FETCH_HEAD');
   const { stdout } = await git('rev-parse', 'HEAD');
   return { dir, sha: stdout.trim() };
 }
@@ -172,7 +171,7 @@ async function openPullRequest(
 // session, and the issue ends in To Implement with a spec comment, or back in Verified without one. To Implement is
 // claimed into Implementing at once: the Implementer reads the plan just rendered and works in the same worktree, and
 // the issue ends in PR Opened with a draft PR, or in Implementation Failed with nothing pushed. All three agents work
-// in one worktree of the issue's own, removed when the issue is done.
+// in one worktree of the issue's own, removed when the issue is done. Returns the label the issue ends in.
 export async function handleIssue(
   octokit: GitHub,
   triageFn: TriageFn,
@@ -181,7 +180,7 @@ export async function handleIssue(
   worktreeFn: WorktreeFn,
   { issue, sha }: { issue: GitHubIssue; sha: string },
   makeLogger: MakeLogger = issueLogger,
-) {
+): Promise<string> {
   const logger = makeLogger(issue.number);
   const ref = { owner: OWNER, repo: REPO, issue_number: issue.number };
   const addLabel = (name: string) =>
@@ -257,7 +256,7 @@ export async function handleIssue(
       outcome = getNextState(TRIAGING);
     }
     await move(TRIAGING, outcome);
-    if (outcome !== VERIFIED || !runSpec) return;
+    if (outcome !== VERIFIED || !runSpec) return outcome;
     // The spec step. The reproduction is verified and its comment is posted, so nothing that fails from here on moves
     // the issue to Error: it goes back to Verified, with no spec.
     let next = VERIFIED;
@@ -280,7 +279,7 @@ export async function handleIssue(
       next = VERIFIED;
     }
     await move(SPECCING, next);
-    if (next !== TO_IMPLEMENT || !runImplement || !worktree) return;
+    if (next !== TO_IMPLEMENT || !runImplement || !worktree) return next;
     // The implement step. The plan is posted. Nothing is pushed unless every check of the bot held.
     const dir = worktree.dir;
     const implement = runImplement;
@@ -310,6 +309,7 @@ export async function handleIssue(
       done = getNextState(IMPLEMENTING);
     }
     await move(IMPLEMENTING, done);
+    return done;
   } finally {
     if (worktree) await step(logger, 'remove worktree', worktree.remove).catch(() => {});
     logger.end();

@@ -45,7 +45,9 @@ export async function prepareDeps(clone: string, sha: string) {
 
 // Checks out one issue's worktree from MAIN_REPO at sha and brings its frontend compose stack up, as
 // test/system/test_worktree_frontend.sh does. Returns the worktree and a remove function that takes both down.
-export function worktrees(clone: string, token: string): WorktreeFn {
+// beforeUp runs on the worktree just before the stack comes up; the eval uses it to lay today's stack files over an old
+// commit.
+export function worktrees(clone: string, token: string, beforeUp?: (dir: string) => Promise<void>): WorktreeFn {
   return async (issue, sha) => {
     const slug = `triage-${issue}`;
     const dir = join(MAIN_REPO, '..', `matroid-wt-${slug}`);
@@ -82,6 +84,7 @@ export function worktrees(clone: string, token: string): WorktreeFn {
         await cp(join(clone, ws, 'dist'), join(dir, ws, 'dist'), { recursive: true });
         await cp(join(clone, ws, 'tsconfig.tsbuildinfo'), join(dir, ws, 'tsconfig.tsbuildinfo'));
       }
+      await beforeUp?.(dir);
       // Inherit the running stack's settings; worktree-compose.sh takes the last DNS_NAME, so the appended one wins.
       const mainEnv = await readFile(join(MAIN_REPO, 'local.env'), 'utf8');
       // .test because DNS_NAME is an IP here, and a host ending in a number is an invalid URL to Chromium and to
