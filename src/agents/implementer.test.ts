@@ -315,14 +315,20 @@ test('confineTo with canWrite denies Write and Edit outside it, and Edit into no
   assert.deepEqual(out, {});
 });
 
-test('sandbox denies writes to every node_modules and .git', async () => {
+test('sandbox denies writes to every node_modules, .git and the dist folders the stack runs', async () => {
   const root = await mkdtemp(join(tmpdir(), 'sandbox-'));
   await mkdir(join(root, 'node_modules'));
   await mkdir(join(root, 'matroid-web', 'node_modules'), { recursive: true });
   await mkdir(join(root, 'lib'));
-  assert.deepEqual(sandbox(root).filesystem.denyWrite.sort(), [
+  const box = sandbox(root);
+  assert.equal(box.autoAllowBashIfSandboxed, true);
+  assert.deepEqual(box.filesystem.denyWrite.sort(), [
     join(root, '.git'),
+    join(root, 'common', 'dist'),
+    join(root, 'lib', 'dist'),
     join(root, 'matroid-web', 'node_modules'),
+    join(root, 'models', 'dist'),
     join(root, 'node_modules'),
+    join(root, 'routes', 'dist'),
   ]);
 });

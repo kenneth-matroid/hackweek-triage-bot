@@ -36,7 +36,7 @@ export const TEST_COMMANDS = [
 ];
 
 // ponytail: the sandbox cannot reach Mongo yet, so controller tests fail in their setup, verifyRepro rejects that,
-// and routes/src issues end in Escalate. Point this at a bridge the sandbox can reach once one works.
+// and routes/src issues end in can't repro. Point this at a bridge the sandbox can reach once one works.
 export const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
 
 // The only variables the agent gets. Its test commands inherit them and can print them, so the rest of the bot's
@@ -153,10 +153,15 @@ const VERDICT_SCHEMA = {
   additionalProperties: false,
 };
 
-// The SDK sandbox for the agent's test commands in the worktree at root. It denies writes to the root node_modules and
-// each workspace's own, all hardlinked into the clone.
+// Built server code that nodemon in the worktree stack runs, outside the sandbox. dist is gitignored, so no check of
+// the tree after the run would see a change there.
+const STACK_DIST = ['routes', 'common', 'models', 'lib'].map((ws) => `${ws}/dist`);
+
+// The SDK sandbox for the agent's commands in the worktree at root. It denies writes to .git, to STACK_DIST and to the
+// root node_modules and each workspace's own, all hardlinked into the clone. Any command it runs is approved.
 export const sandbox = (root: string) => ({
   enabled: true,
+  autoAllowBashIfSandboxed: true,
   allowUnsandboxedCommands: false,
   filesystem: {
     denyRead: ['/'],
@@ -172,6 +177,7 @@ export const sandbox = (root: string) => ({
     ],
     denyWrite: [
       ...['.', ...readdirSync(root)].map((d) => join(root, d, 'node_modules')).filter(existsSync),
+      ...STACK_DIST.map((d) => join(root, d)),
       join(root, '.git'),
     ],
   },
@@ -190,9 +196,10 @@ async function realpathExisting(path: string): Promise<string> {
 
 // A test run the bot can count: one of TEST_COMMANDS and one path, with nothing before or after it. Built from
 // TEST_COMMANDS, so adding a command stays a one-line change. The path class leaves out whitespace and every shell
-// metacharacter. lastBareRun still decides which runs count; this only tells apart runs that never can.
+// metacharacter, and the path may not start with a dash (a flag) or hold "..". lastBareRun still decides which runs
+// count; this only tells apart runs that never can.
 export const BARE_TEST = new RegExp(
-  `^(${TEST_COMMANDS.map((c) => c.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')}) [\\w@./+-]+$`,
+  `^(${TEST_COMMANDS.map((c) => c.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')}) (?!-)(?!.*\\.\\.)[\\w@./+-]+$`,
 );
 // A command that runs tests, or mentions a runner. A plain grep for "jest" is caught too; the Grep tool covers that.
 const RUNS_TESTS = /\bjest\b|\bmocha\b|\btest-controller|\byarn( workspace \S+)? test\b/;
@@ -203,10 +210,10 @@ const NOT_BARE =
   'any other run.';
 
 // Denies any Read, Grep, Glob, Write or Edit that reaches outside the worktree, and any Write or Edit into a node_modules at
-// any depth, whose files are hardlinks into the clone, or .git. With canWrite, a Write or Edit must also pass it, given the path
-// relative to the worktree root. allowedTools alone approves every path. The SDK approves any sandboxed Bash command
-// whatever allowedTools says, so the agent can run any command in the sandbox; this denies only a test run that is not
-// bare (BARE_TEST), which the bot would throw away.
+// any depth, whose files are hardlinks into the clone, into .git or into STACK_DIST. With canWrite, a Write or Edit must
+// also pass it, given the path relative to the worktree root. allowedTools alone approves every path. The sandbox
+// approves any Bash command (autoAllowBashIfSandboxed); this denies only a test run that is not bare (BARE_TEST),
+// which the bot would throw away.
 export function confineTo(root: string, canWrite?: (path: string) => boolean): HookCallback {
   const deny = (reason: string) => ({
     hookSpecificOutput: {
@@ -238,6 +245,8 @@ export function confineTo(root: string, canWrite?: (path: string) => boolean): H
     const kept = parts.includes('node_modules') ? 'node_modules' : parts[0] === '.git' ? '.git' : '';
     if (tool_name !== 'Write' && tool_name !== 'Edit') return {};
     if (kept) return deny(`${kept} is not the agent's to write`);
+    if (STACK_DIST.some((d) => rel === d || rel.startsWith(`${d}/`)))
+      return deny(`${rel} is built output the worktree stack runs`);
     if (canWrite && !canWrite(rel)) return deny(`${rel} is not a file you may change`);
     return {};
   };
