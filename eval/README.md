@@ -22,7 +22,9 @@ live bot's clone, and lays today's `worktree-compose.sh`, `docker-compose.worktr
 Cost: each case installs and builds at its parent (about 7 minutes) and runs the frontend suite there once as the
 baseline (about 2 minutes). Each run is the bot's full pipeline, up to 30 minutes of investigation, 10 of spec and 30
 of implementation, plus grading (about 3 minutes). Fifteen runs one at a time can take most of a day, and every run
-spends model tokens. A run that ends in Error is run again, at most twice.
+spends model tokens. A run that ends in Error is run again, at most twice, unless the stack never came up: then the
+case is skipped, since another try cannot change that. Stopping the eval (Ctrl-C) takes down the current worktree and
+its stack; one stopped while its stack is still coming up is cleared the next time that issue runs.
 
 ## What a result means
 
@@ -33,16 +35,17 @@ A run passes when:
 
 - it ends in PR Opened,
 - every kept historical test passes in the worktree, with the kept test files written over any the agent edited,
-- no test that passes at the parent fails in the worktree, across the whole frontend suite (a test that fails is run
-  again alone once, since some time out under load),
+- no test that passes at the parent fails in the worktree, across the whole frontend suite, and no test file that runs
+  at the parent fails to load (a file with a failure is run again alone once, into `rerun-<n>.json`, since some tests
+  time out under load),
 - and the leak scan finds nothing.
 
 The leak scan reads the session files. A git command that ran makes the run invalid. With `DENY_GIT` on, `confineTo`
 denies git, so a denied one is only counted. A mention of the fix commit or its PR number marks the run for a look by hand. The git
 deny stops casual use, not a determined script: a test the agent writes can still shell out to git.
 
-A correct fix with a different shape can fail a historical test. Read each failed grade before counting it, and add
-to the report which step broke: reproduction, spec or implementation.
+A correct fix with a different shape can fail a historical test. Read each failed grade before counting it. The report
+guesses which step each failed run broke at from its end label and grade; confirm each guess from the logs.
 
 ## The dataset
 

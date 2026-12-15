@@ -34,8 +34,15 @@ export async function jest(dir: string, out: string, args: string[]): Promise<Je
   if (!existsSync(out)) throw new Error(`jest ${args.join(' ') || 'suite'} wrote no results in ${dir}`);
   return JSON.parse(await readFile(out, 'utf8'));
 }
+// One status per test, plus one per file: a file that fails to run reports no tests, so only its file key shows it.
+export const FILE_RAN = '(file ran)';
 export const statuses = (j: JestJson) =>
-  new Map(j.testResults.flatMap((f) => f.assertionResults.map((a) => [`${f.name}::${a.fullName}`, a.status])));
+  new Map(
+    j.testResults.flatMap((f) => [
+      [`${f.name}::${FILE_RAN}`, f.assertionResults.length ? 'passed' : 'failed'] as [string, string],
+      ...f.assertionResults.map((a): [string, string] => [`${f.name}::${a.fullName}`, a.status]),
+    ]),
+  );
 
 // Every Bash command that ran git, every one the hook denied, and any mention of the fix in the session.
 export async function leakScan(files: string[], c: Case): Promise<Leak> {
@@ -92,8 +99,8 @@ export async function grade(g: {
   const atParent = (key: string) => baseline.get(key.replace(wtDir, baseRoot));
   const suspects = [...suite].filter(([k, s]) => s === 'failed' && atParent(k) === 'passed').map(([k]) => k);
   const regressions: string[] = [];
-  for (const file of new Set(suspects.map((k) => k.split('::')[0]))) {
-    const again = statuses(await jest(wtDir, join(runDir, 'rerun.json'), [file]));
+  for (const [n, file] of [...new Set(suspects.map((k) => k.split('::')[0]))].entries()) {
+    const again = statuses(await jest(wtDir, join(runDir, `rerun-${n + 1}.json`), [file]));
     regressions.push(...suspects.filter((k) => k.startsWith(`${file}::`) && again.get(k) === 'failed'));
   }
   const pass = !failedKept.length && !regressions.length && !leak.gitRan.length && !leak.hits.length;

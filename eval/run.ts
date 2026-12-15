@@ -6,7 +6,7 @@ import { cp, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { ERROR, getAgent, PR_OPENED, TO_IMPLEMENT, TO_TRIAGE, VERIFIED } from '../src/agent.ts';
+import { ERROR, getAgent, IMPLEMENTATION_FAILED, PR_OPENED, TO_IMPLEMENT, TO_TRIAGE, VERIFIED } from '../src/agent.ts';
 import { type GitHub, handleIssue, updateClone, writesOff } from '../src/github.ts';
 import { issueLogger, LOG_DIR } from '../src/log.ts';
 import type { ImplementFn, TriageFn, WorktreeFn } from '../src/types.ts';
@@ -33,6 +33,7 @@ type Run = {
   usage: string[];
   grade?: Grade;
   gradeError?: string;
+  stackFailed?: boolean;
 };
 
 const run = promisify(execFile);
@@ -98,6 +99,20 @@ const usageLines = async (runDir: string, issue: number) => {
     .filter((m) => /^end (triage|spec|implement) /.test(m));
 };
 
+// Takes down the current worktree and its stack when the eval is stopped. A stop while the stack is still coming up
+// leaves it; worktrees() clears that the next time the issue runs.
+let removeCurrent: (() => Promise<void>) | undefined;
+for (const signal of ['SIGINT', 'SIGTERM'] as const)
+  process.once(signal, async () => {
+    console.error(`${signal}: removing the current worktree`);
+    await removeCurrent?.().catch(() => {});
+    process.exit(130);
+  });
+
+// The stack never came up, which another try cannot change.
+const stackFailed = async (runDir: string, issue: number) =>
+  (await readFile(join(runDir, `${issue}.log`), 'utf8').catch(() => '')).includes('"message":"failed add worktree"');
+
 const runs: Run[] = [];
 const started = Date.now();
 for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
@@ -111,7 +126,8 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
     repo: 'matroid',
     issue_number: c.issueNumber,
   });
-  for (let repeat = 1; repeat <= repeats; repeat++) {
+  let skip = false;
+  for (let repeat = 1; repeat <= repeats && !skip; repeat++) {
     // An Error end is run again, at most twice.
     for (let tries = 1; ; tries++) {
       const runDir = join(caseDir, `run${repeat}-try${tries}`);
@@ -121,6 +137,7 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
       // Keeps the worktree after handleIssue, for grading.
       const worktreeFn: WorktreeFn = async (n, sha) => {
         wt = await makeWorktree(n, sha);
+        removeCurrent = wt.remove;
         return { ...wt, remove: async () => {} };
       };
       const t0 = Date.now();
@@ -159,10 +176,15 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
         }
       } finally {
         await wt?.remove();
+        removeCurrent = undefined;
+      }
+      if (result.end === ERROR && (await stackFailed(runDir, c.issueNumber))) {
+        result.stackFailed = true;
+        skip = true;
       }
       await writeFile(join(runDir, 'result.json'), JSON.stringify(result, null, 2));
       console.log(JSON.stringify(result));
-      if (result.end !== ERROR || tries === 3) {
+      if (result.end !== ERROR || tries === 3 || skip) {
         runs.push(result);
         break;
       }
@@ -170,6 +192,20 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
   }
 }
 await writeReport(runs, Date.now() - started);
+
+// Which step a failed run most likely broke at.
+function brokeAt(r: Run): string {
+  const g = r.grade;
+  if (r.stackFailed) return 'setup, the stack did not start';
+  if (r.end === ERROR) return 'error, read the issue log';
+  if (r.end === PR_OPENED && !g) return 'grading';
+  if (g?.leak.gitRan.length || g?.leak.hits.length) return 'invalid or check by hand: leak scan';
+  if (g && !g.failedKept.length) return 'implementation: it broke other tests';
+  if (g) return 'spec or implementation: kept tests fail, compare the diff with the fix';
+  if (r.end === IMPLEMENTATION_FAILED) return 'implementation';
+  if (r.end === VERIFIED || r.end === TO_IMPLEMENT) return 'spec';
+  return 'reproduction';
+}
 
 async function writeReport(runs: Run[], ms: number) {
   const commit = (await run('git', ['-C', EVAL_DIR, 'rev-parse', '--short', 'HEAD'])).stdout.trim();
@@ -204,13 +240,21 @@ async function writeReport(runs: Run[], ms: number) {
             g.leak.hits.length && `check by hand, the session mentions ${g.leak.hits.join(', ')}`,
             g.leak.gitDenied && `${g.leak.gitDenied} git commands denied`,
           ].filter(Boolean)
-        : [r.gradeError ? `grading failed: ${r.gradeError}` : 'not graded'];
+        : [
+            r.stackFailed
+              ? 'the stack did not start, so the case was skipped'
+              : r.gradeError
+                ? `grading failed: ${r.gradeError}`
+                : 'not graded',
+          ];
       return `- ${r.issue} run ${r.repeat} (try ${r.tries}): ${r.end}, ${g?.pass ? 'PASS' : 'FAIL'}, ${Math.round(r.ms / 60_000)} min. ${why.join('. ')}. ${r.usage.join(' ')}`;
     }),
     '',
     '## Where each failed run broke',
     '',
-    'To fill in by hand from the logs in logs/eval: reproduction, spec or implementation.',
+    'A first guess from the end label and the grade. Confirm each one from the logs in logs/eval.',
+    '',
+    ...runs.filter((r) => !r.grade?.pass).map((r) => `- ${r.issue} run ${r.repeat}: ${brokeAt(r)}`),
   ];
   await mkdir(join(EVAL_DIR, 'reports'), { recursive: true });
   let file = join(EVAL_DIR, 'reports', `eval-report-${date}.md`);
