@@ -346,7 +346,7 @@ ${
     change any other file. It must fail on an assertion, then pass once you fix the code.`
 }
   - Run a test with one of these commands, passing the path:
-    - matroid-web/src: yarn jest --forceExit <path from the repository root>
+    - matroid-web/src: yarn jest --forceExit --silent <path from the repository root>
     - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
     - routes/src: yarn test-controller-one-ts <path from the repository root>
     Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
