@@ -8,6 +8,7 @@ import type { At, Edit } from './implementer.ts';
 import {
   canWrite,
   changedLines,
+  failingTests,
   isTestPath,
   planDeviations,
   savedShot,
@@ -15,8 +16,9 @@ import {
   treeCheck,
   verifyBrowserCases,
   verifyFix,
+  verifyRelated,
 } from './implementer.ts';
-import { confineTo, sandbox } from './investigation.ts';
+import { confineTo, RELATED_TESTS, sandbox } from './investigation.ts';
 
 const plan: Plan = {
   text: 'plan',
@@ -422,4 +424,65 @@ test('sandbox denies writes to every node_modules, .git and the dist folders the
     join(root, 'node_modules'),
     join(root, 'routes', 'dist'),
   ]);
+});
+
+// Summary-reporter output in the shape the clone printed for 20903's run 1 change.
+const summary = (...fails: [string, string][]) =>
+  [
+    'Summary of all failing tests',
+    ...fails.flatMap(([file, name]) => [`FAIL ${file} (6.8 s)`, `  ● ${name}`, '', '    expect(received)']),
+    `Tests:       ${fails.length} failed, 1482 passed, 1490 total`,
+  ].join('\n');
+const related = (files: string[], at: number, output: string): At<Run> => ({
+  command: `${RELATED_TESTS} ${files.join(' ')}`,
+  isError: output.includes('failed'),
+  output,
+  at,
+});
+const tz: [string, string] = [
+  'matroid-web/src/TimezoneSelector.test.tsx',
+  '<TimezoneSelector /> › should match snapshot',
+];
+const grid: [string, string] = [
+  'matroid-web/src/DetectionGridView.test.tsx',
+  '<DetectionGridView /> › hides the detections',
+];
+const load: [string, string] = ['matroid-web/src/Multi.test.js', 'Test suite failed to run'];
+
+test('failingTests reads each failing test with its file, and a file that failed to run', () => {
+  assert.deepEqual(
+    [...failingTests(summary(tz, load))],
+    [`${tz[0]} › ${tz[1]}`, `${load[0]} › Test suite failed to run`],
+  );
+});
+
+test('verifyRelated: a test that fails only after the change is a problem, one that failed before is a finding', () => {
+  const src = ['matroid-web/src/helpers.js', 'matroid-web/src/Menu.tsx'];
+  const runs = [related(src.slice(0, 1), 1, summary(tz, load)), related(src, 4, summary(tz, grid, load))];
+  const out = verifyRelated(runs, [edit(src[0], 2), edit(src[1], 3)], src);
+  assert.deepEqual(out.problems, [`${grid[0]} › ${grid[1]} fails after the change`]);
+  assert.equal(out.found.length, 2);
+});
+
+test('verifyRelated: a new failure whose file then passes alone is only a finding', () => {
+  const src = ['matroid-web/src/Menu.tsx'];
+  const runs = [related(src, 1, summary()), related(src, 3, summary(grid)), jest(grid[0], true, 4)];
+  const out = verifyRelated(runs, [edit(src[0], 2)], src);
+  assert.deepEqual(out.problems, []);
+  assert.equal(out.found.length, 1);
+});
+
+test('verifyRelated: the related run must come after the last edit and name every changed source file', () => {
+  const src = ['matroid-web/src/helpers.js', 'matroid-web/src/Menu.tsx'];
+  const missing = verifyRelated([related(src.slice(0, 1), 4, summary())], [edit(src[1], 3)], src);
+  assert.equal(missing.problems.length, 1);
+  const early = verifyRelated([related(src, 2, summary())], [edit(src[1], 3)], src);
+  assert.equal(early.problems.length, 1);
+  const ok = verifyRelated([related(src, 4, 'Tests:       9 passed, 9 total')], [edit(src[1], 3)], src);
+  assert.deepEqual(ok, {
+    problems: [],
+    checks: ['every test related to the changed files passes'],
+    proof: false,
+    found: [],
+  });
 });

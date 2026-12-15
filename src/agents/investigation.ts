@@ -35,6 +35,11 @@ export const TEST_COMMANDS = [
   'yarn test-controller-one-ts',
 ];
 
+// Runs every matroid-web test that imports one of the given files. The Implementer runs it before and after its change
+// to catch a test the change breaks elsewhere. The summary reporter and no stack traces keep the output under the SDK's
+// cut for a failing Bash result (about 10 KB). ponytail: many failures still get cut; add a JSON reporter file if so.
+export const RELATED_TESTS = 'yarn jest --forceExit --silent --reporters=summary --noStackTrace --findRelatedTests';
+
 // ponytail: the sandbox cannot reach Mongo yet, so controller tests fail in their setup, verifyRepro rejects that,
 // and routes/src issues end in can't repro. Point this at a bridge the sandbox can reach once one works.
 export const TEST_MONGO_URI = 'mongodb://localhost:27017/triage_controller_test?directConnection=true';
@@ -201,6 +206,8 @@ async function realpathExisting(path: string): Promise<string> {
 export const BARE_TEST = new RegExp(
   `^(${TEST_COMMANDS.map((c) => c.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')}) (?!-)(?!.*\\.\\.)[\\w@./+-]+$`,
 );
+// RELATED_TESTS with one or more paths and nothing else.
+export const RELATED_TEST = new RegExp(`^${RELATED_TESTS.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}( [\\w@./+-]+)+$`);
 // A command that runs tests, or mentions a runner. A plain grep for "jest" is caught too; the Grep tool covers that.
 const RUNS_TESTS = /\bjest\b|\bmocha\b|\btest-controller|\byarn( workspace \S+)? test\b/;
 const NOT_BARE =
@@ -237,7 +244,7 @@ export function confineTo(root: string, canWrite?: (path: string) => boolean): H
     // TODO: consider hiding test results aside from result if context becomes an issue
     if (tool_name === 'Bash') {
       const command = String((tool_input as { command?: unknown } | undefined)?.command ?? '').trim();
-      if (BARE_TEST.test(command)) return {};
+      if (BARE_TEST.test(command) || RELATED_TEST.test(command)) return {};
       if (denyGit() && GIT.test(command)) return deny(NO_GIT);
       return RUNS_TESTS.test(command) ? deny(NOT_BARE) : {};
     }

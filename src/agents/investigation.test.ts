@@ -10,6 +10,7 @@ import {
   confineTo,
   isFrontendPath,
   isReproPath,
+  RELATED_TESTS,
   repoPath,
   treeProblem,
   verdictSection,
@@ -211,6 +212,8 @@ test('with DENY_GIT, confineTo denies git and a test run that is not bare, and n
     // output cap, so a run counts only with both flags.
     ['yarn jest matroid-web/src/a/__tests__/A.test.tsx', true],
     ['yarn jest --forceExit matroid-web/src/a/__tests__/A.test.tsx', true],
+    [`${RELATED_TESTS} matroid-web/src/a.ts matroid-web/src/b.tsx`, false],
+    [`${RELATED_TESTS} matroid-web/src/a.ts | tail`, true],
     ['yarn workspace @matroid/common test src/a.test.ts', false],
     ['yarn test-controller-one-ts routes/src/a.test.ts', false],
     ['  yarn jest --forceExit --silent matroid-web/src/a.test.tsx  ', false],
