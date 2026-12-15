@@ -10,12 +10,11 @@
         "file": "matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridMonitoringMenu.test.tsx",
         "names": [
           "<DetectionGridMonitoringMenu /> label naming falls back to the detector outputs for a detected index the monitoring never stored",
-          "<DetectionGridMonitoringMenu /> label naming names labels by class index, not by position in labelNamesToDetect",
-          "<DetectionGridMonitoringMenu /> label naming renders a placeholder instead of crashing on an index no source can name"
+          "<DetectionGridMonitoringMenu /> label naming names labels by class index, not by position in labelNamesToDetect"
         ]
       }
     ],
-    "notes": "Kept all 3 tests that fail at the parent: one asserts the wrong label name, two crash inside the component (localeCompare of undefined), which is the bug. They read rows through test ids and class names that already exist at the parent. Markup check: grid-label-<key>-toggle (DetectionGridMonitoringMenu.tsx builds grid-label-${child.key}, MonitoringLabelRangeRow.tsx adds -toggle) and both row classes exist in the product at the parent."
+    "notes": "Kept 2 of the 3 tests that fail at the parent: one crashes inside the component (localeCompare of undefined), which is the bug, and one asserts the wrong label name. Dropped \"renders a placeholder instead of crashing on an index no source can name\": it pins the placeholder text `Label 7`, which the fix chose and the issue never mentions. They read rows through test ids and class names that already exist at the parent. Markup check: grid-label-<key>-toggle (DetectionGridMonitoringMenu.tsx builds grid-label-${child.key}, MonitoringLabelRangeRow.tsx adds -toggle) and both row classes exist in the product at the parent."
   },
   {
     "issueNumber": 20969,

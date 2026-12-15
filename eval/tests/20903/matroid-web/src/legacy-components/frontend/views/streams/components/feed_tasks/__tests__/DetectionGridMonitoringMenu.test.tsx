@@ -382,21 +382,6 @@ describe('<DetectionGridMonitoringMenu /> label naming', function () {
     expect(labelRowTitles()).toEqual(['ant', 'cat', 'dog']);
   });
 
-  it('renders a placeholder instead of crashing on an index no source can name', async () => {
-    const user = userEvent.setup();
-    // Two same-state rows are what force the title comparator to run.
-    /* eslint-disable no-magic-numbers */
-    render(
-      <DetectionGridMonitoringMenu
-        {...singleTaskProps({})}
-        detectedDetectorLabels={{ [detectorKey]: new Set([0, 7]) }}
-      />
-    );
-    /* eslint-enable no-magic-numbers */
-    await openMonitoringsMenu(user);
-
-    expect(labelRowTitles()).toEqual(['cat', 'Label 7', 'dog']);
-  });
 });
 
 describe('<DetectionGridMonitoringMenu /> label search', function () {

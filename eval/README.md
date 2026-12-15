@@ -54,4 +54,5 @@ what was kept and why. The kept test files are in `tests/<issue>/` under their m
 the agent cannot read them. A test is kept when it fails on an assertion at the parent and passes at the fix. A test
 that fails because a name it imports does not exist yet is dropped. A test may rest on class names and test ids only
 when the product already has them at the parent, so a correct fix has no reason to add them; if a kept test rests on one
-the fix added, the whole case is dropped and flagged. `notes` records that check for each case.
+the fix added, the whole case is dropped and flagged. A test that pins text the fix chose freely, such as a placeholder title the issue never mentions, is
+dropped. `notes` records that check for each case.
