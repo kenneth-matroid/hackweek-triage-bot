@@ -149,7 +149,33 @@ export function specOutsideComment({ spec }: TriageResult): string {
 }
 
 // Model text in a PR must not close or link other issues either, so every # before a digit gets a zero-width joiner.
-const noRefs = (text: string) => quiet(text).replace(/#(?=\d)/g, '#\u200d');
+// Its images are broken the same way, so the PR's only images are the bot's. gh uploads only the files it is given
+// with --attach, so an image in model text would only show as a broken link.
+const noRefs = (text: string) =>
+  quiet(text)
+    .replace(/#(?=\d)/g, '#\u200d')
+    .replaceAll('![', '!\u200d[');
+
+// The PR's Testing table: each plan case and the screenshot the bot accepted for it, then the video of the cases or why
+// it is left out. Each file is a path relative to the body file, which gh pr create --attach uploads and rewrites. Titles are model text, so a | or line break cannot end the
+// cell. Empty when the plan has no cases.
+function testing(r: ImplementResult): string {
+  if (!r.testing?.cases.length) return '';
+  const rows = r.testing.cases.map(({ title, file }, i) => {
+    const cell = noRefs(`${i + 1}. ${title}`)
+      .replace(/\s+/g, ' ')
+      .replaceAll('|', '\\|');
+    return `| ${cell} | ${file ? `![case ${i + 1}](./${file})` : 'No screenshot'} |`;
+  });
+  const { video, videoTooBigMb } = r.testing;
+  // On its own line, so GitHub shows the uploaded video as a player.
+  const end = video
+    ? `\n![Playwright run](./${video})\n`
+    : videoTooBigMb
+      ? `\nThe video of the Playwright cases was ${videoTooBigMb} MB, over GitHub's 10 MB limit, so it is not attached.\n`
+      : '';
+  return `\n### Testing\n| Test Case | Screenshot |\n| --- | --- |\n${rows.join('\n')}\n${end}`;
+}
 
 // The deviations, the agent's and those the bot found itself, as a Markdown list.
 function deviations(r: ImplementResult): string {
@@ -168,7 +194,7 @@ export function prBody(r: ImplementResult, issue: { number: number; title: strin
   const body = `${noRefs(r.pr_body?.trim() || 'No description from the agent.')}
 
 Fixes #${issue.number}
-
+${testing(r)}
 ### Checked by the bot
 ${list(r.checks)}
 

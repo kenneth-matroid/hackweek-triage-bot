@@ -1,11 +1,11 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readFile, realpath } from 'node:fs/promises';
-import { join } from 'node:path';
+import { readFile, realpath, stat } from 'node:fs/promises';
+import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
 import type { Logger } from 'winston';
-import { BROWSER_TOOLS, confineBrowser, openBrowser } from '../browser.ts';
+import { ARTIFACT_DIR, BROWSER_TOOLS, confineBrowser, openBrowser, VIDEO_TOOLS } from '../browser.ts';
 import { logModelBlocks, runUsage } from '../log.ts';
 import type { BrowserCall, ImplementResult, ImplementVerdict, Issue, Plan, Run } from '../types.ts';
 import { Agent } from '../types.ts';
@@ -77,7 +77,7 @@ export function parsePlan(comments: { body: string }[]): Plan | undefined {
       reproTest: repro[1],
       changes: paths(section('Changes')),
       tests: paths(section('Tests')),
-      cases: (section('Playwright cases').match(/^\d+\. /gm) ?? []).length,
+      cases: [...section('Playwright cases').matchAll(/^\d+\. (.*)$/gm)].map((m) => m[1].trim()),
       evidence,
     };
   }
@@ -169,19 +169,50 @@ export function verifyFix(
   return out;
 }
 
+// The file a browser_take_screenshot result saved, by base name, or none for an error result. The name comes from the
+// server's file link, "- [Screenshot of viewport](<path>)", the first line of its Result section whatever the codegen
+// setting, never from the agent. It must look like the server's own, so it is safe to attach to the PR from the output
+// dir.
+export function savedShot(c: BrowserCall): string[] {
+  if (c.isError) return [];
+  const name = basename(c.output.match(/^- \[Screenshot of [^\]\n]*\]\(([^)\s]+)\)/m)?.[1] ?? '');
+  return /^page-[\w.-]+\.(png|jpeg|webp)$/.test(name) ? [name] : [];
+}
+
+// The video a browser_stop_video result saved, by base name, the same way as savedShot: from the server's
+// "- [Video](<path>)" link, shaped like the server's own name.
+export function savedVideo(c: BrowserCall): string[] {
+  if (c.isError) return [];
+  const name = basename(c.output.match(/^- \[Video\]\(([^)\s]+)\)/m)?.[1] ?? '');
+  return /^video-[\w.-]+\.webm$/.test(name) ? [name] : [];
+}
+
+// GitHub's limit for a video attachment on its smallest plan. A bigger video is left out of the PR, with a note.
+export const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
+
+type BrowserCheck = Check & { screenshots: Record<number, string>; video?: string };
+
 // Decides from the agent's own browser calls whether it walked the plan's cases on the fixed code: a page of the
 // worktree origin loaded after the last edit, every case is reported as passed, and the evidence that showed the bug
 // is in no browser result after the last edit. ponytail: the cases themselves rest on the agent's word, and an absent
-// string only shows the agent did not see the bug, not that it looked where the bug was.
+// string only shows the agent did not see the bug, not that it looked where the bug was. A case's screenshot counts only
+// if a screenshot result after the last edit saved it, and the video only if it was started and stopped after the last
+// edit, so it shows the fixed code. A missing one is a deviation, not a failure.
 export function verifyBrowserCases(
   calls: At<BrowserCall>[],
   edits: Edit[],
   origin: string | undefined,
   plan: Plan,
   reported: ImplementVerdict['playwright'] = [],
-): Check {
-  const out: Check = { problems: [], checks: [], proof: false, found: [] };
-  if (!plan.cases && !plan.evidence) return out;
+): BrowserCheck {
+  const out: BrowserCheck = {
+    problems: [],
+    checks: [],
+    proof: false,
+    found: [],
+    screenshots: {},
+  };
+  if (!plan.cases.length && !plan.evidence) return out;
   if (!origin) return { ...out, problems: ['the plan has browser checks, but the agent had no browser'] };
   const lastEdit = Math.max(-1, ...edits.map((e) => e.at));
   const after = calls.filter((c) => c.at > lastEdit);
@@ -194,12 +225,25 @@ export function verifyBrowserCases(
     }
   });
   if (!loaded) return { ...out, problems: [`no page of ${origin} loaded after the last edit`] };
-  for (let i = 1; i <= plan.cases; i++) {
+  const shots = new Set(after.flatMap((c) => (c.tool.endsWith('browser_take_screenshot') ? savedShot(c) : [])));
+  for (let i = 1; i <= plan.cases.length; i++) {
     const c = reported.find((r) => r.case === i);
     if (!c) out.problems.push(`Playwright case ${i} was not reported`);
     else if (!c.passed) out.problems.push(`Playwright case ${i} failed: ${c.observed}`);
-    else out.checks.push(`Playwright case ${i} walked after the last edit; the agent reports it passed`);
+    else {
+      out.checks.push(`Playwright case ${i} walked after the last edit; the agent reports it passed`);
+      const shot = c.screenshot && basename(c.screenshot);
+      if (shot && shots.has(shot)) out.screenshots[i] = shot;
+      else out.found.push(`Playwright case ${i} has no screenshot taken after the last edit`);
+    }
   }
+  let started = false;
+  for (const c of after) {
+    if (c.tool.endsWith('browser_start_video') && !c.isError) started = true;
+    if (c.tool.endsWith('browser_stop_video') && started) out.video = savedVideo(c)[0] ?? out.video;
+  }
+  if (plan.cases.length && !out.video)
+    out.found.push('no video of the Playwright cases was recorded after the last edit');
   if (plan.evidence) {
     const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
     const text = flat(plan.evidence);
@@ -254,7 +298,12 @@ const IMPLEMENT_SCHEMA = {
       type: 'array',
       items: {
         type: 'object',
-        properties: { case: { type: 'integer' }, passed: { type: 'boolean' }, observed: { type: 'string' } },
+        properties: {
+          case: { type: 'integer' },
+          passed: { type: 'boolean' },
+          observed: { type: 'string' },
+          screenshot: { type: 'string' },
+        },
         required: ['case', 'passed', 'observed'],
         additionalProperties: false,
       },
@@ -270,8 +319,15 @@ const browserPrompt = (origin: string, issue: number) => `
   This commit's web app runs at ${origin}, the browser is already signed in, and the app serves the files in this
   worktree, so it shows your changes once webpack has rebuilt them. After your last code change, walk each Playwright
   case with the mcp__playwright__browser_* tools. If a page still shows the old behavior, wait a few seconds and reload.
+  - Record the cases as one video, which goes in the PR. After your last code change, open ${origin} first, since a
+    chapter needs an open page, then call browser_start_video with size {"width": 1280, "height": 720} and fps 5,
+    without filename. Before each case, call browser_video_chapter with the case's number and title as the title.
+    After the last case, call browser_stop_video. Keep it short: the video is dropped from the PR over 10 MB.
 ${browserRules(origin, issue)}
-  - Put one entry per case in playwright: its number, whether the page showed what Expected says, and what you saw.
+  - Once a case's page shows what Expected says, take one browser_take_screenshot of the viewport, without filename.
+    These screenshots go in the PR, so take them after your last code change.
+  - Put one entry per case in playwright: its number, whether the page showed what Expected says, what you saw, and
+    in screenshot the file name the screenshot result says it saved.
 `;
 
 const implementPrompt = (
@@ -304,7 +360,7 @@ ${origin ? browserPrompt(origin, issue.number) : '  - You have no browser. Retur
   - If the plan cannot work, stop and return status "blocked" with the reason in blocked_reason. Do not drift from
     it to make something pass.
   - When done, return status "done", pr_title (under 70 characters) and pr_body: what changed and why, for a reviewer,
-    without issue numbers.
+    without issue numbers, images or a testing section. The bot adds the tests and screenshots.
 
   <plan>
   ${plan.text}
@@ -364,7 +420,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
     const edits: Edit[] = [];
     const calls = new Map<string, { tool: string; input: Record<string, unknown>; at: number }>();
     let at = 0;
-    const browser = url ? await openBrowser(url, issue.number, logger) : undefined;
+    const browser = url ? await openBrowser(url, issue.number, logger, ARTIFACT_DIR) : undefined;
     const abortController = new AbortController();
     const timer = setTimeout(() => abortController.abort(), TIMEOUT_MS);
     try {
@@ -388,7 +444,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
             'Write',
             'Edit',
             ...TEST_COMMANDS.map((c) => `Bash(${c} *)`),
-            ...(browser ? BROWSER_TOOLS : []),
+            ...(browser ? [...BROWSER_TOOLS, ...VIDEO_TOOLS] : []),
           ],
           strictMcpConfig: true,
           mcpServers: browser ? { playwright: browser.server } : {},
@@ -405,7 +461,14 @@ export class ImplementerAgent extends Agent<ImplementResult> {
           hooks: {
             PreToolUse: [
               { hooks: [confineTo(root, canWrite)], onFailure: 'block' },
-              ...(browser ? [{ hooks: [confineBrowser(browser.origin)], onFailure: 'block' as const }] : []),
+              ...(browser
+                ? [
+                    {
+                      hooks: [confineBrowser(browser.origin, [...BROWSER_TOOLS, ...VIDEO_TOOLS])],
+                      onFailure: 'block' as const,
+                    },
+                  ]
+                : []),
             ],
           },
           outputFormat: { type: 'json_schema', schema: IMPLEMENT_SCHEMA },
@@ -459,13 +522,27 @@ export class ImplementerAgent extends Agent<ImplementResult> {
         const paths = [
           ...new Set([...changed.map(([, p]) => p), ...(plan.reproTest && reproHash ? [plan.reproTest] : [])]),
         ];
+        const outDir = browser?.outDir ?? '';
+        const video = seen.video ? await stat(join(outDir, seen.video)).catch(() => undefined) : undefined;
+        const testing = plan.cases.length
+          ? {
+              dir: outDir,
+              cases: plan.cases.map((title, i) => {
+                const file = seen.screenshots[i + 1];
+                return { title, file: file && existsSync(join(outDir, file)) ? file : undefined };
+              }),
+              video: video && video.size <= VIDEO_MAX_BYTES ? seen.video : undefined,
+              videoTooBigMb: video && video.size > VIDEO_MAX_BYTES ? Math.round(video.size / 104857.6) / 10 : undefined,
+            }
+          : undefined;
         const result: ImplementResult = {
           ...raw,
           status: raw.status === 'done' ? 'done' : 'blocked',
           tests_run: testsRun,
           problems,
           checks: [...fix.checks, ...seen.checks],
-          found: [...planDeviations(plan, changed), ...(fix.found ?? [])],
+          found: [...planDeviations(plan, changed), ...(fix.found ?? []), ...seen.found],
+          testing,
           paths,
           gitDir,
           usage: runUsage(msg.modelUsage),

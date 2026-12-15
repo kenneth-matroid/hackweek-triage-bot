@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -24,6 +25,7 @@ import {
   toComment,
   VERIFIED,
 } from './agent.ts';
+import { ARTIFACT_DIR } from './browser.ts';
 import type { MakeLogger } from './log.ts';
 import { issueLogger, log, message, step } from './log.ts';
 import { MediaError } from './media.ts';
@@ -93,6 +95,44 @@ export async function commitFix(gitDir: string, dir: string, paths: string[], me
   await git('commit', '--no-verify', '-m', message);
 }
 
+// Opens the draft PR with gh, which uploads each screenshot the body references and rewrites its path to a private
+// user-attachments URL. There is no REST endpoint for that. The body file sits beside the screenshots, since gh reads
+// its paths relative to it, and each is attached by the same ./ path the body uses. gh gets the token in GH_TOKEN and
+// an empty config dir, so this machine's gh login is never used. If an upload fails, gh still opens the PR and prints
+// its URL but exits non-zero; the PR is open, so that is logged, not thrown.
+async function createPullRequest(
+  logger: Logger,
+  pr: { head: string; base: string; title: string; body: string },
+  dir: string,
+  files: string[],
+): Promise<string> {
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, 'body.md'), pr.body);
+  const config = await mkdtemp(join(tmpdir(), 'triage-gh-'));
+  const args = ['pr', 'create', `--repo=${OWNER}/${REPO}`, '--draft', `--head=${pr.head}`, `--base=${pr.base}`];
+  args.push(`--title=${pr.title}`, '--body-file=body.md', ...files.map((f) => `--attach=./${f}`));
+  const env = {
+    ...process.env,
+    GH_TOKEN: process.env.GITHUB_PAT ?? '',
+    GH_CONFIG_DIR: config,
+    GH_PROMPT_DISABLED: '1',
+  };
+  const url = (out: string) => out.match(/https:\/\/github\.com\/\S+\/pull\/\d+/)?.[0];
+  try {
+    const { stdout } = await run('gh', args, { cwd: dir, env });
+    const opened = url(stdout);
+    if (!opened) throw new Error(`gh pr create printed no PR URL: ${stdout.slice(0, 500)}`);
+    return opened;
+  } catch (err) {
+    const opened = url(String((err as { stdout?: unknown }).stdout ?? ''));
+    if (!opened) throw err;
+    logger.warn('the PR opened, but a screenshot did not upload', { error: message(err) });
+    return opened;
+  } finally {
+    await rm(config, { recursive: true, force: true });
+  }
+}
+
 // Commits the checked work, pushes it to a new branch and opens a draft PR that fixes the issue. The push names the
 // HTTPS URL, not origin: ~/matroid's origin is SSH, which ignores the token header and would push with this machine's
 // key. There is no force push, so a branch left from an earlier run fails the push. Returns the PR's URL, or undefined
@@ -116,9 +156,12 @@ async function openPullRequest(
     }),
   );
   let url: string | undefined;
-  await write(logger, 'create pull request', { head: branch, base, title, body }, async () => {
-    const pr = { owner: OWNER, repo: REPO, head: branch, base, title, body, draft: true };
-    url = (await octokit.rest.pulls.create(pr)).data.html_url;
+  const shots = [
+    ...new Set([...(impl.testing?.cases.flatMap((c) => c.file ?? []) ?? []), impl.testing?.video ?? []].flat()),
+  ];
+  const shotDir = impl.testing?.dir || join(ARTIFACT_DIR, String(issue.number));
+  await write(logger, 'create pull request', { head: branch, base, title, body, screenshots: shots }, async () => {
+    url = await createPullRequest(logger, { head: branch, base, title, body }, shotDir, shots);
   });
   return url;
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -66,12 +66,6 @@ function fakeOctokit(issues: object[]) {
       removeLabel,
     },
     repos: { get: async () => ({ data: { default_branch: 'master' } }) },
-    pulls: {
-      create: async (args: { head: string; base: string; draft: boolean }) => {
-        calls.push(['createPull', 1, `${args.head} into ${args.base}${args.draft ? ', draft' : ''}`]);
-        return { data: { html_url: 'https://github.com/matroid/matroid/pull/9' } };
-      },
-    },
   };
   const paginate = async (fn: string) => (fn === 'list' ? issues : [{ user: { login: 'u' }, body: 'more' }]);
   return { calls, rest, octokit: { rest, paginate } as unknown as GitHub };
@@ -493,6 +487,25 @@ async function hookedRepo() {
   await writeFile(join(wt, 'new.test.js'), 't');
   return { dir, wt, bare, gitDir: join(wt, '.git'), git };
 }
+// A gh on PATH that records how it was called, the body file and which attached files exist, then prints a PR URL. With
+// GH_FAKE_FAIL it still prints the URL but exits 1, as gh does when an upload fails after the PR is created.
+async function fakeGh() {
+  const dir = await mkdtemp(join(tmpdir(), 'triage-gh-fake-'));
+  await writeFile(
+    join(dir, 'gh'),
+    `#!/bin/sh
+{ echo "token=$GH_TOKEN"; for a in "$@"; do echo "$a"; done; } > "${dir}/args"
+cp body.md "${dir}/body.md"
+for a in "$@"; do case "$a" in --attach=*) [ -f "\${a#--attach=}" ] && echo "\${a#--attach=}" >> "${dir}/attached";; esac; done
+echo https://github.com/matroid/matroid/pull/9
+[ -z "$GH_FAKE_FAIL" ]
+`,
+    { mode: 0o755 },
+  );
+  const read = (f: string) => readFile(join(dir, f), 'utf8').catch(() => '');
+  return { dir, read };
+}
+
 const ranHooks = (dir: string) =>
   ['pre-commit', 'commit-msg', 'pre-push'].filter((h) => existsSync(join(dir, `${h}-ran`)));
 
@@ -529,13 +542,28 @@ const toImplement = (n: number): Call[] => [
   ['addLabels', n, IMPLEMENTING],
 ];
 
-test('a fix that passes every check is committed, pushed and opened as a draft PR', async () => {
+test('a fix that passes every check is committed, pushed and opened as a draft PR with its screenshots', async () => {
   const repo = await hookedRepo();
-  const impl = { ...fixedIt, gitDir: repo.gitDir };
+  const shots = join(repo.dir, 'shots');
+  await mkdir(shots);
+  await writeFile(join(shots, 'page-1.png'), 'png');
+  await writeFile(join(shots, 'video-1.webm'), 'webm');
+  const testing = {
+    dir: shots,
+    cases: [{ title: 'Last row shows', file: 'page-1.png' }, { title: 'Empty' }],
+    video: 'video-1.webm',
+  };
+  const impl = { ...fixedIt, gitDir: repo.gitDir, testing };
   const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
-  const env = { GITHUB_PAT: process.env.GITHUB_PAT, GIT_TERMINAL_PROMPT: process.env.GIT_TERMINAL_PROMPT };
+  const gh = await fakeGh();
+  const env = {
+    GITHUB_PAT: process.env.GITHUB_PAT,
+    GIT_TERMINAL_PROMPT: process.env.GIT_TERMINAL_PROMPT,
+    PATH: process.env.PATH,
+  };
   process.env.GITHUB_PAT = 'test-token';
   process.env.GIT_TERMINAL_PROMPT = '0';
+  process.env.PATH = `${gh.dir}:${process.env.PATH}`;
   try {
     const worktreeFn: WorktreeFn = async () => ({ dir: repo.wt, remove: async () => {} });
     await poll(
@@ -553,7 +581,6 @@ test('a fix that passes every check is committed, pushed and opened as a draft P
   assert.deepEqual(fake.calls, [
     ...claim(1),
     ...toImplement(1),
-    ['createPull', 1, 'triagebot/issue-1-abc into master, draft'],
     comment(1, implementedComment(impl, 'https://github.com/matroid/matroid/pull/9')),
     ['removeLabel', 1, IMPLEMENTING],
     ['addLabels', 1, PR_OPENED],
@@ -568,6 +595,57 @@ test('a fix that passes every check is committed, pushed and opened as a draft P
     'triagebot/issue-1-abc',
   ]);
   assert.equal(stdout.replace(/\n+/g, '\n').trim(), 'Show the last row\nFixes #1\na.js\nnew.test.js');
+  assert.deepEqual((await gh.read('args')).trim().split('\n'), [
+    'token=test-token',
+    'pr',
+    'create',
+    '--repo=matroid/matroid',
+    '--draft',
+    '--head=triagebot/issue-1-abc',
+    '--base=master',
+    '--title=Show the last row',
+    '--body-file=body.md',
+    '--attach=./page-1.png',
+    '--attach=./video-1.webm',
+  ]);
+  // The body references the screenshot by the path it is attached with, relative to the body file.
+  assert.equal(await gh.read('attached'), './page-1.png\n./video-1.webm\n');
+  assert.ok((await gh.read('body.md')).includes('![Playwright run](./video-1.webm)'));
+  assert.ok(
+    (await gh.read('body.md')).includes(
+      '| 1. Last row shows | ![case 1](./page-1.png) |\n| 2. Empty | No screenshot |',
+    ),
+  );
+});
+
+test('a PR that opens with a failed screenshot upload is still PR Opened', async () => {
+  const repo = await hookedRepo();
+  const impl = { ...fixedIt, gitDir: repo.gitDir, testing: { dir: repo.dir, cases: [] } };
+  const fake = fakeOctokit([{ number: 1, title: 't', body: null, html_url: 'u' }]);
+  const gh = await fakeGh();
+  const env = { GIT_TERMINAL_PROMPT: process.env.GIT_TERMINAL_PROMPT, PATH: process.env.PATH, GH_FAKE_FAIL: undefined };
+  process.env.GIT_TERMINAL_PROMPT = '0';
+  process.env.PATH = `${gh.dir}:${process.env.PATH}`;
+  process.env.GH_FAKE_FAIL = '1';
+  try {
+    const worktreeFn: WorktreeFn = async () => ({ dir: repo.wt, remove: async () => {} });
+    await poll(
+      fake,
+      async () => verified,
+      update,
+      worktreeFn,
+      async () => specced,
+      async () => impl,
+    );
+  } finally {
+    Object.assign(process.env, env);
+    for (const [k, v] of Object.entries(env)) if (v === undefined) delete process.env[k];
+  }
+  assert.deepEqual(fake.calls.slice(-3), [
+    comment(1, implementedComment(impl, 'https://github.com/matroid/matroid/pull/9')),
+    ['removeLabel', 1, IMPLEMENTING],
+    ['addLabels', 1, PR_OPENED],
+  ]);
 });
 
 test('NO_WRITES commits but only logs the push and the PR', async () => {
