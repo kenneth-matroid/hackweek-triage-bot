@@ -90,6 +90,16 @@ async function sessionFiles(wtDir: string, started: number) {
   return fresh;
 }
 
+// The fix plan the bot would have posted, design notes included: the spec's options, its pick and its dig.
+const planComment = async (runDir: string, issue: number) => {
+  const log = await readFile(join(runDir, `${issue}.log`), 'utf8').catch(() => '');
+  return log
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => JSON.parse(l).body as unknown)
+    .findLast((b): b is string => typeof b === 'string' && b.includes('<GENERATED_PLAN>'));
+};
+
 const usageLines = async (runDir: string, issue: number) => {
   const log = await readFile(join(runDir, `${issue}.log`), 'utf8').catch(() => '');
   return log
@@ -155,6 +165,8 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
         );
         result = { issue: c.issueNumber, repeat, tries, end, ms: Date.now() - t0, usage: [] };
         result.usage = await usageLines(runDir, c.issueNumber);
+        const plan = await planComment(runDir, c.issueNumber);
+        if (plan) await writeFile(join(runDir, 'plan.md'), plan);
         if (wt) {
           const files = await sessionFiles(wt.dir, t0);
           await mkdir(join(runDir, 'sessions'), { recursive: true });

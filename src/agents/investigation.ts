@@ -286,6 +286,8 @@ const verdictPrompts = (browser: boolean): Record<VerdictName, string> => ({
     'escalate. Do not escalate a bug, even one whose fix might grow: reproduce it.',
   root_cause: `otherwise, with the root cause in root_cause (file paths and line numbers) and an honest confidence:
 ${CONFIDENCES.map((c) => `    - "${c}": ${confidencePrompts(browser)[c]}`).join('\n')}
+    The root cause is why the bad value exists, not only the line that fails on it. When a lookup returns undefined or
+    the wrong value, find where that collection is written and check that its keys match how this code reads it.
     If confidence is not "high", say in root_cause which part is inferred. The bot checks each reproduction against
     your own tool calls, and an issue where none holds is labelled "can't repro".`,
 });
