@@ -27,6 +27,15 @@ export function gitEnv(token: string) {
   };
 }
 
+// Removes each workspace's build. tsc --build never deletes output, so a source file the new commit removed or turned
+// into a folder keeps its old .js, and Node loads that file before the folder's index.
+export async function clearBuild(clone: string) {
+  for (const ws of WORKSPACES) {
+    await rm(join(clone, ws, 'dist'), { recursive: true, force: true });
+    await rm(join(clone, ws, 'tsconfig.tsbuildinfo'), { force: true });
+  }
+}
+
 // Installs the clone's dependencies when yarn.lock changes and builds the workspaces when the commit changes, so every
 // issue worktree can hardlink node_modules and copy dist from it. What was done is kept in a file beside the clone.
 export async function prepareDeps(clone: string, sha: string) {
@@ -39,7 +48,10 @@ export async function prepareDeps(clone: string, sha: string) {
   if (stamp.lock !== lock || !existsSync(join(clone, 'node_modules'))) {
     await run('yarn', ['install', '--frozen-lockfile'], { ...opts, cwd: clone, env });
   }
-  if (stamp.lock !== lock || stamp.sha !== sha) await run('yarn', ['compile-ts'], { ...opts, cwd: clone, env });
+  if (stamp.lock !== lock || stamp.sha !== sha) {
+    await clearBuild(clone);
+    await run('yarn', ['compile-ts'], { ...opts, cwd: clone, env });
+  }
   await writeFile(stampFile, JSON.stringify({ lock, sha }));
 }
 
