@@ -1,0 +1,112 @@
+[
+  {
+    "issueNumber": 20903,
+    "issueTitle": "Opening dashboard filters crashes component for some users",
+    "fixPr": 20904,
+    "parentCommit": "5a7be4c397510e4894379add177934645083f0e8",
+    "fixCommit": "9d43611be745791a27a3fa1a899bd5babf439e11",
+    "tests": [
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridMonitoringMenu.test.tsx",
+        "names": [
+          "<DetectionGridMonitoringMenu /> label naming falls back to the detector outputs for a detected index the monitoring never stored",
+          "<DetectionGridMonitoringMenu /> label naming names labels by class index, not by position in labelNamesToDetect",
+          "<DetectionGridMonitoringMenu /> label naming renders a placeholder instead of crashing on an index no source can name"
+        ]
+      }
+    ],
+    "notes": "Kept all 3 tests that fail at the parent: one asserts the wrong label name, two crash inside the component (localeCompare of undefined), which is the bug. They read rows through test ids and class names that already exist at the parent."
+  },
+  {
+    "issueNumber": 20969,
+    "issueTitle": "Image zoomed in when giving try images feedback",
+    "fixPr": 20992,
+    "parentCommit": "cc6aec6d2c48e78be3829a3d189e0fa5b4e10983",
+    "fixCommit": "d3552ae269be80bc3e3d0ee36c301687124780f3",
+    "tests": [
+      {
+        "file": "matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx",
+        "names": [
+          "<FeedbackEditor /> Segmentation should pass its measured container dimensions to the image editor when it opens"
+        ]
+      }
+    ],
+    "notes": "Kept the 1 FeedbackEditor test that fails on an assertion (measured size null). Dropped useMeasuredRef.test.tsx whole: it imports the hook the fix added, so it cannot load at the parent."
+  },
+  {
+    "issueNumber": 21119,
+    "issueTitle": "Import detection from monitoring unable to select particular label mapping",
+    "fixPr": 21133,
+    "parentCommit": "d98b5550b31f076a99685bafff146aabb8b54d58",
+    "fixCommit": "502dee535937d82290132216bbfe8ab456acb006",
+    "tests": [
+      {
+        "file": "matroid-web/src/legacy-components/frontend/components/replace_detector_modal/__tests__/ReplaceDetectorModal.test.tsx",
+        "names": ["<ReplaceDetectorModal /> should narrow the label mapping options to the typed search text"]
+      },
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioImportDetectionsLabelMapper.test.tsx",
+        "names": [
+          "<NewStudioImportDetectionsLabelMapper /> renders label options outside the mapper so the scrolling label list cannot clip them"
+        ]
+      },
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/new_studio/auto_annotate/__tests__/AutoAnnotateModal.test.tsx",
+        "names": [
+          "AutoAnnotateModal \"Save Annotations\" button states on step 1 renders label options outside the modal so the scrolling step cannot clip them"
+        ]
+      }
+    ],
+    "notes": "Kept all 3 tests that fail at the parent, all on assertions. Two check that the label options render outside a scrolling container (popup container), so a fix that stops the clipping another way could fail them."
+  },
+  {
+    "issueNumber": 21407,
+    "issueTitle": "Keypress monitoring should be active on focus",
+    "fixPr": 21411,
+    "parentCommit": "ff4680452c2b24f7cb99ea4dd52cdf717c46f0fa",
+    "fixCommit": "9b9c49c97601ee689a087760a477bbe9d9cd1fe3",
+    "tests": [
+      {
+        "file": "matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx",
+        "names": ["<FeedbackEditor /> Inline Mode should not cycle labels while a modal is open above the editor"]
+      },
+      {
+        "file": "matroid-web/src/legacy-components/frontend/components/feedback/__tests__/ToggleFeedbackButton.test.tsx",
+        "names": ["<ToggleFeedbackButton /> ignores hotkeys while a modal is open above it"]
+      },
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx",
+        "names": [
+          "<RecentDetections /> feedback editing ignores the feedback hotkey while a modal is open above the view"
+        ]
+      },
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx",
+        "names": ["<DetectionView /> tracker detections ignores hotkeys typed into a text field"]
+      }
+    ],
+    "notes": "Kept 4 tests that fail on assertions: the hotkey still fires in a text field or under a modal. Dropped the 4 addHotkeyListener tests in overlays.test.ts: the helper does not exist at the parent (not a function). The modal tests detect an open modal by the antd .ant-modal-wrap class, so a fix that detects modals another way could fail them."
+  },
+  {
+    "issueNumber": 21464,
+    "issueTitle": "Stream detection thumbnails incorrectly shows No Detection",
+    "fixPr": 21488,
+    "parentCommit": "58fa72e3da9900874662a942d06e05171bdb4475",
+    "fixCommit": "bb289747d50e5c71a94295b0111ab7b9903f394e",
+    "tests": [
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplay.test.tsx",
+        "names": [
+          "<DetectionGridDisplay /> fused tiles from several monitorings filters each box by the monitoring that produced it, not the first in the group"
+        ]
+      },
+      {
+        "file": "matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplayImage.test.tsx",
+        "names": [
+          "<DetectionGridDisplayImage /> fused tile from several monitorings filters each box by its own monitoring with the empty detection first"
+        ]
+      }
+    ],
+    "notes": "Kept both tests that fail at the parent, both on assertions about which boxes each monitoring keeps."
+  }
+]
