@@ -174,6 +174,11 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Write', { file_path: join(root, 'node_modules/jest/index.js') }), true);
   assert.equal(await denied('Write', { file_path: join(root, 'common/node_modules/msw/index.js') }), true); // a workspace's
   assert.equal(await denied('Write', { file_path: join(root, '.git') }), true);
+  // The worktree stack runs these outside the sandbox, and git status cannot see them.
+  assert.equal(await denied('Write', { file_path: join(root, 'common/dist/index.js') }), true);
+  assert.equal(await denied('Edit', { file_path: join(root, 'routes/dist/a.js') }), true);
+  assert.equal(await denied('Read', { file_path: join(root, 'common/dist/index.js') }), false);
+  assert.equal(await denied('Write', { file_path: join(root, 'common/distx/a.js') }), false);
   assert.equal(await denied('Write', { file_path: '/tmp/x.test.ts' }), true);
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
@@ -208,6 +213,10 @@ test('confineTo denies a test run that is not bare, and no other command', async
     ['yarn jest', true],
     ['yarn workspace @matroid/routes test a.test.ts', true],
     ['npx jest matroid-web/src/a.test.tsx', true],
+    ['yarn jest -u', true],
+    ['yarn jest --coverage', true],
+    ['yarn jest ../../etc/x.test.ts', true],
+    ['yarn jest matroid-web/src/a-b+c.test.tsx', false],
     ['git log --oneline -8 -- matroid-web/src/a.tsx', false],
     ['grep -rn tool-tip matroid-web/src | head', false],
     [`node -p "require('antd/package.json').version"`, false],
