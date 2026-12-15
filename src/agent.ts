@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { ImplementerAgent } from './agents/implementer.ts';
@@ -187,6 +187,16 @@ function deviations(r: ImplementResult): string {
 }
 const list = (items: string[]) => items.map((i) => `- ${i}`).join('\n') || 'None.';
 
+// The triage-bot commit this process runs, read once at start so a later pull does not change it.
+function botSha(): string {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: import.meta.dirname, encoding: 'utf8' }).trim();
+  } catch {
+    return 'unknown';
+  }
+}
+const BOT_SHA = botSha();
+
 // The title and body of the draft PR for a fix that passed every check. Fixes # links it to the issue and closes the
 // issue on merge.
 export function prBody(r: ImplementResult, issue: { number: number; title: string }) {
@@ -201,8 +211,9 @@ ${list(r.checks)}
 ### Deviations from the plan
 ${deviations(r)}
 
-Opened by TriageBot from the fix plan on the issue. The Playwright results are what the agent reported; the bot only
-checked that the cases were walked after the last edit and that the bug's evidence no longer shows.`;
+Opened by TriageBot (kenneth-matroid/hackweek-triage-bot@${BOT_SHA}) from the fix plan on the issue. The Playwright
+results are what the agent reported; the bot only checked that the cases were walked after the last edit and that the
+bug's evidence no longer shows.`;
   // GitHub rejects a body over 65536 characters, and by then the branch is pushed.
   return { title, body: body.slice(0, 60000) };
 }

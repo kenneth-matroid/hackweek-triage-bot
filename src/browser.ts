@@ -19,6 +19,7 @@ export const BROWSER_TOOLS = [
   'select_option',
   'press_key',
   'hover',
+  'resize',
   'wait_for',
   'find',
   'take_screenshot',

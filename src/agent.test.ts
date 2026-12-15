@@ -103,6 +103,7 @@ test('prBody fixes the issue, lists the checks and deviations, and links nothing
     body.includes("### Checked by the bot\n- `matroid-web/src/a.test.ts`, which failed on the plan's commit, passes"),
   );
   assert.ok(body.includes('- Changes: also touched c.js Why: it has the same loop'));
+  assert.match(body, /Opened by TriageBot \(kenneth-matroid\/hackweek-triage-bot@[0-9a-f]{7,}\)/);
   assert.ok(body.includes('- Found by the bot: changed `matroid-web/src/c.js`, which the plan does not list'));
   assert.equal(
     prBody({ ...implemented, pr_title: ' ' }, { number: 5, title: 'Last row missing' }).title,
