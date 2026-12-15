@@ -1,0 +1,33 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a473f5552fd94c45222d718a7a76616ff21b393",
+  "prompts": {},
+  "sessions": {
+    "s_21954bd00a9f74": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7abb5e62-0af7-49dc-ae0d-3b93b0246fb1",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_984f0c642edd91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bda57fab-cf4a-4eae-bcc1-1fcc9851a89f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_e3ff3060717791": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "238f0ed5-f3e2-49a8-9da0-eacbb252e4bc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}

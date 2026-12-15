@@ -1,0 +1,29 @@
+test/python/detector/test_detector.py
+  s_240f892f394cd0::t_f9d9ed219ec251 978-984
+src/python/detector/detector.py
+  s_240f892f394cd0::t_f9d9ed219ec251 414,417,419,421-424
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "386aa6f9446e19de32f6385ad9a6258af87c27e0",
+  "prompts": {},
+  "sessions": {
+    "s_240f892f394cd0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eed025e4-aa1c-4839-a847-0e9d5a7c1c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    },
+    "s_317826c1ef86ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1a476a6-7c1d-4289-8fa5-c4b3aceca440",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
