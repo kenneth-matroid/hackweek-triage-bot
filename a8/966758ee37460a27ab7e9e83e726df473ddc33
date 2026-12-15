@@ -1,0 +1,25 @@
+matroid-web/src/legacy-components/frontend/helpers/__tests__/detection.test.ts
+  s_fb551aaa0e5002::t_0ee31538301053 142-182
+matroid-web/src/legacy-components/frontend/helpers/detection.ts
+  s_fb551aaa0e5002::t_8ecc312595d5c0 238-243,342
+matroid-web/src/legacy-components/frontend/helpers/monitoring_helpers.js
+  s_fb551aaa0e5002::t_61a0f31c96ffd2 45,58,76-77,97,100-107
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/DetectionGridMonitoringMenu.tsx
+  s_fb551aaa0e5002::t_752db982428c9b 177,196-202,249,316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8966758ee37460a27ab7e9e83e726df473ddc33",
+  "prompts": {},
+  "sessions": {
+    "s_fb551aaa0e5002": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bdb1cd1f-981b-4d65-9780-e7faec08c26f",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
