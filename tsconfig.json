@@ -9,5 +9,6 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "types": ["node"]
-  }
+  },
+  "exclude": ["node_modules", "eval/tests"]
 }
