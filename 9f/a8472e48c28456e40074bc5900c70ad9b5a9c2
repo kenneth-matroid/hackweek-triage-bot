@@ -1,0 +1,19 @@
+src/browser.ts
+  s_3c9f7ce6cebc4a::t_721b96425befd1 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9fa8472e48c28456e40074bc5900c70ad9b5a9c2",
+  "prompts": {},
+  "sessions": {
+    "s_3c9f7ce6cebc4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4eaaf66-985c-499f-aee3-1cf5228c5591",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
