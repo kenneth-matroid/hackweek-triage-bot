@@ -305,6 +305,8 @@ export const verdictSection = (browser: boolean) =>
 
 // The rules for an agent's browser on the worktree stack at url. The Implementer's prompt has them too.
 export const browserRules = (url: string, issue: number) => `  - Open only ${url}. Other origins are blocked.
+  - To classify or upload an image, use browser_file_upload with a media file from this worktree, such as
+    matroid-node/test/test-files/dog.jpg. Other files are blocked.
   - Work from browser_snapshot, not screenshots. Use browser_find on list pages instead of a full snapshot.
   - Take test data from the UI. Do not guess ids or URLs you have not seen on a page.
   - The stack shares its database with other people. Only look, or create new objects whose names start with
@@ -461,7 +463,7 @@ ${
           hooks: {
             PreToolUse: [
               { hooks: [confineTo(root)], onFailure: 'block' },
-              ...(browser ? [{ hooks: [confineBrowser(browser)], onFailure: 'block' as const }] : []),
+              ...(browser ? [{ hooks: [confineBrowser(browser, root)], onFailure: 'block' as const }] : []),
             ],
           },
           outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },

@@ -1,14 +1,14 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 import type { HookCallback, McpStdioServerConfig, PreToolUseHookInput } from '@anthropic-ai/claude-agent-sdk';
 import type { Logger } from 'winston';
 import { LOG_DIR, step } from './log.ts';
 import type { BrowserCall } from './types.ts';
 
-// The Playwright tools the agent may call. Left out: evaluate and run_code_unsafe (code in the page), file_upload
-// (reads the machine's files) and the recording and tracing tools (the trace holds the session cookie). The Implementer
-// also gets VIDEO_TOOLS.
+// The Playwright tools the agent may call. Left out: evaluate and run_code_unsafe (code in the page) and the recording
+// and tracing tools (the trace holds the session cookie). file_upload is in, limited by confineBrowser to media files in
+// the worktree. The Implementer also gets VIDEO_TOOLS.
 export const BROWSER_TOOLS = [
   'navigate',
   'navigate_back',
@@ -29,6 +29,7 @@ export const BROWSER_TOOLS = [
   'tabs',
   'close',
   'handle_dialog',
+  'file_upload',
 ].map((t) => `mcp__playwright__browser_${t}`);
 
 // The video tools, for the Implementer's video of its Playwright cases. A video holds only what the page shows.
@@ -147,13 +148,19 @@ const deny = (reason: string) => ({
 
 // Keeps the browser on the worktree stack. The browser runs in the MCP server, outside the Bash sandbox, so this
 // hook is what stops it opening another origin or a file:// URL. The origin must match exactly: a prefix would let
-// wt-triage-1 reach wt-triage-12. Any filename argument is denied, so the server writes only into its output dir.
-export function confineBrowser(origin: string, tools = BROWSER_TOOLS): HookCallback {
+// wt-triage-1 reach wt-triage-12. Any filename argument is denied, so the server writes only into its output dir. An
+// upload must be an image or video inside root, the worktree, after links are resolved, and outside node_modules and
+// .git, so the agent can classify a fixture but not send the machine's other files to the stack.
+export function confineBrowser(origin: string, root: string, tools = BROWSER_TOOLS): HookCallback {
   return async (hookInput) => {
     const { tool_name, tool_input } = hookInput as PreToolUseHookInput;
     if (!tool_name.startsWith('mcp__')) return {};
     if (!tools.includes(tool_name)) return deny(`${tool_name} is not allowed`);
-    const input = (tool_input ?? {}) as { url?: unknown; filename?: unknown };
+    const input = (tool_input ?? {}) as { url?: unknown; filename?: unknown; paths?: unknown };
+    if (tool_name.endsWith('browser_file_upload')) {
+      const paths = Array.isArray(input.paths) ? input.paths : [];
+      for (const p of paths) if (!(await isUploadable(root, p))) return deny(UPLOAD_RULE);
+    }
     if (input.filename !== undefined) return deny('leave out filename; output is saved for you');
     if (input.url !== undefined) {
       let ok = false;
@@ -164,6 +171,21 @@ export function confineBrowser(origin: string, tools = BROWSER_TOOLS): HookCallb
     }
     return {};
   };
+}
+
+const UPLOAD_RULE =
+  'upload only image or video files from this worktree, outside node_modules and .git, such as ' +
+  'matroid-node/test/test-files/dog.jpg';
+
+async function isUploadable(root: string, path: unknown): Promise<boolean> {
+  if (typeof path !== 'string' || !/\.(jpe?g|png|gif|webp|bmp|tiff?|mp4|mov|webm|avi|mkv)$/i.test(path)) return false;
+  try {
+    const rel = relative(await realpath(root), await realpath(resolve(root, path)));
+    const parts = rel.split(/[\\/]/);
+    return !rel.startsWith('..') && !isAbsolute(rel) && !parts.includes('node_modules') && !parts.includes('.git');
+  } catch {
+    return false;
+  }
 }
 
 // Playwright's words, in a failed hover or click, for an element that sits on top of the target.

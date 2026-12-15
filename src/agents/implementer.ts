@@ -523,7 +523,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
               ...(browser
                 ? [
                     {
-                      hooks: [confineBrowser(browser.origin, [...BROWSER_TOOLS, ...VIDEO_TOOLS])],
+                      hooks: [confineBrowser(browser.origin, root, [...BROWSER_TOOLS, ...VIDEO_TOOLS])],
                       onFailure: 'block' as const,
                     },
                   ]

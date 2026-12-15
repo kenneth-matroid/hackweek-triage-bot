@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { BROWSER_TOOLS, confineBrowser, verifyBrowserRepro } from './browser.ts';
 import type { BrowserCall } from './types.ts';
@@ -59,7 +62,7 @@ test('verifyBrowserRepro counts a hover or click that another element blocked', 
 });
 
 test('confineBrowser keeps the browser on the worktree origin', async () => {
-  const hook = confineBrowser(origin);
+  const hook = confineBrowser(origin, tmpdir());
   const decide = async (tool: string, input: object) => {
     const out = (await hook({ hook_event_name: 'PreToolUse', tool_name: tool, tool_input: input } as never, undefined, {
       signal: new AbortController().signal,
@@ -78,5 +81,37 @@ test('confineBrowser keeps the browser on the worktree origin', async () => {
   assert.equal(await decide('mcp__playwright__browser_evaluate', { function: '() => 1' }), 'deny');
   assert.equal(await decide('mcp__other__thing', {}), 'deny');
   assert.equal(await decide('Read', { file_path: '/etc/passwd' }), 'allow'); // confineTo's job
-  assert.ok(!BROWSER_TOOLS.some((t) => /evaluate|run_code|file_upload|tracing|video/.test(t)));
+  assert.ok(!BROWSER_TOOLS.some((t) => /evaluate|run_code|tracing|video/.test(t)));
+});
+
+test('confineBrowser uploads only media files inside the worktree', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'wt-'));
+  const outside = await mkdtemp(join(tmpdir(), 'out-'));
+  await mkdir(join(root, 'test-files'));
+  await mkdir(join(root, 'node_modules'));
+  for (const f of ['test-files/dog.jpg', 'test-files/notes.txt', 'node_modules/x.png'])
+    await writeFile(join(root, f), '');
+  await writeFile(join(outside, 'secret.png'), '');
+  await symlink(join(outside, 'secret.png'), join(root, 'test-files/link.png'));
+  const hook = confineBrowser(origin, root);
+  const upload = async (paths: unknown) => {
+    const out = (await hook(
+      {
+        hook_event_name: 'PreToolUse',
+        tool_name: 'mcp__playwright__browser_file_upload',
+        tool_input: { paths },
+      } as never,
+      undefined,
+      { signal: new AbortController().signal },
+    )) as { hookSpecificOutput?: { permissionDecision?: string } };
+    return out.hookSpecificOutput?.permissionDecision ?? 'allow';
+  };
+  assert.equal(await upload([join(root, 'test-files/dog.jpg')]), 'allow');
+  assert.equal(await upload(['test-files/dog.jpg']), 'allow');
+  assert.equal(await upload([]), 'allow'); // cancels the file chooser
+  assert.equal(await upload([join(root, 'test-files/notes.txt')]), 'deny');
+  assert.equal(await upload([join(root, 'node_modules/x.png')]), 'deny');
+  assert.equal(await upload([join(outside, 'secret.png')]), 'deny');
+  assert.equal(await upload([join(root, 'test-files/link.png')]), 'deny');
+  assert.equal(await upload([join(root, 'test-files/dog.jpg'), '/etc/passwd']), 'deny');
 });
