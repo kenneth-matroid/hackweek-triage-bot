@@ -1,0 +1,21 @@
+eval/README.md
+  s_d1fc4c4c6ccbcd::t_848afe291fff86 57-58
+eval/cases.json
+  s_d1fc4c4c6ccbcd::t_d3b84f08991e89 13,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9604d00f1ba17790ad44ce70e230f8d283c99c0a",
+  "prompts": {},
+  "sessions": {
+    "s_d1fc4c4c6ccbcd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe2d2d71-95b3-44f9-82ef-651e81dc9a71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
