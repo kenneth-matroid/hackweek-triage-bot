@@ -46,7 +46,7 @@ test('isFrontendPath and isReproPath', () => {
 
 test('verifyRepro only counts a test that failed in a test', () => {
   const jest = (output: string, isError = true): Run[] => [
-    { command: 'yarn jest matroid-web/src/a.test.ts', output, isError },
+    { command: 'yarn jest --forceExit matroid-web/src/a.test.ts', output, isError },
   ];
   assert.equal(verifyRepro(jest('Tests:       1 failed, 1 total'), 'matroid-web/src/a.test.ts').verified, true);
   assert.equal(
@@ -89,7 +89,7 @@ test('verifyRepro only counts a test that failed in a test', () => {
     [
       [
         {
-          command: 'timeout 300 yarn jest matroid-web/src/a.test.ts 2>&1 | tail -40',
+          command: 'timeout 300 yarn jest --forceExit matroid-web/src/a.test.ts 2>&1 | tail -40',
           output: 'Tests: 1 failed',
           isError: true,
         },
@@ -98,7 +98,13 @@ test('verifyRepro only counts a test that failed in a test', () => {
       /no bare test command run/,
     ],
     [
-      [{ command: 'cd matroid-web && yarn jest matroid-web/src/a.test.ts', output: 'Tests: 1 failed', isError: true }],
+      [
+        {
+          command: 'cd matroid-web && yarn jest --forceExit matroid-web/src/a.test.ts',
+          output: 'Tests: 1 failed',
+          isError: true,
+        },
+      ],
       'matroid-web/src/a.test.ts',
       /no bare test command run/,
     ],
@@ -182,7 +188,7 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Write', { file_path: '/tmp/x.test.ts' }), true);
   assert.equal(await denied('Write', { file_path: join(root, 'link/x') }), true); // through a link to /etc/hostname
   assert.equal(await denied('Read', { file_path: join(root, 'missing.js') }), false);
-  assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
+  assert.equal(await denied('Bash', { command: 'yarn jest --forceExit a.test.ts' }), false);
 });
 
 test('confineTo denies git and a test run that is not bare, and no other command', async () => {
@@ -199,30 +205,32 @@ test('confineTo denies git and a test run that is not bare, and no other command
       : false;
   };
   const table: [string, boolean][] = [
-    ['yarn jest matroid-web/src/a/__tests__/A.test.tsx', false],
+    ['yarn jest --forceExit matroid-web/src/a/__tests__/A.test.tsx', false],
+    // jest can hang at exit after its tests pass, so a run counts only with --forceExit.
+    ['yarn jest matroid-web/src/a/__tests__/A.test.tsx', true],
     ['yarn workspace @matroid/common test src/a.test.ts', false],
     ['yarn test-controller-one-ts routes/src/a.test.ts', false],
-    ['  yarn jest matroid-web/src/a.test.tsx  ', false],
-    ['yarn jest matroid-web/src/a.test.tsx 2>&1 | tail -30', true],
-    ['yarn jest matroid-web/src/a.test.tsx > out.txt', true],
-    ['timeout 60 yarn jest matroid-web/src/a.test.tsx', true],
-    ['cd matroid-web && yarn jest src/a.test.tsx', true],
-    ['yarn jest a.test.tsx; rm -rf x', true],
-    ['yarn jest a.test.tsx b.test.tsx', true],
-    ['yarn jest a.test.tsx --testNamePattern x', true],
+    ['  yarn jest --forceExit matroid-web/src/a.test.tsx  ', false],
+    ['yarn jest --forceExit matroid-web/src/a.test.tsx 2>&1 | tail -30', true],
+    ['yarn jest --forceExit matroid-web/src/a.test.tsx > out.txt', true],
+    ['timeout 60 yarn jest --forceExit matroid-web/src/a.test.tsx', true],
+    ['cd matroid-web && yarn jest --forceExit src/a.test.tsx', true],
+    ['yarn jest --forceExit a.test.tsx; rm -rf x', true],
+    ['yarn jest --forceExit a.test.tsx b.test.tsx', true],
+    ['yarn jest --forceExit a.test.tsx --testNamePattern x', true],
     ['yarn jest', true],
     ['yarn workspace @matroid/routes test a.test.ts', true],
     ['npx jest matroid-web/src/a.test.tsx', true],
-    ['yarn jest -u', true],
-    ['yarn jest --coverage', true],
-    ['yarn jest ../../etc/x.test.ts', true],
-    ['yarn jest matroid-web/src/a-b+c.test.tsx', false],
+    ['yarn jest --forceExit -u', true],
+    ['yarn jest --forceExit --coverage', true],
+    ['yarn jest --forceExit ../../etc/x.test.ts', true],
+    ['yarn jest --forceExit matroid-web/src/a-b+c.test.tsx', false],
     ['git log --oneline -8 -- matroid-web/src/a.tsx', true],
     ['git log -1', true],
     ['git show HEAD', true],
     ['cd matroid-web && git log', true],
     ['find . -name "*.tsx" -not -path "./.git/*"', true],
-    ['yarn jest matroid-web/src/git/a.test.tsx', false],
+    ['yarn jest --forceExit matroid-web/src/git/a.test.tsx', false],
     ['grep -rn digit .github .gitignore', false],
     ['grep -rn tool-tip matroid-web/src | head', false],
     [`node -p "require('antd/package.json').version"`, false],

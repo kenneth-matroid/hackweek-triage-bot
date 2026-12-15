@@ -27,7 +27,7 @@ const plan: Plan = {
   cases: ['Last row shows'],
 };
 const jest = (path: string, ok: boolean, at: number, output?: string): At<Run> => ({
-  command: `yarn jest ${path}`,
+  command: `yarn jest --forceExit ${path}`,
   isError: !ok,
   output: output ?? (ok ? 'Tests:       2 passed, 2 total' : 'Tests:       1 failed, 1 total'),
   at,
@@ -59,7 +59,7 @@ test('verifyFix: a changed repro test fails, whatever its runs say', () => {
 test('verifyFix: a wrapped run, a setup failure or a run with no passing test does not count', () => {
   const e = [edit('matroid-web/src/a.js', 1)];
   for (const r of [
-    { ...jest(plan.reproTest as string, true, 2), command: `yarn jest ${plan.reproTest} | tail` },
+    { ...jest(plan.reproTest as string, true, 2), command: `yarn jest --forceExit ${plan.reproTest} | tail` },
     jest(plan.reproTest as string, true, 2, 'Test suite failed to run'),
     jest(plan.reproTest as string, true, 2, 'No tests found'),
   ])

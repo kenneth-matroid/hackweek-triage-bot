@@ -28,7 +28,7 @@ const TIMEOUT_MS = 30 * 60_000;
 
 // The only commands the agent may run. Each takes the test file to run.
 export const TEST_COMMANDS = [
-  'yarn jest',
+  'yarn jest --forceExit',
   'yarn workspace @matroid/common test',
   'yarn workspace @matroid/lib test',
   'yarn workspace @matroid/models test',
@@ -204,9 +204,9 @@ export const BARE_TEST = new RegExp(
 // A command that runs tests, or mentions a runner. A plain grep for "jest" is caught too; the Grep tool covers that.
 const RUNS_TESTS = /\bjest\b|\bmocha\b|\btest-controller|\byarn( workspace \S+)? test\b/;
 const NOT_BARE =
-  'Run a test as one of these commands with one test path and nothing else: `yarn jest <path>`, ' +
+  'Run a test as one of these commands with one test path and nothing else: `yarn jest --forceExit <path>`, ' +
   '`yarn workspace @matroid/<common|lib|models> test <path>`, `yarn test-controller-one-ts <path>`. No pipe, ' +
-  'redirect, cd, timeout, flag or second command. The bot reads the exit status of that exact command and ignores ' +
+  'redirect, cd, timeout, other flag or second command. The bot reads the exit status of that exact command and ignores ' +
   'any other run.';
 // git, or a path into .git. The sandbox mounts the main repo's .git for a worktree, refs writable, so git would show
 // every branch's history, later fixes included, and could move the main repo's branches.
@@ -346,7 +346,7 @@ ${verdictSection(!!browser)}
 
   To reproduce with a unit test, when the bug is in code a test can reach, write one new test file with the Write
   tool, next to the code it tests (for routes/src, under test/controller/), and run only that file with one of these commands, passing the path:
-  - matroid-web/src: yarn jest <path from the repository root>
+  - matroid-web/src: yarn jest --forceExit <path from the repository root>
   - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
   - routes/src: yarn test-controller-one-ts <path from the repository root>
   Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
