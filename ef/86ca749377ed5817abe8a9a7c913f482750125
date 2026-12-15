@@ -1,0 +1,19 @@
+test/integration/serving/test_serving_inference.py
+  s_240f892f394cd0::t_a5be19275348d8 4365-4394,4404
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef86ca749377ed5817abe8a9a7c913f482750125",
+  "prompts": {},
+  "sessions": {
+    "s_240f892f394cd0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eed025e4-aa1c-4839-a847-0e9d5a7c1c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
