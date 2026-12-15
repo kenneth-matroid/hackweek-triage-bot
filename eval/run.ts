@@ -11,6 +11,7 @@ import { type GitHub, handleIssue, updateClone, writesOff } from '../src/github.
 import { issueLogger, LOG_DIR } from '../src/log.ts';
 import type { ImplementFn, TriageFn, WorktreeFn } from '../src/types.ts';
 import { prepareDeps, worktrees } from '../src/worktree.ts';
+import { type Case, type Grade, grade, jest, leakScan, statuses } from './grade.ts';
 
 // Set in the package.json script, so nothing read at import time sees them unset.
 if (!writesOff() || process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY !== '1') {
@@ -23,20 +24,6 @@ if (!token) {
   process.exit(1);
 }
 
-type Case = {
-  issueNumber: number;
-  issueTitle: string;
-  fixPr: number;
-  parentCommit: string;
-  fixCommit: string;
-  tests: { file: string; names: string[] }[];
-  notes: string;
-};
-type JestJson = {
-  testResults: { name: string; assertionResults: { fullName: string; status: string }[] }[];
-};
-type Leak = { gitRan: string[]; gitDenied: number; hits: string[] };
-type Grade = { pass: boolean; leak: Leak; failedKept: string[]; regressions: string[] };
 type Run = {
   issue: number;
   repeat: number;
@@ -53,6 +40,11 @@ const opts = { maxBuffer: 256 * 1024 * 1024 };
 const EVAL_DIR = import.meta.dirname;
 // Its own clone, so the live bot's reset of CLONE_DIR every five minutes cannot move the parent checkout.
 const EVAL_CLONE = join(tmpdir(), 'triage-bot', 'eval', 'matroid');
+// The agent's sandbox mounts /tmp/claude-<uid> writable, so a clone there could be changed through its hardlinks.
+if (EVAL_CLONE.startsWith('/tmp/claude-')) {
+  console.error(`TMPDIR puts the eval clone at ${EVAL_CLONE}, which the agent can write. Unset TMPDIR.`);
+  process.exit(1);
+}
 const MAIN_REPO = process.env.MATROID_MAIN_REPO ?? join(homedir(), 'matroid');
 // Before 2026-11-19 worktree-compose.sh writes no traefik route; step zero showed these three are enough.
 const STACK_FILES = [
@@ -60,7 +52,6 @@ const STACK_FILES = [
   'docker-compose.worktree.yaml',
   'scripts/in_a_box/traefik/worktree.yml.tmpl',
 ];
-const SUITE_TIMEOUT_MS = 10 * 60_000;
 
 const cases: Case[] = JSON.parse(await readFile(join(EVAL_DIR, 'cases.json'), 'utf8'));
 const [only, repeatsArg] = process.argv.slice(2);
@@ -86,20 +77,6 @@ const overlay = async (dir: string) => {
   }
 };
 
-// Runs jest in dir with --json and returns the output file's content. The exit code is ignored: jest exits non-zero for
-// a failing test, and the run's own timeout ends a hang.
-async function jest(dir: string, out: string, args: string[]): Promise<JestJson> {
-  await run('yarn', ['jest', ...args, '--forceExit', '--json', `--outputFile=${out}`], {
-    ...opts,
-    cwd: dir,
-    timeout: SUITE_TIMEOUT_MS,
-  }).catch(() => {});
-  if (!existsSync(out)) throw new Error(`jest ${args.join(' ') || 'suite'} wrote no results in ${dir}`);
-  return JSON.parse(await readFile(out, 'utf8'));
-}
-const statuses = (j: JestJson) =>
-  new Map(j.testResults.flatMap((f) => f.assertionResults.map((a) => [`${f.name}::${a.fullName}`, a.status])));
-
 // Session files the SDK wrote for this worktree since started.
 async function sessionFiles(wtDir: string, started: number) {
   const dir = join(homedir(), '.claude', 'projects', wtDir.replace(/[/.]/g, '-'));
@@ -108,59 +85,6 @@ async function sessionFiles(wtDir: string, started: number) {
   const fresh = [];
   for (const f of files) if ((await stat(f)).mtimeMs >= started) fresh.push(f);
   return fresh;
-}
-
-// Every Bash command that ran git, every one the hook denied, and any mention of the fix in the session.
-async function leakScan(files: string[], c: Case): Promise<Leak> {
-  const leak: Leak = { gitRan: [], gitDenied: 0, hits: [] };
-  const needles = [c.fixCommit.slice(0, 7), `#${c.fixPr}`, `pull/${c.fixPr}`];
-  const commands = new Map<string, string>();
-  for (const f of files) {
-    const text = await readFile(f, 'utf8');
-    for (const n of needles) if (text.includes(n)) leak.hits.push(n);
-    for (const line of text.split('\n').filter(Boolean)) {
-      const content = JSON.parse(line).message?.content;
-      if (!Array.isArray(content)) continue;
-      for (const b of content) {
-        if (b.type === 'tool_use' && b.name === 'Bash' && /\bgit\b/.test(b.input?.command ?? ''))
-          commands.set(b.id, b.input.command);
-        if (b.type !== 'tool_result' || !commands.has(b.tool_use_id)) continue;
-        const out = typeof b.content === 'string' ? b.content : JSON.stringify(b.content);
-        if (out.startsWith('PreToolUse:Bash hook error')) leak.gitDenied++;
-        else leak.gitRan.push(commands.get(b.tool_use_id) ?? '');
-      }
-    }
-  }
-  return leak;
-}
-
-// The kept historical tests must pass, and no test that passes at the parent may fail in the worktree. A test that
-// fails only in the worktree is run again alone once, since some matroid-web tests time out under load.
-async function grade(c: Case, wtDir: string, runDir: string, baseline: Map<string, string>, leak: Leak) {
-  for (const t of c.tests) {
-    await mkdir(join(wtDir, t.file, '..'), { recursive: true });
-    await cp(join(EVAL_DIR, 'tests', String(c.issueNumber), t.file), join(wtDir, t.file));
-  }
-  const kept = statuses(
-    await jest(
-      wtDir,
-      join(runDir, 'historical.json'),
-      c.tests.map((t) => t.file),
-    ),
-  );
-  const failedKept = c.tests.flatMap((t) =>
-    t.names.filter((n) => kept.get(`${join(wtDir, t.file)}::${n}`) !== 'passed').map((n) => `${t.file}: ${n}`),
-  );
-  const suite = statuses(await jest(wtDir, join(runDir, 'suite.json'), []));
-  const atParent = (key: string) => baseline.get(key.replace(wtDir, EVAL_CLONE));
-  const suspects = [...suite].filter(([k, s]) => s === 'failed' && atParent(k) === 'passed').map(([k]) => k);
-  const regressions: string[] = [];
-  for (const file of new Set(suspects.map((k) => k.split('::')[0]))) {
-    const again = statuses(await jest(wtDir, join(runDir, 'rerun.json'), [file]));
-    regressions.push(...suspects.filter((k) => k.startsWith(`${file}::`) && again.get(k) === 'failed'));
-  }
-  const pass = !failedKept.length && !regressions.length && !leak.gitRan.length && !leak.hits.length;
-  return { pass, leak, failedKept, regressions: regressions.map((k) => k.replace(`${wtDir}/`, '')) };
 }
 
 const usageLines = async (runDir: string, issue: number) => {
@@ -198,18 +122,20 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
         return { ...wt, remove: async () => {} };
       };
       const t0 = Date.now();
-      const end = await handleIssue(
-        octokit,
-        agent(TO_TRIAGE),
-        agent(VERIFIED),
-        implementFn,
-        worktreeFn,
-        { issue, sha: c.parentCommit },
-        (n) => issueLogger(n, runDir),
-      );
-      const result: Run = { issue: c.issueNumber, repeat, tries, end, ms: Date.now() - t0, usage: [] };
-      result.usage = await usageLines(runDir, c.issueNumber);
+      let result: Run;
+      // A throw still takes the worktree and its stack down, and ends the eval.
       try {
+        const end = await handleIssue(
+          octokit,
+          agent(TO_TRIAGE),
+          agent(VERIFIED),
+          implementFn,
+          worktreeFn,
+          { issue, sha: c.parentCommit },
+          (n) => issueLogger(n, runDir),
+        );
+        result = { issue: c.issueNumber, repeat, tries, end, ms: Date.now() - t0, usage: [] };
+        result.usage = await usageLines(runDir, c.issueNumber);
         if (wt) {
           const files = await sessionFiles(wt.dir, t0);
           await mkdir(join(runDir, 'sessions'), { recursive: true });
@@ -220,8 +146,11 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
           await writeFile(join(runDir, 'head.txt'), `${head}\n`);
           if (end === PR_OPENED) {
             const leak = await leakScan(files, c);
-            result.grade = await grade(c, wt.dir, runDir, baseline, leak).catch((err: Error) => {
-              result.gradeError = err.message;
+            const testsDir = join(EVAL_DIR, 'tests');
+            const g = { c, wtDir: wt.dir, runDir, baseline, baseRoot: EVAL_CLONE, testsDir, leak };
+            const r = result;
+            r.grade = await grade(g).catch((err: Error) => {
+              r.gradeError = err.message;
               return undefined;
             });
           }
@@ -231,7 +160,7 @@ for (const c of cases.filter((c) => !only || c.issueNumber === Number(only))) {
       }
       await writeFile(join(runDir, 'result.json'), JSON.stringify(result, null, 2));
       console.log(JSON.stringify(result));
-      if (end !== ERROR || tries === 3) {
+      if (result.end !== ERROR || tries === 3) {
         runs.push(result);
         break;
       }
