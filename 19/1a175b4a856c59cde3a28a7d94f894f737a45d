@@ -1,0 +1,19 @@
+src/python/detector/detector.py
+  s_240f892f394cd0::t_7243a7e2d0454f 65-80,393-395,424
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "191a175b4a856c59cde3a28a7d94f894f737a45d",
+  "prompts": {},
+  "sessions": {
+    "s_240f892f394cd0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eed025e4-aa1c-4839-a847-0e9d5a7c1c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
