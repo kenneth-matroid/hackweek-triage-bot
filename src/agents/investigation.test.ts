@@ -185,7 +185,7 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Bash', { command: 'yarn jest a.test.ts' }), false);
 });
 
-test('confineTo denies a test run that is not bare, and no other command', async () => {
+test('confineTo denies git and a test run that is not bare, and no other command', async () => {
   const root = await mkdtemp(join(tmpdir(), 'confine-'));
   const hook = confineTo(root);
   const signal = new AbortController().signal;
@@ -217,7 +217,13 @@ test('confineTo denies a test run that is not bare, and no other command', async
     ['yarn jest --coverage', true],
     ['yarn jest ../../etc/x.test.ts', true],
     ['yarn jest matroid-web/src/a-b+c.test.tsx', false],
-    ['git log --oneline -8 -- matroid-web/src/a.tsx', false],
+    ['git log --oneline -8 -- matroid-web/src/a.tsx', true],
+    ['git log -1', true],
+    ['git show HEAD', true],
+    ['cd matroid-web && git log', true],
+    ['find . -name "*.tsx" -not -path "./.git/*"', true],
+    ['yarn jest matroid-web/src/git/a.test.tsx', false],
+    ['grep -rn digit .github .gitignore', false],
     ['grep -rn tool-tip matroid-web/src | head', false],
     [`node -p "require('antd/package.json').version"`, false],
   ];
