@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridMonitoringMenu.triage20903.test.tsx
+  s_bdc232eaa1991f::t_794e6bb9b8594f 1-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35f208d763fb668e4630dddea6c87c31c72bc08c",
+  "prompts": {},
+  "sessions": {
+    "s_bdc232eaa1991f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4b062ed7-9883-4a27-a4f6-148610302418",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
