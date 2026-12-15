@@ -57,7 +57,9 @@ const cases: Case[] = JSON.parse(await readFile(join(EVAL_DIR, 'cases.json'), 'u
 const [only, repeatsArg] = process.argv.slice(2);
 const repeats = Number(repeatsArg ?? 3);
 const date = new Date().toISOString().slice(0, 10);
-const evalLogs = join(LOG_DIR, 'eval', date);
+// Each invocation gets its own folder, so a second run on the same day does not append to the first one's logs.
+let evalLogs = join(LOG_DIR, 'eval', date);
+for (let n = 2; existsSync(evalLogs); n++) evalLogs = join(LOG_DIR, 'eval', `${date}-${n}`);
 const { Octokit } = await import('octokit');
 const real = new Octokit({ auth: token });
 // No comments: paginate is only used for them in handleIssue. Media still works, since it reads the issue itself.

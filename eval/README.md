@@ -26,7 +26,7 @@ spends model tokens. A run that ends in Error is run again, at most twice.
 
 ## What a result means
 
-Logs go to `logs/eval/<date>/<issue>/run<k>-try<n>/`: the issue log, the SDK session files, the worktree's diff from
+Logs go to `logs/eval/<date>[-n]/<issue>/run<k>-try<n>/`, a new folder for each invocation: the issue log, the SDK session files, the worktree's diff from
 the parent and `result.json`. The report goes to `reports/eval-report-<date>.md` and is committed.
 
 A run passes when:
