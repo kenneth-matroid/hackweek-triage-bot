@@ -208,9 +208,11 @@ const NOT_BARE =
   '`yarn workspace @matroid/<common|lib|models> test <path>`, `yarn test-controller-one-ts <path>`. No pipe, ' +
   'redirect, cd, timeout, other flag or second command. The bot reads the exit status of that exact command and ignores ' +
   'any other run.';
-// git, or a path into .git. The sandbox mounts the main repo's .git for a worktree, refs writable, so git would show
-// every branch's history, later fixes included, and could move the main repo's branches.
+// git, or a path into .git. The sandbox mounts the main repo's .git for a worktree, so git shows every branch's
+// history. The live bot wants git log and blame; the eval sets DENY_GIT=1, since later branches hold the fixes. Read on
+// each call so tests can set it.
 const GIT = /\bgit\b/;
+const denyGit = () => ['1', 'true'].includes(process.env.DENY_GIT ?? '');
 const NO_GIT =
   'git is not available: work from the code at this commit with Read, Grep and Glob. Do not run git or name .git in a ' +
   'command, not even to exclude it from a search.';
@@ -219,7 +221,7 @@ const NO_GIT =
 // any depth, whose files are hardlinks into the clone, into .git or into STACK_DIST. With canWrite, a Write or Edit must
 // also pass it, given the path relative to the worktree root. allowedTools alone approves every path. The sandbox
 // approves any Bash command (autoAllowBashIfSandboxed); this denies only a test run that is not bare (BARE_TEST),
-// which the bot would throw away, and git. The git deny stops casual use, not a determined script.
+// which the bot would throw away, and with DENY_GIT on, git. That stops casual use, not a script.
 export function confineTo(root: string, canWrite?: (path: string) => boolean): HookCallback {
   const deny = (reason: string) => ({
     hookSpecificOutput: {
@@ -236,7 +238,7 @@ export function confineTo(root: string, canWrite?: (path: string) => boolean): H
     if (tool_name === 'Bash') {
       const command = String((tool_input as { command?: unknown } | undefined)?.command ?? '').trim();
       if (BARE_TEST.test(command)) return {};
-      if (GIT.test(command)) return deny(NO_GIT);
+      if (denyGit() && GIT.test(command)) return deny(NO_GIT);
       return RUNS_TESTS.test(command) ? deny(NOT_BARE) : {};
     }
     const input = (tool_input ?? {}) as { file_path?: unknown; path?: unknown; glob?: unknown; pattern?: unknown };

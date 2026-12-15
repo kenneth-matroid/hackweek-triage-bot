@@ -14,8 +14,8 @@ import { prepareDeps, worktrees } from '../src/worktree.ts';
 import { type Case, type Grade, grade, jest, leakScan, statuses } from './grade.ts';
 
 // Set in the package.json script, so nothing read at import time sees them unset.
-if (!writesOff() || process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY !== '1') {
-  console.error('Run with yarn eval: it needs NO_WRITES=1 and CLAUDE_CODE_DISABLE_AUTO_MEMORY=1');
+if (!writesOff() || process.env.DENY_GIT !== '1' || process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY !== '1') {
+  console.error('Run with yarn eval: it needs NO_WRITES=1, DENY_GIT=1 and CLAUDE_CODE_DISABLE_AUTO_MEMORY=1');
   process.exit(1);
 }
 const token = process.env.GITHUB_PAT;

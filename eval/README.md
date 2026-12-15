@@ -9,7 +9,8 @@ before its fix, and grades every run that ends in PR Opened with the tests from 
     GITHUB_PAT=... yarn eval              # every case, 3 repeats each
     GITHUB_PAT=... yarn eval 20903 1      # one case, once
 
-The script sets `NO_WRITES=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`, and the runner refuses to start without them.
+The script sets `NO_WRITES=1`, `DENY_GIT=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`, and the runner refuses to start
+without them. `DENY_GIT` makes `confineTo` deny git, since `~/matroid`'s history holds the fixes.
 Nothing is written to GitHub: no label, comment, push or PR. The token only reads the issue and its media. The agent
 sees the issue body and media, never its comments.
 
@@ -36,8 +37,8 @@ A run passes when:
   again alone once, since some time out under load),
 - and the leak scan finds nothing.
 
-The leak scan reads the session files. A git command that ran makes the run invalid. `confineTo` denies git, so a
-denied one is only counted. A mention of the fix commit or its PR number marks the run for a look by hand. The git
+The leak scan reads the session files. A git command that ran makes the run invalid. With `DENY_GIT` on, `confineTo`
+denies git, so a denied one is only counted. A mention of the fix commit or its PR number marks the run for a look by hand. The git
 deny stops casual use, not a determined script: a test the agent writes can still shell out to git.
 
 A correct fix with a different shape can fail a historical test. Read each failed grade before counting it, and add

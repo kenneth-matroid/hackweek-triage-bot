@@ -191,19 +191,20 @@ test('confineTo keeps tools inside the worktree and out of node_modules', async 
   assert.equal(await denied('Bash', { command: 'yarn jest --forceExit a.test.ts' }), false);
 });
 
-test('confineTo denies git and a test run that is not bare, and no other command', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'confine-'));
-  const hook = confineTo(root);
-  const signal = new AbortController().signal;
-  const denied = async (command: string) => {
-    const tool_input = { command };
-    const out = await hook({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input } as never, undefined, {
-      signal,
-    });
-    return 'hookSpecificOutput' in out && out.hookSpecificOutput?.hookEventName === 'PreToolUse'
-      ? out.hookSpecificOutput.permissionDecision === 'deny'
-      : false;
-  };
+// Whether confineTo, for a fresh worktree, denies a Bash command.
+async function bashDenied(command: string) {
+  const hook = confineTo(await mkdtemp(join(tmpdir(), 'confine-')));
+  const tool_input = { command };
+  const out = await hook({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input } as never, undefined, {
+    signal: new AbortController().signal,
+  });
+  return 'hookSpecificOutput' in out && out.hookSpecificOutput?.hookEventName === 'PreToolUse'
+    ? out.hookSpecificOutput.permissionDecision === 'deny'
+    : false;
+}
+
+test('with DENY_GIT, confineTo denies git and a test run that is not bare, and no other command', async () => {
+  process.env.DENY_GIT = '1';
   const table: [string, boolean][] = [
     ['yarn jest --forceExit matroid-web/src/a/__tests__/A.test.tsx', false],
     // jest can hang at exit after its tests pass, so a run counts only with --forceExit.
@@ -235,7 +236,17 @@ test('confineTo denies git and a test run that is not bare, and no other command
     ['grep -rn tool-tip matroid-web/src | head', false],
     [`node -p "require('antd/package.json').version"`, false],
   ];
-  for (const [command, deny] of table) assert.equal(await denied(command), deny, command);
+  try {
+    for (const [command, deny] of table) assert.equal(await bashDenied(command), deny, command);
+  } finally {
+    delete process.env.DENY_GIT;
+  }
+});
+
+test('without DENY_GIT, confineTo lets the agent read git history', async () => {
+  assert.equal(await bashDenied('git log --oneline -8 -- matroid-web/src/a.tsx'), false);
+  assert.equal(await bashDenied('git blame -L 10,20 matroid-web/src/a.tsx'), false);
+  assert.equal(await bashDenied('yarn jest matroid-web/src/a.test.tsx | tail'), true);
 });
 
 test('agentEnv passes only the allowlisted variables', () => {
