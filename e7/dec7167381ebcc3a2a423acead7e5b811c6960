@@ -1,0 +1,14 @@
+public/styles/site/streams_page/_stream_viewer.scss
+  h_1155c4d52f4430 746
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e7dec7167381ebcc3a2a423acead7e5b811c6960",
+  "prompts": {},
+  "humans": {
+    "h_1155c4d52f4430": {
+      "author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
