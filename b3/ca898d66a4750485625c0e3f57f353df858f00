@@ -1,0 +1,27 @@
+.gitignore
+  s_89febbf7db6598::t_69c01638b560d0 5
+CLAUDE.md
+  s_89febbf7db6598::t_6d0f0d845f4911 19
+eval/README.md
+  s_89febbf7db6598::t_53816ae3844f9d 33
+eval/run.ts
+  s_89febbf7db6598::t_dddc48418f0651 42
+src/index.ts
+  s_89febbf7db6598::t_bd46e4411b1b33 8,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b3ca898d66a4750485625c0e3f57f353df858f00",
+  "prompts": {},
+  "sessions": {
+    "s_89febbf7db6598": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d81efeb5-60fe-44e1-8ffa-4f79c43d9d83",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
