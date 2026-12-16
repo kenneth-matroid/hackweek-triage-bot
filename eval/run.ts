@@ -39,7 +39,7 @@ type Run = {
 const run = promisify(execFile);
 const opts = { maxBuffer: 256 * 1024 * 1024 };
 const EVAL_DIR = import.meta.dirname;
-// Its own clone, so the live bot's reset of CLONE_DIR every five minutes cannot move the parent checkout.
+// Its own clone, so the live bot's reset of CLONE_DIR every minute cannot move the parent checkout.
 const EVAL_CLONE = join(tmpdir(), 'triage-bot', 'eval', 'matroid');
 // The agent's sandbox mounts /tmp/claude-<uid> writable, so a clone there could be changed through its hardlinks.
 if (EVAL_CLONE.startsWith('/tmp/claude-')) {
