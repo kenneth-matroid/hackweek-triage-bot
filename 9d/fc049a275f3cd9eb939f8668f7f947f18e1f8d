@@ -1,0 +1,27 @@
+eval/README.md
+  s_d1fc4c4c6ccbcd::t_2e4b5b05e9d24d 25-27,38-40,47-48
+eval/grade.ts
+  s_d1fc4c4c6ccbcd::t_e43179d63904fe 37-38,40-45,102-103
+eval/reports/eval-report-2026-12-15-2.md
+  s_d1fc4c4c6ccbcd::t_dc10fc17a18090 1-22
+eval/reports/eval-report-2026-12-15.md
+  s_d1fc4c4c6ccbcd::t_8dff2702352930 1-22
+eval/run.ts
+  s_d1fc4c4c6ccbcd::t_05b1863abcc851 9,36,102-115,129-130,140,179-183,187,196-209,243-249,255-257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9dfc049a275f3cd9eb939f8668f7f947f18e1f8d",
+  "prompts": {},
+  "sessions": {
+    "s_d1fc4c4c6ccbcd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe2d2d71-95b3-44f9-82ef-651e81dc9a71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

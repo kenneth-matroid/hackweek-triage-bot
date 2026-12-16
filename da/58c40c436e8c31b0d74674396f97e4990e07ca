@@ -1,0 +1,23 @@
+CLAUDE.md
+  s_d1fc4c4c6ccbcd::t_da2a4e83411cd1 19
+src/worktree.test.ts
+  s_d1fc4c4c6ccbcd::t_74a5aef1677123 1-20
+src/worktree.ts
+  s_d1fc4c4c6ccbcd::t_4e23bc4a60569c 30-38,51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da58c40c436e8c31b0d74674396f97e4990e07ca",
+  "prompts": {},
+  "sessions": {
+    "s_d1fc4c4c6ccbcd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe2d2d71-95b3-44f9-82ef-651e81dc9a71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
