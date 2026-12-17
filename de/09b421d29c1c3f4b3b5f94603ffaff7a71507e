@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplayImageFusedTriage.test.tsx
+  s_3bac1b6ef0e15c::t_97affd3a2130a8 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de09b421d29c1c3f4b3b5f94603ffaff7a71507e",
+  "prompts": {},
+  "sessions": {
+    "s_3bac1b6ef0e15c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "279c15f1-c5eb-4a92-95fe-13b1b321c55c",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

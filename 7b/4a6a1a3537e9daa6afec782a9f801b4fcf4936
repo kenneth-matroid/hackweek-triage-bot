@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/components/feedback/__tests__/ToggleFeedbackButtonInputFocus.test.tsx
+  s_657416faa4f91d::t_7f61b052a0636b 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b4a6a1a3537e9daa6afec782a9f801b4fcf4936",
+  "prompts": {},
+  "sessions": {
+    "s_657416faa4f91d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3fe6def3-d74d-4461-b01c-f83834b905ae",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

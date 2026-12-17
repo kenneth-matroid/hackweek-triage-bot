@@ -1,0 +1,19 @@
+matroid-web/src/legacy-components/frontend/components/feedback/FeedbackEditor.tsx
+  s_968c7b6d992ade::t_73ddebd709cce4 211-213,225-231,967,969-970,973,1091,1182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89ed37f116ea072d99f0f58d938e3005efb1d09b",
+  "prompts": {},
+  "sessions": {
+    "s_968c7b6d992ade": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16f41b1a-eb0a-4b7a-b55d-1ec80cc93b61",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

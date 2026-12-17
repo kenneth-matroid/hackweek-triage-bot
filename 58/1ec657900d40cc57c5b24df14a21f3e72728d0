@@ -1,0 +1,24 @@
+test/controller/api/feed/feedtask/batch/batch_create_streams_test.ts
+  s_cc56411dea9452::t_5d22f5f684c59d 91-98,113-119,122,124-128,293-312,561-583
+  s_cc56411dea9452::t_fa337505faf65c 584-589
+routes/src/public_api/streams/batch/batch_create_streams.ts
+  s_cc56411dea9452::t_30048c61197510 455-458
+  s_cc56411dea9452::t_1c98a7a95a4ec8 412,415
+  s_cc56411dea9452::t_e80301e443b3ae 381-392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "581ec657900d40cc57c5b24df14a21f3e72728d0",
+  "prompts": {},
+  "sessions": {
+    "s_cc56411dea9452": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97485e4c-3c35-47f8-9873-87e684054ae9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}

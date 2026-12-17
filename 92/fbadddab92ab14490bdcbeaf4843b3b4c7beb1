@@ -1,0 +1,23 @@
+matroid-web/src/legacy-components/frontend/components/feedback/ToggleFeedbackButton.tsx
+  s_61ec2367853f10::t_f2df95a5d6967e 14,85-88
+matroid-web/src/legacy-components/frontend/views/dashboard/components/RecentDetections.tsx
+  s_61ec2367853f10::t_51b5ff61038681 19,645-648
+matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_61ec2367853f10::t_3ee78a55f3fd12 2245-2282
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "92fbadddab92ab14490bdcbeaf4843b3b4c7beb1",
+  "prompts": {},
+  "sessions": {
+    "s_61ec2367853f10": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e6734649-e91e-46dd-bc8d-adac24062ad0",
+        "model": "unknown"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
