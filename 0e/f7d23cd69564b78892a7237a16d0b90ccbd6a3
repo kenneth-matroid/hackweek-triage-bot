@@ -1,0 +1,41 @@
+eval/cases.json
+  s_d1fc4c4c6ccbcd::t_5987ab97ae116d 1-112
+eval/tests/20903/matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridMonitoringMenu.test.tsx
+  s_d1fc4c4c6ccbcd::t_30a22198975b9b 1-644
+eval/tests/20969/matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_d1fc4c4c6ccbcd::t_91f1482dd78eab 1-1048
+eval/tests/21119/matroid-web/src/legacy-components/frontend/components/replace_detector_modal/__tests__/ReplaceDetectorModal.test.tsx
+  s_d1fc4c4c6ccbcd::t_e1b0d670547770 1-241
+eval/tests/21119/matroid-web/src/legacy-components/frontend/views/new_studio/__tests__/NewStudioImportDetectionsLabelMapper.test.tsx
+  s_d1fc4c4c6ccbcd::t_93edbed67ab29f 1-415
+eval/tests/21119/matroid-web/src/legacy-components/frontend/views/new_studio/auto_annotate/__tests__/AutoAnnotateModal.test.tsx
+  s_d1fc4c4c6ccbcd::t_82271d95468e78 1-2010
+eval/tests/21407/matroid-web/src/legacy-components/frontend/components/feedback/__tests__/FeedbackEditor.test.tsx
+  s_d1fc4c4c6ccbcd::t_aa6a4318d31cfa 1-1061
+eval/tests/21407/matroid-web/src/legacy-components/frontend/components/feedback/__tests__/ToggleFeedbackButton.test.tsx
+  s_d1fc4c4c6ccbcd::t_fb4549015b6cdf 1-337
+eval/tests/21407/matroid-web/src/legacy-components/frontend/views/dashboard/components/__tests__/RecentDetections.test.tsx
+  s_d1fc4c4c6ccbcd::t_3e1ecd35a99b7b 1-2509
+eval/tests/21407/matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionView.test.tsx
+  s_d1fc4c4c6ccbcd::t_b10d5b37058ef6 1-1217
+eval/tests/21464/matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplay.test.tsx
+  s_d1fc4c4c6ccbcd::t_8a133a7e607670 1-924
+eval/tests/21464/matroid-web/src/legacy-components/frontend/views/streams/components/feed_tasks/__tests__/DetectionGridDisplayImage.test.tsx
+  s_d1fc4c4c6ccbcd::t_5300efe276d9fe 1-383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0ef7d23cd69564b78892a7237a16d0b90ccbd6a3",
+  "prompts": {},
+  "sessions": {
+    "s_d1fc4c4c6ccbcd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe2d2d71-95b3-44f9-82ef-651e81dc9a71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kenneth@matroid.com <kenneth@matroid.com>"
+    }
+  }
+}
