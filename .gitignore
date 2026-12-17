@@ -2,3 +2,4 @@ node_modules
 .claude
 logs
 playwright_artifacts
+eval/reports

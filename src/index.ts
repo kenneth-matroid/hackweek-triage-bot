@@ -5,7 +5,7 @@ import { CLONE_DIR, pollOnce, updateClone, writesOff } from './github.ts';
 import { log, step } from './log.ts';
 import { prepareDeps, worktrees } from './worktree.ts';
 
-const POLL_MS = 5 * 60_000;
+const POLL_MS = 60_000;
 
 if (import.meta.main) {
   const token = process.env.GITHUB_PAT;
@@ -28,7 +28,7 @@ if (import.meta.main) {
     await step(log, 'prepare deps', () => prepareDeps(clone.dir, clone.sha));
     return clone;
   };
-  // The next poll starts five minutes after the last one ends.
+  // The next poll starts a minute after the last one ends.
   for (;;) {
     await pollOnce(octokit, updateFn, worktrees(CLONE_DIR, token));
     await sleep(POLL_MS);

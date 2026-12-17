@@ -5,7 +5,8 @@
   "scripts": {
     "start": "node src/index.ts",
     "agent": "node src/agent.ts",
-    "test": "node --test",
+    "test": "node --test 'src/**/*.test.ts'",
+    "eval": "NO_WRITES=1 DENY_GIT=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 node eval/run.ts",
     "typecheck": "tsc",
     "lint": "biome check .",
     "fix": "biome check --write .",

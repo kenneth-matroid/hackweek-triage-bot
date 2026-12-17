@@ -15,6 +15,7 @@ import {
   confineTo,
   isFrontendPath,
   lastBareRun,
+  RELATED_TESTS,
   repoPath,
   SETUP_FAILURE,
   sandbox,
@@ -192,6 +193,59 @@ export const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
 
 type BrowserCheck = Check & { screenshots: Record<number, string>; video?: string };
 
+// The failing tests in a jest run's output, as "<file> › <test>", or "<file> › Test suite failed to run".
+export function failingTests(output: string): Set<string> {
+  const out = new Set<string>();
+  let file = '';
+  for (const line of output.split('\n')) {
+    const fail = line.match(/^FAIL (?:matroid )?(\S+)/);
+    if (fail) file = fail[1];
+    const test = line.match(/^\s+● (.+)$/);
+    if (test && file) out.add(`${file} › ${test[1].trim()}`);
+  }
+  return out;
+}
+
+// The matroid-web source files a change touched, whose importing tests RELATED_TESTS runs.
+export const relatedSources = (changed: [string, string][]) =>
+  changed.map(([, p]) => p).filter((p) => /^matroid-web\/src\/.+\.(js|ts|jsx|tsx)$/.test(p) && !isTestPath(p));
+
+// Decides from the agent's RELATED_TESTS runs whether its change breaks a test elsewhere. The last related run after
+// the last edit must name every changed source file. A test that fails there and not in a related run before the first
+// edit to a non-test file is new, unless a bare run of its file alone passed after the related run, since some
+// matroid-web tests time out only under load. One that failed before too is a finding, not a problem.
+export function verifyRelated(runs: At<Run>[], edits: Edit[], sources: string[]): Check {
+  const out: Check = { problems: [], checks: [], proof: false, found: [] };
+  if (!sources.length) return out;
+  const lastEdit = Math.max(-1, ...edits.map((e) => e.at));
+  const firstFix = Math.min(Infinity, ...edits.filter((e) => !isTestPath(e.file)).map((e) => e.at));
+  const related = runs.filter((r) => r.command.trim().startsWith(`${RELATED_TESTS} `));
+  const args = (r: Run) => r.command.trim().slice(RELATED_TESTS.length).trim().split(/\s+/);
+  const after = related.findLast((r) => r.at > lastEdit && sources.every((f) => args(r).includes(f)));
+  if (!after)
+    return { ...out, problems: [`the tests related to ${sources.join(', ')} were not run after the last edit`] };
+  if (passed(after)) return { ...out, checks: ['every test related to the changed files passes'] };
+  const failing = failingTests(after.output);
+  if (!failing.size) return { ...out, problems: ['the related tests failed without naming a failing test'] };
+  const before = related.findLast((r) => r.at < firstFix);
+  const known = before ? failingTests(before.output) : new Set<string>();
+  for (const t of failing) {
+    const file = t.split(' › ')[0];
+    if (known.has(t)) out.found.push(`\`${t}\` fails in the related tests, and failed before the change too`);
+    else if (
+      passed(
+        lastBareRun(
+          runs.filter((r) => r.at > after.at),
+          file,
+        ),
+      )
+    )
+      out.found.push(`\`${t}\` failed in the related tests but its file passes alone`);
+    else out.problems.push(`${t} fails after the change${before ? '' : ', with no related run before it to compare'}`);
+  }
+  return out;
+}
+
 // Decides from the agent's own browser calls whether it walked the plan's cases on the fixed code: a page of the
 // worktree origin loaded after the last edit, every case is reported as passed, and the evidence that showed the bug
 // is in no browser result after the last edit. ponytail: the cases themselves rest on the agent's word, and an absent
@@ -346,11 +400,16 @@ ${
     change any other file. It must fail on an assertion, then pass once you fix the code.`
 }
   - Run a test with one of these commands, passing the path:
-    - matroid-web/src: yarn jest <path from the repository root>
+    - matroid-web/src: yarn jest --forceExit --silent <path from the repository root>
     - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
     - routes/src: yarn test-controller-one-ts <path from the repository root>
     Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
     redirect. Any other way of running a test is denied. The bot reads the exit status of that exact command and ignores any other run.
+  - Before your first edit, run every test that imports a file under Changes in matroid-web/src:
+    ${RELATED_TESTS} <each of those files, from the repository root>
+    After your last edit, run it again with every matroid-web/src source file you changed. The bot compares the two
+    runs: a test that fails only after your change is a regression to fix. If one fails only in that run, it may have
+    timed out under load; run its file alone with the jest command above to show it passes.
   - After your last change to any file, run ${plan.reproTest ? `${plan.reproTest}, ` : ''}every test you wrote and every
     test under Tests once more. The bot counts only runs after your last edit. Put each test file you ran then in
     tests_run.
@@ -464,7 +523,7 @@ export class ImplementerAgent extends Agent<ImplementResult> {
               ...(browser
                 ? [
                     {
-                      hooks: [confineBrowser(browser.origin, [...BROWSER_TOOLS, ...VIDEO_TOOLS])],
+                      hooks: [confineBrowser(browser.origin, root, [...BROWSER_TOOLS, ...VIDEO_TOOLS])],
                       onFailure: 'block' as const,
                     },
                   ]
@@ -513,7 +572,8 @@ export class ImplementerAgent extends Agent<ImplementResult> {
           newTests,
         });
         const seen = verifyBrowserCases(browserCalls, edits, browser?.origin, plan, raw.playwright);
-        const problems = [...treeCheck(changed), ...fix.problems, ...seen.problems];
+        const related = verifyRelated(runs, edits, relatedSources(changed));
+        const problems = [...treeCheck(changed), ...fix.problems, ...seen.problems, ...related.problems];
         if (!changed.some(([, p]) => !isTestPath(p))) problems.push('the agent changed no source file');
         // Fail closed: something has to show the bug is gone, not only that nothing else broke.
         if (!fix.proof && !seen.proof) problems.push('nothing shows the fix works: no reproduction passes or is gone');
@@ -540,8 +600,8 @@ export class ImplementerAgent extends Agent<ImplementResult> {
           status: raw.status === 'done' ? 'done' : 'blocked',
           tests_run: testsRun,
           problems,
-          checks: [...fix.checks, ...seen.checks],
-          found: [...planDeviations(plan, changed), ...(fix.found ?? []), ...seen.found],
+          checks: [...fix.checks, ...seen.checks, ...related.checks],
+          found: [...planDeviations(plan, changed), ...(fix.found ?? []), ...seen.found, ...related.found],
           testing,
           paths,
           gitDir,

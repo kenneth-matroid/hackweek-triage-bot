@@ -28,12 +28,17 @@ const TIMEOUT_MS = 30 * 60_000;
 
 // The only commands the agent may run. Each takes the test file to run.
 export const TEST_COMMANDS = [
-  'yarn jest',
+  'yarn jest --forceExit --silent',
   'yarn workspace @matroid/common test',
   'yarn workspace @matroid/lib test',
   'yarn workspace @matroid/models test',
   'yarn test-controller-one-ts',
 ];
+
+// Runs every matroid-web test that imports one of the given files. The Implementer runs it before and after its change
+// to catch a test the change breaks elsewhere. The summary reporter and no stack traces keep the output under the SDK's
+// cut for a failing Bash result (about 10 KB). ponytail: many failures still get cut; add a JSON reporter file if so.
+export const RELATED_TESTS = 'yarn jest --forceExit --silent --reporters=summary --noStackTrace --findRelatedTests';
 
 // ponytail: the sandbox cannot reach Mongo yet, so controller tests fail in their setup, verifyRepro rejects that,
 // and routes/src issues end in can't repro. Point this at a bridge the sandbox can reach once one works.
@@ -201,19 +206,29 @@ async function realpathExisting(path: string): Promise<string> {
 export const BARE_TEST = new RegExp(
   `^(${TEST_COMMANDS.map((c) => c.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')}) (?!-)(?!.*\\.\\.)[\\w@./+-]+$`,
 );
+// RELATED_TESTS with one or more paths and nothing else.
+export const RELATED_TEST = new RegExp(`^${RELATED_TESTS.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}( [\\w@./+-]+)+$`);
 // A command that runs tests, or mentions a runner. A plain grep for "jest" is caught too; the Grep tool covers that.
 const RUNS_TESTS = /\bjest\b|\bmocha\b|\btest-controller|\byarn( workspace \S+)? test\b/;
 const NOT_BARE =
-  'Run a test as one of these commands with one test path and nothing else: `yarn jest <path>`, ' +
+  'Run a test as one of these commands with one test path and nothing else: `yarn jest --forceExit --silent <path>`, ' +
   '`yarn workspace @matroid/<common|lib|models> test <path>`, `yarn test-controller-one-ts <path>`. No pipe, ' +
-  'redirect, cd, timeout, flag or second command. The bot reads the exit status of that exact command and ignores ' +
+  'redirect, cd, timeout, other flag or second command. The bot reads the exit status of that exact command and ignores ' +
   'any other run.';
+// git, or a path into .git. The sandbox mounts the main repo's .git for a worktree, so git shows every branch's
+// history. The live bot wants git log and blame; the eval sets DENY_GIT=1, since later branches hold the fixes. Read on
+// each call so tests can set it.
+const GIT = /\bgit\b/;
+const denyGit = () => ['1', 'true'].includes(process.env.DENY_GIT ?? '');
+const NO_GIT =
+  'git is not available: work from the code at this commit with Read, Grep and Glob. Do not run git or name .git in a ' +
+  'command, not even to exclude it from a search.';
 
 // Denies any Read, Grep, Glob, Write or Edit that reaches outside the worktree, and any Write or Edit into a node_modules at
 // any depth, whose files are hardlinks into the clone, into .git or into STACK_DIST. With canWrite, a Write or Edit must
 // also pass it, given the path relative to the worktree root. allowedTools alone approves every path. The sandbox
 // approves any Bash command (autoAllowBashIfSandboxed); this denies only a test run that is not bare (BARE_TEST),
-// which the bot would throw away.
+// which the bot would throw away, and with DENY_GIT on, git. That stops casual use, not a script.
 export function confineTo(root: string, canWrite?: (path: string) => boolean): HookCallback {
   const deny = (reason: string) => ({
     hookSpecificOutput: {
@@ -229,7 +244,9 @@ export function confineTo(root: string, canWrite?: (path: string) => boolean): H
     // TODO: consider hiding test results aside from result if context becomes an issue
     if (tool_name === 'Bash') {
       const command = String((tool_input as { command?: unknown } | undefined)?.command ?? '').trim();
-      return RUNS_TESTS.test(command) && !BARE_TEST.test(command) ? deny(NOT_BARE) : {};
+      if (BARE_TEST.test(command) || RELATED_TEST.test(command)) return {};
+      if (denyGit() && GIT.test(command)) return deny(NO_GIT);
+      return RUNS_TESTS.test(command) ? deny(NOT_BARE) : {};
     }
     const input = (tool_input ?? {}) as { file_path?: unknown; path?: unknown; glob?: unknown; pattern?: unknown };
     // Grep's pattern is a regex, so only Glob's pattern and Grep's glob filter are checked as paths.
@@ -276,6 +293,8 @@ const verdictPrompts = (browser: boolean): Record<VerdictName, string> => ({
     'escalate. Do not escalate a bug, even one whose fix might grow: reproduce it.',
   root_cause: `otherwise, with the root cause in root_cause (file paths and line numbers) and an honest confidence:
 ${CONFIDENCES.map((c) => `    - "${c}": ${confidencePrompts(browser)[c]}`).join('\n')}
+    The root cause is why the bad value exists, not only the line that fails on it. When a lookup returns undefined or
+    the wrong value, find where that collection is written and check that its keys match how this code reads it.
     If confidence is not "high", say in root_cause which part is inferred. The bot checks each reproduction against
     your own tool calls, and an issue where none holds is labelled "can't repro".`,
 });
@@ -286,6 +305,8 @@ export const verdictSection = (browser: boolean) =>
 
 // The rules for an agent's browser on the worktree stack at url. The Implementer's prompt has them too.
 export const browserRules = (url: string, issue: number) => `  - Open only ${url}. Other origins are blocked.
+  - To classify or upload an image, use browser_file_upload with a media file from this worktree, such as
+    matroid-node/test/test-files/dog.jpg. Other files are blocked.
   - Work from browser_snapshot, not screenshots. Use browser_find on list pages instead of a full snapshot.
   - Take test data from the UI. Do not guess ids or URLs you have not seen on a page.
   - The stack shares its database with other people. Only look, or create new objects whose names start with
@@ -338,7 +359,7 @@ ${verdictSection(!!browser)}
 
   To reproduce with a unit test, when the bug is in code a test can reach, write one new test file with the Write
   tool, next to the code it tests (for routes/src, under test/controller/), and run only that file with one of these commands, passing the path:
-  - matroid-web/src: yarn jest <path from the repository root>
+  - matroid-web/src: yarn jest --forceExit --silent <path from the repository root>
   - common/src, lib/src, models/src: yarn workspace @matroid/<common|lib|models> test <path from the workspace>
   - routes/src: yarn test-controller-one-ts <path from the repository root>
   Run it from the repository root exactly in that form, with nothing before or after it: no cd, timeout, pipe or
@@ -442,7 +463,7 @@ ${
           hooks: {
             PreToolUse: [
               { hooks: [confineTo(root)], onFailure: 'block' },
-              ...(browser ? [{ hooks: [confineBrowser(browser)], onFailure: 'block' as const }] : []),
+              ...(browser ? [{ hooks: [confineBrowser(browser, root)], onFailure: 'block' as const }] : []),
             ],
           },
           outputFormat: { type: 'json_schema', schema: VERDICT_SCHEMA },

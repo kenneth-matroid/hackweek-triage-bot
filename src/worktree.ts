@@ -27,6 +27,15 @@ export function gitEnv(token: string) {
   };
 }
 
+// Removes each workspace's build. tsc --build never deletes output, so a source file the new commit removed or turned
+// into a folder keeps its old .js, and Node loads that file before the folder's index.
+export async function clearBuild(clone: string) {
+  for (const ws of WORKSPACES) {
+    await rm(join(clone, ws, 'dist'), { recursive: true, force: true });
+    await rm(join(clone, ws, 'tsconfig.tsbuildinfo'), { force: true });
+  }
+}
+
 // Installs the clone's dependencies when yarn.lock changes and builds the workspaces when the commit changes, so every
 // issue worktree can hardlink node_modules and copy dist from it. What was done is kept in a file beside the clone.
 export async function prepareDeps(clone: string, sha: string) {
@@ -39,13 +48,18 @@ export async function prepareDeps(clone: string, sha: string) {
   if (stamp.lock !== lock || !existsSync(join(clone, 'node_modules'))) {
     await run('yarn', ['install', '--frozen-lockfile'], { ...opts, cwd: clone, env });
   }
-  if (stamp.lock !== lock || stamp.sha !== sha) await run('yarn', ['compile-ts'], { ...opts, cwd: clone, env });
+  if (stamp.lock !== lock || stamp.sha !== sha) {
+    await clearBuild(clone);
+    await run('yarn', ['compile-ts'], { ...opts, cwd: clone, env });
+  }
   await writeFile(stampFile, JSON.stringify({ lock, sha }));
 }
 
 // Checks out one issue's worktree from MAIN_REPO at sha and brings its frontend compose stack up, as
 // test/system/test_worktree_frontend.sh does. Returns the worktree and a remove function that takes both down.
-export function worktrees(clone: string, token: string): WorktreeFn {
+// beforeUp runs on the worktree just before the stack comes up; the eval uses it to lay today's stack files over an old
+// commit.
+export function worktrees(clone: string, token: string, beforeUp?: (dir: string) => Promise<void>): WorktreeFn {
   return async (issue, sha) => {
     const slug = `triage-${issue}`;
     const dir = join(MAIN_REPO, '..', `matroid-wt-${slug}`);
@@ -82,6 +96,7 @@ export function worktrees(clone: string, token: string): WorktreeFn {
         await cp(join(clone, ws, 'dist'), join(dir, ws, 'dist'), { recursive: true });
         await cp(join(clone, ws, 'tsconfig.tsbuildinfo'), join(dir, ws, 'tsconfig.tsbuildinfo'));
       }
+      await beforeUp?.(dir);
       // Inherit the running stack's settings; worktree-compose.sh takes the last DNS_NAME, so the appended one wins.
       const mainEnv = await readFile(join(MAIN_REPO, 'local.env'), 'utf8');
       // .test because DNS_NAME is an IP here, and a host ending in a number is an invalid URL to Chromium and to

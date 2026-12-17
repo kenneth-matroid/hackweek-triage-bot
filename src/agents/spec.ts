@@ -61,11 +61,13 @@ export const specPrompt = (prior: TriageResult) => `
 
   Nobody will answer questions, so take the most reasonable answer to each one and move on. Prefer the simplest design
   that removes the root cause. Spend at most ten tool calls.
-  1. Define the issue. Put in spec.goal, in one or two sentences, what the app does now and what it does once fixed.
+  1. Define the issue. Put in spec.goal, in one or two sentences, what the app does now, why (which value is wrong and
+     where it comes from), and what it does once fixed.
   2. List what the issue leaves open: the correct behavior where it does not say, what a caller or the public API
      sees, and what is left out. Answer each one yourself.
   3. Write two options: the smallest diff, and the biggest swing (the fix if you could rework the code around it).
-     Pick the smallest diff unless it only hides the symptom or leaves the same bug in another caller.
+     Pick the smallest diff unless it only hides the symptom or leaves the same bug in another caller. A guard that
+     skips, defaults or replaces a bad value hides the symptom, unless step 1 shows the app should expect that value.
   4. Dig once with Grep for what your pick breaks: other callers of the code you change, tests that assert the
      current behavior, and selectors under test/system/pom when markup changes.
   5. Fill the rest of spec. Paths are relative to the repository root.
